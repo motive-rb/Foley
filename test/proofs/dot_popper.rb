@@ -8,8 +8,8 @@ require "json"
 require "foley"
 
 # Dot Popper's sounds, as Dot Popper renders them with Foley. Each sound is a
-# patch: tones placed at a time with a volume, in one channel, normalized so
-# that the loudest level is 0.9. dot_popper.json holds each patch's notes, and
+# patch: tones placed at a time with a volume, in the middle, so that either
+# side is the whole of it, normalized so that the loudest level is 0.9. dot_popper.json holds each patch's notes, and
 # the SHA-256 of its samples, as doubles, on each platform. Those of a patch
 # without noise are the samples Dot Popper's own synthesizer made of it.
 module DotPopperProof
@@ -22,9 +22,9 @@ module DotPopperProof
   # by multiplying by PEAK / loudest.
   def self.render(notes)
     take = Foley::Take.new(rate: RATE, seed: 1)
-    track = Foley::Track.new(take, size: take.ceil(notes.map { it["start"] + it["length"] }.max))
-    notes.each_with_index { |note, index| track.add(Foley::Clip.record(tone(note), take.varied(index)), at: take.floor(note["start"]), fader: Foley::Fader.new(gain: note["volume"])) }
-    clip = track.clips.first
+    empty = Foley::Desk.new(seconds: take.time(take.ceil(notes.map { it["start"] + it["length"] }.max)))
+    desk = notes.each_with_index.reduce(empty) { |mix, (note, index)| mix.play(:patch, tone(note), at: take.time(take.floor(note["start"])), gain: note["volume"], variation: index) }
+    clip = desk.record(take).first
     clip.loudest.zero? ? clip : clip.scaled(PEAK / clip.loudest)
   end
 

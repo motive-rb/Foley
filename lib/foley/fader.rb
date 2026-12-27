@@ -13,8 +13,10 @@ module Foley
 
     def mono = [gain]
 
-    def stereo = pair((pan + 1) * Math::PI / 4)
+    def stereo = [side(-angle), side(angle)]
 
-    private def pair(angle) = [gain * Math.cos(angle), gain * Math.sin(angle)]
+    private def angle = pan * Math::PI / 4
+
+    private def side(angle) = gain * (Math.cos(angle) + Math.sin(angle))
   end
 end

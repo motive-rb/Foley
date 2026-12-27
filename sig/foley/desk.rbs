@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A mix, as a description: which sounds play, when, and on which strip, as
+  # on a mixing desk. A Desk is a value. Adding to it answers another desk,
+  # and nothing is rendered until you #record it.
+  #
+  #   kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+  #   overtone = Foley::Partial.new(2.0, 0.35)
+  #   note = Foley::Bass.new(pitch: Foley.hertz(33), overtone:, attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)
+  #   desk = Foley::Desk.new(seconds: 4.0)
+  #     .strip(:bass, gain: 0.8)
+  #     .play(:kick, kick, at: 2.0)
+  #     .play(:bass, note, at: 2.0, gain: 0.7, pan: -0.3)
+  #
+  #   take = Foley::Take.new(rate: 48_000, seed: 42)
+  #   file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
+  #
+  # A desk doesn't write music: you say when each thing plays. The same sound
+  # played twice is the same twice, and sixteen hats exactly alike sound like
+  # a machine, so give each play of a sound that repeats a different
+  # +variation+:
+  #
+  #   hat = Foley::Hat.new(decay: 70.0, length: 0.06)
+  #   groove = (0...16).reduce(desk) do |mix, step|
+  #     mix.play(:hats, hat, at: step * 0.125, gain: 0.3, variation: step)
+  #   end
+  #
+  # You can read a desk's strips and plays, and compare them with another's:
+  #
+  #   softer = groove.strip(:bass, gain: 0.4)
+  #   softer.strips[:bass].gain                     # => 0.4
+  #   softer.strips.reject { |name, strip| groove.strips[name] == strip }.keys # => [:bass]
+  #   (groove.plays - desk.plays).size              # => 16
+  #   groove.plays.select { it.at > 1.5 }.map(&:at) # => [2.0, 2.0, 1.625, 1.75, 1.875]
+  class Desk < Data
+    # A desk with nothing on it, for a mix +seconds+ long.
+    def self.new: (seconds: Float) -> instance
+
+    def initialize: (seconds: Float, ?strips: Hash[Symbol, Strip], ?plays: Array[Play]) -> void
+
+    # How long the mix lasts, in seconds: the nearest number of samples.
+    attr_reader seconds: Float
+
+    # Each Strip, by its name.
+    attr_reader strips: Hash[Symbol, Strip]
+
+    # Every Play, in the order it was added.
+    attr_reader plays: Array[Play]
+
+    # A desk whose strip +name+ has the settings you give (those of Strip.new)
+    # and keeps the others it had. The strip is new if the desk had none of
+    # that name.
+    def strip: (Symbol name, ?gain: Float) -> Desk
+
+    # A desk on which +sound+ also plays +at+ seconds, on the strip +name+,
+    # which is new if the desk had none of that name. The other settings are
+    # those of Play. A sound that begins before the mix does, at a negative
+    # time, loses what comes before it, and one that runs past the end is cut
+    # off there.
+    def play: (Symbol name, _Sound sound, at: Float, ?gain: Float, ?pan: Float, ?variation: Integer) -> Desk
+
+    # A desk with only the strips +names+, and their plays. They sound alone
+    # as they do in the mix, so all the strips recorded apart add up to the
+    # whole. Raises KeyError for a strip the desk doesn't have.
+    def only: (*Symbol names) -> Desk
+
+    # The plays on the strips +names+, in the order they were added.
+    def on: (*Symbol names) -> Array[Play]
+
+    # Renders the mix in +take+: the left and the right, as clips. The levels
+    # add up as they are, and may go past 1, which a Wave with a peak scales
+    # down.
+    def record: (Take take) -> Array[Clip]
+
+    private def named: (Symbol name) -> Strip
+  end
+
+  # A Desk being recorded.
+  class Recording
+    # The recording of +desk+ in +take+.
+    def initialize: (Desk desk, Take take) -> void
+
+    # The left and the right.
+    def clips: () -> Array[Clip]
+
+    private def mixed: () -> Sides
+
+    # The names of the desk's strips, in one order for all equal desks, since
+    # the order the strips add up in shows in the last bit.
+    private def names: () -> Array[Symbol]
+
+    private def gain: (Symbol name) -> Float
+
+    private def played: (Symbol name) -> Array[Clip]
+
+    private def silence: () -> Sides
+
+    @desk: Desk
+
+    @take: Take
+
+    @size: Integer
+  end
+
+  # The left and the right of a mix being recorded, to which sounds add.
+  class Sides
+    # Two silent channels, +size+ samples long.
+    def initialize: (Integer size) -> void
+
+    # How many samples there are from +at+ to the end, or 0 when +at+ is
+    # past it.
+    def room: (Integer at) -> Integer
+
+    # Adds +levels+ from the sample +at+ on, times the first of +factors+ to
+    # the left and times the second to the right.
+    def add: (Array[Float] levels, Integer at, Array[Float] factors) -> Sides
+
+    # Adds +clips+, a left and a right, from the start, times +gain+.
+    def mix: (Array[Clip] clips, Float gain) -> Sides
+
+    # Copies of the left and the right.
+    def clips: () -> Array[Clip]
+
+    @channels: Array[Channel]
+  end
+end

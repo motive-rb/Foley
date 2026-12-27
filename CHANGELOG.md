@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Foley::Desk`: a mix as a value. Put sounds on its strips with `play`, at a time in seconds, with a gain, a pan, and a variation; turn a whole strip up or down with `strip`; hear some strips alone with `only`; and render the left and the right with `record`. You can read and compare its strips and plays.
+
+### Changed
+
+- **Breaking:** A `Foley::Fader` in the middle leaves a sound as loud as it was, where it turned each side down to 0.707. A sound panned all the way to one side comes out 3 decibels louder than it did. To keep a stereo mix as loud as it was, multiply each gain by `Math.sqrt(0.5)`.
+
+### Removed
+
+- **Breaking:** `Foley::Track`. Play each sound on a `Foley::Desk`, at a time in seconds in place of a sample. For a mix in one channel, take either side of a desk whose plays are all in the middle.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

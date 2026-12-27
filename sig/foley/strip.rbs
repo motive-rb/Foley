@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One strip of a Desk: the settings that everything played on it shares.
+  # Desk#strip puts one on a desk.
+  class Strip < Data
+    # A strip with these settings.
+    def self.new: (?gain: Float) -> instance
+
+    def initialize: (?gain: Float) -> void
+
+    # The factor everything on the strip is multiplied by. 1 leaves it as
+    # loud as it was.
+    attr_reader gain: Float
+  end
+end

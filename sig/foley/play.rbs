@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One sound's place in a mix: the strip it's on, what sounds, and when.
+  # Desk#play puts one on a desk. Two plays are equal when all they hold is
+  # equal, as two instruments with the same settings are.
+  class Play < Data
+    # A play of +sound+ on the strip +strip+ from +at+ seconds.
+    def self.new: (strip: Symbol, sound: _Sound, at: Float, ?gain: Float, ?pan: Float, ?variation: Integer) -> instance
+                | (strip: Symbol, sound: _Sound, **untyped) -> instance
+
+    def initialize: (?gain: Float, ?pan: Float, ?variation: Integer, **untyped placement) -> void
+
+    # The name of its strip.
+    attr_reader strip: Symbol
+
+    # What sounds.
+    attr_reader sound: _Sound
+
+    # When it starts, in seconds from the start of the mix.
+    attr_reader at: Float
+
+    # The factor its levels are multiplied by. 1 leaves it as loud as it was.
+    attr_reader gain: Float
+
+    # Its place, from -1 (left) through 0 (the middle) to 1 (right), as a
+    # Fader pans.
+    attr_reader pan: Float
+
+    # Which of the sound's variations it is (Take#varied). 0, unless told, is
+    # the sound as Clip.record records it. It changes only noise.
+    attr_reader variation: Integer
+
+    # Renders the sound in +take+ and adds it to +sides+, as much of it as
+    # fits before their end. Returns the sides.
+    def record: (Take take, Sides sides) -> Sides
+
+    private def voice: (Take take) -> Voice
+
+    private def factors: () -> Array[Float]
+  end
+end

@@ -2,27 +2,28 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Sounds made from scratch, in pure Ruby: instruments that turn a
-# description into samples, tracks that mix them, and the WAVE files that
+# description into samples, a Desk that mixes them, and the WAVE files that
 # hold the result. The same description and seed, in a Take, always give
 # the same samples, on every system.
 #
 # A sound's noise depends on its class and the seed, and on nothing else in
 # the mix. Change one sound, move it, or leave it out, and every other sound
 # keeps its noise. A sound played twice is the same twice, and sixteen hats
-# exactly alike sound like a machine, so vary a sound that repeats: record
-# each play in a different variation of the take.
+# exactly alike sound like a machine, so give each play of a sound that
+# repeats a different variation (Desk#play, or Take#varied for a Clip).
+#
+# You don't need a desk for one sound. A game renders each of its effects to
+# a file, with a few variations of the ones it plays often:
 #
 #   take = Foley::Take.new(rate: 48_000, seed: 42)
-#   track = Foley::Track.new(take, size: take.round(2.0))
-#   hat = Foley::Hat.new(decay: 70.0, length: 0.06)
-#   16.times do |step|
-#     clip = Foley::Clip.record(hat, take.varied(step))
-#     track.add(clip, at: take.round(step * 0.125))
+#   key = Foley::Hit.new(noise: 0.5, pitch: 900.0, tone: 1.0, decay: 120.0, length: 0.05)
+#   files = [0, 1, 2].map do |variation|
+#     clip = Foley::Clip.record(key, take.varied(variation), gain: 0.5)
+#     Foley::Wave.new([clip], rate: 48_000).encoded
 #   end
 #
-# Foley makes and mixes sounds; it doesn't decide when they play. A caller
-# places each sound at a sample, which Take#round, Take#floor, and
-# Take#ceil find for a time in seconds.
+# Foley makes and mixes sounds; it doesn't decide when they play. You say
+# when each does, in seconds.
 module Foley
   # The frequency of the MIDI note +note+, in hertz, at 440 Hz for A4
   # (note 69): <tt>440.0 * 2 ** ((note - 69) / 12.0)</tt>.

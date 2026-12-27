@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # How loud a sound goes into a track, and, in stereo, where between the
-  # left and the right: a mixing desk's fader and pan pot. Stereo pans with
-  # equal power, so a sound keeps the same power wherever it is placed.
+  # How loud a sound goes into a mix, and, in stereo, where between the left
+  # and the right: a mixing desk's fader and pan pot. A sound in the middle
+  # goes to each side as loud as it is. Panned, it keeps the same power
+  # wherever it is, so all the way to one side it is 3 decibels louder there.
   class Fader < Data
     # The method that gives the factors for each number of channels.
     LAYOUTS: Hash[Integer, Symbol]
@@ -18,7 +19,7 @@ module Foley
     # The factor each level is multiplied by.
     attr_reader gain: Float
 
-    # The place, from -1 (left) to 1 (right); a mono track ignores it.
+    # The place, from -1 (left) to 1 (right); one channel ignores it.
     attr_reader pan: Float
 
     # A factor for each of +channels+ channels, 1 or 2: #mono or #stereo.
@@ -28,10 +29,14 @@ module Foley
     # The one channel's factor, the gain.
     def mono: () -> Array[Float]
 
-    # The left's and the right's factors: the gain times the cosine and
-    # the sine of <tt>(pan + 1) * PI / 4</tt>.
+    # The left's and the right's factors: the gain times
+    # <tt>cos(angle) - sin(angle)</tt>, and times
+    # <tt>cos(angle) + sin(angle)</tt>, where the angle is
+    # <tt>pan * PI / 4</tt>.
     def stereo: () -> Array[Float]
 
-    private def pair: (Float angle) -> Array[Float]
+    private def angle: () -> Float
+
+    private def side: (Float angle) -> Float
   end
 end

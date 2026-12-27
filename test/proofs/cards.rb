@@ -87,14 +87,14 @@ module CardsProof
     end
 
     def bridge
-      out = Foley::Track.new(@take, size: at(0.6))
+      desk = Foley::Desk.new(seconds: 0.6)
       time = 0.0
       48.times do |index|
         swell = Math.sin(Math::PI * (index / 47.0))
         time += 0.004 + (0.012 * ((2 * (index / 47.0)) - 1).abs)
-        out.add(burst(length: 0.03, freq: 2400 + (1600 * swell), q: 1.1, tau: 0.004, gain: 0.35 + (0.65 * swell)), at: at(time))
+        desk = desk.play(:riffle, burst(length: 0.03, freq: 2400 + (1600 * swell), q: 1.1, tau: 0.004, gain: 0.35 + (0.65 * swell)), at: time)
       end
-      mix(out.clips.first, slide(length: 0.5, freq: 1300).scaled(0.35))
+      mix(desk.record(@take).first, slide(length: 0.5, freq: 1300).scaled(0.35))
     end
 
     def gather(length: 0.8)

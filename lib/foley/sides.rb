@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Sides
+    def initialize(size) = @channels = Array.new(2) { Channel.new(size) }
+
+    def room(at) = @channels.first.room(at)
+
+    def add(levels, at, factors)
+      @channels.each_with_index { |channel, index| channel.add(levels, at, factors.fetch(index)) }
+      self
+    end
+
+    def mix(clips, gain)
+      clips.each_with_index { |clip, index| @channels.fetch(index).add(clip.levels, 0, gain) }
+      self
+    end
+
+    def clips = @channels.map(&:clip)
+  end
+end

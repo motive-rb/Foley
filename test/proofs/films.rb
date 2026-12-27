@@ -30,47 +30,52 @@ module FilmsProof
   BELL = [[1.0, 1.0], [2.0, 0.6], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].map { Foley::Partial.new(*it) }
   MASTER = Foley::Master.new(fade_in: 0.3, fade_out: 1.5, drive: 1.2)
 
-  # One film's score, played call by call onto a track.
+  # What each call's gain is multiplied by. The films' synthesizer turned a
+  # sound in the middle down by 3 decibels on each side, and their scores
+  # were mixed with it.
+  MIDDLE = Math.sqrt(0.5)
+
+  # One film's score, played call by call onto a desk with a strip for each
+  # kind of call.
   class Score
     def initialize(seconds)
       @take = Foley::Take.new(rate: RATE, seed: 42)
-      @track = Foley::Track.new(@take, size: @take.ceil(seconds), channels: 2)
-      @plays = 0
+      @desk = Foley::Desk.new(seconds:)
     end
 
     def play(calls) = calls.each { |name, *arguments| public_send(name, *arguments) }
 
-    def mastered = @track.clips.map { it.mastered(MASTER, @take) }
+    def mastered = @mastered ||= @desk.record(@take).map { it.mastered(MASTER, @take) }
 
     def wave = Foley::Wave.new(mastered, rate: RATE, peak: -1).encoded
 
-    def kick(time, gain = 0.9) = add(KICK, time, gain)
+    def kick(time, gain = 0.9) = add(:kick, KICK, time, gain)
 
-    def hat(time, gain = 0.12, pan = 0.25) = add(HAT, time, gain, pan)
+    def hat(time, gain = 0.12, pan = 0.25) = add(:hat, HAT, time, gain, pan)
 
-    def snare(time, gain = 0.3) = add(SNARE, time, gain, -0.05)
+    def snare(time, gain = 0.3) = add(:snare, SNARE, time, gain, -0.05)
 
-    def crash(time, length, gain) = add(Foley::Crash.new(decay: 1.8, attack: 0.003, release: 1.0, length:), time, gain)
+    def crash(time, length, gain) = add(:crash, Foley::Crash.new(decay: 1.8, attack: 0.003, release: 1.0, length:), time, gain)
 
-    def bass(time, note, length, gain = 0.32) = add(Foley::Bass.new(pitch: Foley.hertz(note), overtone: Foley::Partial.new(2, 0.35), attack: 0.01, decay: 2.2, release: 0.03, length:), time, gain)
+    def bass(time, note, length, gain = 0.32) = add(:bass, Foley::Bass.new(pitch: Foley.hertz(note), overtone: Foley::Partial.new(2, 0.35), attack: 0.01, decay: 2.2, release: 0.03, length:), time, gain)
 
-    def pad(time, notes, length, gain = 0.07) = add(Foley::Pad.new(pitches: notes.map { Foley.hertz(it) }, detune: 1.003, chorus: 0.3, attack: 1.2, release: 1.0, length:), time, gain)
+    def pad(time, notes, length, gain = 0.07) = add(:pad, Foley::Pad.new(pitches: notes.map { Foley.hertz(it) }, detune: 1.003, chorus: 0.3, attack: 1.2, release: 1.0, length:), time, gain)
 
-    def pluck(time, note, gain = 0.16, pan = 0.0) = add(Foley::Pluck.new(pitch: Foley.hertz(note), overtone: Foley::Partial.new(3, 0.25), decay: 7, attack: 0.004, length: 0.6), time, gain, pan)
+    def pluck(time, note, gain = 0.16, pan = 0.0) = add(:pluck, Foley::Pluck.new(pitch: Foley.hertz(note), overtone: Foley::Partial.new(3, 0.25), decay: 7, attack: 0.004, length: 0.6), time, gain, pan)
 
-    def bell(time, note, gain, decay) = add(Foley::Bell.new(pitch: Foley.hertz(note), partials: BELL, decay:, damping: 1.0, attack: 0.002, length: decay * 2.5), time, gain)
+    def bell(time, note, gain, decay) = add(:bell, Foley::Bell.new(pitch: Foley.hertz(note), partials: BELL, decay:, damping: 1.0, attack: 0.002, length: decay * 2.5), time, gain)
 
     # A key's click: its pitch and its place drawn from the take, in that
     # order.
     def key_click(time)
       random = @take.random
       click = Foley::Hit.new(noise: 0.6, pitch: 2600 + (random.rand * 1400), tone: 1.0, decay: 260, length: 0.025)
-      add(click, time, 0.022, (random.rand * 0.6) - 0.3)
+      add(:key_click, click, time, 0.022, (random.rand * 0.6) - 0.3)
     end
 
-    def enter_key(time) = add(ENTER_KEY, time, 0.05)
+    def enter_key(time) = add(:enter_key, ENTER_KEY, time, 0.05)
 
-    private def add(sound, time, gain, pan = 0.0) = @track.add(Foley::Clip.record(sound, @take.varied(@plays += 1)), at: @take.round(time), fader: Foley::Fader.new(gain:, pan:))
+    private def add(strip, sound, time, gain, pan = 0.0) = @desk = @desk.play(strip, sound, at: time, gain: gain * MIDDLE, pan:, variation: @desk.plays.size + 1)
   end
 
   def self.names = FILMS.keys
