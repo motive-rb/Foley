@@ -9,9 +9,11 @@ module Foley
 
     def size = @levels.size
 
-    def room(at) = (size - at).clamp(0, size)
+    def room(at) = [size - at, 0].max
 
-    def add(levels, at, factor) = levels.each_with_index { |level, index| @levels[at + index] += level * factor }
+    def add(levels, at, factor) = mix(levels.drop([-at, 0].max), [at, 0].max, factor)
+
+    private def mix(levels, start, factor) = levels.each.with_index(start) { |level, index| @levels[index] += level * factor }
 
     def clip = Clip.new(@levels.dup)
   end

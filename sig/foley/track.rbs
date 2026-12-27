@@ -11,7 +11,9 @@ module Foley
     def initialize: (Take take, size: Integer, ?channels: Integer) -> void
 
     # Renders +sound+ and adds it from the sample +at+ on, through
-    # +fader+. Returns the track.
+    # +fader+. Returns the track. A negative +at+ starts the sound before
+    # the track does: what comes before the first sample is lost, and the
+    # rest is heard where it belongs. A sound over before then isn't heard.
     def add: (_Sound sound, at: Integer, ?fader: Fader) -> Track
 
     # Each channel's samples, as a clip: the left first, in stereo.

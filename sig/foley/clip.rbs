@@ -9,7 +9,8 @@ module Foley
     def self.record: (_Sound sound, Take take, ?gain: Float) -> Clip
 
     # +clips+ mixed into one long enough to hold them all, each from its
-    # sample in +at+, or all from the start.
+    # sample in +at+, or all from the start. A clip at a negative sample
+    # loses what comes before the mix begins.
     def self.mix: (Take take, Array[Clip] clips, ?at: Array[Integer]) -> Clip
 
     # A clip of +levels+.

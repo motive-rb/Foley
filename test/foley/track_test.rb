@@ -24,6 +24,21 @@ class TrackTest < Minitest::Test
 
   def test_a_sound_after_the_end_adds_nothing = assert_equal [0.0], Foley::Track.new(@take, size: 1).add(clip(1.0), at: 3).clips.first.levels
 
+  def test_a_sound_before_the_start_loses_what_comes_before_it
+    track = Foley::Track.new(@take, size: 4).add(clip(1.0, 2.0, 3.0, 4.0), at: -2)
+
+    assert_equal [3.0, 4.0, 0.0, 0.0], track.clips.first.levels
+  end
+
+  def test_a_sound_over_before_the_start_adds_nothing = assert_equal [0.0, 0.0], Foley::Track.new(@take, size: 2).add(clip(1.0, 1.0), at: -5).clips.first.levels
+
+  def test_renders_an_early_sound_from_its_first_sample_to_the_end_of_the_track
+    ramp = Ramp.new(size: 5)
+    track = Foley::Track.new(@take, size: 2).add(ramp, at: -2)
+
+    assert_equal [[0, 1, 2, 3], [2.0, 3.0]], [ramp.asked, track.clips.first.levels]
+  end
+
   def test_pans_a_stereo_sound_with_equal_power
     fader = Foley::Fader.new(gain: 0.5, pan: 0.5)
     track = Foley::Track.new(@take, size: 1, channels: 2).add(clip(1.0), at: 0, fader:)

@@ -15,7 +15,7 @@ module Foley
 
     private def mixed = placed.reduce(Track.new(@take, size: reach)) { |track, (clip, offset)| track.add(clip, at: offset) }
 
-    private def reach = placed.map { |clip, offset| clip.size + offset }.max || 0
+    private def reach = [0, *placed.map { |clip, offset| clip.size + offset }].max
 
     private def placed = @clips.each_with_index.map { |clip, index| [clip, @offsets.fetch(index)] }
   end
