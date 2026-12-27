@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-27
+
 ### Added
 
 - A desk's strip can dip each time another strikes, as a bass does under a kick: `desk.strip(:bass, dips: 0.6, under: :kick)`. `recovery` is how many seconds it takes to come back, 0.25 unless you say. With `only`, it still dips when the other strip is left out.
@@ -92,7 +94,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/motive-rb/Foley/releases/tag/v0.3.3
 [0.3.2]: https://github.com/motive-rb/Foley/releases/tag/v0.3.2
 [0.3.1]: https://github.com/motive-rb/Foley/releases/tag/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Foley/releases/tag/v0.3.0
