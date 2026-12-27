@@ -3,35 +3,52 @@
 
 module Foley
   # A biquad filter, as Robert Bristow-Johnson's Audio EQ Cookbook gives it:
-  # a lowpass, a highpass, or a bandpass at +pitch+ hertz, with a +q+ that
+  # a lowpass, a highpass, or a bandpass at `pitch` hertz, with a `q` that
   # sets how sharply it turns. The pitch is held between 20 Hz and 100 Hz
   # below half the sample rate.
+  #
+  # The pitch and the `q` can each move while a sound plays (see _Moving), by the
+  # time since the sound began. This filter opens over 1.2 seconds, and then
+  # stays open:
+  #
+  #   opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
+  #   Foley::Filter.new(:lowpass, opening, 0.7)
   class Filter < Data
+    include Movable
+
     # The method of Tuning that gives each kind's numerators.
     KINDS: Hash[Symbol, Symbol]
 
-    # A filter of +kind+ (+:lowpass+, +:highpass+, or +:bandpass+).
-    def self.new: (Symbol kind, Float pitch, Float q) -> instance
-                | (kind: Symbol, pitch: Float, q: Float) -> instance
+    # A filter of `kind` (`:lowpass`, `:highpass`, or `:bandpass`).
+    def self.new: (Symbol kind, Float | _Moving pitch, Float | _Moving q) -> instance
+                | (kind: Symbol, pitch: Float | _Moving, q: Float | _Moving) -> instance
 
-    # +:lowpass+, +:highpass+, or +:bandpass+.
+    # `:lowpass`, `:highpass`, or `:bandpass`.
     attr_reader kind: Symbol
 
     # Where it turns, or the middle of a bandpass, in hertz.
-    attr_reader pitch: Float
+    attr_reader pitch: Float | _Moving
 
     # How sharply it turns: 0.707 is flat; more is sharper.
-    attr_reader q: Float
+    attr_reader q: Float | _Moving
 
-    # A running filter at +rate+ samples a second, silent so far.
+    # A running filter at `rate` samples a second, silent so far. It counts its
+    # time from the first sample it filters.
     def start: (Integer rate) -> Biquad
 
-    # +clip+ through the filter, at the take's rate, as long as it was. What
+    # `clip` through the filter, at the take's rate, as long as it was. What
     # the filter would go on to give past the clip's end is cut off.
     def apply: (Clip clip, Take take) -> Clip
 
-    # The filter's gains at +rate+ samples a second. Raises KeyError for a
-    # kind it doesn't know.
+    # What gives a running filter its response at `rate` samples a second: its
+    # #gains, or, for a filter that moves, its Sweep.
+    def tuning: (Integer rate) -> (Gains | Sweep)
+
+    # The filter's gains at `rate` samples a second. Raises KeyError for a
+    # kind it doesn't know. A filter that moves has other gains at each time:
+    # `filter.at(0.5).gains(48_000)`.
     def gains: (Integer rate) -> Gains
+
+    private def settings: () -> Hash[Symbol, Float | _Moving]
   end
 end

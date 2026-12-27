@@ -7,7 +7,7 @@ module Foley
   class Scrape < Data.define(:band, :span, :every, :length)
     def voice(take) = Voice.new(size: take.round(length), level: Scraping.new(self, take))
 
-    def pitch(time) = band.pitch + swept(time)
+    def pitch(time) = Setting.at(band.pitch, time) + swept(time)
 
     def due?(index) = (index % every).zero?
 

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A `Foley::Filter` can move while a sound plays. Its pitch and its `q` can each be a number, as before, or anything that answers `at(time)` with one, such as a tween from [DopeSheet](https://github.com/motive-rb/DopeSheet). Foley asks for the number every 5 milliseconds, and moves smoothly in between.
+- `Foley::Filter#at`: a filter that moves, as it is at a time.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

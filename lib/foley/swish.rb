@@ -7,7 +7,9 @@ module Foley
   class Swish < Data.define(:band, :span, :curve, :length)
     def voice(take) = Voice.new(size: take.round(length), level: Swishing.new(self, take))
 
-    def pitch(progress) = band.pitch + swept(progress)
+    def pitch(progress) = start(progress) + swept(progress)
+
+    private def start(progress) = Setting.at(band.pitch, progress * length)
 
     private def swept(progress) = span * (progress ** curve)
 

@@ -7,6 +7,8 @@ module Foley
   class Filter < Data.define(:kind, :pitch, :q)
     KINDS = { lowpass: :lowpass, highpass: :highpass, bandpass: :bandpass }.freeze
 
+    include Movable
+
     def start(rate) = Biquad.new(self, rate)
 
     def apply(clip, take)
@@ -14,6 +16,10 @@ module Foley
       clip.with(levels: clip.levels.map { running.call(it) })
     end
 
+    def tuning(rate) = moves? ? Sweep.new(self, rate) : gains(rate)
+
     def gains(rate) = Tuning.new(self, rate).gains(KINDS.fetch(kind))
+
+    private def settings = { pitch:, q: }
   end
 end

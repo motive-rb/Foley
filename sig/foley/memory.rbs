@@ -14,8 +14,15 @@ module Foley
     # The last two outputs.
     attr_reader outputs: Array[Float]
 
+    # When the next input comes, in seconds from the filter's start, at `rate`
+    # samples a second.
+    def time: (Integer rate) -> Float
+
     # Remembers `input` and the `output` it gave, and forgets the oldest of
     # each. Returns the output.
     def keep: (Float input, Float output) -> Float
+
+    # How many inputs it has heard.
+    @count: Integer
   end
 end

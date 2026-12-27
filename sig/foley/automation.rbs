@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Something that moves, such as a setting or a filter's gains, at any time in
+  # a sound. It asks for the thing every 5 milliseconds, and in between it moves
+  # in a straight line from one answer to the next.
+  class Automation
+    # Which answer comes last before `time`, counting from 0, and how much of the
+    # way to the next one `time` is, from 0 to 1.
+    def self.place: (Float time) -> [Integer, Float]
+
+    # The number a `share` of the way, from 0 to 1, between `from` and `to`.
+    def self.between: (Float from, Float to, Float share) -> Float
+
+    # How many times it asks for each second of sound: often enough that nobody
+    # hears a jump as late, and seldom enough that a jump, drawn out from one
+    # answer to the next, doesn't click.
+    PER_SECOND: Integer
+
+    # The automation of what the block gives for each time, in seconds. It calls
+    # the block once for each time, when it first needs that answer.
+    def initialize: () { (Float time) -> untyped } -> void
+
+    # The number at `time`, for a block that gives numbers.
+    def at: (Float time) -> Float
+
+    # The number at `time` that the block makes of an answer, such as one gain
+    # of several: what it makes of the answer before, moving toward what it
+    # makes of the answer after.
+    def blend: (Float time) { (untyped answer) -> Float } -> Float
+
+    # The answer that `count` others come before, kept once it's given.
+    private def answer: (Integer count) -> untyped
+
+    @ask: ^(Float) -> untyped
+
+    @answers: Hash[Integer, untyped]
+  end
+end

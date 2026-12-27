@@ -17,9 +17,11 @@ module Foley
     def self.audible(pitch, rate) = pitch.clamp(20, (rate / 2) - 100)
 
     def initialize(filter, rate)
-      angle = Tuning.angle(filter.pitch, rate)
+      pitch = filter.pitch #: Float
+      sharpness = filter.q #: Float
+      angle = Tuning.angle(pitch, rate)
       @cos = Math.cos(angle)
-      @alpha = Tuning.width(angle, filter.q)
+      @alpha = Tuning.width(angle, sharpness)
       @scale = 1 + @alpha
     end
 

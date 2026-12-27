@@ -22,12 +22,39 @@
 #     Foley::Wave.new([clip], rate: 48_000).encoded
 #   end
 #
+# A setting can move while a sound plays. A Filter's `pitch` and its `q` can
+# each be a number, or anything that answers `at(time)` with one, such as a
+# `Tween` from [DopeSheet](https://github.com/motive-rb/DopeSheet). So what
+# moves a picture can move its sound, and the two land together:
+#
+#   opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
+#   filter = Foley::Filter.new(:lowpass, opening, 0.7)
+#
+# Foley asks for the number every 5 milliseconds (see _Moving).
+#
 # Foley makes and mixes sounds; it doesn't decide when they play. You say
 # when each does, in seconds.
 module Foley
   # The frequency of the MIDI note +note+, in hertz, at 440 Hz for A4
   # (note 69): <tt>440.0 * 2 ** ((note - 69) / 12.0)</tt>.
   def self.hertz: (Integer | Float note) -> Float
+
+  # A setting that moves: anything that gives a number `at` each time, such as
+  # one of DopeSheet's parts, or an object of yours. Foley doesn't call any
+  # other method of it.
+  #
+  # Foley asks for the number every 5 milliseconds, which is 200 times for each
+  # second of the sound, and moves in a straight line from one answer to the
+  # next. So a move sounds smooth, and a jump takes up to 5 milliseconds, which
+  # keeps it from clicking.
+  #
+  # The first time is 0, the start of the sound, and the last is up to 10
+  # milliseconds past its end. Foley asks for all of them again whenever it
+  # renders the sound, so if yours is slow to answer, have it keep its answers.
+  interface _Moving
+    # The number at `time`, in seconds from the start of the sound.
+    def at: (Float time) -> Float
+  end
 
   # Anything that gives a level for a sample's index when called, such as
   # a lambda.

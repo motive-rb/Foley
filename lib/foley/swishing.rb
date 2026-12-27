@@ -6,10 +6,10 @@
 module Foley
   class Swishing
     def initialize(swish, take)
-      @swish = swish
+      @swish = swish.with(band: swish.band.smooth)
       @take = take
       @size = take.round(swish.length)
-      @noise = ColoredNoise.white(swish, take, swish.band)
+      @noise = ColoredNoise.white(swish, take, @swish.band)
     end
 
     def call(index) = swished(index.to_f / @size)

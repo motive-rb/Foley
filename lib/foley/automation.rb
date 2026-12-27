@@ -1,0 +1,28 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Automation
+    PER_SECOND = 200
+
+    def initialize(&ask)
+      @ask = ask
+      @answers = {}
+    end
+
+    def at(time) = blend(time) { it }
+
+    def blend(time)
+      count, share = Automation.place(time)
+      Automation.between(yield(answer(count)), yield(answer(count + 1)), share)
+    end
+
+    def self.place(time) = (time * PER_SECOND).divmod(1)
+
+    def self.between(from, to, share) = from + ((to - from) * share)
+
+    private def answer(count) = @answers[count] ||= @ask.call(count.fdiv(PER_SECOND))
+  end
+end

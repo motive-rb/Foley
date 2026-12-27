@@ -6,9 +6,9 @@
 module Foley
   class Scraping
     def initialize(scrape, take)
-      @scrape = scrape
+      @scrape = scrape.with(band: scrape.band.smooth)
       @take = take
-      @noise = ColoredNoise.white(scrape, take, scrape.band)
+      @noise = ColoredNoise.white(scrape, take, @scrape.band)
     end
 
     def call(index)

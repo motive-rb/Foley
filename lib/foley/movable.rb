@@ -1,0 +1,16 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  module Movable
+    def at(time) = changed { Setting.at(it, time) }
+
+    def smooth = moves? ? changed { |setting| Automation.new { Setting.at(setting, it) } } : self
+
+    def moves? = !settings.values.all?(Numeric)
+
+    private def changed(&) = with(**settings.transform_values(&))
+  end
+end

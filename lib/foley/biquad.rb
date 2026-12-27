@@ -7,11 +7,11 @@ module Foley
   class Biquad
     def initialize(filter, rate)
       @filter = filter
-      @gains = filter.gains(rate)
+      @gains = filter.tuning(rate)
       @memory = Memory.new
     end
 
-    def retune(pitch, rate) = @gains = @filter.with(pitch:).gains(rate)
+    def retune(pitch, rate) = @gains = @filter.with(pitch:, q: Setting.at(@filter.q, @memory.time(rate))).gains(rate)
 
     def call(input) = @memory.keep(input, @gains.response(input, @memory))
   end
