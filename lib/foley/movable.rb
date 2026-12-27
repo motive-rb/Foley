@@ -9,6 +9,8 @@ module Foley
 
     def smooth = moves? ? changed { |setting| Automation.new { Setting.at(setting, it) } } : self
 
+    def factor(take) = moves? ? Ride.new(take) { yield at(it) } : yield(self)
+
     def moves? = !settings.values.all?(Numeric)
 
     private def changed(&) = with(**settings.transform_values(&))

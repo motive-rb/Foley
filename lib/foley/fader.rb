@@ -5,18 +5,34 @@
 
 module Foley
   class Fader < Data.define(:gain, :pan)
+    include Movable
+
     LAYOUTS = { 1 => :mono, 2 => :stereo }.freeze
 
     def initialize(gain: 1.0, pan: 0.0) = super
 
     def factors(channels) = public_send(LAYOUTS.fetch(channels))
 
-    def mono = [gain]
+    def mono = [gain] #: Array[Float]
 
-    def stereo = [side(-angle), side(angle)]
+    def stereo = [left, right]
 
-    private def angle = pan * Math::PI / 4
+    def left = side(-angle)
 
-    private def side(angle) = gain * (Math.cos(angle) + Math.sin(angle))
+    def right = side(angle)
+
+    def sides(take) = [factor(take, &:left), factor(take, &:right)]
+
+    private def settings = { gain:, pan: }
+
+    private def angle
+      place = pan #: Float
+      place * Math::PI / 4
+    end
+
+    private def side(angle)
+      level = gain #: Float
+      level * (Math.cos(angle) + Math.sin(angle))
+    end
   end
 end

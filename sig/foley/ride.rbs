@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A factor that moves from sample to sample, as when someone rides a fader.
+  class Ride
+    # The factor that the block gives for each time, in seconds, at the samples
+    # of `take`.
+    def initialize: (Take take) { (Float time) -> Float } -> void
+
+    # `levels`, each times the factor at its sample, the first at time 0.
+    def apply: (Array[Float] levels) -> Array[Float]
+
+    private def at: (Integer index) -> Float
+
+    @take: Take
+
+    @factor: Automation
+  end
+end

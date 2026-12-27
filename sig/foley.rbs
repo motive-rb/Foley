@@ -22,13 +22,17 @@
 #     Foley::Wave.new([clip], rate: 48_000).encoded
 #   end
 #
-# A setting can move while a sound plays. A Filter's `pitch` and its `q` can
-# each be a number, or anything that answers `at(time)` with one, such as a
-# `Tween` from [DopeSheet](https://github.com/motive-rb/DopeSheet). So what
-# moves a picture can move its sound, and the two land together:
+# A setting can move while a sound plays. The `gain` and the `pan` of a play,
+# and the `pitch` and the `q` of a Filter, can each be a number, or anything
+# that answers `at(time)` with one, such as a `Tween` from
+# [DopeSheet](https://github.com/motive-rb/DopeSheet). So what moves a picture
+# can move its sound, and the two land together:
+#
+#   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
+#   desk.play(:birds, call, at: 3.0, pan: crossing)
 #
 #   opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
-#   filter = Foley::Filter.new(:lowpass, opening, 0.7)
+#   desk.strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
 #
 # Foley asks for the number every 5 milliseconds (see _Moving).
 #

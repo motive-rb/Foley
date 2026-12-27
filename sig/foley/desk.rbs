@@ -73,12 +73,18 @@ module Foley
     # that name.
     def strip: (Symbol name, ?gain: Float, ?filter: Filter | nil, ?share: Float, ?dips: Float, ?under: Symbol | nil, ?recovery: Float) -> Desk
 
-    # A desk on which +sound+ also plays +at+ seconds, on the strip +name+,
+    # A desk on which `sound` also plays `at` seconds, on the strip `name`,
     # which is new if the desk had none of that name. The other settings are
     # those of Play. A sound that begins before the mix does, at a negative
     # time, loses what comes before it, and one that runs past the end is cut
     # off there.
-    def play: (Symbol name, _Sound sound, at: Float, ?gain: Float, ?pan: Float, ?variation: Integer) -> Desk
+    #
+    # The gain and the pan can each move while the sound plays (see _Moving), as
+    # a bird's call does that crosses with the bird:
+    #
+    #   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
+    #   desk.play(:birds, call, at: 3.0, pan: crossing)
+    def play: (Symbol name, _Sound sound, at: Float, ?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer) -> Desk
 
     # A desk with only the strips +names+, and their plays. They sound alone
     # as they do in the mix, dips and echoes included, so all the strips

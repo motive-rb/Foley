@@ -13,6 +13,11 @@ module Foley
     # between.
     def smooth: () -> self
 
+    # What the block gives for this thing, as a factor for a sound's levels: a
+    # number, or, when a setting moves, the Ride of that number through the
+    # samples of `take`.
+    def factor: (Take take) { (untyped) -> Float } -> (Float | Ride)
+
     # Whether any of its settings moves.
     def moves?: () -> bool
 

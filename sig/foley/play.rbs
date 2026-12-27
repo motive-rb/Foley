@@ -7,10 +7,10 @@ module Foley
   # equal, as two instruments with the same settings are.
   class Play < Data
     # A play of +sound+ on the strip +strip+ from +at+ seconds.
-    def self.new: (strip: Symbol, sound: _Sound, at: Float, ?gain: Float, ?pan: Float, ?variation: Integer) -> instance
+    def self.new: (strip: Symbol, sound: _Sound, at: Float, ?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer) -> instance
                 | (strip: Symbol, sound: _Sound, **untyped) -> instance
 
-    def initialize: (?gain: Float, ?pan: Float, ?variation: Integer, **untyped placement) -> void
+    def initialize: (?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer, **untyped placement) -> void
 
     # The name of its strip.
     attr_reader strip: Symbol
@@ -22,11 +22,13 @@ module Foley
     attr_reader at: Float
 
     # The factor its levels are multiplied by. 1 leaves it as loud as it was.
-    attr_reader gain: Float
+    # It can move while the sound plays (see _Moving), by the time since the
+    # sound began.
+    attr_reader gain: Float | _Moving
 
     # Its place, from -1 (left) through 0 (the middle) to 1 (right), as a
-    # Fader pans.
-    attr_reader pan: Float
+    # Fader pans. It can move as the gain can.
+    attr_reader pan: Float | _Moving
 
     # Which of the sound's variations it is (Take#varied). 0, unless told, is
     # the sound as Clip.record records it. It changes only noise.
@@ -38,6 +40,6 @@ module Foley
 
     private def voice: (Take take) -> Voice
 
-    private def factors: () -> Array[Float]
+    private def factors: (Take take) -> Array[Float | Ride]
   end
 end

@@ -5,6 +5,8 @@
 
 module Foley
   class Channel
+    def self.heard(levels, at) = levels.drop([-at, 0].max)
+
     def initialize(size) = @levels = Array.new(size, 0.0)
 
     def size = @levels.size
@@ -12,7 +14,11 @@ module Foley
     def room(at) = [size - at, 0].max
 
     def add(levels, at, factor)
-      mix(levels.drop([-at, 0].max), [at, 0].max, factor)
+      # A number is applied in the loop that adds the levels, which takes half as
+      # long as another loop before it, and most factors are numbers.
+      return add(factor.apply(levels), at, 1.0) if factor.is_a?(Ride)
+
+      mix(Channel.heard(levels, at), [at, 0].max, factor)
       self
     end
 

@@ -9,11 +9,11 @@ module Foley
 
     def record(take, sides)
       start = take.round(at)
-      sides.add(voice(take).levels(sides.room(start)), start, factors)
+      sides.add(voice(take).levels(sides.room(start)), start, factors(take))
     end
 
     private def voice(take) = sound.voice(take.varied(variation))
 
-    private def factors = Fader.new(gain:, pan:).stereo
+    private def factors(take) = Fader.new(gain:, pan:).smooth.sides(take)
   end
 end
