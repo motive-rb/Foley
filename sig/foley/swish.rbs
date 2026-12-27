@@ -44,14 +44,12 @@ module Foley
 
     private def swished: (Float progress) -> Float
 
-    private def filtered: () -> Float
-
     @swish: Swish
 
     @take: Take
 
     @size: Integer
 
-    @filter: Biquad
+    @noise: ColoredNoise
   end
 end

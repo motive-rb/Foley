@@ -7,9 +7,9 @@ module Foley
   class Sliding
     def initialize(slide, take)
       @slide = slide
-      @take = take
       @size = take.round(slide.length)
-      @filters = slide.filters(take.rate)
+      noise = WhiteNoise.new(take)
+      @noises = slide.filters(take.rate).map { ColoredNoise.new(noise, it) }
     end
 
     def call(index) = textured(Slide.swell(index.to_f / @size))
@@ -21,6 +21,6 @@ module Foley
 
     private def blended = @slide.blend(drawn(1), drawn(2))
 
-    private def drawn(filter) = @filters.fetch(filter).call(@take.noise)
+    private def drawn(filter) = @noises.fetch(filter).next
   end
 end

@@ -64,10 +64,8 @@ module Foley
 
     @slide: Slide
 
-    @take: Take
-
     @size: Integer
 
-    @filters: Array[Biquad]
+    @noises: Array[ColoredNoise]
   end
 end

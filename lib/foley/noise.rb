@@ -23,4 +23,17 @@ module Foley
       high
     end
   end
+
+  class ColoredNoise
+    def self.white(take, filter) = new(WhiteNoise.new(take), filter.start(take.rate))
+
+    def initialize(noise, filter)
+      @noise = noise
+      @filter = filter
+    end
+
+    def next = @filter.call(@noise.next)
+
+    def retune(pitch, rate) = @filter.retune(pitch, rate)
+  end
 end

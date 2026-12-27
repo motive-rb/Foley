@@ -50,6 +50,6 @@ module Foley
 
     @take: Take
 
-    @filter: Biquad
+    @noise: ColoredNoise
   end
 end

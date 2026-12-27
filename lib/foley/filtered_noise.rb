@@ -8,9 +8,9 @@ module Foley
     def initialize(sound, take)
       @sound = sound
       @take = take
-      @filter = sound.filter.start(take.rate)
+      @noise = ColoredNoise.white(take, sound.filter)
     end
 
-    def call(index) = @sound.shape(@filter.call(@take.noise), @take.time(index))
+    def call(index) = @sound.shape(@noise.next, @take.time(index))
   end
 end

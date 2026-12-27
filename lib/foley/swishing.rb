@@ -9,16 +9,14 @@ module Foley
       @swish = swish
       @take = take
       @size = take.round(swish.length)
-      @filter = swish.band.start(take.rate)
+      @noise = ColoredNoise.white(take, swish.band)
     end
 
     def call(index) = swished(index.to_f / @size)
 
     private def swished(progress)
-      @filter.retune(@swish.pitch(progress), @take.rate)
-      filtered * Swish.swell(progress)
+      @noise.retune(@swish.pitch(progress), @take.rate)
+      @noise.next * Swish.swell(progress)
     end
-
-    private def filtered = @filter.call(@take.noise)
   end
 end
