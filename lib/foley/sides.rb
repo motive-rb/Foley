@@ -7,9 +7,8 @@ module Foley
   class Sides
     def initialize(size) = @channels = Array.new(2) { Channel.new(size) }
 
-    def room(at) = @channels.first.room(at)
-
-    def add(levels, at, factors)
+    def add(voice, at, factors)
+      levels = voice.levels(@channels.first.room(at))
       @channels.each_with_index { |channel, index| channel.add(levels, at, factors.fetch(index)) }
       self
     end

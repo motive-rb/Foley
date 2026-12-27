@@ -7,13 +7,10 @@ module Foley
     # Two silent channels, +size+ samples long.
     def initialize: (Integer size) -> void
 
-    # How many samples there are from +at+ to the end, or 0 when +at+ is
-    # past it.
-    def room: (Integer at) -> Integer
-
-    # Adds `levels` from the sample `at` on, times the first of `factors` to
-    # the left and times the second to the right.
-    def add: (Array[Float] levels, Integer at, Array[Float | Ride] factors) -> Sides
+    # Adds as much of `voice` as fits from the sample `at` on, times the first of
+    # `factors` to the left and times the second to the right. Only that much of
+    # it is rendered.
+    def add: (Voice voice, Integer at, Array[Float | Ride] factors) -> Sides
 
     # Adds `clips`, a left and a right, from the start, times `gain`, and
     # leaves out whatever runs past the end.
