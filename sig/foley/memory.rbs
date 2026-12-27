@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a running filter remembers: its last two inputs and outputs, the
+  # newest first.
+  class Memory
+    # The memory of a filter that has heard nothing yet: all 0.
+    def initialize: () -> void
+
+    # The last two inputs.
+    attr_reader inputs: Array[Float]
+
+    # The last two outputs.
+    attr_reader outputs: Array[Float]
+
+    # Remembers `input` and the `output` it gave, and forgets the oldest of
+    # each. Returns the output.
+    def keep: (Float input, Float output) -> Float
+  end
+end
