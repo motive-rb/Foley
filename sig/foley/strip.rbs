@@ -3,12 +3,30 @@
 
 module Foley
   # One strip of a Desk: the settings that everything played on it shares.
-  # Desk#strip puts one on a desk.
+  # Desk#strip puts one on a desk. What plays on a strip adds up, goes
+  # through its filter, is turned up or down by its gain and its dips, and
+  # then goes to the mix and, by its share, to the room.
+  #
+  # A strip that dips makes way for another, as a bass does for a kick, which
+  # producers call sidechain compression or ducking:
+  #
+  #   Foley::Desk.new(seconds: 4.0).strip(:bass, dips: 0.6, under: :kick, recovery: 0.2)
+  #
+  # The bass falls by 0.6 of its level at the start of every play on the
+  # strip +:kick+, however loud that play is, and is back 0.2 seconds later.
   class Strip < Data
-    # A strip with these settings.
-    def self.new: (?gain: Float, ?filter: Filter | nil, ?share: Float) -> instance
+    # The settings of a strip until you give others: everything as loud as it
+    # was and unfiltered, all of it sent to the room, and no dips.
+    UNTOUCHED: Hash[Symbol, untyped]
 
-    def initialize: (?gain: Float, ?filter: Filter | nil, ?share: Float) -> void
+    # How long before a strike a strip begins to fall, in seconds, so that it
+    # is at its lowest when the strike lands and doesn't click.
+    FALL: Float
+
+    # A strip with these settings.
+    def self.new: (?gain: Float, ?filter: Filter | nil, ?share: Float, ?dips: Float, ?under: Symbol | nil, ?recovery: Float) -> instance
+
+    def initialize: (**untyped settings) -> void
 
     # The factor everything on the strip is multiplied by. 1 leaves it as
     # loud as it was.
@@ -18,15 +36,79 @@ module Foley
     # the gain; or +nil+.
     attr_reader filter: Filter | nil
 
-    # How much of the strip goes to the desk's room, after its gain: from 0,
-    # which has no echoes, to 1, all of it. The room hears one channel, the
-    # left and the right halved and added.
+    # How much of the strip goes to the desk's room, after its gain and its
+    # dips: from 0, which has no echoes, to 1, all of it. The room hears one
+    # channel, the left and the right halved and added.
     attr_reader share: Float
 
-    # +clip+, one side of everything played on the strip, through its filter.
-    def shape: (Clip clip, Take take) -> Clip
+    # How much of its level the strip loses each time the strip #under
+    # strikes: from 0, none, to 1, all of it. It falls to the same depth
+    # however close together the strikes are.
+    attr_reader dips: Float
+
+    # The name of the strip whose plays make this one dip, or +nil+. Under a
+    # strip that nothing plays on, or that the desk doesn't have, it never
+    # dips.
+    attr_reader under: Symbol | nil
+
+    # How long the strip takes to come back after a strike, in a straight
+    # line, in seconds.
+    attr_reader recovery: Float
+
+    # When the strip it dips under strikes on +desk+, in seconds.
+    def strikes: (Desk desk) -> Array[Float]
+
+    # Its dip, at the take's rate.
+    def dip: (Take take) -> Dip
 
     # The factor that each side goes to the room by.
     def sent: () -> Float
+  end
+
+  # The shape of one dip, in samples: a straight line down to its lowest at
+  # the strike, and another back up.
+  class Dip < Data
+    # A dip by +depth+, that falls over the +fall+ samples before a strike
+    # and comes back over the +recovery+ samples from it.
+    def self.new: (Float depth, Integer fall, Integer recovery) -> instance
+                | (depth: Float, fall: Integer, recovery: Integer) -> instance
+
+    # How much of the level goes, from 0 to 1.
+    attr_reader depth: Float
+
+    # How many samples it falls over.
+    attr_reader fall: Integer
+
+    # How many samples it takes to come back.
+    attr_reader recovery: Integer
+
+    # +clips+, all one length, dipping at each of the samples +strikes+.
+    def apply: (Array[Clip] clips, Array[Integer] strikes) -> Array[Clip]
+
+    # The factor at each sample, from the start of the fall.
+    def gains: () -> Array[Float]
+
+    private def gain: (Float nearness) -> Float
+
+    # How far down it is at each sample, from 0 to 1, before the strike.
+    private def falling: () -> Array[Float]
+
+    # The same, from the strike on.
+    private def returning: () -> Array[Float]
+  end
+
+  # A Dip at each strike of a mix. Where two overlap, the lower one counts.
+  class Dips
+    # +dip+ at each of the samples +strikes+, for a clip +size+ samples long.
+    def initialize: (Dip dip, Array[Integer] strikes, Integer size) -> void
+
+    # +level+, the one at +index+, dipped.
+    def call: (Float level, Integer index) -> Float
+
+    private def lay: (Array[Float] gains, Integer start) -> void
+
+    private def lower: (Integer index, Float gain) -> void
+
+    @gains: Array[Float]
   end
 end

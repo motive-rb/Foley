@@ -4,10 +4,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Strip < Data.define(:gain, :filter, :share)
-    def initialize(gain: 1.0, filter: nil, share: 1.0) = super
+  class Strip < Data.define(:gain, :filter, :share, :dips, :under, :recovery)
+    UNTOUCHED = { gain: 1.0, filter: nil, share: 1.0, dips: 0.0, under: nil, recovery: 0.25 }.freeze
+    FALL = 0.005
 
-    def shape(clip, take) = filter ? filter.apply(clip, take) : clip
+    def initialize(**settings)
+      settings = UNTOUCHED.merge(settings)
+      super
+    end
+
+    def strikes(desk) = under ? desk.strikes(under) : []
+
+    def dip(take) = Dip.new(dips, take.round(FALL), take.round(recovery))
 
     def sent = gain * share / 2.0
   end

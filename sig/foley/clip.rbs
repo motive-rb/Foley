@@ -47,6 +47,6 @@ module Foley
 
     # A copy with each level replaced by what +change+ gives for the level
     # and its index.
-    def map: (^(Float, Integer) -> Float | Mastering | Fade | Stretch change) -> Clip
+    def map: (^(Float, Integer) -> Float | Mastering | Fade | Stretch | Dips change) -> Clip
   end
 end

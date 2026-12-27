@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A desk's strip can dip each time another strikes, as a bass does under a kick: `desk.strip(:bass, dips: 0.6, under: :kick)`. `recovery` is how many seconds it takes to come back, 0.25 unless you say. With `only`, it still dips when the other strip is left out.
+- `Foley::Desk#strikes`: when each play on a strip starts, in seconds.
+
 ## [0.3.2] - 2026-12-27
 
 ### Added

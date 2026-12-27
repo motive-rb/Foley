@@ -4,10 +4,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Desk < Data.define(:seconds, :room, :strips, :plays)
-    def initialize(seconds:, room: nil, strips: {}, plays: [])
-      strips = strips.dup.freeze
-      plays = plays.dup.freeze
+  class Desk < Data.define(:seconds, :room, :strips, :plays, :unheard)
+    EMPTY = {
+      strips: {}, #: Hash[Symbol, Strip]
+      plays: [], #: Array[Play]
+      unheard: {}, #: Hash[Symbol, Array[Float]]
+    }.freeze
+
+    def initialize(seconds:, room: nil, **contents)
+      contents = EMPTY.merge(contents).transform_values { it.dup.freeze }
       super
     end
 
@@ -15,11 +20,15 @@ module Foley
 
     def play(name, sound, **placement) = strip(name).with(plays: [*plays, Play.new(strip: name, sound:, **placement)])
 
-    def only(*names) = with(strips: names.to_h { [it, strips.fetch(it)] }, plays: on(*names))
+    def only(*names) = Solo.new(self, names).desk
 
     def on(*names) = plays.select { names.include?(it.strip) }
 
+    def strikes(name) = [*unheard[name], *times(name)].sort.freeze
+
     def record(take) = Recording.new(self, take).clips
+
+    private def times(name) = on(name).map(&:at)
 
     private def named(name) = strips.fetch(name) { Strip.new }
   end

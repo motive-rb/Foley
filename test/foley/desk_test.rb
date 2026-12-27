@@ -65,6 +65,7 @@ class DeskTest < Minitest::Test
   def test_nothing_can_be_added_to_its_strips_or_plays_in_place
     assert_raises(FrozenError) { desk(seconds: 1.0).plays << :anything }
     assert_raises(FrozenError) { desk(seconds: 1.0).strips[:drums] = :anything }
+    assert_raises(FrozenError) { desk(seconds: 1.0).strikes(:drums) << 0.5 }
   end
 
   def test_a_strip_told_again_keeps_the_settings_it_isnt_told = assert_equal Foley::Strip.new(gain: 0.5), desk(seconds: 1.0).strip(:bass, gain: 0.5).strip(:bass).strips[:bass]
