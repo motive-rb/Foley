@@ -37,6 +37,13 @@ class SoundTest < Minitest::Test
 
   def test_a_sound_plays_backward_from_its_last_level_to_its_first = assert_equal levels(HAT).reverse, levels(HAT.backward)
 
+  def test_a_sound_goes_through_a_filter_that_moves_by_the_sounds_time
+    opening = Foley::Filter.new(:lowpass, Knob.new { 100.0 + (50_000.0 * it) }, 0.7)
+    desk = Foley::Desk.new(seconds: 0.02).play(:hats, HAT.then(RATTLE).through(opening), at: 0.01)
+
+    assert_equal [*[0.0] * 10, *opening.apply(Foley::Clip.new(levels(HAT.then(RATTLE))), @take).levels, *[0.0] * 3], desk.record(@take).first.levels
+  end
+
   def test_a_sound_made_of_others_goes_wherever_an_instrument_does
     door = KNOCK.then(RATTLE).delayed(0.001).over(HAT)
     expected = [0.0, 1.0, 0.5, 0.25, 0.25, 0.25].zip([*levels(HAT), 0.0, 0.0]).map(&:sum)

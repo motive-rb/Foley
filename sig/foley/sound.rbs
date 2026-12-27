@@ -46,5 +46,13 @@ module Foley
     # The end comes first, so Foley renders all of the sound even when a desk
     # cuts most of it off.
     def backward: () -> Backward
+
+    # This sound through `filter`, as music comes through a wall:
+    # `music.through(Foley::Filter.new(:lowpass, 400.0, 0.7))`. A filter that
+    # moves goes by the time since this sound began.
+    #
+    # It lasts as long as it did. What the filter would go on to give past the
+    # end is cut off.
+    def through: (Filter filter) -> Filtered
   end
 end

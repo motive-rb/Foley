@@ -13,6 +13,8 @@ module Foley
 
     def delayed(samples) = with(size: samples + size, level: -> (index) { at(index - samples) })
 
+    def map(change) = with(level: -> (index) { change.call(level.call(index), index) })
+
     private def longer(voice) = [size, voice.size].max
   end
 end

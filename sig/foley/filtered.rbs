@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A sound through a filter, which Sound#through makes.
+  class Filtered < Data
+    include Sound
+
+    # `sound` through `filter`.
+    def self.new: (_Sound sound, Filter filter) -> instance
+                | (sound: _Sound, filter: Filter) -> instance
+
+    # The sound, unfiltered.
+    attr_reader sound: _Sound
+
+    # The filter it goes through.
+    attr_reader filter: Filter
+
+    # Renders the sound in `take`, through the filter.
+    def voice: (Take take) -> Voice
+  end
+end

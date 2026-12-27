@@ -29,6 +29,10 @@ module Foley
     # This voice after `samples` of silence.
     def delayed: (Integer samples) -> Voice
 
+    # This voice with each level replaced by what `change` gives for the level
+    # and its index.
+    def map: (_Change change) -> Voice
+
     private def longer: (Voice voice) -> Integer
   end
 end

@@ -16,5 +16,7 @@ module Foley
     def delayed(seconds) = Delayed.new(self, seconds)
 
     def backward = Backward.new(self)
+
+    def through(filter) = Filtered.new(self, filter)
   end
 end
