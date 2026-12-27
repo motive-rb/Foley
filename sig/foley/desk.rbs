@@ -40,16 +40,23 @@ module Foley
     EMPTY: Hash[Symbol, untyped]
 
     # A desk with nothing on it, for a mix +seconds+ long. With a +room+,
-    # everything on the desk echoes in it, by each strip's share.
-    def self.new: (seconds: Float, ?room: Room | nil) -> instance
+    # everything on the desk echoes in it, by each strip's share. With a
+    # +stop+, the mix stops dead at that time, echoes included, and is silent
+    # from there to its end. To stop a desk you already have, or to change its
+    # room or its length, use +with+: <tt>desk.with(stop: 3.5)</tt>.
+    def self.new: (seconds: Float, ?room: Room | nil, ?stop: Float | nil) -> instance
 
-    def initialize: (seconds: Float, ?room: Room | nil, **untyped contents) -> void
+    def initialize: (seconds: Float, ?room: Room | nil, ?stop: Float | nil, **untyped contents) -> void
 
     # How long the mix lasts, in seconds: the nearest number of samples.
     attr_reader seconds: Float
 
     # The room the mix echoes in, or +nil+.
     attr_reader room: Room | nil
+
+    # When the mix stops dead, in seconds, or +nil+. Nothing fades, so a loud
+    # sound cut off there clicks, and nothing that starts later is heard.
+    attr_reader stop: Float | nil
 
     # Each Strip, by its name.
     attr_reader strips: Hash[Symbol, Strip]
@@ -87,6 +94,9 @@ module Foley
     # When the strip +name+ strikes: the start of each play on it, in seconds,
     # in order, even once #only has left it out from under a strip that dips.
     def strikes: (Symbol name) -> Array[Float]
+
+    # When the mix falls silent, in seconds: when it stops, or when it ends.
+    def ending: () -> Float
 
     # Renders the mix in +take+: the left and the right, as clips. The levels
     # add up as they are, and may go past 1, which a Wave with a peak scales
@@ -129,6 +139,9 @@ module Foley
     def clips: () -> Array[Clip]
 
     private def mixed: () -> Mix
+
+    # What follows the stop, up to the end.
+    private def rest: () -> Array[Float]
 
     private def silence: () -> Mix
 

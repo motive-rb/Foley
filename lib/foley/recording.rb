@@ -8,12 +8,14 @@ module Foley
     def initialize(desk, take)
       @desk = desk
       @take = take
-      @size = take.round(desk.seconds)
+      @size = take.round(desk.ending)
     end
 
-    def clips = mixed.clips(@take)
+    def clips = mixed.clips(@take).map { it.with(levels: it.levels + rest) }
 
     private def mixed = strips.reduce(silence) { |mix, (name, strip)| mix.add(strip, recorded(name, strip)) }
+
+    private def rest = Array.new(@take.round(@desk.seconds) - @size, 0.0)
 
     private def silence = Mix.new(@desk.room, @size)
 
