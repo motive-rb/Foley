@@ -11,17 +11,28 @@ module Foley
     # The mix, as one clip.
     def clip: () -> Clip
 
-    private def mixed: () -> Track
-
     private def reach: () -> Integer
 
-    private def placed: () -> Array[[Clip, Integer]]
+    @layers: Array[Layer]
 
-    @take: Take
+    # One clip of a Mixdown: its levels, and the sample they start from.
+    class Layer < Data
+      # +levels+ from the sample +offset+ on.
+      def self.new: (Array[Float] levels, Integer offset) -> instance
+                  | (levels: Array[Float], offset: Integer) -> instance
 
-    @clips: Array[Clip]
+      # The samples.
+      attr_reader levels: Array[Float]
 
-    @offsets: Array[Integer]
+      # Where the first of them lands, in samples from the start of the mix.
+      attr_reader offset: Integer
+
+      # Where they end, in samples from the start of the mix.
+      def reach: () -> Integer
+
+      # Adds the levels to +channel+, and returns the channel.
+      def on: (Channel channel) -> Channel
+    end
   end
 
   # A change to a clip that multiplies each level by +peak+, then divides

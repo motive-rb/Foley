@@ -11,7 +11,10 @@ module Foley
 
     def room(at) = [size - at, 0].max
 
-    def add(levels, at, factor) = mix(levels.drop([-at, 0].max), [at, 0].max, factor)
+    def add(levels, at, factor)
+      mix(levels.drop([-at, 0].max), [at, 0].max, factor)
+      self
+    end
 
     private def mix(levels, start, factor) = levels.each.with_index(start) { |level, index| @levels[index] += level * factor }
 

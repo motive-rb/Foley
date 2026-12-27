@@ -5,18 +5,16 @@
 
 module Foley
   class Mixdown
-    def initialize(take, clips, offsets)
-      @take = take
-      @clips = clips
-      @offsets = offsets
+    class Layer < Data.define(:levels, :offset)
+      def reach = offset + levels.size
+
+      def on(channel) = channel.add(levels, offset, 1.0)
     end
 
-    def clip = mixed.clips.first
+    def initialize(take, clips, offsets) = @layers = clips.each_with_index.map { |clip, index| Layer.new(clip.voice(take).levels, offsets.fetch(index)) }
 
-    private def mixed = placed.reduce(Track.new(@take, size: reach)) { |track, (clip, offset)| track.add(clip, at: offset) }
+    def clip = @layers.reduce(Channel.new(reach)) { |channel, layer| layer.on(channel) }.clip
 
-    private def reach = [0, *placed.map { |clip, offset| clip.size + offset }].max
-
-    private def placed = @clips.each_with_index.map { |clip, index| [clip, @offsets.fetch(index)] }
+    private def reach = [0, *@layers.map(&:reach)].max
   end
 end

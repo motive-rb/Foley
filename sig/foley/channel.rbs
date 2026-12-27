@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One channel of a Track: its levels, to which sounds' levels add.
+  # One channel of a mix: its levels, to which sounds' levels add.
   class Channel
     # A silent channel +size+ samples long.
     def initialize: (Integer size) -> void
@@ -15,8 +15,9 @@ module Foley
     def room: (Integer at) -> Integer
 
     # Adds each of +levels+, times +factor+, from the sample +at+ on,
-    # leaving out any that would land before the first sample.
-    def add: (Array[Float] levels, Integer at, Float factor) -> void
+    # leaving out any that would land before the first sample. Returns the
+    # channel.
+    def add: (Array[Float] levels, Integer at, Float factor) -> Channel
 
     private def mix: (Array[Float] levels, Integer start, Float factor) -> void
 
