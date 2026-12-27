@@ -36,6 +36,12 @@ class WaveTest < Minitest::Test
     assert_equal [16_345, 32_767, -32_767], unpack(bytes).last
   end
 
+  def test_a_silent_mix_stays_silent_under_a_peak
+    bytes = Foley::Wave.new([Foley::Clip.new([0.0, 0.0])], rate: 100, peak: -6).encoded
+
+    assert_equal [0, 0], unpack(bytes).last
+  end
+
   def test_the_file_is_binary = assert_equal Encoding::BINARY, Foley::Wave.new([Foley::Clip.new([])], rate: 1).encoded.encoding
 
   private def unpack(bytes) = [*bytes.unpack("a4Va4a4VvvVVvva4V"), bytes.byteslice(44..).unpack("s<*")]

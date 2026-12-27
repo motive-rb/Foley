@@ -12,6 +12,7 @@ module Foley
     # is scaled so that the loudest lands there, however far past full
     # scale it starts; without it, a level of 1 is full scale and a louder
     # one is cut. With a +peak+ above 0, what lands past full scale is cut.
+    # A silent file stays silent, whatever the +peak+.
     def initialize: (Array[Clip] clips, rate: Integer, ?peak: Float | nil) -> void
 
     # The file's contents, as binary.
@@ -22,6 +23,8 @@ module Foley
     private def frames: () -> Array[Float]
 
     private def gain: () -> Float
+
+    private def loudest: () -> Float
 
     private def ceiling: () -> Float
 

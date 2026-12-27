@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Foley::Wave` with a `peak:` keeps the shape of a mix louder than full scale, and puts its loudest sample on the peak. It cut the levels past full scale flat before it turned them down, so the sound was distorted and too quiet. `Foley::Pcm#pack` likewise applies its gain before it cuts.
 - `Foley::Wave` with a `peak:` above 0 cuts what goes past full scale. Those samples came out wrong, many with the opposite sign.
+- `Foley::Wave` writes a silent mix with a `peak:` as silence. It raised `FloatDomainError`.
 
 ## [0.1.2] - 2026-12-27
 
