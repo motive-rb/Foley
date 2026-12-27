@@ -33,23 +33,4 @@ module Foley
 
     private def swept: (Float progress) -> Float
   end
-
-  # The levels of a Swish.
-  class Swishing
-    # The levels of +swish+, rendered in +take+.
-    def initialize: (Swish swish, Take take) -> void
-
-    # The level at the sample +index+; each index in turn, from 0.
-    def call: (Integer index) -> Float
-
-    private def swished: (Float progress) -> Float
-
-    @swish: Swish
-
-    @take: Take
-
-    @size: Integer
-
-    @noise: ColoredNoise
-  end
 end

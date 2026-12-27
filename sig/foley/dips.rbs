@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A Dip at each strike of a mix. Where two overlap, the lower one counts.
+  class Dips
+    # +dip+ at each of the samples +strikes+, for a clip +size+ samples long.
+    def initialize: (Dip dip, Array[Integer] strikes, Integer size) -> void
+
+    # +level+, the one at +index+, dipped.
+    def call: (Float level, Integer index) -> Float
+
+    private def lay: (Array[Float] gains, Integer start) -> void
+
+    private def lower: (Integer index, Float gain) -> void
+
+    @gains: Array[Float]
+  end
+end

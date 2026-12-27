@@ -34,21 +34,4 @@ module Foley
       def on: (Channel channel) -> Channel
     end
   end
-
-  # A change to a clip that multiplies each level by +peak+, then divides
-  # it by +most+.
-  class Stretch < Data
-    # A change by +peak+ over +most+.
-    def self.new: (Float peak, Float most) -> instance
-                | (peak: Float, most: Float) -> instance
-
-    # What each level is multiplied by.
-    attr_reader peak: Float
-
-    # What each level is then divided by.
-    attr_reader most: Float
-
-    # +level+, changed.
-    def call: (Float level, *untyped) -> Float
-  end
 end

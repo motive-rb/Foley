@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One partial of struck metal.
+  class Strike
+    # The partial +partial+, the +index+th, of +metal+.
+    def initialize: (Metal metal, Partial partial, Integer index) -> void
+
+    # The level at +time+:
+    # <tt>(pair * 0.5 * level) * e ** (-time / tau)</tt>.
+    def at: (Float time) -> Float
+
+    private def loud: (Float time) -> Float
+
+    private def pair: (Float time) -> Float
+
+    private def twin: () -> Float
+
+    private def tau: () -> Float
+
+    @metal: Metal
+
+    @frequency: Float
+
+    @level: Float
+
+    @index: Integer
+  end
+end

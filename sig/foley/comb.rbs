@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A feedback comb filter, damped.
+  class Comb
+    # A comb of +size+ samples, with +room+'s feedback and damping.
+    def initialize: (Integer size, Room room) -> void
+
+    # The echo for +input+, the next level.
+    def call: (Float input) -> Float
+
+    private def damped: (Float echo) -> Float
+
+    @delay: Delay
+
+    @store: Float
+
+    @room: Room
+  end
+end

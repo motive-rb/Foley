@@ -34,19 +34,4 @@ module Foley
   # then by its rise.
   class Puff < Burst
   end
-
-  # The levels of a Burst or a Puff.
-  class FilteredNoise
-    # The levels of +sound+, rendered in +take+.
-    def initialize: (Burst sound, Take take) -> void
-
-    # The level at the sample +index+; each index in turn, from 0.
-    def call: (Integer index) -> Float
-
-    @sound: Burst
-
-    @take: Take
-
-    @noise: ColoredNoise
-  end
 end

@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What is left of a desk when only some of its strips sound.
+  class Solo
+    # The strips +names+ of +desk+, alone.
+    def initialize: (Desk desk, Array[Symbol] names) -> void
+
+    # The desk that is left. Raises KeyError for a strip the desk doesn't
+    # have.
+    def desk: () -> Desk
+
+    private def strips: () -> Hash[Symbol, Strip]
+
+    # When the strips that aren't left strike, for those left that dip under
+    # them.
+    private def unheard: () -> Hash[Symbol, Array[Float]]
+
+    private def missing: () -> Array[Symbol]
+
+    @desk: Desk
+
+    @names: Array[Symbol]
+  end
+end

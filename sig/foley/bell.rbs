@@ -38,47 +38,4 @@ module Foley
 
     private def turns: (Float ratio) -> Float
   end
-
-  # A bell's levels, at each sample.
-  class Ringing
-    # The levels of +bell+, rendered in +take+.
-    def initialize: (Bell bell, Take take) -> void
-
-    # The level at the sample +index+.
-    def call: (Integer index) -> Float
-
-    @ringers: Array[Ringer]
-
-    @attack: Float
-
-    @take: Take
-  end
-
-  # One partial of a bell, ready to ring.
-  class Ringer < Data
-    # A partial of +turns+ radians a second, at +loudness+, dying away as
-    # <tt>e ** (-time * damping / decay)</tt>.
-    def self.new: (Float turns, Float loudness, Float damping, Float decay) -> instance
-
-    # Radians a second.
-    attr_reader turns: Float
-
-    # How loud it is.
-    attr_reader loudness: Float
-
-    # The partial's share of the bell's damping plus its ratio.
-    attr_reader damping: Float
-
-    # The bell's decay.
-    attr_reader decay: Float
-
-    # The level at +time+.
-    def at: (Float time) -> Float
-
-    private def sounding: (Float time) -> Float
-
-    private def dying: (Float time) -> Float
-
-    private def fading: (Float time) -> Float
-  end
 end

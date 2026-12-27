@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One channel of a Room.
+  class Reverberator
+    # The delays +delays+, each +spread+ samples longer.
+    def self.lengths: (Array[Integer] delays, Integer spread) -> Array[Integer]
+
+    # A channel of +room+ whose delays are +spread+ samples longer.
+    def initialize: (Room room, Integer spread) -> void
+
+    # The answer to +input+, the next level: the combs' echoes summed, a
+    # quarter of them, through each allpass in turn.
+    def call: (Float input) -> Float
+
+    private def combed: (Float input) -> Float
+
+    @combs: Array[Comb]
+
+    @allpasses: Array[Allpass]
+  end
+end

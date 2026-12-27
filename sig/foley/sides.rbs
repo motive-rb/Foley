@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The left and the right of a mix being recorded, to which sounds add.
+  class Sides
+    # Two silent channels, +size+ samples long.
+    def initialize: (Integer size) -> void
+
+    # How many samples there are from +at+ to the end, or 0 when +at+ is
+    # past it.
+    def room: (Integer at) -> Integer
+
+    # Adds +levels+ from the sample +at+ on, times the first of +factors+ to
+    # the left and times the second to the right.
+    def add: (Array[Float] levels, Integer at, Array[Float] factors) -> Sides
+
+    # Adds +clips+, a left and a right, from the start, times +gain+, and
+    # leaves out whatever runs past the end.
+    def mix: (Array[Clip] clips, Float gain) -> Sides
+
+    # Copies of the left and the right.
+    def clips: () -> Array[Clip]
+
+    @channels: Array[Channel]
+  end
+end

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Tone
+    # A waveform's level at each sample in turn, as its phase steps along
+    # a glide.
+    class Oscillator
+      # An oscillator of +shape+, from SHAPES, stepping along +glide+.
+      def initialize: (^(Float) -> Float shape, Glide glide) -> void
+
+      # Steps the phase, and gives the level at the next sample.
+      def next: () -> Float
+
+      @shape: ^(Float) -> Float
+
+      @glide: Glide
+
+      @phase: Float
+
+      @index: Integer
+    end
+  end
+end

@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A Desk being recorded.
+  class Recording
+    # The recording of +desk+ in +take+.
+    def initialize: (Desk desk, Take take) -> void
+
+    # The left and the right.
+    def clips: () -> Array[Clip]
+
+    private def mixed: () -> Mix
+
+    # What follows the stop, up to the end.
+    private def rest: () -> Array[Float]
+
+    private def silence: () -> Mix
+
+    # The desk's strips, by name: in one order for all equal desks, since the
+    # order they add up in shows in the last bit.
+    private def strips: () -> Array[[Symbol, Strip]]
+
+    private def recorded: (Symbol name, Strip strip) -> Array[Clip]
+
+    @desk: Desk
+
+    @take: Take
+
+    @size: Integer
+  end
+end

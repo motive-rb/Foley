@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A delay line: what was written a fixed number of samples ago.
+  class Delay
+    # A silent delay of +size+ samples.
+    def initialize: (Integer size) -> void
+
+    # What was written +size+ samples ago.
+    def read: () -> Float
+
+    # Writes +level+, and moves on a sample.
+    def write: (Float level) -> Integer
+
+    @buffer: Array[Float]
+
+    @index: Integer
+  end
+end

@@ -45,27 +45,4 @@ module Foley
     # The band's and the sheen's filtered noise, together.
     def blend: (Float banded, Float sheened) -> Float
   end
-
-  # The levels of a Slide.
-  class Sliding
-    # The levels of +slide+, rendered in +take+.
-    def initialize: (Slide slide, Take take) -> void
-
-    # The level at the sample +index+; each index in turn, from 0.
-    def call: (Integer index) -> Float
-
-    private def textured: (Float swell) -> Float
-
-    private def rubbed: (Float swell, Float rough) -> Float
-
-    private def blended: () -> Float
-
-    private def drawn: (Integer filter) -> Float
-
-    @slide: Slide
-
-    @size: Integer
-
-    @noises: Array[ColoredNoise]
-  end
 end
