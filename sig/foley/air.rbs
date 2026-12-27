@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Moving air: steady white noise, for as long as you ask. It's what wind, rain,
+  # and the hush of a room are made from, once it goes through a filter and is
+  # shaped by a level (see Sound):
+  #
+  #   rising = DopeSheet::Tween.new(from: 0.0, to: 0.05, duration: 2.0)
+  #   hush = Foley::Air.new(length: 30.0).through(Foley::Filter.new(:lowpass, 400.0, 0.7)).shaped(rising)
+  #
+  # By itself it's as loud as noise gets, with levels all the way from -1 to 1,
+  # and it starts and stops at once, which clicks. A level that rises from 0 and
+  # falls back to it cures both.
+  class Air < Data
+    include Noisy
+
+    # Air for `length` seconds.
+    def self.new: (length: Float) -> instance
+
+    # How long it lasts, in seconds.
+    attr_reader length: Float
+
+    # `drawn`, the noise there, whatever the time.
+    def level: (Float time, Float drawn) -> Float
+
+    # WhiteNoise.
+    def source: () -> singleton(WhiteNoise)
+  end
+end

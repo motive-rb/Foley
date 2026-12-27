@@ -60,6 +60,12 @@ class InstrumentsTest < Minitest::Test
     assert_equal [crash.level(0.0, first), crash.level(0.1, second - first)], crash.voice(@take).levels
   end
 
+  def test_air_is_white_noise_that_stays_as_loud_as_it_is
+    air = Foley::Air.new(length: 30.0)
+
+    assert_equal draws(air, 300), air.voice(@take).levels
+  end
+
   def test_a_bass_has_its_overtone_under_one_envelope
     bass = Foley::Bass.new(pitch: 55.0, overtone: Foley::Partial.new(2, 0.35), attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)
     envelope = (0.005 / 0.01) * Math.exp(-0.005 * 2.2) * 1
