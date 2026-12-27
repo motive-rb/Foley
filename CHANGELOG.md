@@ -9,10 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A `Foley::Filter` can move while a sound plays. Its pitch and its `q` can each be a number, as before, or anything that answers `at(time)` with one, such as a tween from [DopeSheet](https://github.com/motive-rb/DopeSheet). Foley asks for the number every 5 milliseconds, and moves smoothly in between.
-- `Foley::Filter#at`: a filter that moves, as it is at a time.
 - A play's gain and its pan can move while the sound plays, by the time since it began, as a filter's settings can. A bird's call can cross with the bird: `desk.play(:birds, call, at: 3.0, pan: crossing)`.
 - `Foley::Fader#at`: a fader whose gain or pan moves, as it is at a time.
+
+## [0.4.1] - 2026-12-27
+
+### Added
+
+- A `Foley::Filter` can move while a sound plays. Its pitch and its `q` can each be a number, as before, or anything that answers `at(time)` with one, such as a tween from [DopeSheet](https://github.com/motive-rb/DopeSheet). Foley asks for the number every 5 milliseconds, and moves smoothly in between.
+- `Foley::Filter#at`: a filter that moves, as it is at a time.
 
 ## [0.4.0] - 2026-12-27
 
@@ -111,7 +116,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/motive-rb/Foley/releases/tag/v0.4.1
 [0.4.0]: https://github.com/motive-rb/Foley/releases/tag/v0.4.0
 [0.3.3]: https://github.com/motive-rb/Foley/releases/tag/v0.3.3
 [0.3.2]: https://github.com/motive-rb/Foley/releases/tag/v0.3.2
