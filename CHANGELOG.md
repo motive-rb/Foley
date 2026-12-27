@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Sounds made of other sounds: `burst.over(hit)` plays two at once, `creak.then(thud)` plays one after the other, `thud.delayed(0.2)` starts later, `crash.backward` plays from its end to its start, and `music.through(filter)` goes through a `Foley::Filter`. Each is a sound too, and still a description. Play it on a desk, record it into a clip, make another sound of it, or compare it with another. Every instrument and clip has these methods, and including `Foley::Sound` puts them in a sound class that you write.
+
+## [0.4.2] - 2026-12-27
+
+### Added
+
 - A play's gain and its pan can move while the sound plays, by the time since it began, as a filter's settings can. A bird's call can cross with the bird: `desk.play(:birds, call, at: 3.0, pan: crossing)`.
 - `Foley::Fader#at`: a fader whose gain or pan moves, as it is at a time.
 - A strip's gain, its share, and its dips can move too, by the time since the mix began. Music can turn down for a voice: `desk.strip(:music, gain: under_the_voice)`.
@@ -119,7 +124,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/motive-rb/Foley/releases/tag/v0.4.2
 [0.4.1]: https://github.com/motive-rb/Foley/releases/tag/v0.4.1
 [0.4.0]: https://github.com/motive-rb/Foley/releases/tag/v0.4.0
 [0.3.3]: https://github.com/motive-rb/Foley/releases/tag/v0.3.3
