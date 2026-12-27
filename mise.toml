@@ -23,9 +23,9 @@ run = "bundle install"
 
 # The proofs render whole mixes, and compare them with samples recorded before.
 # Each system's math library rounds some results differently, so GitHub Actions
-# runs them on Linux, macOS, and Windows (.github/workflows/checks.yml). Run
-# them before a push that changes how a sound is made. They need no more of the
-# bundle than the gem's tests do.
+# runs them on Linux, macOS, and Windows for each push to trunk
+# (.github/workflows/checks.yml). They need no more of the bundle than the gem's
+# tests do.
 [tasks.proofs]
 description = "Fail when a sound renders other samples than test/proofs/ has recorded"
 env.BUNDLE_WITHOUT = "check"
