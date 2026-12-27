@@ -13,6 +13,6 @@ module Foley
 
     def retune(pitch, rate) = @gains = @filter.with(pitch:, q: Setting.at(@filter.q, @memory.time(rate))).gains(rate)
 
-    def call(input) = @memory.keep(input, @gains.response(input, @memory))
+    def call(input, *) = @memory.keep(input, @gains.response(input, @memory))
   end
 end

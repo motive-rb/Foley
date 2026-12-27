@@ -14,8 +14,9 @@ module Foley
     # of the next sample. The filter stays there until you move it again.
     def retune: (Float pitch, Integer rate) -> Gains
 
-    # Filters `input`, the next level, and gives the output.
-    def call: (Float input) -> Float
+    # Filters `input`, the next level, and gives the output. It ignores anything
+    # else it's given, so it can change a clip (see _Change).
+    def call: (Float input, *untyped) -> Float
 
     @filter: Filter
 

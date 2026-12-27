@@ -11,10 +11,7 @@ module Foley
 
     def start(rate) = Biquad.new(self, rate)
 
-    def apply(clip, take)
-      running = start(take.rate)
-      clip.with(levels: clip.levels.map { running.call(it) })
-    end
+    def apply(clip, take) = clip.map(start(take.rate))
 
     def tuning(rate) = moves? ? Sweep.new(self, rate) : gains(rate)
 

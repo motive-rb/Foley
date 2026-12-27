@@ -82,6 +82,14 @@ module Foley
     def call: (Integer index) -> Float
   end
 
+  # Anything that turns one level into another when called, such as a Fade, a
+  # running filter, or a lambda.
+  interface _Change
+    # What `level`, the one at the sample `index`, becomes. It's called once for
+    # each level, in order, so it can remember those before.
+    def call: (Float level, Integer index) -> Float
+  end
+
   # Anything that makes samples: it answers +voice+ with a Voice, as an
   # instrument or a Clip does. A sound with noise draws it from a WhiteNoise
   # or a Hiss made for each voice, <tt>Foley::WhiteNoise.new(self, take)</tt>,
