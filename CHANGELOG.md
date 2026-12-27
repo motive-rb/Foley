@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Added
 
 - `Foley::Take#varied`: a take in which every sound has other noise, the same each time for the same number. Record each play of a sound that repeats in a different variation, `Foley::Clip.record(hat, take.varied(3))`, since sixteen hats exactly alike sound like a machine.
@@ -57,7 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/motive-rb/Foley/releases/tag/v0.2.0
 [0.1.3]: https://github.com/motive-rb/Foley/releases/tag/v0.1.3
 [0.1.2]: https://github.com/motive-rb/Foley/releases/tag/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Foley/releases/tag/v0.1.1
