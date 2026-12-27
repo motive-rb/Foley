@@ -14,6 +14,9 @@ gem "rake", "~> 13.0"
 group :test do
   gem "minitest", "~> 6.0"
   gem "simplecov", "~> 1.3"
+  # Its parts have to work as settings that move, which Foley promises. Foley
+  # itself never needs it, so the gemspec doesn't list it.
+  gem "dope_sheet", git: "https://github.com/motive-rb/DopeSheet", tag: "v0.6.0"
 end
 
 # The gems that only the other checks use.

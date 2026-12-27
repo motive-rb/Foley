@@ -1,3 +1,10 @@
+GIT
+  remote: https://github.com/motive-rb/DopeSheet
+  revision: f41a52e7a2776d3978b67f8977f6a3493e745097
+  tag: v0.6.0
+  specs:
+    dope_sheet (0.6.0)
+
 PATH
   remote: .
   specs:
@@ -190,6 +197,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  dope_sheet!
   flay (~> 2.14)
   flog (= 4.10.0)
   foley!
@@ -214,6 +222,7 @@ CHECKSUMS
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   csv (3.4.0) sha256=b5f6653536dc787c8c8b9fe10ca6b8b9d2a8382ff93ee147662b3a085c7a21b2
   descendants_tracker (0.0.4) sha256=e9c41dd4cfbb85829a9301ea7e7c48c2a03b26f09319db230e6479ccdc780897
+  dope_sheet (0.6.0)
   drb (2.3.2) sha256=14c535ddc25c0a3eebace5b61d30697bd55762d6accf53fa95bca18109e318ef
   dry-configurable (1.4.1) sha256=c33edcf23b471ae4281f41e4ac62eefd5d1146e86b985b25eb32b9d86488409e
   dry-core (1.2.0) sha256=0cc5a7da88df397f153947eeeae42e876e999c1e30900f3c536fb173854e96a1
