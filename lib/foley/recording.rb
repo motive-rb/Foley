@@ -12,15 +12,15 @@ module Foley
       @strikes = desk.strips.to_h { |name, strip| [name, Sidechain.new(name, strip, desk).strikes] }
     end
 
-    def clips = mixed.clips(@take).map { it.with(levels: it.levels + rest) }
+    def clips = mixed.clips.map { it.with(levels: it.levels + rest) }
 
     private def mixed = strips.reduce(silence) { |mix, (name, strip)| mix.add(strip, recorded(name, strip)) }
 
     private def rest = Array.new(@take.round(@desk.seconds) - @size, 0.0)
 
-    private def silence = Mix.new(@desk.room, @size)
+    private def silence = Mix.new(@desk.room, @take, @size)
 
-    private def strips = @desk.strips.sort_by(&:first)
+    private def strips = @desk.strips.transform_values(&:smooth).sort_by(&:first)
 
     private def recorded(name, strip) = StripRecording.new(strip, @desk.on(name), @take).clips(@size, @strikes.fetch(name))
   end

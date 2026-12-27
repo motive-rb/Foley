@@ -4,6 +4,9 @@
 module Foley
   # A setting that may move: a number, or anything that gives one `at` a time.
   module Setting
+    # Whether `setting` is anything but a number.
+    def self.moves?: (Float | _Moving setting) -> bool
+
     # The number that `setting` is at `time`, in seconds.
     def self.at: (Float | _Moving setting, Float time) -> Float
   end

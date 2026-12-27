@@ -5,6 +5,8 @@
 
 module Foley
   class Strip < Data.define(:gain, :filter, :share, :dips, :under, :recovery)
+    include Movable
+
     UNTOUCHED = { gain: 1.0, filter: nil, share: 1.0, dips: 0.0, under: nil, recovery: 0.25 }.freeze
     FALL = 0.005
 
@@ -13,10 +15,25 @@ module Foley
       super
     end
 
+    def at(time) = super.with(filter: filter&.at(time))
+
+    def smooth = super.with(filter: filter&.smooth)
+
+    def dips?
+      depth = dips #: Float
+      Setting.moves?(depth) || !depth.zero?
+    end
+
     def strikes(desk) = under ? desk.strikes(under) : []
 
-    def dip(take) = Dip.new(dips, take.round(FALL), take.round(recovery))
+    def dip(take) = Dip.new(factor(take, &:dips), take.round(FALL), take.round(recovery))
 
-    def sent = gain * share / 2.0
+    def sent
+      level = gain #: Float
+      portion = share #: Float
+      level * portion / 2.0
+    end
+
+    private def settings = { gain:, share:, dips: }
   end
 end

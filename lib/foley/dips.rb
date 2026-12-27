@@ -6,15 +6,16 @@
 module Foley
   class Dips
     def initialize(dip, strikes, size)
-      @gains = Array.new(size, 1.0)
-      gains = dip.gains
-      strikes.each { lay(gains, it - dip.fall) }
+      @nearness = Array.new(size, 0.0)
+      nearness = dip.nearness
+      strikes.each { lay(nearness, it - dip.fall) }
+      @loss = dip.loss(@nearness)
     end
 
-    def call(level, index) = level * @gains.fetch(index)
+    def call(level, index) = level * (1 - @loss.fetch(index))
 
-    private def lay(gains, start) = gains.each.with_index(start) { |gain, index| lower(index, gain) }
+    private def lay(nearness, start) = nearness.each.with_index(start) { |near, index| approach(index, near) }
 
-    private def lower(index, gain) = (@gains[index] = [gain, @gains.fetch(index)].min if index.between?(0, @gains.size - 1))
+    private def approach(index, near) = (@nearness[index] = [near, @nearness.fetch(index)].max if index.between?(0, @nearness.size - 1))
   end
 end

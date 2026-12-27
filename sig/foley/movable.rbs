@@ -18,7 +18,7 @@ module Foley
     # samples of `take`.
     def factor: (Take take) { (untyped) -> Float } -> (Float | Ride)
 
-    # Whether any of its settings moves.
+    # Whether any of its numbers moves. A strip's filter isn't one of them.
     def moves?: () -> bool
 
     # The settings that can move, by name.

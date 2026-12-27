@@ -16,7 +16,7 @@ module Foley
     private def played(size) = @plays.reduce(Sides.new(size)) { |sides, play| play.record(@take, sides) }.clips
 
     private def filtered(clips)
-      filter = @strip.filter&.smooth
+      filter = @strip.filter
       filter ? clips.map { filter.apply(it, @take) } : clips
     end
 

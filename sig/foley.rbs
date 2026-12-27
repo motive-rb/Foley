@@ -22,19 +22,25 @@
 #     Foley::Wave.new([clip], rate: 48_000).encoded
 #   end
 #
-# A setting can move while a sound plays. The `gain` and the `pan` of a play,
-# and the `pitch` and the `q` of a Filter, can each be a number, or anything
-# that answers `at(time)` with one, such as a `Tween` from
-# [DopeSheet](https://github.com/motive-rb/DopeSheet). So what moves a picture
-# can move its sound, and the two land together:
+# A setting can move while a sound plays. Each of these can be a number, or
+# anything that answers `at(time)` with one, such as a `Tween` from
+# [DopeSheet](https://github.com/motive-rb/DopeSheet):
+#
+# - the `gain` and the `pan` of a play, or of a Fader
+# - the `gain`, the `share`, and the `dips` of a strip
+# - the `pitch` and the `q` of a Filter, on a strip or in an instrument
+#
+# So what moves a picture can move its sound, and the two land together. Here a
+# bird's call crosses with the bird, and the music opens up:
 #
 #   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
-#   desk.play(:birds, call, at: 3.0, pan: crossing)
-#
 #   opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
-#   desk.strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
+#   desk
+#     .play(:birds, call, at: 3.0, pan: crossing)
+#     .strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
 #
-# Foley asks for the number every 5 milliseconds (see _Moving).
+# The time is the sound's, in seconds from its start, and on a strip, the
+# mix's. Foley asks for the number every 5 milliseconds (see _Moving).
 #
 # Foley makes and mixes sounds; it doesn't decide when they play. You say
 # when each does, in seconds.
@@ -52,11 +58,13 @@ module Foley
   # next. So a move sounds smooth, and a jump takes up to 5 milliseconds, which
   # keeps it from clicking.
   #
-  # The first time is 0, the start of the sound, and the last is up to 10
-  # milliseconds past its end. Foley asks for all of them again whenever it
-  # renders the sound, so if yours is slow to answer, have it keep its answers.
+  # The first time is 0, the start of the sound, or of the mix for a setting of
+  # a strip, and the last is up to 10 milliseconds past the end. Foley asks for
+  # each time once, and for all of them again whenever it renders the sound, so
+  # if yours is slow to answer, have it keep its answers.
   interface _Moving
-    # The number at `time`, in seconds from the start of the sound.
+    # The number at `time`, in seconds from the start of the sound, or of the
+    # mix for a setting of a strip.
     def at: (Float time) -> Float
   end
 

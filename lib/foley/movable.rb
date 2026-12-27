@@ -11,7 +11,7 @@ module Foley
 
     def factor(take) = moves? ? Ride.new(take) { yield at(it) } : yield(self)
 
-    def moves? = !settings.values.all?(Numeric)
+    def moves? = settings.values.any? { Setting.moves?(it) }
 
     private def changed(&) = with(**settings.transform_values(&))
   end

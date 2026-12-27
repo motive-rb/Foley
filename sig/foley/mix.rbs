@@ -4,19 +4,25 @@
 module Foley
   # Strips being mixed: their sound, and what they send to the room.
   class Mix
-    # A silent mix +size+ samples long, which echoes in +room+, if any.
-    def initialize: (Room | nil room, Integer size) -> void
+    # A silent mix in `take`, `size` samples long, which echoes in `room`, if
+    # any.
+    def initialize: (Room | nil room, Take take, Integer size) -> void
 
-    # Adds +clips+, the left and the right of everything played on +strip+.
+    # Adds `clips`, the left and the right of everything played on `strip`.
     # Returns the mix.
     def add: (Strip strip, Array[Clip] clips) -> Mix
 
-    # The left and the right, with the room's answer, rendered in +take+.
-    def clips: (Take take) -> Array[Clip]
+    # The left and the right, with the room's answer.
+    def clips: () -> Array[Clip]
 
-    private def echoes: (Take take) -> Array[Clip]
+    # Sends `clips` to the room, each times `sent`.
+    private def share: (Array[Clip] clips, Float | Ride sent) -> void
+
+    private def echoes: () -> Array[Clip]
 
     @room: Room | nil
+
+    @take: Take
 
     @sides: Sides
 

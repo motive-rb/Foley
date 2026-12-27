@@ -10,9 +10,9 @@ module Foley
       clips.map { it.map(dips) }
     end
 
-    def gains = (falling + returning).map { gain(it) }
+    def nearness = falling + returning
 
-    private def gain(nearness) = 1 - (depth * nearness)
+    def loss(nearness) = Channel.new(nearness.size).add(nearness, 0, depth).clip.levels
 
     private def falling = Array.new(fall) { it.fdiv(fall) }
 

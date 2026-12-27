@@ -15,9 +15,9 @@ module Foley
     # the left and times the second to the right.
     def add: (Array[Float] levels, Integer at, Array[Float | Ride] factors) -> Sides
 
-    # Adds +clips+, a left and a right, from the start, times +gain+, and
+    # Adds `clips`, a left and a right, from the start, times `gain`, and
     # leaves out whatever runs past the end.
-    def mix: (Array[Clip] clips, Float gain) -> Sides
+    def mix: (Array[Clip] clips, Float | Ride gain) -> Sides
 
     # Copies of the left and the right.
     def clips: () -> Array[Clip]

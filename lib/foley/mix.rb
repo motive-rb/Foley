@@ -5,23 +5,26 @@
 
 module Foley
   class Mix
-    def initialize(room, size)
+    def initialize(room, take, size)
       @room = room
+      @take = take
       @sides = Sides.new(size)
       @sent = Channel.new(size)
     end
 
     def add(strip, clips)
-      @sides.mix(clips, strip.gain)
-      clips.each { @sent.add(it.levels, 0, strip.sent) } if @room
+      @sides.mix(clips, strip.factor(@take, &:gain))
+      share(clips, strip.factor(@take, &:sent)) if @room
       self
     end
 
-    def clips(take) = @sides.mix(echoes(take), 1.0).clips
+    def clips = @sides.mix(echoes, 1.0).clips
 
-    private def echoes(take)
+    private def share(clips, sent) = clips.each { @sent.add(it.levels, 0, sent) }
+
+    private def echoes
       room = @room
-      room ? room.apply(@sent.clip, take) : []
+      room ? room.apply(@sent.clip, @take) : []
     end
   end
 end

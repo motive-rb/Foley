@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A play's gain and its pan can move while the sound plays, by the time since it began, as a filter's settings can. A bird's call can cross with the bird: `desk.play(:birds, call, at: 3.0, pan: crossing)`.
 - `Foley::Fader#at`: a fader whose gain or pan moves, as it is at a time.
+- A strip's gain, its share, and its dips can move too, by the time since the mix began. Music can turn down for a voice: `desk.strip(:music, gain: under_the_voice)`.
+- `Foley::Strip#at`: a strip whose settings move, as it is at a time, and its filter with it.
 
 ## [0.4.1] - 2026-12-27
 

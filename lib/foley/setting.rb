@@ -5,6 +5,8 @@
 
 module Foley
   module Setting
+    def self.moves?(setting) = !(Numeric === setting)
+
     def self.at(setting, time)
       # Numeric says whether the setting is a number, since one that moves may
       # answer nothing but at.

@@ -68,10 +68,11 @@ module Foley
     # those that a strip still on the desk dips under.
     attr_reader unheard: Hash[Symbol, Array[Float]]
 
-    # A desk whose strip +name+ has the settings you give (those of Strip.new)
+    # A desk whose strip `name` has the settings you give (those of Strip.new)
     # and keeps the others it had. The strip is new if the desk had none of
-    # that name.
-    def strip: (Symbol name, ?gain: Float, ?filter: Filter | nil, ?share: Float, ?dips: Float, ?under: Symbol | nil, ?recovery: Float) -> Desk
+    # that name. The gain, the share, and the dips can each move while the mix
+    # plays (see _Moving).
+    def strip: (Symbol name, ?gain: Float | _Moving, ?filter: Filter | nil, ?share: Float | _Moving, ?dips: Float | _Moving, ?under: Symbol | nil, ?recovery: Float) -> Desk
 
     # A desk on which `sound` also plays `at` seconds, on the strip `name`,
     # which is new if the desk had none of that name. The other settings are
