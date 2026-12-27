@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # The gate, `bundle exec rake`, and the checks that would take the gate too
-# long, on Linux, for each push to trunk or a release branch, so that each push
-# gets a separate verdict within minutes. ci.yml calls this workflow too, so
-# that Cutter releases only what passes both.
+# long, for each push to trunk or a release branch, so that each push gets a
+# separate verdict within minutes: on Linux, but for the proofs, which run on
+# Linux, macOS, and Windows. ci.yml calls this workflow too, so that Cutter
+# releases only what passes them all.
 
 name: Checks
 
@@ -93,3 +94,29 @@ jobs:
       # --continue-on-error, so that one run shows every check that fails.
       - name: Make the checks
         run: mise run --continue-on-error thorough
+
+  # Each system's math library rounds some results differently, so the proofs
+  # have samples recorded for each, and run on all three. Only Ruby is
+  # installed: MISE_ENABLE_TOOLS leaves out the other tools of mise.toml.
+  proofs:
+    name: Proofs
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      # So that one run shows every system whose proofs fail.
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-26, windows-2025]
+    env:
+      MISE_ENABLE_TOOLS: http:outfit-ruby
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          version: 2026.12.20
+
+      - name: Run the proofs
+        run: mise run proofs

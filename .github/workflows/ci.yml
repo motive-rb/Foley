@@ -45,7 +45,8 @@ jobs:
     permissions:
       contents: read
 
-  # The gate and the thorough checks. Cutter releases only when both passed.
+  # The gate, the thorough checks, and the proofs. Cutter releases only when
+  # all passed.
   checks:
     name: Checks
     uses: ./.github/workflows/checks.yml

@@ -7,9 +7,9 @@ require "json"
 require "open3"
 
 # One source's sounds, rendered with Foley in a separate Ruby, which runs with
-# YJIT and without the coverage the tests run under, so that the proofs take
-# seconds rather than minutes, and run at once. The Ruby starts when the proof
-# is made, as each test file loads, and #digests waits for it.
+# YJIT, so that the proofs take seconds rather than minutes, and run at once.
+# The Ruby starts when the proof is made, as each proof's file loads, and
+# #digests waits for it.
 class Proof
   # The platform whose digests a proof expects, since each platform's math
   # library rounds some results differently in the last place, and the levels
