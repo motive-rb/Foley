@@ -3,14 +3,15 @@
 
 module Foley
   # A mix, as a description: which sounds play, when, and on which strip, as
-  # on a mixing desk. A Desk is a value. Adding to it answers another desk,
+  # on a mixing desk, and the room around them. A Desk is a value. Adding to it answers another desk,
   # and nothing is rendered until you #record it.
   #
   #   kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
   #   overtone = Foley::Partial.new(2.0, 0.35)
   #   note = Foley::Bass.new(pitch: Foley.hertz(33), overtone:, attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)
-  #   desk = Foley::Desk.new(seconds: 4.0)
-  #     .strip(:bass, gain: 0.8)
+  #   room = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
+  #   desk = Foley::Desk.new(seconds: 4.0, room:)
+  #     .strip(:bass, gain: 0.8, share: 0.2)
   #     .play(:kick, kick, at: 2.0)
   #     .play(:bass, note, at: 2.0, gain: 0.7, pan: -0.3)
   #
@@ -35,13 +36,17 @@ module Foley
   #   (groove.plays - desk.plays).size              # => 16
   #   groove.plays.select { it.at > 1.5 }.map(&:at) # => [2.0, 2.0, 1.625, 1.75, 1.875]
   class Desk < Data
-    # A desk with nothing on it, for a mix +seconds+ long.
-    def self.new: (seconds: Float) -> instance
+    # A desk with nothing on it, for a mix +seconds+ long. With a +room+,
+    # everything on the desk echoes in it, by each strip's share.
+    def self.new: (seconds: Float, ?room: Room | nil) -> instance
 
-    def initialize: (seconds: Float, ?strips: Hash[Symbol, Strip], ?plays: Array[Play]) -> void
+    def initialize: (seconds: Float, ?room: Room | nil, ?strips: Hash[Symbol, Strip], ?plays: Array[Play]) -> void
 
     # How long the mix lasts, in seconds: the nearest number of samples.
     attr_reader seconds: Float
+
+    # The room the mix echoes in, or +nil+.
+    attr_reader room: Room | nil
 
     # Each Strip, by its name.
     attr_reader strips: Hash[Symbol, Strip]
@@ -52,7 +57,7 @@ module Foley
     # A desk whose strip +name+ has the settings you give (those of Strip.new)
     # and keeps the others it had. The strip is new if the desk had none of
     # that name.
-    def strip: (Symbol name, ?gain: Float) -> Desk
+    def strip: (Symbol name, ?gain: Float, ?share: Float) -> Desk
 
     # A desk on which +sound+ also plays +at+ seconds, on the strip +name+,
     # which is new if the desk had none of that name. The other settings are
@@ -62,8 +67,8 @@ module Foley
     def play: (Symbol name, _Sound sound, at: Float, ?gain: Float, ?pan: Float, ?variation: Integer) -> Desk
 
     # A desk with only the strips +names+, and their plays. They sound alone
-    # as they do in the mix, so all the strips recorded apart add up to the
-    # whole. Raises KeyError for a strip the desk doesn't have.
+    # as they do in the mix, echoes included, so all the strips recorded apart
+    # add up to the whole. Raises KeyError for a strip the desk doesn't have.
     def only: (*Symbol names) -> Desk
 
     # The plays on the strips +names+, in the order they were added.
@@ -85,23 +90,42 @@ module Foley
     # The left and the right.
     def clips: () -> Array[Clip]
 
-    private def mixed: () -> Sides
+    private def mixed: () -> Mix
 
-    # The names of the desk's strips, in one order for all equal desks, since
-    # the order the strips add up in shows in the last bit.
-    private def names: () -> Array[Symbol]
+    private def silence: () -> Mix
 
-    private def gain: (Symbol name) -> Float
+    # The desk's strips, by name: in one order for all equal desks, since the
+    # order they add up in shows in the last bit.
+    private def strips: () -> Array[[Symbol, Strip]]
 
     private def played: (Symbol name) -> Array[Clip]
-
-    private def silence: () -> Sides
 
     @desk: Desk
 
     @take: Take
 
     @size: Integer
+  end
+
+  # Strips being mixed: their sound, and what they send to the room.
+  class Mix
+    # A silent mix +size+ samples long, which echoes in +room+, if any.
+    def initialize: (Room | nil room, Integer size) -> void
+
+    # Adds +clips+, the left and the right of everything played on +strip+.
+    # Returns the mix.
+    def add: (Strip strip, Array[Clip] clips) -> Mix
+
+    # The left and the right, with the room's answer, rendered in +take+.
+    def clips: (Take take) -> Array[Clip]
+
+    private def echoes: (Take take) -> Array[Clip]
+
+    @room: Room | nil
+
+    @sides: Sides
+
+    @sent: Channel
   end
 
   # The left and the right of a mix being recorded, to which sounds add.
@@ -117,7 +141,8 @@ module Foley
     # the left and times the second to the right.
     def add: (Array[Float] levels, Integer at, Array[Float] factors) -> Sides
 
-    # Adds +clips+, a left and a right, from the start, times +gain+.
+    # Adds +clips+, a left and a right, from the start, times +gain+, and
+    # leaves out whatever runs past the end.
     def mix: (Array[Clip] clips, Float gain) -> Sides
 
     # Copies of the left and the right.

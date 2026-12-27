@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `Foley::Desk`: a mix as a value. Put sounds on its strips with `play`, at a time in seconds, with a gain, a pan, and a variation; turn a whole strip up or down with `strip`; hear some strips alone with `only`; and render the left and the right with `record`. You can read and compare its strips and plays.
+- `Foley::Desk.new(room:)` puts a `Foley::Room` around a mix, and each strip's `share` is how much of it echoes there: all of it, unless you say.
 
 ### Changed
 

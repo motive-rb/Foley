@@ -5,7 +5,7 @@ module Foley
   # A small room's reverb: Freeverb's combs and allpasses, scaled down, in
   # two channels, the right's delays +spread+ samples longer than the
   # left's, for width. It answers a sound with the room alone, which you
-  # play beside the dry sound.
+  # play beside the dry sound. A Desk with a room does that for a whole mix.
   class Room < Data
     # The combs' delays, in samples.
     COMBS: Array[Integer]

@@ -16,7 +16,7 @@ module Foley
       self
     end
 
-    private def mix(levels, start, factor) = levels.each.with_index(start) { |level, index| @levels[index] += level * factor }
+    private def mix(levels, start, factor) = levels.first(room(start)).each.with_index(start) { |level, index| @levels[index] += level * factor }
 
     def clip = Clip.new(@levels.dup)
   end

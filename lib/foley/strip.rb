@@ -4,7 +4,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Strip < Data.define(:gain)
-    def initialize(gain: 1.0) = super
+  class Strip < Data.define(:gain, :share)
+    def initialize(gain: 1.0, share: 1.0) = super
+
+    def sent = gain * share / 2.0
   end
 end

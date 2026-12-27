@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Desk < Data.define(:seconds, :strips, :plays)
-    def initialize(seconds:, strips: {}, plays: [])
+  class Desk < Data.define(:seconds, :room, :strips, :plays)
+    def initialize(seconds:, room: nil, strips: {}, plays: [])
       strips = strips.dup.freeze
       plays = plays.dup.freeze
       super

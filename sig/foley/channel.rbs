@@ -15,8 +15,8 @@ module Foley
     def room: (Integer at) -> Integer
 
     # Adds each of +levels+, times +factor+, from the sample +at+ on,
-    # leaving out any that would land before the first sample. Returns the
-    # channel.
+    # leaving out any that would land before the first sample or past the
+    # last. Returns the channel.
     def add: (Array[Float] levels, Integer at, Float factor) -> Channel
 
     private def mix: (Array[Float] levels, Integer start, Float factor) -> void

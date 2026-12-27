@@ -11,16 +11,14 @@ module Foley
       @size = take.round(desk.seconds)
     end
 
-    def clips = mixed.clips
+    def clips = mixed.clips(@take)
 
-    private def mixed = names.reduce(silence) { |sides, name| sides.mix(played(name), gain(name)) }
+    private def mixed = strips.reduce(silence) { |mix, (name, strip)| mix.add(strip, played(name)) }
 
-    private def names = @desk.strips.keys.sort
+    private def silence = Mix.new(@desk.room, @size)
 
-    private def gain(name) = @desk.strips.fetch(name).gain
+    private def strips = @desk.strips.sort_by(&:first)
 
-    private def played(name) = @desk.on(name).reduce(silence) { |sides, play| play.record(@take, sides) }.clips
-
-    private def silence = Sides.new(@size)
+    private def played(name) = @desk.on(name).reduce(Sides.new(@size)) { |sides, play| play.record(@take, sides) }.clips
   end
 end
