@@ -2,27 +2,28 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # White noise: a take's Take#noise, draw by draw.
+  # White noise for one sound: the numbers of Take#stream, spread from -1 up
+  # to 1.
   class WhiteNoise
-    # Noise drawn from +take+.
-    def initialize: (Take take) -> void
+    # The noise of +sound+ in +take+, from its start.
+    def initialize: (Object sound, Take take) -> void
 
     # The next draw, from -1 up to 1.
     def next: () -> Float
 
-    @take: Take
+    @random: Random
   end
 
   # Hiss: white noise with its lows taken out, each draw minus the one
   # before it.
   class Hiss
-    # Hiss drawn from +take+.
-    def initialize: (Take take) -> void
+    # The hiss of +sound+ in +take+, from its start.
+    def initialize: (Object sound, Take take) -> void
 
     # The next draw minus the one before it (0 before the first).
     def next: () -> Float
 
-    @take: Take
+    @noise: WhiteNoise
 
     @previous: Float
   end
@@ -30,8 +31,8 @@ module Foley
   # Noise through a running filter, such as a bandpass that leaves the
   # rustle of paper.
   class ColoredNoise
-    # White noise drawn from +take+, through +filter+, silent so far.
-    def self.white: (Take take, Filter filter) -> ColoredNoise
+    # The white noise of +sound+ in +take+, through +filter+, silent so far.
+    def self.white: (Object sound, Take take, Filter filter) -> ColoredNoise
 
     # The draws of +noise+, each filtered by +filter+. Several of these can
     # share one +noise+, and each draw then goes to the one that asks.

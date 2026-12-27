@@ -9,7 +9,7 @@ module Foley
       @swish = swish
       @take = take
       @size = take.round(swish.length)
-      @noise = ColoredNoise.white(take, swish.band)
+      @noise = ColoredNoise.white(swish, take, swish.band)
     end
 
     def call(index) = swished(index.to_f / @size)

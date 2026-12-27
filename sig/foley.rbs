@@ -3,8 +3,22 @@
 
 # Sounds made from scratch, in pure Ruby: instruments that turn a
 # description into samples, tracks that mix them, and the WAVE files that
-# hold the result. Every random choice comes from one seeded stream, a
-# Take, so the same description and seed always give the same samples.
+# hold the result. The same description and seed, in a Take, always give
+# the same samples, on every system.
+#
+# A sound's noise depends on its class and the seed, and on nothing else in
+# the mix. Change one sound, move it, or leave it out, and every other sound
+# keeps its noise. A sound played twice is the same twice, and sixteen hats
+# exactly alike sound like a machine, so vary a sound that repeats: record
+# each play in a different variation of the take.
+#
+#   take = Foley::Take.new(rate: 48_000, seed: 42)
+#   track = Foley::Track.new(take, size: take.round(2.0))
+#   hat = Foley::Hat.new(decay: 70.0, length: 0.06)
+#   16.times do |step|
+#     clip = Foley::Clip.record(hat, take.varied(step))
+#     track.add(clip, at: take.round(step * 0.125))
+#   end
 #
 # Foley makes and mixes sounds; it doesn't decide when they play. A caller
 # places each sound at a sample, which Take#round, Take#floor, and
@@ -22,8 +36,9 @@ module Foley
   end
 
   # Anything that makes samples: it answers +voice+ with a Voice, as an
-  # instrument or a Clip does. Making the voice draws nothing from the
-  # take; each level the voice gives may.
+  # instrument or a Clip does. A sound with noise draws it from a WhiteNoise
+  # or a Hiss made for each voice, <tt>Foley::WhiteNoise.new(self, take)</tt>,
+  # so that nothing else in the mix changes it.
   interface _Sound
     # A voice that renders the sound in +take+.
     def voice: (Take take) -> Voice

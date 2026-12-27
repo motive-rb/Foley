@@ -9,11 +9,12 @@ require "foley"
 
 # A card table's sounds, as a card game's recipes make them with Foley: paper,
 # felt, and the table for the cards, and struck metal and bells for its
-# payoffs. Each sound has variants, each from its own seed, and each variant
-# is faded, normalized to the sound's peak, and written twice: dry, in mono,
-# and as a small room's answer to it, in stereo. cards.json holds the SHA-256
-# of each variant's two WAVE files, the same on every platform, and of its
-# mono levels as doubles, on each platform.
+# payoffs. Each sound has variants, each from its own seed, and each layer of
+# a variant is a different variation, so that no two share their noise. Each
+# variant is faded, normalized to the sound's peak, and written twice: dry,
+# in mono, and as a small room's answer to it, in stereo. cards.json holds
+# the SHA-256 of each variant's two WAVE files, the same on every platform,
+# and of its mono levels as doubles, on each platform.
 #
 # The recipes, which layers each sound has and what each draws at random,
 # belong to the game; the instruments are Foley's.
@@ -41,11 +42,14 @@ module CardsProof
 
   # One variant's recipe, played in a take seeded as the game seeds it.
   class Recipe
-    def initialize(name, variant) = @take = Foley::Take.new(rate: RATE, seed: name.sum + (variant * 101))
+    def initialize(name, variant)
+      @take = Foley::Take.new(rate: RATE, seed: name.sum + (variant * 101))
+      @layers = 0
+    end
 
     def random = @take.random
 
-    def record(sound, gain = 1.0) = Foley::Clip.record(sound, @take, gain:)
+    def record(sound, gain = 1.0) = Foley::Clip.record(sound, @take.varied(@layers += 1), gain:)
 
     def at(seconds) = @take.round(seconds)
 

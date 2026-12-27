@@ -10,8 +10,8 @@ require "foley"
 # Dot Popper's sounds, as Dot Popper renders them with Foley. Each sound is a
 # patch: tones placed at a time with a volume, in one channel, normalized so
 # that the loudest level is 0.9. dot_popper.json holds each patch's notes, and
-# the SHA-256 of the samples Dot Popper's own synthesizer made of it, as
-# doubles, on each platform.
+# the SHA-256 of its samples, as doubles, on each platform. Those of a patch
+# without noise are the samples Dot Popper's own synthesizer made of it.
 module DotPopperProof
   RATE = 44_100
   PEAK = 0.9
@@ -23,7 +23,7 @@ module DotPopperProof
   def self.render(notes)
     take = Foley::Take.new(rate: RATE, seed: 1)
     track = Foley::Track.new(take, size: take.ceil(notes.map { it["start"] + it["length"] }.max))
-    notes.each { |note| track.add(tone(note), at: take.floor(note["start"]), fader: Foley::Fader.new(gain: note["volume"])) }
+    notes.each_with_index { |note, index| track.add(Foley::Clip.record(tone(note), take.varied(index)), at: take.floor(note["start"]), fader: Foley::Fader.new(gain: note["volume"])) }
     clip = track.clips.first
     clip.loudest.zero? ? clip : clip.scaled(PEAK / clip.loudest)
   end

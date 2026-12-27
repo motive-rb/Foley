@@ -12,8 +12,9 @@ require "open3"
 # is made, as each test file loads, and #digests waits for it.
 class Proof
   # The platform whose digests a proof expects, since each platform's math
-  # library rounds some results differently in the last place, and the
-  # sources' own samples differ with it.
+  # library rounds some results differently in the last place, and the levels
+  # differ with it. To record new digests after a change that the changelog
+  # tells of, run test/proofs/render.rb on each platform.
   PLATFORM = [Gem::Platform.local.cpu, Gem::Platform.local.os].join("-")
 
   # The proof of +source+'s sounds, or of only those named.

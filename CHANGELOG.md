@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Foley::Take#varied`: a take in which every sound has other noise, the same each time for the same number. Record each play of a sound that repeats in a different variation, `Foley::Clip.record(hat, take.varied(3))`, since sixteen hats exactly alike sound like a machine.
+- `Foley::Take#stream`: the random numbers that one sound draws.
+
+### Changed
+
+- **Breaking:** A sound's noise depends on its class and the seed, and on nothing else in the mix, so a change to one sound leaves every other as it was. Every sound with noise in it comes out different, once, and a sound played twice is the same twice.
+- **Breaking:** `Foley::WhiteNoise.new` and `Foley::Hiss.new` take the sound that draws from them, then the take.
+- `Foley::Take#random` holds random numbers for your choices alone. No sound of Foley's draws from it.
+
+### Removed
+
+- **Breaking:** `Foley::Take#noise`. In a sound class you write, make a `Foley::WhiteNoise.new(self, take)` in `voice`, and draw from it.
+
 ## [0.1.3] - 2026-12-27
 
 ### Fixed

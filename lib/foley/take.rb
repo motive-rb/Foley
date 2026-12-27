@@ -3,16 +3,23 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Seeds come from a digest, since Object#hash differs from one Ruby process to
+# the next.
+require "digest"
+
 module Foley
   class Take
     attr_reader :rate, :random
 
     def initialize(rate:, seed:)
       @rate = rate
+      @seed = seed
       @random = Random.new(seed)
     end
 
-    def noise = (@random.rand * 2) - 1
+    def varied(variation) = variation.zero? ? self : Take.new(rate:, seed: derived(variation))
+
+    def stream(sound) = Random.new(derived(sound.class.name))
 
     def time(index) = index.to_f / rate
 
@@ -21,5 +28,7 @@ module Foley
     def floor(seconds) = (seconds * rate).floor
 
     def ceil(seconds) = (seconds * rate).ceil
+
+    private def derived(part) = Digest::SHA256.hexdigest("#{@seed}/#{part}").hex
   end
 end

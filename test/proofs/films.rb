@@ -8,11 +8,11 @@ require "json"
 require "foley"
 
 # The music of three short films, as their score renders it with Foley: a
-# stereo track at 48 kHz, with one random stream seeded 42, mastered with a
-# fade and a soft clip, and written 1 dB below full scale. films.json holds
-# each film's length, every instrument call its score made, in order, with
-# the arguments it passed, and the SHA-256 of the WAVE file the films' own
-# synthesizer wrote, which is the same on every platform. The mastered levels
+# stereo track at 48 kHz, in a take seeded 42, each call a different
+# variation, mastered with a fade and a soft clip, and written 1 dB below full
+# scale. films.json holds each film's length, every instrument call its score
+# made, in order, with the arguments it passed, and the SHA-256 of its WAVE
+# file, which is the same on every platform. The mastered levels
 # of each channel, before they become 16-bit samples, are proved as well, as
 # doubles, since 16 bits hide a difference in the last place; their digests
 # differ by platform, as Dot Popper's do.
@@ -35,6 +35,7 @@ module FilmsProof
     def initialize(seconds)
       @take = Foley::Take.new(rate: RATE, seed: 42)
       @track = Foley::Track.new(@take, size: @take.ceil(seconds), channels: 2)
+      @plays = 0
     end
 
     def play(calls) = calls.each { |name, *arguments| public_send(name, *arguments) }
@@ -60,7 +61,7 @@ module FilmsProof
     def bell(time, note, gain, decay) = add(Foley::Bell.new(pitch: Foley.hertz(note), partials: BELL, decay:, damping: 1.0, attack: 0.002, length: decay * 2.5), time, gain)
 
     # A key's click: its pitch and its place drawn from the take, in that
-    # order, before its noise.
+    # order.
     def key_click(time)
       random = @take.random
       click = Foley::Hit.new(noise: 0.6, pitch: 2600 + (random.rand * 1400), tone: 1.0, decay: 260, length: 0.025)
@@ -69,7 +70,7 @@ module FilmsProof
 
     def enter_key(time) = add(ENTER_KEY, time, 0.05)
 
-    private def add(sound, time, gain, pan = 0.0) = @track.add(sound, at: @take.round(time), fader: Foley::Fader.new(gain:, pan:))
+    private def add(sound, time, gain, pan = 0.0) = @track.add(Foley::Clip.record(sound, @take.varied(@plays += 1)), at: @take.round(time), fader: Foley::Fader.new(gain:, pan:))
   end
 
   def self.names = FILMS.keys

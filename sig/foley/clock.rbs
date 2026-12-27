@@ -39,9 +39,8 @@ module Foley
 
   # The levels of a sound whose level is a function of time and noise.
   class NoisyClock
-    # The levels of +sound+, rendered in +take+, with noise of the kind
-    # the sound names, drawn from the take.
-    def initialize: (_Noisy sound, Take take) -> void
+    # The levels of +sound+, rendered in +take+, with its noise there.
+    def initialize: (Object & _Noisy sound, Take take) -> void
 
     # The level at the sample +index+; each index in turn, from 0, since
     # each draws the next noise.
@@ -64,7 +63,7 @@ module Foley
 
   # An instrument like a Timed one, whose level at each sample also takes
   # the next draw of its noise.
-  module Noisy : _Noisy
+  module Noisy : Object, _Noisy
     # Renders the sound in +take+.
     def voice: (Take take) -> Voice
   end

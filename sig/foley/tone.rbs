@@ -15,10 +15,9 @@ module Foley
     # at 0.6, then -0.6.
     SHAPES: Hash[Symbol, ^(Float) -> Float]
 
-    # A tone of +wave+ (+:sine+, +:triangle+, +:square+, or +:noise+, which
-    # draws each level from -1 to 1 inclusive from the take), gliding from
-    # +from+ to +to+ hertz over +length+ seconds, and rising over +attack+
-    # seconds.
+    # A tone of +wave+ (+:sine+, +:triangle+, +:square+, or +:noise+, a
+    # WhiteNoise, which has no pitch), gliding from +from+ to +to+ hertz over
+    # +length+ seconds, and rising over +attack+ seconds.
     def self.new: (wave: Symbol, from: Float, to: Float, length: Float, attack: Float) -> instance
 
     # The waveform.
@@ -40,7 +39,7 @@ module Foley
     # know.
     def voice: (Take take) -> Voice
 
-    private def source: (Take take, Integer size) -> (Oscillator | Noise)
+    private def source: (Take take, Integer size) -> (Oscillator | WhiteNoise)
 
     private def noise?: () -> bool
 
@@ -52,12 +51,12 @@ module Foley
     # envelope there.
     class Player
       # A player of +source+, shaped by +envelope+.
-      def initialize: (Oscillator | Noise source, Envelope envelope) -> void
+      def initialize: (Oscillator | WhiteNoise source, Envelope envelope) -> void
 
       # The level at the sample +index+; each index in turn, from 0.
       def call: (Integer index) -> Float
 
-      @source: Oscillator | Noise
+      @source: Oscillator | WhiteNoise
 
       @envelope: Envelope
     end
@@ -94,17 +93,6 @@ module Foley
       @phase: Float
 
       @index: Integer
-    end
-
-    # Noise from a stream of random numbers.
-    class Noise
-      # Noise drawn from +random+.
-      def initialize: (Random random) -> void
-
-      # The next level, from -1 to 1 inclusive.
-      def next: () -> Float
-
-      @random: Random
     end
 
     # How loud a tone is at each sample, from 0 to 1.

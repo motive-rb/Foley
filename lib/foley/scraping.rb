@@ -8,7 +8,7 @@ module Foley
     def initialize(scrape, take)
       @scrape = scrape
       @take = take
-      @noise = ColoredNoise.white(take, scrape.band)
+      @noise = ColoredNoise.white(scrape, take, scrape.band)
     end
 
     def call(index)

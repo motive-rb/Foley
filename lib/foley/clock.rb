@@ -17,7 +17,7 @@ module Foley
     def initialize(sound, take)
       @sound = sound
       @take = take
-      @noise = sound.source.new(take)
+      @noise = sound.source.new(sound, take)
     end
 
     def call(index) = @sound.level(@take.time(index), @noise.next)

@@ -5,19 +5,19 @@
 
 module Foley
   class WhiteNoise
-    def initialize(take) = @take = take
+    def initialize(sound, take) = @random = take.stream(sound)
 
-    def next = @take.noise
+    def next = (@random.rand * 2) - 1
   end
 
   class Hiss
-    def initialize(take)
-      @take = take
+    def initialize(sound, take)
+      @noise = WhiteNoise.new(sound, take)
       @previous = 0.0
     end
 
     def next
-      current = @take.noise
+      current = @noise.next
       high = current - @previous
       @previous = current
       high
@@ -25,7 +25,7 @@ module Foley
   end
 
   class ColoredNoise
-    def self.white(take, filter) = new(WhiteNoise.new(take), filter.start(take.rate))
+    def self.white(sound, take, filter) = new(WhiteNoise.new(sound, take), filter.start(take.rate))
 
     def initialize(noise, filter)
       @noise = noise

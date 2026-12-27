@@ -16,7 +16,7 @@ module Foley
       Voice.new(size:, level: Player.new(source(take, size), envelope(take, size)))
     end
 
-    private def source(take, size) = noise? ? Noise.new(take.random) : oscillator(take.rate, size)
+    private def source(take, size) = noise? ? WhiteNoise.new(self, take) : oscillator(take.rate, size)
 
     private def noise? = wave == :noise
 
@@ -26,4 +26,4 @@ module Foley
   end
 end
 
-%w[player glide oscillator noise envelope].each { require_relative "tone/#{it}" }
+%w[player glide oscillator envelope].each { require_relative "tone/#{it}" }

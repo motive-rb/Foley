@@ -8,7 +8,7 @@ module Foley
     def initialize(slide, take)
       @slide = slide
       @size = take.round(slide.length)
-      noise = WhiteNoise.new(take)
+      noise = WhiteNoise.new(slide, take)
       @noises = slide.filters(take.rate).map { ColoredNoise.new(noise, it) }
     end
 

@@ -46,13 +46,13 @@ class TableTest < Minitest::Test
   def test_a_burst_is_filtered_noise_under_a_rise_times_a_fall
     burst = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 300, 1.0), attack: 0.002, fall: 0.01, length: 0.004)
 
-    assert_equal filtered(burst.filter, 4).each_with_index.map { |level, index| level * ([index / 1000.0 / 0.002, 1.0].min * Math.exp(-index / 1000.0 / 0.01)) }, burst.voice(@take).levels
+    assert_equal filtered(burst, 4).each_with_index.map { |level, index| level * ([index / 1000.0 / 0.002, 1.0].min * Math.exp(-index / 1000.0 / 0.01)) }, burst.voice(@take).levels
   end
 
   def test_a_puff_falls_then_rises_in_that_order
     puff = Foley::Puff.new(filter: Foley::Filter.new(:highpass, 300, 0.707), attack: 0.002, fall: 0.01, length: 0.004)
 
-    assert_equal filtered(puff.filter, 4).each_with_index.map { |level, index| level * Math.exp(-index / 1000.0 / 0.01) * [index / 1000.0 / 0.002, 1.0].min }, puff.voice(@take).levels
+    assert_equal filtered(puff, 4).each_with_index.map { |level, index| level * Math.exp(-index / 1000.0 / 0.01) * [index / 1000.0 / 0.002, 1.0].min }, puff.voice(@take).levels
   end
 
   def test_a_thump_steps_its_phase_by_its_falling_frequency
@@ -67,7 +67,7 @@ class TableTest < Minitest::Test
     filters = [Foley::Filter.new(:lowpass, 40, 0.707), Foley::Filter.new(:bandpass, 500, 0.6), Foley::Filter.new(:highpass, 300, 0.707)]
     slide = Foley::Slide.new(band: filters[1], sheen: filters[2], grain: filters[0], shimmer: 0.12, roughness: 6, length: 0.004)
     started = filters.map { it.start(1000) }
-    random = Random.new(6)
+    random = @take.stream(slide)
     expected = Array.new(4) do |index|
       grain, band, sheen = started.map { it.call((random.rand * 2) - 1) }
       (band + (sheen * 0.12)) * (Math.sin(Math::PI * ((index / 4.0) ** 0.6)) ** 1.5) * (1 + (grain * 6))
@@ -81,13 +81,13 @@ class TableTest < Minitest::Test
 
     assert_equal [100.0, 300.0], [swish.pitch(0.0), swish.pitch(1.0)]
     assert_equal [0.0, 1.0], [Foley::Swish.swell(0.0), Foley::Swish.swell(0.5)]
-    assert_equal sweep(swish.band, 4) { |progress| [swish.pitch(progress), Foley::Swish.swell(progress)] }, swish.voice(@take).levels
+    assert_equal sweep(swish, 4) { |progress| [swish.pitch(progress), Foley::Swish.swell(progress)] }, swish.voice(@take).levels
   end
 
   def test_a_scrape_retunes_its_band_every_so_many_samples
     scrape = Foley::Scrape.new(band: Foley::Filter.new(:bandpass, 100, 3.0), span: 200, every: 2, length: 0.004)
     filter = scrape.band.start(1000)
-    random = Random.new(6)
+    random = @take.stream(scrape)
     expected = Array.new(4) do |index|
       filter.retune(scrape.pitch(index / 1000.0), 1000) if index.even?
       filter.call((random.rand * 2) - 1) * scrape.swell(index / 1000.0)
@@ -142,18 +142,18 @@ class TableTest < Minitest::Test
 
   def test_no_clips_mix_into_silence = assert_empty Foley::Clip.mix(@take, []).levels
 
-  # Noise drawn from a take seeded as @take, through a fresh +filter+.
-  private def filtered(filter, size)
-    started = filter.start(1000)
-    random = Random.new(6)
+  # The noise that +burst+ draws in @take, through a fresh filter.
+  private def filtered(burst, size)
+    started = burst.filter.start(1000)
+    random = @take.stream(burst)
     Array.new(size) { started.call((random.rand * 2) - 1) }
   end
 
-  # Noise through +filter+, retuned and swelled as the block gives for each
-  # sample's progress.
-  private def sweep(filter, size)
-    started = filter.start(1000)
-    random = Random.new(6)
+  # The noise that +swish+ draws in @take, through a fresh filter, retuned
+  # and swelled as the block gives for each sample's progress.
+  private def sweep(swish, size)
+    started = swish.band.start(1000)
+    random = @take.stream(swish)
     Array.new(size) do |index|
       pitch, swell = yield(index.to_f / size)
       started.retune(pitch, 1000)

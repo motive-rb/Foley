@@ -32,18 +32,17 @@ class InstrumentsTest < Minitest::Test
     assert_equal ((0.25 * 0.8) + (Math.sin(TURN * 190 * 0.1) * 0.5)) * Math.exp(-0.1 * 18), hit.level(0.1, 0.25)
   end
 
-  def test_a_hit_draws_white_noise_from_the_take
-    random = Random.new(4)
+  def test_a_hit_draws_white_noise
     hit = Foley::Hit.new(noise: 1.0, pitch: 0, tone: 0.0, decay: 0, length: 0.2)
 
-    assert_equal Array.new(2) { (random.rand * 2) - 1 }, hit.voice(@take).levels
+    assert_equal draws(hit, 2), hit.voice(@take).levels
   end
 
-  def test_a_hat_draws_hiss_from_the_take
-    random = Random.new(4)
-    draws = Array.new(3) { (random.rand * 2) - 1 }
+  def test_a_hat_draws_hiss
+    hat = Foley::Hat.new(decay: 0, length: 0.3)
+    first, second, third = draws(hat, 3)
 
-    assert_equal [draws[0], draws[1] - draws[0], draws[2] - draws[1]], Foley::Hat.new(decay: 0, length: 0.3).voice(@take).levels
+    assert_equal [first, second - first, third - second], hat.voice(@take).levels
   end
 
   def test_a_hat_dies_away = assert_equal 0.5 * Math.exp(-0.1 * 70), Foley::Hat.new(decay: 70, length: 0.06).level(0.1, 0.5)
@@ -54,12 +53,11 @@ class InstrumentsTest < Minitest::Test
     assert_equal 0.5 * (Math.exp(-3.5 * 1.8) * 1 * (0.5 / 1.0)), crash.level(3.5, 0.5)
   end
 
-  def test_a_crash_draws_hiss_from_the_take
-    random = Random.new(4)
-    draws = Array.new(2) { (random.rand * 2) - 1 }
+  def test_a_crash_draws_hiss
     crash = Foley::Crash.new(decay: 1.8, attack: 0.05, release: 1.0, length: 0.2)
+    first, second = draws(crash, 2)
 
-    assert_equal [crash.level(0.0, draws[0]), crash.level(0.1, draws[1] - draws[0])], crash.voice(@take).levels
+    assert_equal [crash.level(0.0, first), crash.level(0.1, second - first)], crash.voice(@take).levels
   end
 
   def test_a_bass_has_its_overtone_under_one_envelope
@@ -99,4 +97,7 @@ class InstrumentsTest < Minitest::Test
 
     assert_equal [0, 1, 2, 3, 4, 5].map { |index| Math.tanh(0.5 * [index / 2.0, 1].min * [(6 - index) / 3.0, 1].min * 1.2) }, levels
   end
+
+  # The first +size+ draws of white noise that +sound+ makes in @take.
+  private def draws(sound, size) = @take.stream(sound).then { |random| Array.new(size) { (random.rand * 2) - 1 } }
 end

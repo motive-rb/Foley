@@ -25,11 +25,11 @@ class ToneTest < Minitest::Test
 
   def test_a_square_is_six_tenths_high_then_low = assert_equal [0.6, -0.6], [0.25, 0.75].map { Tone::SHAPES[:square].(it) }
 
-  def test_noise_draws_from_minus_1_to_1_inclusive
-    random = Random.new(2)
+  def test_noise_is_white_noise_under_the_envelope
+    noise = Foley::WhiteNoise.new(tone(:noise), @take)
     envelope = Tone::Envelope.new(2.0, 4)
 
-    assert_equal Array.new(4) { random.rand(-1.0..1.0) * envelope.at(it) }, tone(:noise).voice(@take).levels
+    assert_equal Array.new(4) { noise.next * envelope.at(it) }, tone(:noise).voice(@take).levels
   end
 
   def test_the_envelope_rises_over_its_attack_then_falls_to_silence_along_a_square = assert_equal [0.0, 0.5, 1.0, 0.25, 0.0], Array.new(5) { Tone::Envelope.new(2.0, 4).at(it) }
