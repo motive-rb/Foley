@@ -9,8 +9,6 @@ module Foley
 
     def self.width(angle, sharpness) = Math.sin(angle) / (2 * sharpness)
 
-    # The numerators of a lowpass or a highpass: half +edge+ either side of
-    # +edge+ itself, its sign flipped for a highpass.
     def self.edges(edge, sign)
       half = edge / 2
       [half, sign * edge, half]

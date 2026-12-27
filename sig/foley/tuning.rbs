@@ -10,7 +10,8 @@ module Foley
     # The cookbook's alpha: the sine of +angle+ over twice +sharpness+, the q.
     def self.width: (Float angle, Float sharpness) -> Float
 
-    # Half +edge+, +edge+ times +sign+, and half +edge+ again.
+    # The numerators of a lowpass or a highpass: half +edge+ either side of
+    # +edge+ times +sign+, which is 1.0 for a lowpass and -1.0 for a highpass.
     def self.edges: (Float edge, Float sign) -> Array[Float]
 
     # +pitch+, held between 20 Hz and 100 Hz below half +rate+.
