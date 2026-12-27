@@ -5,7 +5,7 @@ module Foley
   # A sound being rendered: how many samples long it is, and its level at
   # each. A caller asks for each level once, in order from 0, since a voice
   # may draw from its take or keep state, such as a filter's, from one
-  # sample to the next.
+  # sample to the next. A voice made of others asks each of them that way.
   class Voice < Data
     # A voice +size+ samples long, whose level at an index +level+ gives.
     def self.new: (size: Integer, level: _Level) -> instance
@@ -19,5 +19,16 @@ module Foley
     # The levels from the first sample on, as many as the voice has, or
     # +limit+ when that is fewer.
     def levels: (?Integer limit) -> Array[Float]
+
+    # The level at `index`, or 0 before the voice begins and after it's over.
+    def at: (Integer index) -> Float
+
+    # This voice and `voice` at once, as long as the longer one.
+    def over: (Voice voice) -> Voice
+
+    # This voice after `samples` of silence.
+    def delayed: (Integer samples) -> Voice
+
+    private def longer: (Voice voice) -> Integer
   end
 end

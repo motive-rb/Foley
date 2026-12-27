@@ -5,6 +5,8 @@ module Foley
   # Samples, recorded: a sound that plays back the levels it holds, and
   # makes copies of itself louder, quieter, or faded out.
   class Clip < Data
+    include Sound
+
     # Renders +sound+ whole in +take+, each level times +gain+.
     def self.record: (_Sound sound, Take take, ?gain: Float) -> Clip
 

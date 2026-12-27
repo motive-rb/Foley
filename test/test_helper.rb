@@ -11,6 +11,8 @@ require "foley"
 # A sound whose level at each sample is its index, and which notes each
 # index it is asked for.
 Ramp = Data.define(:size, :asked) do
+  include Foley::Sound
+
   def initialize(size:, asked: []) = super
 
   def voice(*) = Foley::Voice.new(size:, level: -> (index) { asked << index and index.to_f })

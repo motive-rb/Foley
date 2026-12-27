@@ -13,7 +13,9 @@ module Foley
 
   # A sound that lasts the nearest whole number of samples to its `length`, as
   # most instruments do.
-  module Instrument : _Instrument
+  module Instrument : Object, _Instrument
+    include Sound
+
     # Renders the sound in `take`.
     def voice: (Take take) -> Voice
   end

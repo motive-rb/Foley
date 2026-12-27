@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Two sounds at once, which Sound#over makes.
+  class Layers < Data
+    include Sound
+
+    # `sound` over `under`, both from the start.
+    def self.new: (_Sound sound, _Sound under) -> instance
+                | (sound: _Sound, under: _Sound) -> instance
+
+    # One of the sounds.
+    attr_reader sound: _Sound
+
+    # The other, which it's over.
+    attr_reader under: _Sound
+
+    # Renders both in `take`.
+    def voice: (Take take) -> Voice
+  end
+end

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Sounds made of other sounds: `burst.over(hit)` plays two at once, `creak.then(thud)` plays one after the other, and `thud.delayed(0.2)` starts later. Each is a sound too, and still a description. Play it on a desk, record it into a clip, make another sound of it, or compare it with another. Every instrument and clip has these methods, and including `Foley::Sound` puts them in a sound class that you write.
 - A play's gain and its pan can move while the sound plays, by the time since it began, as a filter's settings can. A bird's call can cross with the bird: `desk.play(:birds, call, at: 3.0, pan: crossing)`.
 - `Foley::Fader#at`: a fader whose gain or pan moves, as it is at a time.
 - A strip's gain, its share, and its dips can move too, by the time since the mix began. Music can turn down for a voice: `desk.strip(:music, gain: under_the_voice)`.

@@ -1,0 +1,62 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+require "test_helper"
+
+# Sounds made of other sounds, at 1000 samples a second.
+class SoundTest < Minitest::Test
+  KNOCK = Foley::Clip.new([1.0, 0.5])
+  RATTLE = Foley::Clip.new([0.25, 0.25, 0.25])
+  HAT = Foley::Hat.new(decay: 70.0, length: 0.004)
+
+  def setup = @take = Foley::Take.new(rate: 1000, seed: 6)
+
+  def test_layers_start_together_and_last_as_long_as_the_longest
+    assert_equal [1.25, 0.75, 0.25], levels(KNOCK.over(RATTLE))
+    assert_equal [1.25, 0.75, 0.25], levels(RATTLE.over(KNOCK))
+  end
+
+  def test_a_sound_then_another_starts_the_second_where_the_first_ends = assert_equal [1.0, 0.5, 0.25, 0.25, 0.25], levels(KNOCK.then(RATTLE))
+
+  def test_a_sound_is_still_an_object_whose_then_takes_a_block
+    assert_equal 3, KNOCK.then { it.size + 1 }
+    assert_equal [KNOCK], KNOCK.then.to_a
+  end
+
+  def test_a_delayed_sound_is_silent_first = assert_equal [0.0, 0.0, 1.0, 0.5], levels(KNOCK.delayed(0.002))
+
+  def test_a_sound_delayed_by_nothing_starts_at_once = assert_equal KNOCK.levels, levels(KNOCK.delayed(0))
+
+  def test_a_sound_cant_be_delayed_by_less_than_nothing
+    error = assert_raises(ArgumentError) { KNOCK.delayed(-0.5) }
+
+    assert_equal "can't delay a sound by -0.5 seconds: to start it before another, delay the other", error.message
+  end
+
+  def test_a_sound_made_of_others_goes_wherever_an_instrument_does
+    door = KNOCK.then(RATTLE).delayed(0.001).over(HAT)
+    expected = [0.0, 1.0, 0.5, 0.25, 0.25, 0.25].zip([*levels(HAT), 0.0, 0.0]).map(&:sum)
+
+    assert_equal expected, Foley::Clip.record(door, @take).levels
+    assert_equal [expected] * 2, Foley::Desk.new(seconds: 0.006).play(:doors, door, at: 0.0).record(@take).map(&:levels)
+  end
+
+  def test_a_sound_made_of_others_is_a_value
+    door = KNOCK.then(HAT.delayed(0.5)).over(RATTLE)
+
+    assert_equal KNOCK.then(HAT.with(length: 0.004).delayed(0.5)).over(RATTLE), door
+    refute_equal KNOCK.then(HAT.with(length: 0.005).delayed(0.5)).over(RATTLE), door
+  end
+
+  def test_only_as_much_of_each_part_is_rendered_as_is_heard
+    parts = Array.new(3) { Ramp.new(size: 4) }
+    first, second, under = parts
+    Foley::Desk.new(seconds: 0.006).play(:ramps, first.then(second).over(under.delayed(0.004)), at: 0.0).record(@take)
+
+    assert_equal [[0, 1, 2, 3], [0, 1], [0, 1]], parts.map(&:asked)
+  end
+
+  private def levels(sound) = sound.voice(@take).levels
+end

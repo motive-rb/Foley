@@ -5,6 +5,8 @@
 
 module Foley
   class Clip < Data.define(:levels)
+    include Sound
+
     def self.record(sound, take, gain: 1.0) = new(sound.voice(take).levels).scaled(gain)
 
     def self.mix(take, clips, at: [0] * clips.size) = Mixdown.new(take, clips, at).clip

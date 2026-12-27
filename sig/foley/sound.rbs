@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Ways to make a sound of other sounds. You can use what you make wherever you
+  # can use an instrument: play it on a Desk, record it into a Clip, or make
+  # another sound of it.
+  #
+  #   burst = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 1500.0, 1.2), attack: 0.001, fall: 0.03, length: 0.2)
+  #   hit = Foley::Hit.new(noise: 0.8, pitch: 190.0, tone: 0.5, decay: 18.0, length: 0.22)
+  #   clap = burst.over(hit)
+  #   desk = Foley::Desk.new(seconds: 4.0).play(:claps, clap, at: 1.0).play(:claps, clap, at: 2.0, variation: 1)
+  #
+  # A sound made of others is still a description. Nothing is rendered until you
+  # record it, and two made the same way of equal sounds are equal. When you
+  # change one of the sounds in it, the others stay as they were:
+  #
+  #   longer = burst.with(fall: 0.06).over(hit)
+  #
+  # Every instrument and every Clip has these methods. To get them in a sound
+  # class that you write, define `voice` (see _Sound) and include this module.
+  module Sound : Object, _Sound
+    # This sound and `sound` at once, as a clap is a burst over a hit. Both start
+    # together, and it lasts as long as the longer one. Their levels add up. To
+    # start one of them later, delay it: `burst.over(hit.delayed(0.01))`.
+    def over: (_Sound sound) -> Layers
+
+    # This sound, and then `sound`, as a door creaks and then thuds. The second
+    # starts on the sample after the last of the first.
+    #
+    # With a block, or with nothing, it's the `then` that every object in Ruby
+    # has, which gives this sound to the block.
+    def then: (_Sound sound) -> Sequence
+            | [T] () { (self) -> T } -> T
+            | () -> Enumerator[self, untyped]
+
+    # This sound after `seconds` of silence, to the nearest sample. It lasts that
+    # much longer. Raises ArgumentError for less than 0: to start one sound of a
+    # layer before the others, delay the others.
+    def delayed: (Float seconds) -> Delayed
+  end
+end

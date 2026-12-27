@@ -22,6 +22,13 @@
 #     Foley::Wave.new([clip], rate: 48_000).encoded
 #   end
 #
+# What you make of sounds is a sound too, and it's still a description (see
+# Sound). It can go wherever an instrument can:
+#
+#   clap = burst.over(hit)
+#   door = creak.then(thud)
+#   desk.play(:claps, clap, at: 1.0).play(:doors, door, at: 2.0)
+#
 # A setting can move while a sound plays. Each of these can be a number, or
 # anything that answers `at(time)` with one, such as a `Tween` from
 # [DopeSheet](https://github.com/motive-rb/DopeSheet):
@@ -79,6 +86,9 @@ module Foley
   # instrument or a Clip does. A sound with noise draws it from a WhiteNoise
   # or a Hiss made for each voice, <tt>Foley::WhiteNoise.new(self, take)</tt>,
   # so that nothing else in the mix changes it.
+  #
+  # A Desk, a Clip, and the methods of Sound take any such object. To call those
+  # methods on a sound of a class that you write, include Sound in the class.
   interface _Sound
     # A voice that renders the sound in +take+.
     def voice: (Take take) -> Voice

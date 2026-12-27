@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One sound and then another, which Sound#then makes.
+  class Sequence < Data
+    include Sound
+
+    # `first`, and then `second`.
+    def self.new: (_Sound first, _Sound second) -> instance
+                | (first: _Sound, second: _Sound) -> instance
+
+    # The sound that plays first.
+    attr_reader first: _Sound
+
+    # The sound that starts where the first ends.
+    attr_reader second: _Sound
+
+    # Renders both in `take`.
+    def voice: (Take take) -> Voice
+  end
+end

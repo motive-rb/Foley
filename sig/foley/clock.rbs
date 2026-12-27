@@ -55,7 +55,7 @@ module Foley
 
   # An Instrument whose level is a function of time: its level at a sample is
   # its `level` at that sample's time.
-  module Timed : _Timed
+  module Timed : Object, _Timed
     include Instrument
 
     # A Clock.

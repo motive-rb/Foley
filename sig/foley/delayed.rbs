@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A sound after some silence, which Sound#delayed makes.
+  class Delayed < Data
+    include Sound
+
+    # `sound` after `seconds` of silence. Raises ArgumentError for less than 0.
+    def self.new: (_Sound sound, Float seconds) -> instance
+                | (sound: _Sound, seconds: Float) -> instance
+
+    def initialize: (sound: _Sound, seconds: Float) -> void
+
+    # The sound.
+    attr_reader sound: _Sound
+
+    # How long the silence before it lasts.
+    attr_reader seconds: Float
+
+    # Renders the silence and the sound in `take`.
+    def voice: (Take take) -> Voice
+  end
+end

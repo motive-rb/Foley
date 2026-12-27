@@ -5,6 +5,8 @@
 
 module Foley
   class Tone < Data.define(:wave, :from, :to, :length, :attack)
+    include Sound
+
     SHAPES = {
       sine: -> (phase) { Math.sin(2 * Math::PI * phase) },
       triangle: -> (phase) { 1 - (4 * (phase - 0.5).abs) },

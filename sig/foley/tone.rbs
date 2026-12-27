@@ -10,6 +10,8 @@ module Foley
   # each moment. The envelope rises linearly over the attack, then falls as
   # the square of the share of the tone still to come.
   class Tone < Data
+    include Sound
+
     # The shape of each waveform but noise, as a level from its phase, from
     # 0 up to 1: a sine; a triangle from -1 through 1 and back; and a square
     # at 0.6, then -0.6.
