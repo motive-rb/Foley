@@ -6,18 +6,25 @@ module Foley
   # Desk#strip puts one on a desk.
   class Strip < Data
     # A strip with these settings.
-    def self.new: (?gain: Float, ?share: Float) -> instance
+    def self.new: (?gain: Float, ?filter: Filter | nil, ?share: Float) -> instance
 
-    def initialize: (?gain: Float, ?share: Float) -> void
+    def initialize: (?gain: Float, ?filter: Filter | nil, ?share: Float) -> void
 
     # The factor everything on the strip is multiplied by. 1 leaves it as
     # loud as it was.
     attr_reader gain: Float
 
+    # The Filter that everything on the strip goes through, added up, before
+    # the gain; or +nil+.
+    attr_reader filter: Filter | nil
+
     # How much of the strip goes to the desk's room, after its gain: from 0,
     # which has no echoes, to 1, all of it. The room hears one channel, the
     # left and the right halved and added.
     attr_reader share: Float
+
+    # +clip+, one side of everything played on the strip, through its filter.
+    def shape: (Clip clip, Take take) -> Clip
 
     # The factor that each side goes to the room by.
     def sent: () -> Float

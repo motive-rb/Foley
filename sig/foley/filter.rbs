@@ -26,6 +26,10 @@ module Foley
     # A running filter at +rate+ samples a second, silent so far.
     def start: (Integer rate) -> Biquad
 
+    # +clip+ through the filter, at the take's rate, as long as it was. What
+    # the filter would go on to give past the clip's end is cut off.
+    def apply: (Clip clip, Take take) -> Clip
+
     # The filter's gains at +rate+ samples a second. Raises KeyError for a
     # kind it doesn't know.
     def gains: (Integer rate) -> Gains

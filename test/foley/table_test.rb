@@ -43,6 +43,13 @@ class TableTest < Minitest::Test
     refute_equal fresh.call(0.5), retuned.call(0.5)
   end
 
+  def test_a_filter_applies_to_a_clip_from_silence
+    filter = Foley::Filter.new(:lowpass, 100, 0.707)
+    running = filter.start(1000)
+
+    assert_equal [1.0, 0.5, 0.0].map { running.call(it) }, filter.apply(Foley::Clip.new([1.0, 0.5, 0.0]), @take).levels
+  end
+
   def test_a_burst_is_filtered_noise_under_a_rise_times_a_fall
     burst = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 300, 1.0), attack: 0.002, fall: 0.01, length: 0.004)
 

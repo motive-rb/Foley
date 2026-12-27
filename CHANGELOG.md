@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `Foley::Desk.new(room:)` puts a `Foley::Room` around a mix, and each strip's `share` is how much of it echoes there: all of it, unless you say.
+- A desk's strip can have a `filter`, a `Foley::Filter` that everything played on it goes through: `desk.strip(:bass, filter: Foley::Filter.new(:lowpass, 400.0, 0.707))`.
+- `Foley::Filter#apply`: a clip through a filter.
 
 ## [0.3.0] - 2026-12-27
 

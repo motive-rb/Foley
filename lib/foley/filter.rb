@@ -9,6 +9,11 @@ module Foley
 
     def start(rate) = Biquad.new(self, rate)
 
+    def apply(clip, take)
+      running = start(take.rate)
+      clip.with(levels: clip.levels.map { running.call(it) })
+    end
+
     def gains(rate) = Tuning.new(self, rate).gains(KINDS.fetch(kind))
   end
 end

@@ -26,6 +26,16 @@ class DeskTest < Minitest::Test
     assert_equal [1.5, 0.5], levels(desk).first
   end
 
+  def test_a_strips_filter_hears_everything_on_the_strip_as_one_sound
+    @take = Foley::Take.new(rate: 1000, seed: 1)
+    filter = Foley::Filter.new(:lowpass, 100, 0.707)
+    desk = desk(seconds: 0.004).strip(:bass, filter:, gain: 0.5).play(:bass, clip(1.0, 0.5), at: 0.0).play(:bass, clip(-0.25), at: 0.002, pan: 1.0).play(:kick, clip(1.0), at: 0.0)
+    left, right = Foley::Fader.new(gain: -0.25, pan: 1.0).stereo
+    expected = [left, right].map { |level| filter.apply(clip(1.0, 0.5, level, 0.0), @take).scaled(0.5).levels }.each { it[0] += 1.0 }
+
+    assert_equal expected, levels(desk)
+  end
+
   def test_cuts_a_sound_off_at_the_end_and_renders_none_of_the_rest
     ramp = Ramp.new(size: 4)
 

@@ -57,7 +57,7 @@ module Foley
     # A desk whose strip +name+ has the settings you give (those of Strip.new)
     # and keeps the others it had. The strip is new if the desk had none of
     # that name.
-    def strip: (Symbol name, ?gain: Float, ?share: Float) -> Desk
+    def strip: (Symbol name, ?gain: Float, ?filter: Filter | nil, ?share: Float) -> Desk
 
     # A desk on which +sound+ also plays +at+ seconds, on the strip +name+,
     # which is new if the desk had none of that name. The other settings are
@@ -97,6 +97,8 @@ module Foley
     # The desk's strips, by name: in one order for all equal desks, since the
     # order they add up in shows in the last bit.
     private def strips: () -> Array[[Symbol, Strip]]
+
+    private def shaped: (Symbol name, Strip strip) -> Array[Clip]
 
     private def played: (Symbol name) -> Array[Clip]
 
