@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-27
+
 ### Fixed
 
 - `Foley::Wave` with a `peak:` keeps the shape of a mix louder than full scale, and puts its loudest sample on the peak. It cut the levels past full scale flat before it turned them down, so the sound was distorted and too quiet. `Foley::Pcm#pack` likewise applies its gain before it cuts.
@@ -40,7 +42,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/motive-rb/Foley/releases/tag/v0.1.3
 [0.1.2]: https://github.com/motive-rb/Foley/releases/tag/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Foley/releases/tag/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Foley/releases/tag/v0.1.0
