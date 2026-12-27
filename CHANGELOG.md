@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-27
+
 ### Added
 
 - `Foley::Desk.new(room:)` puts a `Foley::Room` around a mix, and each strip's `share` is how much of it echoes there: all of it, unless you say.
@@ -77,7 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/motive-rb/Foley/releases/tag/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Foley/releases/tag/v0.3.0
 [0.2.0]: https://github.com/motive-rb/Foley/releases/tag/v0.2.0
 [0.1.3]: https://github.com/motive-rb/Foley/releases/tag/v0.1.3
