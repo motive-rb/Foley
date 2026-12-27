@@ -9,8 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `Foley::Desk`: a mix as a value. Put sounds on its strips with `play`, at a time in seconds, with a gain, a pan, and a variation; turn a whole strip up or down with `strip`; hear some strips alone with `only`; and render the left and the right with `record`. You can read and compare its strips and plays.
 - `Foley::Desk.new(room:)` puts a `Foley::Room` around a mix, and each strip's `share` is how much of it echoes there: all of it, unless you say.
+
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- `Foley::Desk`: a mix as a value. Put sounds on its strips with `play`, at a time in seconds, with a gain, a pan, and a variation; turn a whole strip up or down with `strip`; hear some strips alone with `only`; and render the left and the right with `record`. You can read and compare its strips and plays.
 
 ### Changed
 
@@ -72,7 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/motive-rb/Foley/releases/tag/v0.3.0
 [0.2.0]: https://github.com/motive-rb/Foley/releases/tag/v0.2.0
 [0.1.3]: https://github.com/motive-rb/Foley/releases/tag/v0.1.3
 [0.1.2]: https://github.com/motive-rb/Foley/releases/tag/v0.1.2
