@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A sound played from its end to its start, which Sound#backward makes.
+  class Backward < Data
+    include Sound
+
+    # `sound`, backward.
+    def self.new: (_Sound sound) -> instance
+                | (sound: _Sound) -> instance
+
+    # The sound, as it is forward.
+    attr_reader sound: _Sound
+
+    # Renders all of the sound in `take`, since its end comes first.
+    def voice: (Take take) -> Voice
+  end
+end

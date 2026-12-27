@@ -38,5 +38,13 @@ module Foley
     # much longer. Raises ArgumentError for less than 0: to start one sound of a
     # layer before the others, delay the others.
     def delayed: (Float seconds) -> Delayed
+
+    # This sound played from its end to its start, as a cymbal swells into a
+    # downbeat: `crash.backward`. Whatever moves in it, such as a filter, moves
+    # backward with it.
+    #
+    # The end comes first, so Foley renders all of the sound even when a desk
+    # cuts most of it off.
+    def backward: () -> Backward
   end
 end

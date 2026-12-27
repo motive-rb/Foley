@@ -14,5 +14,7 @@ module Foley
     end
 
     def delayed(seconds) = Delayed.new(self, seconds)
+
+    def backward = Backward.new(self)
   end
 end

@@ -35,6 +35,8 @@ class SoundTest < Minitest::Test
     assert_equal "can't delay a sound by -0.5 seconds: to start it before another, delay the other", error.message
   end
 
+  def test_a_sound_plays_backward_from_its_last_level_to_its_first = assert_equal levels(HAT).reverse, levels(HAT.backward)
+
   def test_a_sound_made_of_others_goes_wherever_an_instrument_does
     door = KNOCK.then(RATTLE).delayed(0.001).over(HAT)
     expected = [0.0, 1.0, 0.5, 0.25, 0.25, 0.25].zip([*levels(HAT), 0.0, 0.0]).map(&:sum)
