@@ -10,7 +10,7 @@ module Foley
 
     def apply(clip, take)
       levels = padded(clip, take)
-      [0, spread].map { answer(levels, it) }
+      [0, spread].map { clip.with(levels: answer(levels, it)) }
     end
 
     def kept = 1 - damping
@@ -19,7 +19,7 @@ module Foley
 
     private def answer(levels, offset)
       side = Reverberator.new(self, offset)
-      Clip.new(levels.map { side.call(it) * level })
+      levels.map { side.call(it) * level }
     end
   end
 end

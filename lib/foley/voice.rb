@@ -11,6 +11,8 @@ module Foley
 
     def levels(limit = size) = Array.new(size.clamp(0, limit)) { level.call(it) }
 
+    def clip = Clip.new(levels:, lead:)
+
     def at(index) = index.between?(0, size - 1) ? level.call(index) : 0.0
 
     def over(voice) = reaching(extent.over(voice.extent)) { at(it) + voice.at(it) }

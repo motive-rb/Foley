@@ -49,6 +49,18 @@ class LandingTest < Minitest::Test
 
   def test_a_sound_lands_by_the_first_moment_in_it = assert_equal [0.1, 0.2, 1.0, 0.5, 0.25], levels(SNIP.then(CLICK.landing(0.0)), at: 0.002).first(5)
 
+  def test_a_clip_of_a_snip_still_lands_however_its_changed = assert_equal [0.05, 0.1, 0.5, 0.125], levels(recorded(gain: 0.5).faded(@take, 0.002), at: 0.002).first(4)
+
+  def test_a_mix_of_clips_still_lands = assert_in_delta 1.0, levels(Foley::Clip.mix(@take, [CLICK, recorded], at: [0, 3]), at: 0.01)[10]
+
+  def test_a_mix_that_cuts_off_the_start_of_a_snip_still_lands = assert_in_delta 1.0, levels(Foley::Clip.mix(@take, [recorded], at: [-1]), at: 0.01)[10]
+
+  def test_the_echoes_of_a_snip_land_with_it
+    room = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
+
+    assert_equal [recorded.lead] * 2, room.apply(recorded, @take).map(&:lead)
+  end
+
   def test_a_sound_can_be_told_again_what_lands = assert_equal [0.1, 0.2, 1.0, 0.5], levels(SNIP.landing(0.001), at: 0.001).first(4)
 
   def test_a_sound_can_land_as_it_ends = assert_equal [0.1, 0.2, 1.0, 0.5, 0.0], levels(SNIP.landing(0.004), at: 0.004).first(5)
@@ -65,6 +77,8 @@ class LandingTest < Minitest::Test
 
     assert_equal [[0.4, 10]], [desk.only(:music).record(@take).first.levels.each_with_index.min]
   end
+
+  private def recorded(**) = Foley::Clip.record(SNIP, @take, **)
 
   # The left of a mix with +sound+ in it.
   private def levels(sound, **) = Foley::Desk.new(seconds: 0.02).play(:effects, sound, **).record(@take).first.levels

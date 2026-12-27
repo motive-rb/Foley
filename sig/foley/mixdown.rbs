@@ -11,24 +11,27 @@ module Foley
     # The mix, as one clip.
     def clip: () -> Clip
 
-    private def reach: () -> Integer
+    private def mixed: () -> Channel
+
+    # How long the mix is, and which of its samples lands.
+    private def extent: () -> Extent
 
     @layers: Array[Layer]
 
-    # One clip of a Mixdown: its levels, and the sample they start from.
+    # One clip of a Mixdown: its voice, and the sample it starts from.
     class Layer < Data
-      # +levels+ from the sample +offset+ on.
-      def self.new: (Array[Float] levels, Integer offset) -> instance
-                  | (levels: Array[Float], offset: Integer) -> instance
+      # `voice` from the sample `offset` on.
+      def self.new: (Voice voice, Integer offset) -> instance
+                  | (voice: Voice, offset: Integer) -> instance
 
-      # The samples.
-      attr_reader levels: Array[Float]
+      # The clip, being played.
+      attr_reader voice: Voice
 
-      # Where the first of them lands, in samples from the start of the mix.
+      # Where its first sample goes, in samples from the start of the mix.
       attr_reader offset: Integer
 
-      # Where they end, in samples from the start of the mix.
-      def reach: () -> Integer
+      # Where it ends, and which sample lands, from the start of the mix.
+      def extent: () -> Extent
 
       # Adds the levels to +channel+, and returns the channel.
       def on: (Channel channel) -> Channel

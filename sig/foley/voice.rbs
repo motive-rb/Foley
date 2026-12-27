@@ -30,6 +30,9 @@ module Foley
     # +limit+ when that is fewer.
     def levels: (?Integer limit) -> Array[Float]
 
+    # All of its levels, recorded, landing on the same sample.
+    def clip: () -> Clip
+
     # The level at `index`, or 0 before the voice begins and after it's over.
     def at: (Integer index) -> Float
 

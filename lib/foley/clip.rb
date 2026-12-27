@@ -4,16 +4,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Clip < Data.define(:levels)
+  class Clip < Data.define(:levels, :lead)
     include Sound
 
-    def self.record(sound, take, gain: 1.0) = new(sound.voice(take).levels).scaled(gain)
+    def self.record(sound, take, gain: 1.0) = sound.voice(take).clip.scaled(gain)
 
     def self.mix(take, clips, at: [0] * clips.size) = Mixdown.new(take, clips, at).clip
 
+    def initialize(levels:, lead: nil) = super
+
     def size = levels.size
 
-    def voice(*) = Voice.new(size:, level: levels.method(:fetch))
+    def voice(*) = Voice.new(size:, level: levels.method(:fetch), lead:)
 
     def loudest = levels.map(&:abs).max.to_f
 

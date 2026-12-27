@@ -11,16 +11,25 @@ module Foley
     def self.record: (_Sound sound, Take take, ?gain: Float) -> Clip
 
     # +clips+ mixed into one long enough to hold them all, each from its
-    # sample in +at+, or all from the start. A clip at a negative sample
-    # loses what comes before the mix begins.
+    # sample in `at`, or all from the start. That's where a clip starts,
+    # whichever of its moments lands, and the mix then lands by the first of the
+    # clips that has such a moment. A clip at a negative sample loses what comes
+    # before the mix begins.
     def self.mix: (Take take, Array[Clip] clips, ?at: Array[Integer]) -> Clip
 
-    # A clip of +levels+.
-    def self.new: (Array[Float] levels) -> instance
-                | (levels: Array[Float]) -> instance
+    # A clip of `levels`, which lands on its sample `lead`, or on its first.
+    def self.new: (Array[Float] levels, ?(Integer | nil) lead) -> instance
+                | (levels: Array[Float], ?lead: Integer | nil) -> instance
+
+    def initialize: (levels: Array[Float], ?lead: Integer | nil) -> void
 
     # The samples, each a level, by convention from -1 to 1.
     attr_reader levels: Array[Float]
+
+    # How many samples come before the one that lands, or `nil` when nobody has
+    # said which does. A clip has the moment of the sound it records
+    # (Sound#landing), and so does each copy you make of it.
+    attr_reader lead: Integer | nil
 
     # The number of samples.
     def size: () -> Integer

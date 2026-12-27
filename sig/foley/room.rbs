@@ -32,7 +32,9 @@ module Foley
     # How loud the answer is.
     attr_reader level: Float
 
-    # The room's answer to +clip+, left and right, rendered in +take+.
+    # The room's answer to `clip`, left and right, rendered in `take`. When a
+    # sound that lands by one of its moments (Sound#landing) is what echoes, its
+    # echoes land with it.
     def apply: (Clip clip, Take take) -> Array[Clip]
 
     # What each echo keeps of its highs: <tt>1 - damping</tt>.
@@ -40,6 +42,6 @@ module Foley
 
     private def padded: (Clip clip, Take take) -> Array[Float]
 
-    private def answer: (Array[Float] levels, Integer offset) -> Clip
+    private def answer: (Array[Float] levels, Integer offset) -> Array[Float]
   end
 end
