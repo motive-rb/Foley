@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.version = "0.1.0"
   spec.authors = ["setdef"]
   spec.summary = "Sounds made from scratch in pure Ruby: instruments, mixing, and WAVE files, the same samples for the same seed"
-  spec.homepage = "https://github.com/setdef/Foley"
+  spec.homepage = "https://github.com/motive-rb/Foley"
   spec.license = "AGPL-3.0-or-later"
   spec.required_ruby_version = ">= 4.0"
   spec.files = Dir["lib/**/*.rb", "sig/**/*.rbs", "README.md", "CHANGELOG.md", "LICENSE"]
