@@ -4,19 +4,28 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Voice < Data.define(:size, :level)
+  class Voice < Data.define(:size, :level, :lead)
+    def initialize(size:, level:, lead: nil) = super
+
+    def extent = Extent.new(size:, lead:)
+
     def levels(limit = size) = Array.new(size.clamp(0, limit)) { level.call(it) }
 
     def at(index) = index.between?(0, size - 1) ? level.call(index) : 0.0
 
-    def over(voice) = with(size: longer(voice), level: -> (index) { at(index) + voice.at(index) })
+    def over(voice) = reaching(extent.over(voice.extent)) { at(it) + voice.at(it) }
 
-    def delayed(samples) = with(size: samples + size, level: -> (index) { at(index - samples) })
+    def delayed(samples) = reaching(extent.delayed(samples)) { at(it - samples) }
+
+    def backward
+      reversed = levels.reverse
+      reaching(extent.backward) { reversed.fetch(it) }
+    end
 
     def map(change) = with(level: -> (index) { change.call(level.call(index), index) })
 
     def scaled(factor) = map(factor.is_a?(Ride) ? factor : Stretch.new(factor, 1.0))
 
-    private def longer(voice) = [size, voice.size].max
+    private def reaching(extent, &level) = with(level:, **extent.to_h)
   end
 end

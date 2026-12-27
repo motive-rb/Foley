@@ -30,6 +30,13 @@
 #   door = creak.then(thud)
 #   desk.play(:claps, clap, at: 1.0).play(:doors, door, at: 2.0)
 #
+# A desk starts a sound at the time you give, unless another of its moments is
+# the one to put there, as when scissors slide before their blades meet (see
+# Sound#landing):
+#
+#   snip = slide.then(blades).landing(0.11)
+#   desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
+#
 # A setting can move while a sound plays. Each of these can be a number, or
 # anything that answers `at(time)` with one, such as a `Tween` from
 # [DopeSheet](https://github.com/motive-rb/DopeSheet):

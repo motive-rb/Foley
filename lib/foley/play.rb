@@ -7,7 +7,10 @@ module Foley
   class Play < Data.define(:strip, :sound, :at, :gain, :pan, :variation)
     def initialize(gain: 1.0, pan: 0.0, variation: 0, **placement) = super
 
-    def record(take, sides) = sides.add(voice(take), take.round(at), factors(take))
+    def record(take, sides)
+      voice = voice(take)
+      sides.add(voice, voice.extent.start(take.round(at)), factors(take))
+    end
 
     private def voice(take) = sound.voice(take.varied(variation))
 

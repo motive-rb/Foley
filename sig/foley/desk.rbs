@@ -76,9 +76,10 @@ module Foley
 
     # A desk on which `sound` also plays `at` seconds, on the strip `name`,
     # which is new if the desk had none of that name. The other settings are
-    # those of Play. A sound that begins before the mix does, at a negative
-    # time, loses what comes before it, and one that runs past the end is cut
-    # off there.
+    # those of Play. A sound starts `at` that time, unless you've said which of
+    # its moments lands there (Sound#landing). One that begins before the mix does
+    # loses what comes before it, and the rest is heard on time. One that runs
+    # past the end is cut off there.
     #
     # The gain and the pan can each move while the sound plays (see _Moving), as
     # a bird's call does that crosses with the bird:
@@ -102,8 +103,9 @@ module Foley
     # still on the desk dips under it.
     def strip?: (Symbol name) -> bool
 
-    # When the strip +name+ strikes: the start of each play on it, in seconds,
-    # in order, even once #only has left it out from under a strip that dips.
+    # When the strip `name` strikes: the time that each play on it lands, in
+    # seconds, in order, even once #only has left it out from under a strip that
+    # dips.
     def strikes: (Symbol name) -> Array[Float]
 
     # When the mix falls silent, in seconds: when it stops, or when it ends.

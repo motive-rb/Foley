@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Voices that sound at once, each placed so that they all land together.
+  class Ensemble
+    # An ensemble of `voices`, of which there's at least one.
+    def initialize: (Array[Voice] voices) -> void
+
+    # All of them, as one voice, which lands where they do.
+    def voice: () -> Voice
+
+    # The voices, each after as much silence as it takes to land on the cue.
+    private def waiting: () -> Array[Voice]
+
+    # The sample they land on: the first that leaves room for the longest lead.
+    private def cue: () -> Integer
+
+    @voices: Array[Voice]
+  end
+end

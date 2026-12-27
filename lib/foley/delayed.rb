@@ -13,6 +13,11 @@ module Foley
       super
     end
 
-    def voice(take) = sound.voice(take).delayed(take.round(seconds))
+    def voice(take)
+      voice = sound.voice(take)
+      # If the silence lengthened the lead too, a desk would start the sound that
+      # much earlier, and nobody would hear the delay.
+      voice.delayed(take.round(seconds)).with(lead: voice.lead)
+    end
   end
 end

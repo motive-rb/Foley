@@ -12,8 +12,8 @@ module Foley
   #
   #   Foley::Desk.new(seconds: 4.0).strip(:bass, dips: 0.6, under: :kick, recovery: 0.2)
   #
-  # The bass falls by 0.6 of its level at the start of every play on the
-  # strip `:kick`, however loud that play is, and is back 0.2 seconds later.
+  # The bass has fallen by 0.6 of its level when each play on the strip `:kick`
+  # lands, however loud that play is, and is back 0.2 seconds later.
   #
   # The gain, the share, and the dips can each move while the mix plays (see
   # _Moving), by the time since the mix began, and so can the filter. This music

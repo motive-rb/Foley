@@ -7,6 +7,6 @@ module Foley
   class Backward < Data.define(:sound)
     include Sound
 
-    def voice(take) = Clip.new(sound.voice(take).levels.reverse).voice
+    def voice(take) = sound.voice(take).backward
   end
 end

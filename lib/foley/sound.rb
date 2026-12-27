@@ -22,5 +22,7 @@ module Foley
     def shaped(level) = Shaped.new(self, level)
 
     def varied(variation) = Varied.new(self, variation)
+
+    def landing(moment) = Landing.new(self, moment)
   end
 end

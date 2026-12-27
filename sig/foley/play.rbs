@@ -6,7 +6,7 @@ module Foley
   # Desk#play puts one on a desk. Two plays are equal when all they hold is
   # equal, as two instruments with the same settings are.
   class Play < Data
-    # A play of +sound+ on the strip +strip+ from +at+ seconds.
+    # A play of `sound` on the strip `strip`, landing `at` seconds.
     def self.new: (strip: Symbol, sound: _Sound, at: Float, ?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer) -> instance
                 | (strip: Symbol, sound: _Sound, **untyped) -> instance
 
@@ -18,7 +18,8 @@ module Foley
     # What sounds.
     attr_reader sound: _Sound
 
-    # When it starts, in seconds from the start of the mix.
+    # When it lands, in seconds from the start of the mix. It starts then, unless
+    # another moment of the sound is the one that lands (Sound#landing).
     attr_reader at: Float
 
     # The factor its levels are multiplied by. 1 leaves it as loud as it was.

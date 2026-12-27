@@ -20,9 +20,12 @@ module Foley
   # Every instrument and every Clip has these methods. To get them in a sound
   # class that you write, define `voice` (see _Sound) and include this module.
   module Sound : Object, _Sound
-    # This sound and `sound` at once, as a clap is a burst over a hit. Both start
-    # together, and it lasts as long as the longer one. Their levels add up. To
-    # start one of them later, delay it: `burst.over(hit.delayed(0.01))`.
+    # This sound and `sound` at once, as a clap is a burst over a hit. Their
+    # levels add up, as those of two plays at the same time on a desk do.
+    #
+    # Both start together, unless one of them lands by a later moment (#landing).
+    # Then they land together, and the other waits. To have one of them later,
+    # delay it: `burst.over(hit.delayed(0.01))`.
     def over: (_Sound sound) -> Layers
 
     # This sound, and then `sound`, as a door creaks and then thuds. The second
@@ -35,8 +38,9 @@ module Foley
             | () -> Enumerator[self, untyped]
 
     # This sound after `seconds` of silence, to the nearest sample. It lasts that
-    # much longer. Raises ArgumentError for less than 0: to start one sound of a
-    # layer before the others, delay the others.
+    # much longer, and lands that much later, whichever of its moments does.
+    # Raises ArgumentError for less than 0: to start one sound of a layer before
+    # the others, delay the others.
     def delayed: (Float seconds) -> Delayed
 
     # This sound played from its end to its start, as a cymbal swells into a
@@ -77,5 +81,27 @@ module Foley
     # A play with a `variation` varies every sound in the layer, and they still
     # differ from one another.
     def varied: (Integer variation) -> Varied
+
+    # This sound, with the moment `moment` seconds from its start as the one to
+    # place. A desk starts the sound that much early, so that the moment lands
+    # `at` the time you give. Scissors slide for a tenth of a second before their
+    # blades meet, and the meeting is what you hear as the snip:
+    #
+    #   snip = slide.then(blades).landing(0.11)
+    #   desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
+    #
+    # A sound that you make of this one still lands by that moment. In a layer,
+    # the other sound lands with it, by its own moment or by its start, so a boom
+    # over a swell sounds as the swell ends:
+    #
+    #   swell = crash.backward.landing(4.0) # The crash is 4 seconds long.
+    #   boom.over(swell)
+    #
+    # When one sound follows another and both have a moment, the first one's is
+    # what lands. To choose another, call this on the whole.
+    #
+    # Below 0, the sound starts that long after `at`. A gain or a pan that moves
+    # goes by the time since the sound began, wherever it lands.
+    def landing: (Float moment) -> Landing
   end
 end
