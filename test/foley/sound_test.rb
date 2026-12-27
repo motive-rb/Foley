@@ -44,6 +44,16 @@ class SoundTest < Minitest::Test
     assert_equal [*[0.0] * 10, *opening.apply(Foley::Clip.new(levels(HAT.then(RATTLE))), @take).levels, *[0.0] * 3], desk.record(@take).first.levels
   end
 
+  def test_a_level_that_moves_shapes_a_sound_by_the_sounds_time
+    level = Knob.new { it * 100 }
+    left, = Foley::Desk.new(seconds: 0.02).play(:rattles, RATTLE.then(RATTLE).shaped(level), at: 0.01).record(@take).map(&:levels)
+
+    [0.0, 0.0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.0].zip(left[9..]) { |expected, heard| assert_in_delta expected, heard, 1e-12 }
+    assert_equal [0.0, 0.005, 0.01], level.asked
+  end
+
+  def test_a_level_that_doesnt_move_makes_a_sound_as_much_louder = assert_equal [[2.0, 1.0]] * 2, [2, Knob.new { 2 }].map { levels(KNOCK.shaped(it)) }
+
   def test_a_sound_made_of_others_goes_wherever_an_instrument_does
     door = KNOCK.then(RATTLE).delayed(0.001).over(HAT)
     expected = [0.0, 1.0, 0.5, 0.25, 0.25, 0.25].zip([*levels(HAT), 0.0, 0.0]).map(&:sum)

@@ -35,8 +35,8 @@
 #
 # - the `gain` and the `pan` of a play, or of a Fader
 # - the `gain`, the `share`, and the `dips` of a strip
-# - the `pitch` and the `q` of a Filter, on a strip, in an instrument, or that
-#   a sound goes through
+# - the `level` that shapes a sound (Sound#shaped)
+# - the `pitch` and the `q` of a Filter, wherever you use it
 #
 # So what moves a picture can move its sound, and the two land together. Here a
 # bird's call crosses with the bird, and the music opens up:

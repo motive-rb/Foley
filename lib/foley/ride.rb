@@ -10,7 +10,9 @@ module Foley
       @factor = Automation.new(&)
     end
 
-    def apply(levels) = levels.map.with_index { |level, index| level * at(index) }
+    def apply(levels) = levels.map.with_index { |level, index| call(level, index) }
+
+    def call(level, index) = level * at(index)
 
     private def at(index) = @factor.at(@take.time(index))
   end

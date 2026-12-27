@@ -33,6 +33,9 @@ module Foley
     # and its index.
     def map: (_Change change) -> Voice
 
+    # This voice with each level times `factor`.
+    def scaled: (Float | Ride factor) -> Voice
+
     private def longer: (Voice voice) -> Integer
   end
 end

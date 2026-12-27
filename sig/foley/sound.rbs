@@ -54,5 +54,16 @@ module Foley
     # It lasts as long as it did. What the filter would go on to give past the
     # end is cut off.
     def through: (Filter filter) -> Filtered
+
+    # This sound with each level multiplied by `level`: a number, or anything
+    # that moves (see _Moving), by the time since this sound began. The hush of a
+    # room can come up slowly, and one sound of a layer can be quieter:
+    #
+    #   rising = DopeSheet::Tween.new(from: 0.0, to: 1.0, duration: 2.0)
+    #   hush.shaped(rising)
+    #   burst.over(hit.shaped(0.4))
+    #
+    # 1 leaves the sound as loud as it was, and 0 silences it.
+    def shaped: (Float | _Moving level) -> Shaped
   end
 end

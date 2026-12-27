@@ -1,0 +1,15 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Shaped < Data.define(:sound, :level)
+    include Sound
+    include Movable
+
+    def voice(take) = sound.voice(take).scaled(factor(take, &:level))
+
+    private def settings = { level: }
+  end
+end

@@ -18,5 +18,7 @@ module Foley
     def backward = Backward.new(self)
 
     def through(filter) = Filtered.new(self, filter)
+
+    def shaped(level) = Shaped.new(self, level)
   end
 end

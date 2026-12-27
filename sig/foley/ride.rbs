@@ -11,6 +11,9 @@ module Foley
     # `levels`, each times the factor at its sample, the first at time 0.
     def apply: (Array[Float] levels) -> Array[Float]
 
+    # `level`, the one at `index`, times the factor at its sample.
+    def call: (Float level, Integer index) -> Float
+
     private def at: (Integer index) -> Float
 
     @take: Take

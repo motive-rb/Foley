@@ -15,6 +15,8 @@ module Foley
 
     def map(change) = with(level: -> (index) { change.call(level.call(index), index) })
 
+    def scaled(factor) = map(factor.is_a?(Ride) ? factor : Stretch.new(factor, 1.0))
+
     private def longer(voice) = [size, voice.size].max
   end
 end
