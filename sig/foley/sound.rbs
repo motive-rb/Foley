@@ -90,9 +90,10 @@ module Foley
     #   snip = slide.then(blades).landing(0.11)
     #   desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
     #
-    # A sound that you make of this one still lands by that moment. In a layer,
-    # the other sound lands with it, by its own moment or by its start, so a boom
-    # over a swell sounds as the swell ends:
+    # A sound that you make of this one still lands by that moment, and #delayed
+    # makes it land that much late. In a layer, the other sound lands with it, by
+    # its own moment or by its start, so a boom over a swell sounds as the swell
+    # ends:
     #
     #   swell = crash.backward.landing(4.0) # The crash is 4 seconds long.
     #   boom.over(swell)
