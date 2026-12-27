@@ -11,7 +11,7 @@ module Foley
     # is full scale.
     def initialize: (Float gain) -> void
 
-    # +levels+, each clamped to -1 to 1, scaled, and rounded, as bytes.
+    # +levels+, each scaled, cut to full scale, and rounded, as bytes.
     def pack: (Array[Float] levels) -> String
 
     private def sample: (Float level) -> Integer

@@ -11,6 +11,6 @@ module Foley
 
     def pack(levels) = levels.map { sample(it) }.pack("s<*")
 
-    private def sample(level) = (level.clamp(-1.0, 1.0) * @scale).round
+    private def sample(level) = (level * @scale).clamp(-FULL_SCALE, FULL_SCALE).round
   end
 end

@@ -24,6 +24,18 @@ class WaveTest < Minitest::Test
     assert_equal [8211, -16_422], unpack(bytes).last
   end
 
+  def test_keeps_the_shape_of_a_mix_louder_than_full_scale_under_a_peak
+    bytes = Foley::Wave.new([Foley::Clip.new([2.0, 1.0]), Foley::Clip.new([-0.5, -2.0])], rate: 100, peak: -6).encoded
+
+    assert_equal [16_422, -4106, 8211, -16_422], unpack(bytes).last
+  end
+
+  def test_cuts_what_a_peak_above_full_scale_pushes_past_it
+    bytes = Foley::Wave.new([Foley::Clip.new([0.25, 1.0, -1.0])], rate: 100, peak: 6).encoded
+
+    assert_equal [16_345, 32_767, -32_767], unpack(bytes).last
+  end
+
   def test_the_file_is_binary = assert_equal Encoding::BINARY, Foley::Wave.new([Foley::Clip.new([])], rate: 1).encoded.encoding
 
   private def unpack(bytes) = [*bytes.unpack("a4Va4a4VvvVVvva4V"), bytes.byteslice(44..).unpack("s<*")]
