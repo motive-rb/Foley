@@ -43,12 +43,14 @@ module Foley
 
     # How much of its level the strip loses each time the strip #under
     # strikes: from 0, none, to 1, all of it. It falls to the same depth
-    # however close together the strikes are.
+    # however close together the strikes are. A strip that dips has to have an
+    # #under too, or Desk#record raises ArgumentError.
     attr_reader dips: Float
 
-    # The name of the strip whose plays make this one dip, or +nil+. Under a
-    # strip that nothing plays on, or that the desk doesn't have, it never
-    # dips.
+    # The name of the strip whose plays make this one dip, or `nil`. Under a
+    # strip that nothing plays on, it never dips. The desk can get that strip
+    # after this one, but has to have it by the time you record: Desk#record
+    # raises KeyError for a strip that the desk doesn't have.
     attr_reader under: Symbol | nil
 
     # How long the strip takes to come back after a strike, in a straight

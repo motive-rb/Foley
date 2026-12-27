@@ -24,6 +24,8 @@ module Foley
 
     def on(*names) = plays.select { names.include?(it.strip) }
 
+    def strip?(name) = [strips, unheard].any? { it.key?(name) }
+
     def strikes(name) = [*unheard[name], *times(name)].sort.freeze
 
     def ending = [seconds, *stop].min #: Float

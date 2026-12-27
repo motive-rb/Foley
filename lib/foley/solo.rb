@@ -16,6 +16,8 @@ module Foley
 
     private def unheard = missing.to_h { [it, @desk.strikes(it)] }
 
-    private def missing = strips.values.filter_map(&:under) - @names
+    private def missing = (sidechains - @names).select { @desk.strip?(it) }
+
+    private def sidechains = strips.values.filter_map(&:under)
   end
 end

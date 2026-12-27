@@ -9,6 +9,7 @@ module Foley
       @desk = desk
       @take = take
       @size = take.round(desk.ending)
+      @strikes = desk.strips.to_h { |name, strip| [name, Sidechain.new(name, strip, desk).strikes] }
     end
 
     def clips = mixed.clips(@take).map { it.with(levels: it.levels + rest) }
@@ -21,6 +22,6 @@ module Foley
 
     private def strips = @desk.strips.sort_by(&:first)
 
-    private def recorded(name, strip) = StripRecording.new(strip, @desk.on(name), @take).clips(@size, strip.strikes(@desk))
+    private def recorded(name, strip) = StripRecording.new(strip, @desk.on(name), @take).clips(@size, @strikes.fetch(name))
   end
 end

@@ -91,6 +91,10 @@ module Foley
     # The plays on the strips +names+, in the order they were added.
     def on: (*Symbol names) -> Array[Play]
 
+    # Whether the desk has the strip `name`, or #only left it out and a strip
+    # still on the desk dips under it.
+    def strip?: (Symbol name) -> bool
+
     # When the strip +name+ strikes: the start of each play on it, in seconds,
     # in order, even once #only has left it out from under a strip that dips.
     def strikes: (Symbol name) -> Array[Float]
@@ -98,9 +102,13 @@ module Foley
     # When the mix falls silent, in seconds: when it stops, or when it ends.
     def ending: () -> Float
 
-    # Renders the mix in +take+: the left and the right, as clips. The levels
+    # Renders the mix in `take`: the left and the right, as clips. The levels
     # add up as they are, and may go past 1, which a Wave with a peak scales
     # down.
+    #
+    # Raises KeyError, before anything is rendered, when a strip dips under one
+    # that the desk doesn't have, as when `:kick` is spelled `:kik`. Raises
+    # ArgumentError when a strip has `dips` and not `under`.
     def record: (Take take) -> Array[Clip]
 
     private def times: (Symbol name) -> Array[Float]

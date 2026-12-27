@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Foley::Desk#strip?`: whether a desk has a strip.
+
+### Changed
+
+- **Breaking:** Recording a desk raises `KeyError` when a strip dips under one that the desk doesn't have, and `ArgumentError` when a strip has `dips` and not `under`. Either strip was recorded without its dips, and nothing said why. If a strip dips under one that nothing plays on, put that one on the desk too: `desk.strip(:kick)`.
+
 ## [0.3.3] - 2026-12-27
 
 ### Added

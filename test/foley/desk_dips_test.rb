@@ -30,7 +30,7 @@ class DeskDipsTest < Minitest::Test
 
   def test_a_strip_dips_by_nothing_unless_told = assert_equal BASS.levels, bass(desk.strip(:bass, under: :kick).play(:kick, KICK, at: 0.5))
 
-  def test_a_strip_under_one_that_never_strikes_doesnt_dip = assert_equal BASS.levels, bass(desk.strip(:bass, dips: 0.6, under: :kick))
+  def test_a_strip_under_one_that_never_strikes_doesnt_dip = assert_equal BASS.levels, bass(desk.strip(:bass, dips: 0.6, under: :kick).strip(:kick))
 
   def test_a_dip_comes_after_the_filter
     filter = Foley::Filter.new(:highpass, 100.0, 0.707)

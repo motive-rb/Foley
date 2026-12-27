@@ -19,6 +19,9 @@ module Foley
 
     private def missing: () -> Array[Symbol]
 
+    # The strips that those left dip under.
+    private def sidechains: () -> Array[Symbol]
+
     @desk: Desk
 
     @names: Array[Symbol]

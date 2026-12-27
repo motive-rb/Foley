@@ -4,7 +4,8 @@
 module Foley
   # A Desk being recorded.
   class Recording
-    # The recording of +desk+ in +take+.
+    # The recording of `desk` in `take`. Raises what Sidechain#strikes does, for
+    # any of the desk's strips.
     def initialize: (Desk desk, Take take) -> void
 
     # The left and the right.
@@ -28,5 +29,8 @@ module Foley
     @take: Take
 
     @size: Integer
+
+    # When each strip dips, in seconds, by the strip's name.
+    @strikes: Hash[Symbol, Array[Float]]
   end
 end
