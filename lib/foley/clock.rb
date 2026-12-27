@@ -24,10 +24,14 @@ module Foley
   end
 
   module Timed
-    def voice(take) = Voice.new(size: take.round(length), level: Clock.new(self, take))
+    include Instrument
+
+    def sounding(take) = Clock.new(self, take)
   end
 
   module Noisy
-    def voice(take) = Voice.new(size: take.round(length), level: NoisyClock.new(self, take))
+    include Instrument
+
+    def sounding(take) = NoisyClock.new(self, take)
   end
 end

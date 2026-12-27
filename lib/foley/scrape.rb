@@ -5,7 +5,9 @@
 
 module Foley
   class Scrape < Data.define(:band, :span, :every, :length)
-    def voice(take) = Voice.new(size: take.round(length), level: Scraping.new(self, take))
+    include Instrument
+
+    def sounding(take) = Scraping.new(self, take)
 
     def pitch(time) = Setting.at(band.pitch, time) + swept(time)
 

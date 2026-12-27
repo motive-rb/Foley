@@ -5,7 +5,9 @@
 
 module Foley
   class Swish < Data.define(:band, :span, :curve, :length)
-    def voice(take) = Voice.new(size: take.round(length), level: Swishing.new(self, take))
+    include Instrument
+
+    def sounding(take) = Swishing.new(self, take)
 
     def pitch(progress) = start(progress) + swept(progress)
 

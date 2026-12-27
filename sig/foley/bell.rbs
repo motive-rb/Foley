@@ -7,6 +7,8 @@ module Foley
   # Each partial dies away as <tt>e ** (-time * (damping + ratio) /
   # decay)</tt>, so +damping+ makes every partial die faster.
   class Bell < Data
+    include Instrument
+
     # A bell of +length+ seconds.
     def self.new: (pitch: Float, partials: Array[Partial], decay: Float, damping: Float, attack: Float, length: Float) -> instance
 
@@ -28,8 +30,8 @@ module Foley
     # How long it lasts, in seconds: the nearest number of samples.
     attr_reader length: Float
 
-    # Renders the bell in +take+.
-    def voice: (Take take) -> Voice
+    # A Ringing.
+    def sounding: (Take take) -> Ringing
 
     # A Ringer for each partial.
     def ringers: () -> Array[Ringer]

@@ -7,6 +7,8 @@ module Foley
   # <tt>1 - e ** (-time / glide)</tt>, multiplied by its fall, then by its
   # rise over +attack+ seconds.
   class Thump < Data
+    include Instrument
+
     # A thump of +length+ seconds.
     def self.new: (pitch: Float, drop: Float, glide: Float, fall: Float, attack: Float, length: Float) -> instance
 
@@ -28,8 +30,8 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # Renders the thump in +take+.
-    def voice: (Take take) -> Voice
+    # A Thumping.
+    def sounding: (Take take) -> Thumping
 
     # The frequency at +time+, in hertz.
     def frequency: (Float time) -> Float

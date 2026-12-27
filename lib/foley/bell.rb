@@ -5,7 +5,9 @@
 
 module Foley
   class Bell < Data.define(:pitch, :partials, :decay, :damping, :attack, :length)
-    def voice(take) = Voice.new(size: take.round(length), level: Ringing.new(self, take))
+    include Instrument
+
+    def sounding(take) = Ringing.new(self, take)
 
     def ringers = partials.map { ringer(it.ratio, it.level) }
 

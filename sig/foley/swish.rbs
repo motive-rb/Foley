@@ -7,6 +7,8 @@ module Foley
   # +curve+, under a swell of <tt>sin(PI * progress) ** 2</tt>. The filter
   # moves at every sample.
   class Swish < Data
+    include Instrument
+
     # The swell at +progress+, from 0 to 1 through the swish.
     def self.swell: (Float progress) -> Float
 
@@ -25,8 +27,8 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # Renders the swish in +take+.
-    def voice: (Take take) -> Voice
+    # A Swishing.
+    def sounding: (Take take) -> Swishing
 
     # The filter's pitch at +progress+, from 0 to 1.
     def pitch: (Float progress) -> Float

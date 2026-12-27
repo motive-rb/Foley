@@ -5,7 +5,9 @@
 
 module Foley
   class Thump < Data.define(:pitch, :drop, :glide, :fall, :attack, :length)
-    def voice(take) = Voice.new(size: take.round(length), level: Thumping.new(self, take))
+    include Instrument
+
+    def sounding(take) = Thumping.new(self, take)
 
     def frequency(time) = pitch * (1 - dropped(time))
 
