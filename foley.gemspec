@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "foley"
-  spec.version = "0.3.1"
+  spec.version = "0.3.2"
   spec.authors = ["setdef"]
   spec.summary = "Sounds made from scratch in pure Ruby: instruments, mixing, and WAVE files, the same samples for the same seed"
   spec.homepage = "https://github.com/motive-rb/Foley"
