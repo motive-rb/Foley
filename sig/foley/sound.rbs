@@ -65,5 +65,17 @@ module Foley
     #
     # 1 leaves the sound as loud as it was, and 0 silences it.
     def shaped: (Float | _Moving level) -> Shaped
+
+    # This sound with other noise: the same noise each time for the same number.
+    # 0 leaves it as it was.
+    #
+    # Two sounds of one class have the same noise, so two bursts in a layer add
+    # up to one louder burst. Vary one of them, and they sound like two:
+    #
+    #   burst.over(burst.varied(1))
+    #
+    # A play with a `variation` varies every sound in the layer, and they still
+    # differ from one another.
+    def varied: (Integer variation) -> Varied
   end
 end

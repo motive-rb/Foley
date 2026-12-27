@@ -26,7 +26,7 @@ module Foley
     # A stream of random numbers for +sound+, from its start. Sounds of one
     # class draw the same numbers whatever their settings, so a changed
     # setting is all that changes in a sound. When you layer two sounds of one
-    # class, give each a different variation (#varied). Otherwise, the more
+    # class, give each a different variation (Sound#varied). Otherwise, the more
     # alike they are, the more they add up to one louder sound.
     def stream: (Object sound) -> Random
 

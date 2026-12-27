@@ -20,5 +20,7 @@ module Foley
     def through(filter) = Filtered.new(self, filter)
 
     def shaped(level) = Shaped.new(self, level)
+
+    def varied(variation) = Varied.new(self, variation)
   end
 end

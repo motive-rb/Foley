@@ -54,6 +54,18 @@ class SoundTest < Minitest::Test
 
   def test_a_level_that_doesnt_move_makes_a_sound_as_much_louder = assert_equal [[2.0, 1.0]] * 2, [2, Knob.new { 2 }].map { levels(KNOCK.shaped(it)) }
 
+  def test_sounds_of_one_kind_share_their_noise_until_one_is_varied
+    assert_equal levels(HAT.shaped(2)), levels(HAT.over(HAT))
+    assert_equal levels(HAT).zip(HAT.voice(@take.varied(1)).levels).map(&:sum), levels(HAT.over(HAT.varied(1)))
+  end
+
+  def test_a_play_varies_every_sound_in_a_layer
+    play = Foley::Desk.new(seconds: 0.004).play(:hats, HAT.over(HAT.varied(1)), at: 0.0, variation: 2)
+    parts = [@take.varied(2), @take.varied(2).varied(1)].map { HAT.voice(it).levels }
+
+    assert_equal parts.transpose.map(&:sum), play.record(@take).first.levels
+  end
+
   def test_a_sound_made_of_others_goes_wherever_an_instrument_does
     door = KNOCK.then(RATTLE).delayed(0.001).over(HAT)
     expected = [0.0, 1.0, 0.5, 0.25, 0.25, 0.25].zip([*levels(HAT), 0.0, 0.0]).map(&:sum)

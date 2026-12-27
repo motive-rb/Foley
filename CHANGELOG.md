@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Sounds made of other sounds: `burst.over(hit)` plays two at once, `creak.then(thud)` plays one after the other, `thud.delayed(0.2)` starts later, `crash.backward` plays from its end to its start, `music.through(filter)` goes through a `Foley::Filter`, and `hush.shaped(rising)` gets louder and quieter by a level that can move. Each is a sound too, and still a description. Play it on a desk, record it into a clip, make another sound of it, or compare it with another. Every instrument and clip has these methods, and including `Foley::Sound` puts them in a sound class that you write.
+- Sounds made of other sounds: `burst.over(hit)` plays two at once, `creak.then(thud)` plays one after the other, `thud.delayed(0.2)` starts later, `crash.backward` plays from its end to its start, `music.through(filter)` goes through a `Foley::Filter`, `hush.shaped(rising)` gets louder and quieter by a level that can move, and `burst.varied(1)` has other noise, so that two bursts in a layer don't add up to one louder burst. Each is a sound too, and still a description. Play it on a desk, record it into a clip, make another sound of it, or compare it with another. Every instrument and clip has these methods, and including `Foley::Sound` puts them in a sound class that you write.
 
 ## [0.4.2] - 2026-12-27
 

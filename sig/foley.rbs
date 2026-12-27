@@ -10,7 +10,8 @@
 # the mix. Change one sound, move it, or leave it out, and every other sound
 # keeps its noise. A sound played twice is the same twice, and sixteen hats
 # exactly alike sound like a machine, so give each play of a sound that
-# repeats a different variation (Desk#play, or Take#varied for a Clip).
+# repeats a different variation (Desk#play, or Take#varied for a Clip), and vary
+# one of two sounds of a class that play at once (Sound#varied).
 #
 # You don't need a desk for one sound. A game renders each of its effects to
 # a file, with a few variations of the ones it plays often:
