@@ -28,14 +28,10 @@ module Foley
     # delay it: `burst.over(hit.delayed(0.01))`.
     def over: (_Sound sound) -> Layers
 
-    # This sound, and then `sound`, as a door creaks and then thuds. The second
-    # starts on the sample after the last of the first.
-    #
-    # With a block, or with nothing, it's the `then` that every object in Ruby
-    # has, which gives this sound to the block.
-    def then: (_Sound sound) -> Sequence
-            | [T] () { (self) -> T } -> T
-            | () -> Enumerator[self, untyped]
+    # This sound, and then `sound`, as a door creaks and then thuds:
+    # `creak.followed_by(thud)`. The second starts on the sample after the last of
+    # the first.
+    def followed_by: (_Sound sound) -> Sequence
 
     # This sound after `seconds` of silence, to the nearest sample. It lasts that
     # much longer, and lands that much later, whichever of its moments does.
@@ -87,7 +83,7 @@ module Foley
     # `at` the time you give. Scissors slide for a tenth of a second before their
     # blades meet, and the meeting is what you hear as the snip:
     #
-    #   snip = slide.then(blades).landing(0.11)
+    #   snip = slide.followed_by(blades).landing(0.11)
     #   desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
     #
     # A sound that you make of this one still lands by that moment, and #delayed

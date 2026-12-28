@@ -13,8 +13,8 @@ class LandingTest < Minitest::Test
 
   # What can be made of a snip, and still lands where its blades meet.
   MADE = {
-    before_another: SNIP.then(CLICK),
-    after_another: CLICK.then(SNIP),
+    before_another: SNIP.followed_by(CLICK),
+    after_another: CLICK.followed_by(SNIP),
     backward: SNIP.backward,
     shaped: SNIP.shaped(1.0),
     varied: SNIP.varied(1),
@@ -32,7 +32,7 @@ class LandingTest < Minitest::Test
     assert_equal SNIP.voice(@take).map(filter.start(1000)).levels, levels(SNIP.through(filter), at: 0.01).slice(8, 4)
   end
 
-  [[SNIP, CLICK], [CLICK, SNIP], [SNIP, SNIP.then(CLICK).landing(0.004)], [SNIP, CLICK.landing(-0.003)]].each_with_index do |(sound, under), index|
+  [[SNIP, CLICK], [CLICK, SNIP], [SNIP, SNIP.followed_by(CLICK).landing(0.004)], [SNIP, CLICK.landing(-0.003)]].each_with_index do |(sound, under), index|
     define_method(:"test_layers_land_together_as_two_plays_at_one_time_do_#{index}") do
       apart = [sound, under].map { levels(it, at: 0.005) }
 
@@ -40,14 +40,14 @@ class LandingTest < Minitest::Test
     end
   end
 
-  def test_a_layer_still_lands_when_it_goes_into_another_sound = assert_in_delta 1.25, levels(CLICK.then(CLICK.over(SNIP)), at: 0.01)[10]
+  def test_a_layer_still_lands_when_it_goes_into_another_sound = assert_in_delta 1.25, levels(CLICK.followed_by(CLICK.over(SNIP)), at: 0.01)[10]
 
   def test_a_delayed_snip_is_heard_that_much_later_by_itself_and_in_a_layer
     assert_equal levels(SNIP, at: 0.008), levels(SNIP.delayed(0.003), at: 0.005)
     assert_equal [levels(CLICK, at: 0.005), levels(SNIP, at: 0.008)].transpose.map(&:sum), levels(CLICK.over(SNIP.delayed(0.003)), at: 0.005)
   end
 
-  def test_a_sound_lands_by_the_first_moment_in_it = assert_equal [0.1, 0.2, 1.0, 0.5, 0.25], levels(SNIP.then(CLICK.landing(0.0)), at: 0.002).first(5)
+  def test_a_sound_lands_by_the_first_moment_in_it = assert_equal [0.1, 0.2, 1.0, 0.5, 0.25], levels(SNIP.followed_by(CLICK.landing(0.0)), at: 0.002).first(5)
 
   def test_a_clip_of_a_snip_still_lands_however_its_changed = assert_equal [0.05, 0.1, 0.5, 0.125], levels(recorded(gain: 0.5).faded(@take, 0.002), at: 0.002).first(4)
 

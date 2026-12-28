@@ -7,11 +7,7 @@ module Foley
   module Sound
     def over(sound) = Layers.new(self, sound)
 
-    def then(sound = nil, &block)
-      return Sequence.new(self, sound) if sound
-
-      block ? super(&block) : super()
-    end
+    def followed_by(sound) = Sequence.new(self, sound)
 
     def delayed(seconds) = Delayed.new(self, seconds)
 

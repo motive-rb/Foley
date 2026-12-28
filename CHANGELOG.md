@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** To play one sound after another, write `creak.followed_by(thud)` where you wrote `creak.then(thud)`. A sound's `then` is the one that every Ruby object has: it takes a block, not a sound.
+
 ## [0.4.3] - 2026-12-27
 
 ### Added

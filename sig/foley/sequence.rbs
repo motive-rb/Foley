@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One sound and then another, which Sound#then makes.
+  # One sound and then another, which Sound#followed_by makes.
   class Sequence < Data
     include Sound
 
