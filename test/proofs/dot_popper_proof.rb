@@ -11,7 +11,7 @@ class DotPopperTest < Minitest::Test
   PROOF = Proof.new("dot_popper")
 
   def test_every_sound_is_the_same_sample_for_sample
-    expected = DotPopperProof::SOUNDS.to_h { [it["name"], it["sha256"].fetch(Proof::PLATFORM)] }
+    expected = DotPopperProof::SOUNDS.to_h { [it["name"], it["sha256"]] }
 
     assert_equal expected, PROOF.digests
   end

@@ -22,8 +22,8 @@ description = "Install the gems, after mise installs the tools"
 run = "bundle install"
 
 # The proofs render whole mixes, and compare them with samples recorded before.
-# Each system's math library rounds some results differently, so GitHub Actions
-# runs them on Linux, macOS, and Windows for each push to trunk
+# Foley promises the same samples on every system, so GitHub Actions runs them on
+# Linux, macOS, and Windows, against one recording, for each push to trunk
 # (.github/workflows/checks.yml). They need no more of the bundle than the gem's
 # tests do.
 [tasks.proofs]

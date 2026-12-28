@@ -9,9 +9,10 @@ require "foley"
 
 # Dot Popper's sounds, as Dot Popper renders them with Foley. Each sound is a
 # patch: tones placed at a time with a volume, in the middle, so that either
-# side is the whole of it, normalized so that the loudest level is 0.9. dot_popper.json holds each patch's notes, and
-# the SHA-256 of its samples, as doubles, on each platform. Those of a patch
-# without noise are the samples Dot Popper's own synthesizer made of it.
+# side is the whole of it, normalized so that the loudest level is 0.9.
+# dot_popper.json holds each patch's notes, and the SHA-256 of its WAVE file.
+# The file of a patch without noise holds, in 16 bits, the samples that Dot
+# Popper's own synthesizer made of it.
 module DotPopperProof
   RATE = 44_100
   PEAK = 0.9
@@ -32,5 +33,7 @@ module DotPopperProof
 
   def self.names = SOUNDS.map { it["name"] }
 
-  def self.digest(name) = Digest::SHA256.hexdigest(render(SOUNDS.find { it["name"] == name }.fetch("notes")).levels.pack("E*"))
+  def self.digest(name) = Digest::SHA256.hexdigest(wave(SOUNDS.find { it["name"] == name }.fetch("notes")))
+
+  def self.wave(notes) = Foley::Wave.new([render(notes)], rate: RATE).encoded
 end

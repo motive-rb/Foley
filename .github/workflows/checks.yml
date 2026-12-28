@@ -95,9 +95,9 @@ jobs:
       - name: Make the checks
         run: mise run --continue-on-error thorough
 
-  # Each system's math library rounds some results differently, so the proofs
-  # have samples recorded for each, and run on all three. Only Ruby is
-  # installed: MISE_ENABLE_TOOLS leaves out the other tools of mise.toml.
+  # Foley promises the same samples on every system, so the proofs run on all
+  # three, against one recording. Only Ruby is installed: MISE_ENABLE_TOOLS
+  # leaves out the other tools of mise.toml.
   proofs:
     name: Proofs
     runs-on: ${{ matrix.runner }}

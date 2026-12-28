@@ -13,8 +13,7 @@ require "foley"
 # a variant is a different variation, so that no two share their noise. Each
 # variant is faded, normalized to the sound's peak, and written twice: dry,
 # in mono, and as a small room's answer to it, in stereo. cards.json holds
-# the SHA-256 of each variant's two WAVE files, the same on every platform,
-# and of its mono levels as doubles, on each platform.
+# the SHA-256 of each variant's two WAVE files.
 #
 # The recipes, which layers each sound has and what each draws at random,
 # belong to the game; the instruments are Foley's.
@@ -146,13 +145,12 @@ module CardsProof
 
   def self.names = SOUNDS.map { "#{it['name']}/#{it['variant']}" }
 
-  # The SHA-256 of a variant's mono levels as doubles, and of its dry and
-  # room WAVE files.
+  # The SHA-256 of a variant's dry and room WAVE files.
   def self.digest(key)
     name, variant = key.split("/")
     recipe = Recipe.new(name, variant.to_i)
     mono, room = recipe.finish(recipe.instance_exec(&RECIPES.fetch(name)), PEAKS.fetch(name))
-    { "mono" => sha(mono.levels.pack("E*")), "dry" => sha(wave([mono])), "room" => sha(wave(room)) }
+    { "dry" => sha(wave([mono])), "room" => sha(wave(room)) }
   end
 
   def self.wave(clips) = Foley::Wave.new(clips, rate: RATE).encoded

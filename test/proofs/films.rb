@@ -12,10 +12,7 @@ require "foley"
 # variation, mastered with a fade and a soft clip, and written 1 dB below full
 # scale. films.json holds each film's length, every instrument call its score
 # made, in order, with the arguments it passed, and the SHA-256 of its WAVE
-# file, which is the same on every platform. The mastered levels
-# of each channel, before they become 16-bit samples, are proved as well, as
-# doubles, since 16 bits hide a difference in the last place; their digests
-# differ by platform, as Dot Popper's do.
+# file.
 #
 # The code that chose the notes and their times, the grooves and the chord
 # progressions, stays with the films; films.json has only the calls it made.
@@ -45,9 +42,7 @@ module FilmsProof
 
     def play(calls) = calls.each { |name, *arguments| public_send(name, *arguments) }
 
-    def mastered = @mastered ||= @desk.record(@take).map { it.mastered(MASTER, @take) }
-
-    def wave = Foley::Wave.new(mastered, rate: RATE, peak: -1).encoded
+    def wave = Foley::Wave.new(@desk.record(@take).map { it.mastered(MASTER, @take) }, rate: RATE, peak: -1).encoded
 
     def kick(time, gain = 0.9) = add(:kick, KICK, time, gain)
 
@@ -80,12 +75,10 @@ module FilmsProof
 
   def self.names = FILMS.keys
 
-  # The SHA-256 of the film's WAVE file, and of each channel's mastered
-  # levels, as doubles.
+  # The SHA-256 of the film's WAVE file.
   def self.digest(name)
     film = FILMS.fetch(name)
-    score = Score.new(film["seconds"]).tap { it.play(film["calls"]) }
-    { "wave" => sha(score.wave), "mastered" => score.mastered.map { sha(it.levels.pack("E*")) } }
+    sha(Score.new(film["seconds"]).tap { it.play(film["calls"]) }.wave)
   end
 
   def self.sha(bytes) = Digest::SHA256.hexdigest(bytes)

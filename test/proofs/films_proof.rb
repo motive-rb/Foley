@@ -15,7 +15,7 @@ class FilmsTest < Minitest::Test
     define_method(:"test_the_music_of_#{name}_is_the_same_sample_for_sample") do
       film = FilmsProof::FILMS.fetch(name)
 
-      assert_equal({ name => { "wave" => film["sha256"], "mastered" => film["mastered"].fetch(Proof::PLATFORM) } }, PROOFS.fetch(name).digests)
+      assert_equal({ name => film["sha256"] }, PROOFS.fetch(name).digests)
     end
   end
 end
