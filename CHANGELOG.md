@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** To play one sound after another, write `creak.followed_by(thud)` where you wrote `creak.then(thud)`. A sound's `then` is the one that every Ruby object has: it takes a block, not a sound.
+- **Breaking:** A setting that moves, and a sound of a class that you write, can't be a `BasicObject`. Foley finds its `at` or its `voice` with `public_method`, which a `BasicObject` lacks.
 
 ### Fixed
 

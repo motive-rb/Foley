@@ -41,11 +41,5 @@ class MistakeTest < Minitest::Test
 
   def test_something_that_isnt_a_sound_is_an_error_where_it_becomes_part_of_one = SOUNDS.product([nil, 3]) { |place, given| assert_refused "#{given.inspect} isn't a sound, which is anything that answers voice(take)", place, given }
 
-  def test_the_error_shows_even_an_object_that_cant_show_itself
-    error = assert_raises(TypeError) { KNOCK.over(BasicObject.new) }
-
-    assert_match(/\A#<BasicObject:0x\h+> isn't a sound/, error.message)
-  end
-
   private def assert_refused(message, place, given) = assert_equal(message, assert_raises(TypeError) { place.call(given) }.message)
 end

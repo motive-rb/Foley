@@ -5,7 +5,11 @@
 
 module Foley
   module Sound
-    def self.check(*sounds) = sounds.each { Duck.answers?(it, :voice) || raise(TypeError, "#{Duck.shown(it)} isn't a sound, which is anything that answers voice(take)") }
+    def self.check(*sounds) = sounds.each do |sound|
+      sound.public_method(:voice)
+    rescue NameError
+      raise TypeError, "#{sound.inspect} isn't a sound, which is anything that answers voice(take)"
+    end
 
     def over(sound) = Layers.new(self, sound)
 

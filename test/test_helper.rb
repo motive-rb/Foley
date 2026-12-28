@@ -19,8 +19,8 @@ Ramp = Data.define(:size, :asked) do
 end
 
 # A setting that gives what its block does at each time, and notes the times it
-# is asked for. It answers nothing else, not even what every object does.
-class Knob < BasicObject
+# is asked for.
+class Knob
   attr_reader :asked
 
   def initialize(&level)
