@@ -18,4 +18,6 @@ module Foley
 
     private def settings = { level: }
   end
+
+  private_constant :Shaped
 end

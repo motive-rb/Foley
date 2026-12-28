@@ -15,5 +15,7 @@ module Foley
 
       private def falling(index) = (1 - ((index - @attack) / (@size - @attack))) ** 2
     end
+
+    private_constant :Envelope
   end
 end

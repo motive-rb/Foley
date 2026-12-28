@@ -20,4 +20,6 @@ module Foley
     # The first level is one more than the first sample is interpolated with.
     private def windows = @levels.drop(1).each_cons(Interpolation::SIZE)
   end
+
+  private_constant :Passage
 end

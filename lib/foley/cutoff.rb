@@ -9,4 +9,6 @@ module Foley
 
     def self.filters(kind, pitch) = QS.map { Filter.new(kind, pitch, it) }
   end
+
+  private_constant :Cutoff
 end

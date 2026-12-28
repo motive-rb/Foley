@@ -9,6 +9,8 @@ require "test_helper"
 # with which EBU Tech 3341 tests a meter. Each is given as the loudness of its
 # blocks, 10 for each second.
 class GateTest < Minitest::Test
+  Gate = Foley.const_get(:Gate)
+
   def test_stretches_much_quieter_than_the_rest_dont_count = assert_in_delta(-23.0, loudness([-36.0] * 100, [-23.0] * 600, [-36.0] * 100), 1e-9)
 
   def test_silence_doesnt_change_which_stretches_count = assert_in_delta(-23.0, loudness([-72.0] * 100, [-36.0] * 100, [-23.0] * 600, [-36.0] * 100, [-72.0] * 100), 1e-9)
@@ -20,5 +22,5 @@ class GateTest < Minitest::Test
     assert_in_delta(-69.9, loudness([-69.9] * 10))
   end
 
-  private def loudness(*stretches) = Foley::Gate.new(stretches.flatten.map { 10 ** ((it + 0.691) / 10) }).loudness
+  private def loudness(*stretches) = Gate.new(stretches.flatten.map { 10 ** ((it + 0.691) / 10) }).loudness
 end

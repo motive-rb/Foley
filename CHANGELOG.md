@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Breaking:** The methods and constants that are there only for Foley's own parts are no longer in the signatures or the reference, such as `Strip#dip`, `Desk#unheard`, an instrument's `sounding`, `Sound.check`, and `Filter::KINDS`. If you call one, take it out. The constants are private now.
+- **Breaking:** Foley's inner classes and modules are private, so naming one raises `NameError`. These are left:
+  - For making and mixing: `Take`, `Desk`, `Strip`, `Play`, `Room`, `Filter`, `Fader`, `Master`, `Clip`, `Wave`, and `Level`.
+  - The instruments: `Air`, `Bass`, `Bell`, `Burst`, `Crash`, `Hat`, `Hit`, `Kick`, `Metal`, `Pad`, `Pluck`, `Puff`, `Scrape`, `Slide`, `Swish`, `Thump`, and `Tone`, with `Partial`.
+  - For an instrument, a filter, or a room of your own: `Sound`, `Timed`, `Noisy`, `Voice`, `WhiteNoise`, `Hiss`, `Curve`, `Ringer`, `Biquad`, `Gains`, `Delay`, `Comb`, `Allpass`, and `Reverberator`.
+  - The interfaces `_Sound`, `_Timed`, `_Noisy`, `_Moving`, `_Level`, and `_Change`, and `Foley.hertz` and `Foley.cents`.
+- **Breaking:** What `over`, `followed_by`, `delayed`, `backward`, `through`, `shaped`, `varied`, and `landing` answer is a `Sound` in the signatures, which doesn't declare what each was made of, such as `seconds`.
+- **Breaking:** `Foley::Instrument` is private. If your class includes it, include `Foley::Sound` instead, and define `voice`: `def voice(take) = Foley::Voice.new(size: take.round(length), level: sounding(take))`.
 - The reference is made from the signatures, so it no longer shows the source of Foley's methods.
 
 ## [0.5.2] - 2026-12-28

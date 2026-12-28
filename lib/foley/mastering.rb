@@ -18,4 +18,6 @@ module Foley
 
     private def falling(index) = [(@size - index) / @fade_out, 1.0].min
   end
+
+  private_constant :Mastering
 end

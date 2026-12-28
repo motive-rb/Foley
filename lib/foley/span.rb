@@ -28,4 +28,6 @@ module Foley
 
     def cut(levels, more) = levels[first, size + more] || []
   end
+
+  private_constant :Span
 end

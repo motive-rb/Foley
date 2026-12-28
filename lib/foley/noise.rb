@@ -36,4 +36,6 @@ module Foley
 
     def retune(pitch, rate) = @filter.retune(pitch, rate)
   end
+
+  private_constant :ColoredNoise
 end

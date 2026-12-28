@@ -14,5 +14,7 @@ module Foley
 
       def step(index) = @from * Math.exp(@per_sample * index) / @rate
     end
+
+    private_constant :Glide
   end
 end

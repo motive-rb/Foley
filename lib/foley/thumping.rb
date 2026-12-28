@@ -19,4 +19,6 @@ module Foley
 
     private def step(time) = Curve::TURN * @thump.frequency(time) / @take.rate
   end
+
+  private_constant :Thumping
 end

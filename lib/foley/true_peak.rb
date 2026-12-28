@@ -19,4 +19,6 @@ module Foley
 
     private def pieces(span) = span.cut(@levels, 2 * PIECE).each_slice(PIECE)
   end
+
+  private_constant :TruePeak
 end

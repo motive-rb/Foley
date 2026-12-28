@@ -14,4 +14,6 @@ module Foley
 
     def voice(take) = sound.voice(take).backward
   end
+
+  private_constant :Backward
 end

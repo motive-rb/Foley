@@ -19,4 +19,6 @@ module Foley
       setting #: Float
     end
   end
+
+  private_constant :Setting
 end

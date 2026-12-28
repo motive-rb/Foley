@@ -22,4 +22,6 @@ module Foley
       output
     end
   end
+
+  private_constant :Memory
 end

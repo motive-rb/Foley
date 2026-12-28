@@ -3,6 +3,8 @@
 
 module Foley
   class Bell
+    include Instrument
+
     # A Ringing.
     def sounding: (Take take) -> Ringing
 

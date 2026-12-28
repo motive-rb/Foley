@@ -13,4 +13,6 @@ module Foley
 
     private def cue = @voices.map { it.lead.to_i }.max
   end
+
+  private_constant :Ensemble
 end

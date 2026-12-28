@@ -3,6 +3,8 @@
 
 module Foley
   class Swish
+    include Instrument
+
     # The swell at +progress+, from 0 to 1 through the swish.
     def self.swell: (Float progress) -> Float
 

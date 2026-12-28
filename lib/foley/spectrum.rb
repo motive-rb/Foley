@@ -30,4 +30,6 @@ module Foley
 
     private def band(first, last) = Band.new(@powers[first..last].to_a, first, @step)
   end
+
+  private_constant :Spectrum
 end

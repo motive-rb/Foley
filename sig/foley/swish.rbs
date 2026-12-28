@@ -7,7 +7,10 @@ module Foley
   # +curve+, under a swell of <tt>sin(PI * progress) ** 2</tt>. The filter
   # moves at every sample.
   class Swish < Data
-    include Instrument
+    include Sound
+
+    # Renders the sound in +take+.
+    def voice: (Take take) -> Voice
 
     # A swish of +length+ seconds.
     def self.new: (band: Filter, span: Float, curve: Float, length: Float) -> instance

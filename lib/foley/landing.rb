@@ -15,4 +15,6 @@ module Foley
 
     def voice(take) = sound.voice(take).with(lead: take.round(moment))
   end
+
+  private_constant :Landing
 end

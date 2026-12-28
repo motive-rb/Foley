@@ -8,7 +8,10 @@ module Foley
   # sample draws the grain's noise, then the band's, then the sheen's:
   # <tt>(band + sheen * shimmer) * swell * (1 + grain * roughness)</tt>.
   class Slide < Data
-    include Instrument
+    include Sound
+
+    # Renders the sound in +take+.
+    def voice: (Take take) -> Voice
 
     # A slide of +length+ seconds.
     def self.new: (band: Filter, sheen: Filter, grain: Filter, shimmer: Float, roughness: Float, length: Float) -> instance

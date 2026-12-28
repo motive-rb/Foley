@@ -9,4 +9,6 @@ module Foley
 
     def voice(take) = Voice.new(size: take.round(length), level: sounding(take))
   end
+
+  private_constant :Instrument
 end

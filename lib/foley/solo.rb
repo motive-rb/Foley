@@ -20,4 +20,6 @@ module Foley
 
     private def sidechains = strips.values.filter_map(&:under)
   end
+
+  private_constant :Solo
 end

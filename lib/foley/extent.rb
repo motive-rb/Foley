@@ -15,4 +15,6 @@ module Foley
 
     private def led = lead && yield(lead)
   end
+
+  private_constant :Extent
 end

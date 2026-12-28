@@ -15,4 +15,6 @@ module Foley
 
     private def pitch(index) = (first + index) * step
   end
+
+  private_constant :Band
 end

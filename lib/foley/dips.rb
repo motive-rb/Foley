@@ -18,4 +18,6 @@ module Foley
 
     private def approach(index, near) = (@nearness[index] = [near, @nearness.fetch(index)].max if index.between?(0, @nearness.size - 1))
   end
+
+  private_constant :Dips
 end

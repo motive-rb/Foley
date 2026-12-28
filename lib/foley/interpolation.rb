@@ -29,4 +29,6 @@ module Foley
 
     def spread = @spread ||= @taps.map { |taps| taps.sum(&:abs) }.max.to_f
   end
+
+  private_constant :Interpolation
 end

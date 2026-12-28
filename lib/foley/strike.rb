@@ -22,4 +22,6 @@ module Foley
 
     private def tau = @metal.ring / (1 + (@index * @metal.spread))
   end
+
+  private_constant :Strike
 end

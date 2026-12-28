@@ -22,4 +22,6 @@ module Foley
 
     private def dipped(clips, strikes) = strikes.empty? ? clips : @strip.dip(@take).apply(clips, strikes.map { @take.round(it) })
   end
+
+  private_constant :StripRecording
 end

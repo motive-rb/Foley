@@ -23,4 +23,6 @@ module Foley
 
     private def drawn(filter) = @noises.fetch(filter).next
   end
+
+  private_constant :Sliding
 end

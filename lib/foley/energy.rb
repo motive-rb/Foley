@@ -14,4 +14,6 @@ module Foley
 
     private def before(index) = @totals.fetch(index) { @totals.last }
   end
+
+  private_constant :Energy
 end

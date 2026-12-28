@@ -13,5 +13,7 @@ module Foley
 
       def call(index) = @source.next * @envelope.at(index)
     end
+
+    private_constant :Player
   end
 end

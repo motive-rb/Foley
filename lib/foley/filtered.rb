@@ -15,4 +15,6 @@ module Foley
 
     def voice(take) = sound.voice(take).map(filter.start(take.rate))
   end
+
+  private_constant :Filtered
 end

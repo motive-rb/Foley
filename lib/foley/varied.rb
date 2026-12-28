@@ -14,4 +14,6 @@ module Foley
 
     def voice(take) = sound.voice(take.varied(variation))
   end
+
+  private_constant :Varied
 end

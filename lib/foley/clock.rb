@@ -34,4 +34,6 @@ module Foley
 
     def sounding(take) = NoisyClock.new(self, take)
   end
+
+  private_constant :Clock, :NoisyClock
 end

@@ -6,7 +6,10 @@ module Foley
   # draw, filtered, times an envelope that rises over +attack+ seconds and
   # falls as <tt>e ** (-time / fall)</tt>, the two multiplied first.
   class Burst < Data
-    include Instrument
+    include Sound
+
+    # Renders the sound in +take+.
+    def voice: (Take take) -> Voice
 
     # A burst of +length+ seconds.
     def self.new: (filter: Filter, attack: Float, fall: Float, length: Float) -> instance

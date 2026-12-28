@@ -8,5 +8,18 @@ require "foley"
 # What someone can name from outside Foley. Each name here is a promise: adding
 # one takes a minor release, and changing or removing one a major.
 class PublicNamesTest < Minitest::Test
-  def test_the_constants_of_a_desk_a_strip_a_fader_a_filter_and_a_wave_are_private = [Foley::Desk, Foley::Strip, Foley::Fader, Foley::Filter, Foley::Wave].each { assert_empty it.constants }
+  # For making and mixing.
+  MIXING = %i[Clip Desk Fader Filter Level Master Play Room Strip Take Wave].freeze
+
+  # The instruments, and what some of them take.
+  INSTRUMENTS = %i[Air Bass Bell Burst Crash Hat Hit Kick Metal Pad Partial Pluck Puff Scrape Slide Swish Thump Tone].freeze
+
+  # For an instrument, a filter, or a room of someone's own.
+  PARTS = %i[Allpass Biquad Comb Curve Delay Gains Hiss Noisy Reverberator Ringer Sound Timed Voice WhiteNoise].freeze
+
+  def test_the_classes_and_modules_of_foley_are_private_but_these = assert_equal [*MIXING, *INSTRUMENTS, *PARTS].sort, Foley.constants.sort
+
+  def test_their_constants_are_private_but_these = assert_equal({ Curve: [:TURN], Room: [:ALLPASSES, :COMBS], Tone: [:SHAPES] }, constants_of_each)
+
+  private def constants_of_each = Foley.constants.sort.to_h { [it, Foley.const_get(it).constants.sort] }.reject { |_, constants| constants.empty? }
 end

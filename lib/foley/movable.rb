@@ -15,4 +15,6 @@ module Foley
 
     private def changed(&) = with(**settings.transform_values(&))
   end
+
+  private_constant :Movable
 end

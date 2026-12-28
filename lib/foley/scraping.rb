@@ -19,4 +19,6 @@ module Foley
 
     private def retune(time) = @noise.retune(@scrape.pitch(time), @take.rate)
   end
+
+  private_constant :Scraping
 end

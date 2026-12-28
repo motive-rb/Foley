@@ -13,4 +13,6 @@ module Foley
 
     def call(index) = @sound.shape(@noise.next, @take.time(index))
   end
+
+  private_constant :FilteredNoise
 end

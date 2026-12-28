@@ -6,7 +6,10 @@ module Foley
   # hertz over the scrape, moved every +every+ samples, under a swell of
   # <tt>sin(PI * time / length)</tt>.
   class Scrape < Data
-    include Instrument
+    include Sound
+
+    # Renders the sound in +take+.
+    def voice: (Take take) -> Voice
 
     # A scrape of +length+ seconds.
     def self.new: (band: Filter, span: Float, every: Integer, length: Float) -> instance

@@ -16,4 +16,6 @@ module Foley
       @ringers.sum { it.at(time) } * Curve.rise(time, @attack)
     end
   end
+
+  private_constant :Ringing
 end

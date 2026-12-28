@@ -22,4 +22,6 @@ module Foley
 
     private def shares(rate) = parts.map { |kind, part| filter.with(kind:).gains(rate).scaled(part) }
   end
+
+  private_constant :Weighting
 end

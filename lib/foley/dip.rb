@@ -18,4 +18,6 @@ module Foley
 
     private def returning = Array.new(recovery) { 1 - it.fdiv(recovery) }
   end
+
+  private_constant :Dip
 end

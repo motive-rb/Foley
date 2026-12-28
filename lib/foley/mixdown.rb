@@ -19,4 +19,6 @@ module Foley
 
     private def extent = @layers.map(&:extent).reduce(Extent.new(size: 0, lead: nil)) { |whole, layer| whole.over(layer) }
   end
+
+  private_constant :Mixdown
 end

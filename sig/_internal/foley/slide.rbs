@@ -3,6 +3,8 @@
 
 module Foley
   class Slide
+    include Instrument
+
     # The swell at +progress+, from 0 to 1 through the slide:
     # <tt>sin(PI * progress ** 0.6) ** 1.5</tt>.
     def self.swell: (Float progress) -> Float

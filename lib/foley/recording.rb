@@ -24,4 +24,6 @@ module Foley
 
     private def recorded(name, strip) = StripRecording.new(strip, @desk.on(name), @take).clips(@size, @strikes.fetch(name))
   end
+
+  private_constant :Recording
 end

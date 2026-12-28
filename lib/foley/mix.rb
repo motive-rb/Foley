@@ -27,4 +27,6 @@ module Foley
       room ? room.apply(@sent.clip, @take) : []
     end
   end
+
+  private_constant :Mix
 end

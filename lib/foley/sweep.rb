@@ -14,4 +14,6 @@ module Foley
 
     def response(input, memory) = @gains.blend(memory.time(@rate)) { it.response(input, memory) }
   end
+
+  private_constant :Sweep
 end

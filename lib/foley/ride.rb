@@ -16,4 +16,6 @@ module Foley
 
     private def at(index) = @factor.at(@take.time(index))
   end
+
+  private_constant :Ride
 end

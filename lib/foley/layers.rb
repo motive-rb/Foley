@@ -14,4 +14,6 @@ module Foley
 
     def voice(take) = Ensemble.new([sound, under].map { it.voice(take) }).voice
   end
+
+  private_constant :Layers
 end

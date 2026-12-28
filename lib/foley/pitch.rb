@@ -29,4 +29,6 @@ module Foley
 
     private def power(note) = OVERTONES.sum(0.0) { @spectrum.near(note * it).power }
   end
+
+  private_constant :Pitch
 end

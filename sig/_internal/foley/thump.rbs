@@ -3,6 +3,8 @@
 
 module Foley
   class Thump
+    include Instrument
+
     # A Thumping.
     def sounding: (Take take) -> Thumping
 

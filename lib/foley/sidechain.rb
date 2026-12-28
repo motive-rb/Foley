@@ -22,4 +22,6 @@ module Foley
     # From the receiver and the key, Ruby suggests the name that was meant.
     private def check_strip(under) = @desk.strip?(under) || raise(KeyError.new("strip #{@name} dips under #{under.inspect}, a strip that the desk doesn't have", receiver: @desk.strips, key: under))
   end
+
+  private_constant :Sidechain
 end

@@ -17,4 +17,6 @@ module Foley
       before.over(second.voice(take).delayed(before.size))
     end
   end
+
+  private_constant :Sequence
 end

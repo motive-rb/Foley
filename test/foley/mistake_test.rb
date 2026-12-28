@@ -8,6 +8,15 @@ require "test_helper"
 # What can't be a setting or a sound is an error where it's given, before
 # anything is rendered.
 class MistakeTest < Minitest::Test
+  Backward = Foley.const_get(:Backward)
+  Delayed = Foley.const_get(:Delayed)
+  Filtered = Foley.const_get(:Filtered)
+  Landing = Foley.const_get(:Landing)
+  Layers = Foley.const_get(:Layers)
+  Sequence = Foley.const_get(:Sequence)
+  Shaped = Foley.const_get(:Shaped)
+  Varied = Foley.const_get(:Varied)
+
   KNOCK = Foley::Clip.new([1.0, 0.5])
   DESK = Foley::Desk.new(seconds: 1.0)
 
@@ -27,14 +36,14 @@ class MistakeTest < Minitest::Test
     -> { DESK.play(:pad, it, at: 0.0) },
     -> { KNOCK.over(it) },
     -> { KNOCK.followed_by(it) },
-    -> { Foley::Layers.new(it, KNOCK) },
-    -> { Foley::Sequence.new(it, KNOCK) },
-    -> { Foley::Delayed.new(it, 0.1) },
-    -> { Foley::Backward.new(it) },
-    -> { Foley::Filtered.new(it, Foley::Filter.new(:lowpass, 400.0, 0.7)) },
-    -> { Foley::Shaped.new(it, 1.0) },
-    -> { Foley::Varied.new(it, 1) },
-    -> { Foley::Landing.new(it, 0.1) },
+    -> { Layers.new(it, KNOCK) },
+    -> { Sequence.new(it, KNOCK) },
+    -> { Delayed.new(it, 0.1) },
+    -> { Backward.new(it) },
+    -> { Filtered.new(it, Foley::Filter.new(:lowpass, 400.0, 0.7)) },
+    -> { Shaped.new(it, 1.0) },
+    -> { Varied.new(it, 1) },
+    -> { Landing.new(it, 0.1) },
   ].freeze
 
   BAND = Foley::Filter.new(:lowpass, 400.0, 0.7)
@@ -43,7 +52,7 @@ class MistakeTest < Minitest::Test
   FILTERS = {
     filter: [
       -> { KNOCK.through(it) },
-      -> { Foley::Filtered.new(KNOCK, it) },
+      -> { Filtered.new(KNOCK, it) },
       -> { Foley::Burst.new(filter: it, attack: 0.001, fall: 0.01, length: 0.1) },
       -> { Foley::Puff.new(filter: it, attack: 0.001, fall: 0.01, length: 0.1) },
     ],
@@ -59,8 +68,8 @@ class MistakeTest < Minitest::Test
   # Each place that takes a time, by its name there.
   TIMES = {
     at: [-> { DESK.play(:pad, KNOCK, at: it) }],
-    delayed: [-> { KNOCK.delayed(it) }, -> { Foley::Delayed.new(KNOCK, it) }],
-    landing: [-> { KNOCK.landing(it) }, -> { Foley::Landing.new(KNOCK, it) }],
+    delayed: [-> { KNOCK.delayed(it) }, -> { Delayed.new(KNOCK, it) }],
+    landing: [-> { KNOCK.landing(it) }, -> { Landing.new(KNOCK, it) }],
   }.freeze
 
   def test_a_setting_thats_no_number_and_cant_move_is_an_error_that_names_it = SETTINGS.each { |name, places| places.product([nil, "0.8"]) { |place, given| assert_refused "#{name} takes a number or anything that answers at(time), not #{given.inspect}", place, given } }

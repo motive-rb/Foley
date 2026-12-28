@@ -37,4 +37,6 @@ module Foley
 
     private def backward = [-2 * @cos / @scale, (1 - @alpha) / @scale]
   end
+
+  private_constant :Tuning
 end

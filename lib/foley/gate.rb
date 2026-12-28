@@ -19,4 +19,6 @@ module Foley
       @powers.select { it > threshold }
     end
   end
+
+  private_constant :Gate
 end

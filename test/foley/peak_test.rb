@@ -9,6 +9,8 @@ require "test_helper"
 # which EBU Tech 3341 tests a meter. One that it accepts reads at most 0.2 high
 # and 0.4 low.
 class PeakTest < Minitest::Test
+  Interpolation = Foley.const_get(:Interpolation)
+
   RATE = 48_000
   SILENT = -Float::INFINITY
 
@@ -54,7 +56,7 @@ class PeakTest < Minitest::Test
   def test_no_level_thats_left_out_is_higher
     random = Random.new(3)
     levels = Array.new(103) { (random.rand * 2) - 1 }
-    interpolation = Foley::Interpolation.new(RATE)
+    interpolation = Interpolation.new(RATE)
     every = [*[0.0] * 11, *levels, *[0.0] * 12].each_cons(24).map { interpolation.highest(it) }
 
     [[0, 103], [5, 42], [17, 20]].each do |first, last|

@@ -21,26 +21,4 @@ module Foley
     # The next draw minus the one before it (0 before the first).
     def next: () -> Float
   end
-
-  # Noise through a running filter, such as a bandpass that leaves the
-  # rustle of paper.
-  class ColoredNoise
-    # The white noise of +sound+ in +take+, through +filter+, silent so far.
-    def self.white: (Object sound, Take take, Filter filter) -> ColoredNoise
-
-    # The draws of +noise+, each filtered by +filter+. Several of these can
-    # share one +noise+, and each draw then goes to the one that asks.
-    def initialize: (WhiteNoise noise, Biquad filter) -> void
-
-    # The next draw, filtered.
-    def next: () -> Float
-
-    # Moves the filter to +pitch+ hertz, at +rate+ samples a second, and
-    # keeps what it remembers.
-    def retune: (Float pitch, Integer rate) -> Gains
-
-    @noise: WhiteNoise
-
-    @filter: Biquad
-  end
 end

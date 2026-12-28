@@ -19,4 +19,6 @@ module Foley
       @noise.next * Swish.swell(progress)
     end
   end
+
+  private_constant :Swishing
 end

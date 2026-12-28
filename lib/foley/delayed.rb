@@ -22,4 +22,6 @@ module Foley
       voice.delayed(take.round(seconds)).with(lead: voice.lead)
     end
   end
+
+  private_constant :Delayed
 end

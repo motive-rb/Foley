@@ -29,18 +29,18 @@ module Foley
     # Both start together, unless one of them lands by a later moment (#landing).
     # Then they land together, and the other waits. To have one of them later,
     # delay it: `burst.over(hit.delayed(0.01))`.
-    def over: (_Sound sound) -> Layers
+    def over: (_Sound sound) -> Sound
 
     # This sound, and then `sound`, as a door creaks and then thuds:
     # `creak.followed_by(thud)`. The second starts on the sample after the last of
     # the first.
-    def followed_by: (_Sound sound) -> Sequence
+    def followed_by: (_Sound sound) -> Sound
 
     # This sound after `seconds` of silence, to the nearest sample. It lasts that
     # much longer, and lands that much later, whichever of its moments does.
     # Raises ArgumentError for less than 0: to start one sound of a layer before
     # the others, delay the others. Raises TypeError for anything but a number.
-    def delayed: (Float seconds) -> Delayed
+    def delayed: (Float seconds) -> Sound
 
     # This sound played from its end to its start, as a cymbal swells into a
     # downbeat: `crash.backward`. Whatever moves in it, such as a filter, moves
@@ -48,7 +48,7 @@ module Foley
     #
     # The end comes first, so Foley renders all of the sound even when a desk
     # cuts most of it off.
-    def backward: () -> Backward
+    def backward: () -> Sound
 
     # This sound through `filter`, as music comes through a wall:
     # `music.through(Foley::Filter.new(:lowpass, 400.0, 0.7))`. A filter that
@@ -56,7 +56,7 @@ module Foley
     #
     # It lasts as long as it did. What the filter would go on to give past the
     # end is cut off. Raises TypeError for a `filter` that isn't a Filter.
-    def through: (Filter filter) -> Filtered
+    def through: (Filter filter) -> Sound
 
     # This sound with each level multiplied by `level`: a number, or anything
     # that moves (see _Moving), by the time since this sound began. The hush of a
@@ -67,7 +67,7 @@ module Foley
     #   burst.over(hit.shaped(0.4))
     #
     # 1 leaves the sound as loud as it was, and 0 silences it.
-    def shaped: (Float | _Moving level) -> Shaped
+    def shaped: (Float | _Moving level) -> Sound
 
     # This sound with other noise: the same noise each time for the same number.
     # 0 leaves it as it was.
@@ -79,7 +79,7 @@ module Foley
     #
     # A play with a `variation` varies every sound in the layer, and they still
     # differ from one another.
-    def varied: (Integer variation) -> Varied
+    def varied: (Integer variation) -> Sound
 
     # This sound, with the moment `moment` seconds from its start as the one to
     # place. A desk starts the sound that much early, so that the moment lands
@@ -103,6 +103,6 @@ module Foley
     # Below 0, the sound starts that long after `at`. A gain or a pan that moves
     # goes by the time since the sound began, wherever it lands. Raises TypeError
     # for a `moment` that isn't a number.
-    def landing: (Float moment) -> Landing
+    def landing: (Float moment) -> Sound
   end
 end

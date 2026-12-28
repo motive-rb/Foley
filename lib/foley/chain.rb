@@ -11,4 +11,6 @@ module Foley
 
     def call(level, index) = @changes.reduce(level) { |changed, change| change.call(changed, index) }
   end
+
+  private_constant :Chain
 end

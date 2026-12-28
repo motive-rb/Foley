@@ -20,4 +20,6 @@ module Foley
 
     def clips = @channels.map(&:clip)
   end
+
+  private_constant :Sides
 end

@@ -3,6 +3,8 @@
 
 module Foley
   class Scrape
+    include Instrument
+
     # A Scraping.
     def sounding: (Take take) -> Scraping
 

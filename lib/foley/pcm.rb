@@ -13,4 +13,6 @@ module Foley
 
     private def sample(level) = (level * @scale).clamp(-FULL_SCALE, FULL_SCALE).round
   end
+
+  private_constant :Pcm
 end

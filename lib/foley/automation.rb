@@ -25,4 +25,6 @@ module Foley
 
     private def answer(count) = @answers[count] ||= @ask.call(count.fdiv(PER_SECOND))
   end
+
+  private_constant :Automation
 end

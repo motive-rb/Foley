@@ -26,4 +26,6 @@ module Foley
 
     def clip = Clip.new(@levels.dup)
   end
+
+  private_constant :Channel
 end

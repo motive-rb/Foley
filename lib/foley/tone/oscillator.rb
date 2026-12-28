@@ -19,5 +19,7 @@ module Foley
         @shape.call(@phase)
       end
     end
+
+    private_constant :Oscillator
   end
 end

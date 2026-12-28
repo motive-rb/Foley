@@ -22,4 +22,6 @@ module Foley
 
     private def power(first, last) = @energies.sum { it.between(first, last) } / @size
   end
+
+  private_constant :Meter
 end

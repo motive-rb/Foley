@@ -28,4 +28,6 @@ module Foley
 
     private def turned(pairs) = pairs.each_with_index.map { |pair, index| pair.reduce(:-) * @turns.fetch(index) }
   end
+
+  private_constant :Fourier
 end

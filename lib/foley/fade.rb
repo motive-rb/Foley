@@ -12,4 +12,6 @@ module Foley
 
     def call(level, index) = (index < @size - @span) ? level : level * (@size - index) / @span
   end
+
+  private_constant :Fade
 end

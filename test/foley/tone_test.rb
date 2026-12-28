@@ -7,13 +7,15 @@ require "test_helper"
 
 class ToneTest < Minitest::Test
   Tone = Foley::Tone
+  Envelope = Tone.const_get(:Envelope)
+  Glide = Tone.const_get(:Glide)
 
   def setup = @take = Foley::Take.new(rate: 8, seed: 2)
 
   def test_lasts_the_whole_samples_that_fit_in_its_length = assert_equal 3, tone(:sine, length: 0.49).voice(@take).size
 
   def test_each_level_is_the_shape_at_the_phase_stepped_to_times_the_envelope
-    envelope = Tone::Envelope.new(2.0, 4)
+    envelope = Envelope.new(2.0, 4)
     expected = [0.25, 0.5, 0.75, 0.0].each_with_index.map { |phase, index| Math.sin(2 * Math::PI * phase) * envelope.at(index) }
 
     assert_equal expected, tone(:sine).voice(@take).levels
@@ -27,15 +29,15 @@ class ToneTest < Minitest::Test
 
   def test_noise_is_white_noise_under_the_envelope
     noise = Foley::WhiteNoise.new(tone(:noise), @take)
-    envelope = Tone::Envelope.new(2.0, 4)
+    envelope = Envelope.new(2.0, 4)
 
     assert_equal Array.new(4) { noise.next * envelope.at(it) }, tone(:noise).voice(@take).levels
   end
 
-  def test_the_envelope_rises_over_its_attack_then_falls_to_silence_along_a_square = assert_equal [0.0, 0.5, 1.0, 0.25, 0.0], Array.new(5) { Tone::Envelope.new(2.0, 4).at(it) }
+  def test_the_envelope_rises_over_its_attack_then_falls_to_silence_along_a_square = assert_equal [0.0, 0.5, 1.0, 0.25, 0.0], Array.new(5) { Envelope.new(2.0, 4).at(it) }
 
   def test_glides_from_one_frequency_to_the_other_exponentially
-    glide = Tone::Glide.new(tone(:sine, from: 1, to: 4), 8, 4)
+    glide = Glide.new(tone(:sine, from: 1, to: 4), 8, 4)
 
     assert_equal [1.0, 1.414, 2.0, 2.828, 4.0], Array.new(5) { (glide.step(it) * 8).round(3) }
   end

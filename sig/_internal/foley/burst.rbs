@@ -3,6 +3,8 @@
 
 module Foley
   class Burst
+    include Instrument
+
     # A FilteredNoise.
     def sounding: (Take take) -> FilteredNoise
 

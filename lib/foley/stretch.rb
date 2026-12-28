@@ -7,4 +7,6 @@ module Foley
   class Stretch < Data.define(:peak, :most)
     def call(level, *) = level * peak / most
   end
+
+  private_constant :Stretch
 end
