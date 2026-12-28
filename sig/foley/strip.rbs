@@ -38,7 +38,7 @@ module Foley
     def self.new: (?gain: Float | _Moving, ?filter: Filter | nil, ?share: Float | _Moving, ?dips: Float | _Moving, ?under: Symbol | nil, ?recovery: Float) -> instance
 
     # Raises TypeError for a `gain`, a `share`, or a `dips` that's neither a
-    # number nor a _Moving.
+    # number nor a _Moving, and for a `filter` that's neither a Filter nor `nil`.
     def initialize: (**untyped settings) -> void
 
     # The factor everything on the strip is multiplied by. 1 leaves it as

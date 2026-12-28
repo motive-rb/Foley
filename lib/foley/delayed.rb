@@ -8,6 +8,7 @@ module Foley
     include Sound
 
     def initialize(sound:, seconds:)
+      Take.check(delayed: seconds)
       raise ArgumentError, "can't delay a sound by #{seconds} seconds: to start it before another, delay the other" if seconds.negative?
 
       super

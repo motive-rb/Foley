@@ -7,6 +7,11 @@ module Foley
   class Swish < Data.define(:band, :span, :curve, :length)
     include Instrument
 
+    def initialize(**)
+      super
+      Filter.check(band:)
+    end
+
     def sounding(take) = Swishing.new(self, take)
 
     def pitch(progress) = start(progress) + swept(progress)

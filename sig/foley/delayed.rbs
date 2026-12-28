@@ -7,7 +7,7 @@ module Foley
     include Sound
 
     # `sound` after `seconds` of silence. Raises ArgumentError for less than 0, and
-    # TypeError for a `sound` that isn't one.
+    # TypeError for a `sound` that isn't one or `seconds` that isn't a number.
     def self.new: (_Sound sound, Float seconds) -> instance
                 | (sound: _Sound, seconds: Float) -> instance
 

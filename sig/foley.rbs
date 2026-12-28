@@ -56,7 +56,8 @@
 #     .strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
 #
 # A setting that's neither a number nor a _Moving raises TypeError where you give
-# it, as `gain: "0.8"` does.
+# it, as `gain: "0.8"` does. So does a filter that isn't a Filter, as in
+# `through(nil)`, and a time that isn't a number, as in `at: nil`.
 #
 # The time is the sound's, in seconds from its start, and on a strip, the
 # mix's. Foley asks for the number every 5 milliseconds (see _Moving).
@@ -69,9 +70,9 @@ module Foley
   def self.hertz: (Integer | Float note) -> Float
 
   # A setting that moves: anything that gives a number `at` each time, such as
-  # one of DopeSheet's parts, or an object of yours. Besides +at+, Foley calls
-  # only its <tt>public_method</tt>, where you give it, to find that it has
-  # one, so it can't be a BasicObject.
+  # one of DopeSheet's parts, or an object of yours. Where you give it, Foley
+  # calls its <tt>public_method</tt> to check that it has an +at+, so it can't
+  # be a BasicObject.
   #
   # Foley asks for the number every 5 milliseconds, which is 200 times for each
   # second of the sound, and moves in a straight line from one answer to the

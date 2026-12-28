@@ -17,6 +17,10 @@ module Foley
     # A slide of +length+ seconds.
     def self.new: (band: Filter, sheen: Filter, grain: Filter, shimmer: Float, roughness: Float, length: Float) -> instance
 
+    # Raises TypeError for a `band`, a `sheen`, or a `grain` that isn't a
+    # Filter.
+    def initialize: (band: Filter, sheen: Filter, grain: Filter, shimmer: Float, roughness: Float, length: Float) -> void
+
     # The filter of the main noise.
     attr_reader band: Filter
 

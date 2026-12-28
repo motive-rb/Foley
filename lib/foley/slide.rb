@@ -7,6 +7,11 @@ module Foley
   class Slide < Data.define(:band, :sheen, :grain, :shimmer, :roughness, :length)
     include Instrument
 
+    def initialize(**)
+      super
+      Filter.check(band:, sheen:, grain:)
+    end
+
     def sounding(take) = Sliding.new(self, take)
 
     def filters(rate) = [grain, band, sheen].map { it.start(rate) }

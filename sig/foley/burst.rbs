@@ -11,6 +11,9 @@ module Foley
     # A burst of +length+ seconds.
     def self.new: (filter: Filter, attack: Float, fall: Float, length: Float) -> instance
 
+    # Raises TypeError for a `filter` that isn't a Filter.
+    def initialize: (filter: Filter, attack: Float, fall: Float, length: Float) -> void
+
     # The filter the noise goes through.
     attr_reader filter: Filter
 

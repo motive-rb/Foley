@@ -10,7 +10,8 @@ module Foley
     def self.new: (_Sound sound, Float moment) -> instance
                 | (sound: _Sound, moment: Float) -> instance
 
-    # Raises TypeError for a `sound` that isn't one.
+    # Raises TypeError for a `sound` that isn't one, or a `moment` that isn't a
+    # number.
     def initialize: (sound: _Sound, moment: Float) -> void
 
     # The sound.

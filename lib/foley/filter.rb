@@ -9,6 +9,8 @@ module Foley
 
     include Movable
 
+    def self.check(**filters) = filters.each { |name, filter| self === filter || raise(TypeError, "#{name} takes a Foley::Filter, not #{filter.inspect}") }
+
     def initialize(**)
       super
       Setting.check(**settings)

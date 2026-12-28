@@ -10,6 +10,7 @@ module Foley
     def initialize(**)
       super
       Sound.check(sound)
+      Take.check(landing: moment)
     end
 
     def voice(take) = sound.voice(take).with(lead: take.round(moment))

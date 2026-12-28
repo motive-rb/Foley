@@ -14,6 +14,7 @@ module Foley
       settings = UNTOUCHED.merge(settings)
       super
       Setting.check(**self.settings)
+      Filter.check(**{ filter: }.compact)
     end
 
     def at(time) = super.with(filter: filter&.at(time))

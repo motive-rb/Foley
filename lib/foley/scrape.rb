@@ -7,6 +7,11 @@ module Foley
   class Scrape < Data.define(:band, :span, :every, :length)
     include Instrument
 
+    def initialize(**)
+      super
+      Filter.check(band:)
+    end
+
     def sounding(take) = Scraping.new(self, take)
 
     def pitch(time) = Setting.at(band.pitch, time) + swept(time)

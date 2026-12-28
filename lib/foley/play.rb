@@ -9,6 +9,7 @@ module Foley
       super
       Sound.check(sound)
       Setting.check(gain:, pan:)
+      Take.check(at:)
     end
 
     def record(take, sides)

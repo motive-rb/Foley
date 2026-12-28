@@ -42,7 +42,7 @@ module Foley
     # This sound after `seconds` of silence, to the nearest sample. It lasts that
     # much longer, and lands that much later, whichever of its moments does.
     # Raises ArgumentError for less than 0: to start one sound of a layer before
-    # the others, delay the others.
+    # the others, delay the others. Raises TypeError for anything but a number.
     def delayed: (Float seconds) -> Delayed
 
     # This sound played from its end to its start, as a cymbal swells into a
@@ -58,7 +58,7 @@ module Foley
     # moves goes by the time since this sound began.
     #
     # It lasts as long as it did. What the filter would go on to give past the
-    # end is cut off.
+    # end is cut off. Raises TypeError for a `filter` that isn't a Filter.
     def through: (Filter filter) -> Filtered
 
     # This sound with each level multiplied by `level`: a number, or anything
@@ -104,7 +104,8 @@ module Foley
     # what lands. To choose another, call this on the whole.
     #
     # Below 0, the sound starts that long after `at`. A gain or a pan that moves
-    # goes by the time since the sound began, wherever it lands.
+    # goes by the time since the sound began, wherever it lands. Raises TypeError
+    # for a `moment` that isn't a number.
     def landing: (Float moment) -> Landing
   end
 end

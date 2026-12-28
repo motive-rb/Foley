@@ -10,6 +10,7 @@ module Foley
     def initialize(**)
       super
       Sound.check(sound)
+      Filter.check(filter:)
     end
 
     def voice(take) = sound.voice(take).map(filter.start(take.rate))

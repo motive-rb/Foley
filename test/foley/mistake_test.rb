@@ -37,9 +37,44 @@ class MistakeTest < Minitest::Test
     -> { Foley::Landing.new(it, 0.1) },
   ].freeze
 
+  BAND = Foley::Filter.new(:lowpass, 400.0, 0.7)
+
+  # Each place that needs a filter, by its name there.
+  FILTERS = {
+    filter: [
+      -> { KNOCK.through(it) },
+      -> { Foley::Filtered.new(KNOCK, it) },
+      -> { Foley::Burst.new(filter: it, attack: 0.001, fall: 0.01, length: 0.1) },
+      -> { Foley::Puff.new(filter: it, attack: 0.001, fall: 0.01, length: 0.1) },
+    ],
+    band: [
+      -> { Foley::Slide.new(band: it, sheen: BAND, grain: BAND, shimmer: 0.1, roughness: 6.0, length: 0.1) },
+      -> { Foley::Swish.new(band: it, span: 800.0, curve: 1.3, length: 0.1) },
+      -> { Foley::Scrape.new(band: it, span: 800.0, every: 16, length: 0.1) },
+    ],
+    sheen: [-> { Foley::Slide.new(band: BAND, sheen: it, grain: BAND, shimmer: 0.1, roughness: 6.0, length: 0.1) }],
+    grain: [-> { Foley::Slide.new(band: BAND, sheen: BAND, grain: it, shimmer: 0.1, roughness: 6.0, length: 0.1) }],
+  }.freeze
+
+  # Each place that takes a time, by its name there.
+  TIMES = {
+    at: [-> { DESK.play(:pad, KNOCK, at: it) }],
+    delayed: [-> { KNOCK.delayed(it) }, -> { Foley::Delayed.new(KNOCK, it) }],
+    landing: [-> { KNOCK.landing(it) }, -> { Foley::Landing.new(KNOCK, it) }],
+  }.freeze
+
   def test_a_setting_thats_no_number_and_cant_move_is_an_error_that_names_it = SETTINGS.each { |name, places| places.product([nil, "0.8"]) { |place, given| assert_refused "#{name} takes a number or anything that answers at(time), not #{given.inspect}", place, given } }
 
   def test_something_that_isnt_a_sound_is_an_error_where_it_becomes_part_of_one = SOUNDS.product([nil, 3]) { |place, given| assert_refused "#{given.inspect} isn't a sound, which is anything that answers voice(take)", place, given }
+
+  def test_something_that_isnt_a_filter_is_an_error_where_a_sound_gets_it = FILTERS.each { |name, places| places.product([nil, "x"]) { |place, given| assert_refused "#{name} takes a Foley::Filter, not #{given.inspect}", place, given } }
+
+  def test_a_strip_takes_a_filter_or_nil_and_nothing_else
+    ["x", false].each { |given| assert_refused "filter takes a Foley::Filter, not #{given.inspect}", -> { DESK.strip(:pad, filter: it) }, given }
+    assert_nil DESK.strip(:pad, filter: nil).strips.fetch(:pad).filter
+  end
+
+  def test_a_time_that_isnt_a_number_is_an_error_where_its_given = TIMES.each { |name, places| places.product([nil, "1"]) { |place, given| assert_refused "#{name} takes a number of seconds, not #{given.inspect}", place, given } }
 
   private def assert_refused(message, place, given) = assert_equal(message, assert_raises(TypeError) { place.call(given) }.message)
 end

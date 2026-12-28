@@ -7,6 +7,11 @@ module Foley
   class Burst < Data.define(:filter, :attack, :fall, :length)
     include Instrument
 
+    def initialize(**)
+      super
+      Filter.check(filter:)
+    end
+
     def sounding(take) = FilteredNoise.new(self, take)
 
     def shape(level, time) = level * envelope(time)

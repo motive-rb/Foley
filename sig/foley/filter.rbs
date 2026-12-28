@@ -19,6 +19,9 @@ module Foley
     # The method of Tuning that gives each kind's numerators.
     KINDS: Hash[Symbol, Symbol]
 
+    # Raises TypeError, with its name, for one of `filters` that isn't a Filter.
+    def self.check: (**untyped filters) -> void
+
     # A filter of `kind` (`:lowpass`, `:highpass`, or `:bandpass`).
     def self.new: (Symbol kind, Float | _Moving pitch, Float | _Moving q) -> instance
                 | (kind: Symbol, pitch: Float | _Moving, q: Float | _Moving) -> instance

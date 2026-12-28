@@ -15,6 +15,9 @@ module Foley
     # A swish of +length+ seconds.
     def self.new: (band: Filter, span: Float, curve: Float, length: Float) -> instance
 
+    # Raises TypeError for a `band` that isn't a Filter.
+    def initialize: (band: Filter, span: Float, curve: Float, length: Float) -> void
+
     # The filter, at the pitch it starts from.
     attr_reader band: Filter
 

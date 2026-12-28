@@ -11,6 +11,8 @@ module Foley
   class Take
     attr_reader :rate, :random
 
+    def self.check(**times) = times.each { |name, seconds| Numeric === seconds || raise(TypeError, "#{name} takes a number of seconds, not #{seconds.inspect}") }
+
     def initialize(rate:, seed:)
       @rate = rate
       @seed = seed

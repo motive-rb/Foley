@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A `gain`, `pan`, `share`, `dips`, `pitch`, `q`, or `level` that's neither a number nor anything that answers `at(time)`, such as `nil` or `"0.8"`, raises `TypeError` where you give it, with the setting's name and what you gave. Before, the mistake surfaced when you recorded, as an error that didn't say where it was.
 - Putting something that isn't a sound on a desk, or into a sound made of others, such as `air.over(nil)`, raises `TypeError` there.
+- A filter that isn't a `Foley::Filter`, such as `air.through(nil)` or a strip's `filter: "low"`, raises `TypeError` where you give it, to a sound, a strip, or an instrument. A strip still takes `filter: nil` for none.
+- A time that isn't a number, given as a play's `at`, to `delayed`, or to `landing`, raises `TypeError` there.
 
 ## [0.4.3] - 2026-12-27
 
