@@ -77,6 +77,27 @@ class LevelTest < Minitest::Test
     assert_in_delta(-30.0, Foley::Level.of(pad, rate: RATE).loudness, 0.1)
   end
 
+  # How much of a note is left above 200 Hz, in decibels, by its pitch.
+  def test_the_notes_below_a_pitch_can_be_left_out = { 100.0 => -48.2, 200.0 => -3.0, 400.0 => 0.0, 3000.0 => 0.0 }.each do |pitch, left|
+    level = level(tone(0.0, pitch:))
+    whole, above = [level, level.above(200.0)].map { it.loudness(during: 0.5..) }
+
+    assert_in_delta left, above - whole, 0.2, pitch
+  end
+
+  def test_whats_left_without_the_low_notes_can_be_asked_all_that_the_whole_can
+    bass = tone(-6.0, pitch: 55.0)
+    level = level(in_turn(bass, Foley::Clip.new(bass.levels.zip(tone(-20.0).levels).map(&:sum))))
+    small = level.above(200.0)
+
+    assert_equal SILENT, small.loudness(during: 0.2..0.9)
+    assert_in_delta(-23.0, small.loudness(during: 1.2..), 0.1)
+    assert_in_delta(-20.0, small.peak(during: 1.2..1.9), 0.1)
+    assert_operator level.loudness, :>, -13.0
+  end
+
+  def test_a_pitch_that_isnt_one_is_an_error = assert_raises(TypeError) { level(tone(-20.0)).above(nil) }
+
   def test_a_stretch_that_isnt_a_range_of_times_is_an_error = [nil, 3.0, "a".."b", (.."b")].each do |given|
     error = assert_raises(TypeError) { level(Foley::Clip.new([])).loudness(during: given) }
 

@@ -16,6 +16,8 @@ module Foley
 
     def peak(during: 0.0..) = 20 * Math.log10(highest(span(during)))
 
+    def above(pitch) = Level.new(@clips.map { it.map(Chain.start(Cutoff.filters(:highpass, pitch), @rate)) }, @rate)
+
     private def highest(span) = peaks.map { it.within(span) }.max.to_f
 
     private def peaks = @peaks ||= @clips.map { TruePeak.new(it, @rate) }

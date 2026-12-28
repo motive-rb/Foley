@@ -11,6 +11,7 @@ module Foley
   #   level.loudness                      # => -16.2 or so, in LUFS
   #   level.loudness(during: 12.0..14.5)  # that stretch alone
   #   level.peak                          # => -5.7 or so, in dBTP
+  #   level.above(200.0).loudness         # what's left on a small speaker
   #
   #   bass = Foley::Level.of(desk.only(:bass).record(take), rate: 48_000)
   #   level.loudness - bass.loudness      # how far the bass is below the mix
@@ -19,8 +20,7 @@ module Foley
   # {ITU-R BS.1770}[https://www.itu.int/rec/R-REC-BS.1770/en], so you can compare
   # it with what other programs say, and with what a service asks for. The unit is
   # the LUFS, which the standard calls the LKFS. A sound that's 1 decibel louder
-  # is 1 LUFS louder, and 0 is about as loud as a file can be, so most mixes are
-  # between -30 and -10.
+  # is 1 LUFS louder, and 0 is about as loud as a file can be.
   #
   # A Level is of the clips that you give, and not of the file that you write. A
   # Wave with a `peak` turns the whole mix up or down, and its loudness with it.
@@ -32,7 +32,7 @@ module Foley
   #   file = Foley::Wave.new(clips.map { it.scaled(gain) }, rate: 48_000).encoded
   #
   # That adds as much to the peak. When `level.peak + louder` is above 0, the file
-  # can't hold the mix without distorting it, so choose a quieter one.
+  # or its player distorts the mix, so choose a quieter one.
   class Level
     # The level of `clips`, recorded at `rate` samples a second: a left and a
     # right, as Desk#record gives them, or one clip for a sound from one speaker.
@@ -75,6 +75,20 @@ module Foley
     # so programs differ by a few tenths of a decibel. Raises TypeError when
     # `during` isn't a range of numbers.
     def peak: (?during: Range[Float | nil]) -> Float
+
+    # The level of what's left when the notes below `pitch` hertz are taken away, as
+    # a small speaker takes them. A phone's can't play a bass line at all, so a mix
+    # that depends on one is much quieter there:
+    #
+    #   level.above(200.0).loudness
+    #   level.above(200.0).loudness(during: 12.0..14.5)
+    #
+    # Ask it all that you can ask the whole. A note an octave below the pitch is 48
+    # decibels quieter, one at the pitch is 3 decibels quieter, and one an octave
+    # above it is as loud as it was. The pitch is held between 20 Hz and 100 Hz
+    # below half the rate, as a Filter's is. Raises TypeError for a `pitch` that
+    # a Filter can't take.
+    def above: (Float pitch) -> Level
 
     # The highest level that any of the clips plays in `span`.
     private def highest: (Span span) -> Float
