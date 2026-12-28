@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Kick < Data.define(:pitch, :sweep, :snap, :decay, :length)
+  class Kick < Measured.define(:pitch, :sweep, :snap, :decay, :length)
     include Timed
 
     def level(time) = Math.sin(Curve::TURN * cycles(time)) * Curve.decay(time, decay)

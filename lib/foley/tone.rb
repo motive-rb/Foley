@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Tone < Data.define(:wave, :from, :to, :length, :attack)
+  class Tone < Measured.define(:wave, :from, :to, :length, :attack, but: [:wave])
     include Sound
 
     SHAPES = {

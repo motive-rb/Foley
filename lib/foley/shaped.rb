@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Shaped < Data.define(:sound, :level)
+  class Shaped < Measured.define(:sound, :level, but: [:sound])
     include Sound
     include Movable
 

@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-%w[choice setting automation ride movable take extent voice sound ensemble layers sequence delayed backward filtered shaped varied landing instrument fade clip fader channel sides dip dips strip sidechain play mix desk strip_recording recording solo pcm wave tone curve clock noise air partial kick hit hat crash bass pluck pad bell ringing ringer master mastering filter sweep tuning biquad burst thump slide swish scrape metal room reverberator sliding swishing scraping thumping filtered_noise strike gains memory delay comb allpass mixdown stretch chain cutoff weighting energy span gate meter interpolation passage true_peak level fourier band spectrum pitch].each { require_relative "foley/#{it}" }
+%w[changed choice measured setting automation ride movable take extent voice sound ensemble layers sequence delayed backward filtered shaped varied landing instrument fade clip fader channel sides dip dips strip sidechain play mix desk strip_recording recording solo pcm wave tone curve clock noise air partial kick hit hat crash bass pluck pad bell ringing ringer master mastering filter sweep tuning biquad burst thump slide swish scrape metal room reverberator sliding swishing scraping thumping filtered_noise strike gains memory delay comb allpass mixdown stretch chain cutoff weighting energy span gate meter interpolation passage true_peak level fourier band spectrum pitch].each { require_relative "foley/#{it}" }
 
 module Foley
   def self.hertz(note) = 440.0 * (2 ** ((note - 69) / 12.0)) #: Float

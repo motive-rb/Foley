@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** What a value answers is a Float, even when you gave it an Integer: after `desk.play(:pad, sound, at: 2)`, the play's `at` is `2.0`. Values made with `2` and `2.0` are equal, and count as one in a Hash. What counts things, such as a rate, a seed, or a place in a clip, stays an Integer. If you show or serialize a value's numbers, a whole one now has its `.0`.
+
+### Fixed
+
+- `Foley::Curve.rise`, `fall`, and `release` divide whole numbers as they divide Floats. `Foley::Curve.fall(1, 2)` answered what `Foley::Curve.fall(1.0, 1.0)` does.
+
 ## [0.7.0] - 2026-12-28
 
 ### Changed

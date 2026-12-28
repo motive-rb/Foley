@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Strip < Data.define(:gain, :filter, :share, :dips, :under, :recovery)
+  class Strip < Measured.define(:gain, :filter, :share, :dips, :under, :recovery, but: [:filter, :under])
     include Movable
 
     UNTOUCHED = { gain: 1.0, filter: nil, share: 1.0, dips: 0.0, under: nil, recovery: 0.25 }.freeze

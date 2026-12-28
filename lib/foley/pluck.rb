@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Pluck < Data.define(:pitch, :overtone, :decay, :attack, :length)
+  class Pluck < Measured.define(:pitch, :overtone, :decay, :attack, :length, but: [:overtone])
     include Timed
 
     def level(time) = tone(time) * dying(time) * rising(time)

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Crash < Data.define(:decay, :attack, :release, :length)
+  class Crash < Measured.define(:decay, :attack, :release, :length)
     include Noisy
 
     def level(time, drawn) = drawn * envelope(time)

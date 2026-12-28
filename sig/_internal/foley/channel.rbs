@@ -26,8 +26,8 @@ module Foley
 
     private def mix: (Array[Float] levels, Integer start, Float factor) -> void
 
-    # A copy of the levels, as a clip.
-    def clip: () -> Clip
+    # A copy of the levels, as a clip that lands on its sample `lead`.
+    def clip: (?Integer | nil lead) -> Clip
 
     @levels: Array[Float]
   end

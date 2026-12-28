@@ -24,7 +24,7 @@ module Foley
 
     private def mix(levels, start, factor) = levels.first(room(start)).each.with_index(start) { |level, index| @levels[index] += level * factor }
 
-    def clip = Clip.new(@levels.dup)
+    def clip(lead = nil) = Measured.as_is(Clip, levels: @levels.dup, lead:)
   end
 
   private_constant :Channel

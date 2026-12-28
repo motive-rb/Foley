@@ -4,10 +4,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Air < Data.define(:length)
+  class Air < Measured.define(:length)
     include Noisy
 
-    def level(_time, drawn) = drawn
+    def level(_time, drawn) = Float(drawn)
 
     def source = WhiteNoise
   end

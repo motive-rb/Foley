@@ -13,7 +13,7 @@ module Foley
 
     def initialize(take, clips, offsets) = @layers = clips.each_with_index.map { |clip, index| Layer.new(clip.voice(take), offsets.fetch(index)) }
 
-    def clip = mixed.clip.with(lead: extent.lead)
+    def clip = mixed.clip(extent.lead)
 
     private def mixed = @layers.reduce(Channel.new(extent.size)) { |channel, layer| layer.on(channel) }
 

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Play < Data.define(:strip, :sound, :at, :gain, :pan, :variation)
+  class Play < Measured.define(:strip, :sound, :at, :gain, :pan, :variation, but: [:strip, :sound, :variation])
     def initialize(gain: 1.0, pan: 0.0, variation: 0, **placement)
       super
       Sound.check(sound)

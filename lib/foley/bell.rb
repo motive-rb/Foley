@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Bell < Data.define(:pitch, :partials, :decay, :damping, :attack, :length)
+  class Bell < Measured.define(:pitch, :partials, :decay, :damping, :attack, :length, but: [:partials])
     include Instrument
 
     def sounding(take) = Ringing.new(self, take)

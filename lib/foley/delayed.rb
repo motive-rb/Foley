@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Delayed < Data.define(:sound, :seconds)
+  class Delayed < Measured.define(:sound, :seconds, but: [:sound])
     include Sound
 
     def initialize(sound:, seconds:)

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Landing < Data.define(:sound, :moment)
+  class Landing < Measured.define(:sound, :moment, but: [:sound])
     include Sound
 
     def initialize(**)

@@ -13,7 +13,7 @@ module Foley
     def read = @buffer.fetch(@index)
 
     def write(level)
-      @buffer[@index] = level
+      @buffer[@index] = Float(level)
       @index = (@index + 1) % @buffer.size
     end
   end

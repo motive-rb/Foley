@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Gains < Data.define(:forward, :backward)
+  class Gains < Measured.define(:forward, :backward)
     def scaled(factor) = with(forward: forward.map { it * factor })
 
     def over(gains) = with(forward: forward.zip(gains.forward).map(&:sum))

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Desk < Data.define(:seconds, :room, :stop, :strips, :plays, :unheard)
+  class Desk < Measured.define(:seconds, :room, :stop, :strips, :plays, :unheard, but: [:room, :strips, :plays, :unheard])
     EMPTY = {
       strips: {}, #: Hash[Symbol, Strip]
       plays: [], #: Array[Play]

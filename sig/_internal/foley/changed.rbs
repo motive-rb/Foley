@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A voice's level, changed: what +change+ gives for what +level+ gives at each
+  # index, and the index.
+  class Changed
+    def initialize: (_Level level, _Change change) -> void
+
+    def call: (Integer index) -> Float
+
+    @level: _Level
+
+    @change: _Change
+  end
+end

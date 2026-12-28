@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Hit < Data.define(:noise, :pitch, :tone, :decay, :length)
+  class Hit < Measured.define(:noise, :pitch, :tone, :decay, :length)
     include Noisy
 
     def level(time, drawn) = (rattle(drawn) + ring(time)) * Curve.decay(time, decay)

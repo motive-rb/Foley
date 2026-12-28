@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Scrape < Data.define(:band, :span, :every, :length)
+  class Scrape < Measured.define(:band, :span, :every, :length, but: [:band, :every])
     include Instrument
 
     def initialize(**)

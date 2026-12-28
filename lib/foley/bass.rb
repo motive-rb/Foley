@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Bass < Data.define(:pitch, :overtone, :attack, :decay, :release, :length)
+  class Bass < Measured.define(:pitch, :overtone, :attack, :decay, :release, :length, but: [:overtone])
     include Timed
 
     def level(time) = tone(time) * envelope(time)

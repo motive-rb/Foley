@@ -9,6 +9,10 @@ module Foley
     def self.new: (Float to, Float from) -> instance
                 | (to: Float, from: Float) -> instance
 
+    # The change that multiplies each level by +factor+. A Ride is one already,
+    # by a factor that moves.
+    def self.by: (Float | Ride factor) -> (Stretch | Ride)
+
     attr_reader to: Float
 
     attr_reader from: Float

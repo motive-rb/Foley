@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Clip < Data.define(:levels, :lead)
+  class Clip < Measured.define(:levels, :lead, but: [:lead])
     include Sound
 
     def self.record(sound, take, gain: 1.0) = sound.voice(take).clip.scaled(gain)
@@ -19,17 +19,21 @@ module Foley
 
     def loudest = levels.map(&:abs).max.to_f
 
-    def scaled(factor) = map(Stretch.new(factor, 1.0))
+    def scaled(factor) = changed(Stretch.new(factor, 1.0))
 
     def normalized(to)
       from = loudest
-      from.positive? ? map(Stretch.new(to, from)) : self
+      from.positive? ? changed(Stretch.new(to, from)) : self
     end
 
-    def mastered(master, take) = map(Mastering.new(master, take.rate, size))
+    def mastered(master, take) = changed(Mastering.new(master, take.rate, size))
 
-    def map(change) = with(levels: levels.each_with_index.map { |level, index| change.call(level, index) })
+    def map(change) = with(levels: each_changed(change))
 
-    def faded(seconds, take) = map(Fade.new(size, take.round(seconds)))
+    def faded(seconds, take) = changed(Fade.new(size, take.round(seconds)))
+
+    private def changed(change) = Measured.as_is(self.class, levels: each_changed(change), lead:)
+
+    private def each_changed(change) = levels.each_with_index.map { |level, index| change.call(level, index) }
   end
 end

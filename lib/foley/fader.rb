@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Fader < Data.define(:gain, :pan)
+  class Fader < Measured.define(:gain, :pan)
     include Movable
 
     LAYOUTS = { 1 => :mono, 2 => :stereo }.freeze

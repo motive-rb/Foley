@@ -9,11 +9,11 @@ module Foley
 
     def extent = Extent.new(size:, lead:)
 
-    def levels(limit = size) = Array.new(size.clamp(0, limit)) { level.call(it) }
+    def levels(limit = size) = Array.new(size.clamp(0, limit)) { level.call(it) * 1.0 }
 
-    def clip = Clip.new(levels:, lead:)
+    def clip = Measured.as_is(Clip, levels:, lead:)
 
-    def at(index) = index.between?(0, size - 1) ? level.call(index) : 0.0
+    def at(index) = index.between?(0, size - 1) ? level.call(index) * 1.0 : 0.0
 
     def over(voice) = reaching(extent.over(voice.extent)) { at(it) + voice.at(it) }
 
@@ -24,9 +24,9 @@ module Foley
       reaching(extent.backward) { reversed.fetch(it) }
     end
 
-    def map(change) = with(level: -> (index) { change.call(level.call(index), index) })
+    def map(change) = with(level: Changed.new(level, change))
 
-    def scaled(factor) = map(factor.is_a?(Ride) ? factor : Stretch.new(factor, 1.0))
+    def scaled(factor) = map(Stretch.by(factor))
 
     private def reaching(extent, &level) = with(level:, **extent.to_h)
   end

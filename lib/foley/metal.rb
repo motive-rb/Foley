@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Metal < Data.define(:pitch, :partials, :ring, :beat, :spread, :attack, :length)
+  class Metal < Measured.define(:pitch, :partials, :ring, :beat, :spread, :attack, :length, but: [:partials])
     include Timed
 
     def level(time) = struck(time) * Curve.rise(time, attack)

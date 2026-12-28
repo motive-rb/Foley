@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Swish < Data.define(:band, :span, :curve, :length)
+  class Swish < Measured.define(:band, :span, :curve, :length, but: [:band])
     include Instrument
 
     def initialize(**)

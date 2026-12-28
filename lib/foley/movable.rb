@@ -5,7 +5,7 @@
 
 module Foley
   module Movable
-    def at(time) = changed { Setting.at(it, time) }
+    def at(time) = changed { Setting.at(it, Measured.of(time)) }
 
     def smooth = moves? ? changed { |setting| Automation.new { Setting.at(setting, it) } } : self
 

@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Clip
+    # A copy changed by one of Foley's changes, which give measured levels for
+    # measured ones.
+    private def changed: (_Change change) -> Clip
+
+    # What +change+ gives for each level.
+    private def each_changed: (_Change change) -> Array[Float]
+  end
+end

@@ -61,6 +61,11 @@
 # kind that Foley doesn't have, as in `Filter.new(:lowpas, 900.0, 0.7)`, and a
 # tone of a wave that it doesn't have raise ArgumentError where you make them.
 #
+# Where Foley takes a number, a time, or a length, give it an Integer or a
+# Float: `at: 2` is `at: 2.0`. What a value answers is a Float, so two made with
+# `2` and `2.0` are equal, and count as one in a Hash. What counts things, such
+# as a rate, a seed, or a place in a clip, is an Integer.
+#
 # The time is the sound's, in seconds from its start, and on a strip, the
 # mix's. Foley asks for the number every 5 milliseconds (see _Moving).
 #

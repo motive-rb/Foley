@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Filter < Data.define(:kind, :pitch, :q)
+  class Filter < Measured.define(:kind, :pitch, :q, but: [:kind])
     KINDS = %i[lowpass highpass bandpass].freeze
     private_constant :KINDS
 

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Partial < Data.define(:ratio, :level)
+  class Partial < Measured.define(:ratio, :level)
     def overtone(pitch, time) = level * Curve.sine(pitch, time, ratio)
   end
 end

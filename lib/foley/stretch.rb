@@ -5,6 +5,8 @@
 
 module Foley
   class Stretch < Data.define(:to, :from)
+    def self.by(factor) = factor.is_a?(Ride) ? factor : new(factor, 1.0)
+
     def call(level, *) = level * to / from
   end
 

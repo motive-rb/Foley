@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Burst < Data.define(:filter, :attack, :fall, :length)
+  class Burst < Measured.define(:filter, :attack, :fall, :length, but: [:filter])
     include Instrument
 
     def initialize(**)

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Hat < Data.define(:decay, :length)
+  class Hat < Measured.define(:decay, :length)
     include Noisy
 
     def level(time, drawn) = drawn * Curve.decay(time, decay)

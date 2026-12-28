@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Pad < Data.define(:pitches, :detune, :chorus, :attack, :release, :length)
+  class Pad < Measured.define(:pitches, :detune, :chorus, :attack, :release, :length)
     include Timed
 
     def level(time) = pitches.sum { voices(it, time) } * envelope(time)

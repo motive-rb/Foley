@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Thump < Data.define(:pitch, :drop, :glide, :fall, :attack, :length)
+  class Thump < Measured.define(:pitch, :drop, :glide, :fall, :attack, :length)
     include Instrument
 
     def sounding(take) = Thumping.new(self, take)
