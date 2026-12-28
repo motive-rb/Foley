@@ -11,12 +11,12 @@ require "open3"
 # The Ruby starts when the proof is made, as each proof's file loads, and
 # #digests waits for it.
 #
-# A proof compares only the samples of finished sound files, which Foley
-# promises are the same on every system, so one recording serves them all. It
-# compares nothing finer, such as a clip's levels, which can differ in their
-# last place from one system to another, as each math library rounds. To record
-# new digests after a change that the changelog tells of, run
-# test/proofs/render.rb.
+# A proof compares only the samples of finished sound files, which are the
+# same on every system, so one recording serves them all. It compares nothing
+# finer, such as a clip's levels, which can differ in their last place from one
+# system to another, since each system's math library rounds a few results
+# differently. To record new digests after a change that the changelog tells
+# of, run test/proofs/render.rb.
 class Proof
   # The proof of +source+'s sounds, or of only those named.
   def initialize(source, *only)
