@@ -3,8 +3,8 @@
 
 module Foley
   class Hit
-    private def rattle: (Float drawn) -> Float
+    private def rattle: (Integer | Float drawn) -> Float
 
-    private def ring: (Float time) -> Float
+    private def ring: (Integer | Float time) -> Float
   end
 end

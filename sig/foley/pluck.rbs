@@ -8,7 +8,7 @@ module Foley
     include Timed
 
     # A pluck of +length+ seconds.
-    def self.new: (pitch: Float, overtone: Partial, decay: Float, attack: Float, length: Float) -> instance
+    def self.new: (pitch: Integer | Float, overtone: Partial, decay: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency, in hertz.
     attr_reader pitch: Float
@@ -26,6 +26,6 @@ module Foley
     attr_reader length: Float
 
     # The level at +time+.
-    def level: (Float time) -> Float
+    def level: (Integer | Float time) -> Float
   end
 end

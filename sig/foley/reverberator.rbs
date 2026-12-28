@@ -9,6 +9,6 @@ module Foley
 
     # The answer to +input+, the next level: the combs' echoes summed, a
     # quarter of them, through each allpass in turn.
-    def call: (Float input) -> Float
+    def call: (Integer | Float input) -> Float
   end
 end

@@ -15,12 +15,12 @@ module Foley
   #   Foley::Filter.new(:lowpass, opening, 0.7)
   class Filter < Data
     # A filter of `kind` (`:lowpass`, `:highpass`, or `:bandpass`).
-    def self.new: (:lowpass | :highpass | :bandpass kind, Float | _Moving pitch, Float | _Moving q) -> instance
-                | (kind: :lowpass | :highpass | :bandpass, pitch: Float | _Moving, q: Float | _Moving) -> instance
+    def self.new: (:lowpass | :highpass | :bandpass kind, Integer | Float | _Moving pitch, Integer | Float | _Moving q) -> instance
+                | (kind: :lowpass | :highpass | :bandpass, pitch: Integer | Float | _Moving, q: Integer | Float | _Moving) -> instance
 
     # Raises ArgumentError for another `kind`, and TypeError for a `pitch` or a
     # `q` that's neither a number nor a _Moving.
-    def initialize: (kind: :lowpass | :highpass | :bandpass, pitch: Float | _Moving, q: Float | _Moving) -> void
+    def initialize: (kind: :lowpass | :highpass | :bandpass, pitch: Integer | Float | _Moving, q: Integer | Float | _Moving) -> void
 
     # `:lowpass`, `:highpass`, or `:bandpass`.
     attr_reader kind: :lowpass | :highpass | :bandpass
@@ -45,6 +45,6 @@ module Foley
 
     # The filter as it is at `time`, in seconds, with a number for each setting
     # that moves.
-    def at: (Float time) -> self
+    def at: (Integer | Float time) -> self
   end
 end

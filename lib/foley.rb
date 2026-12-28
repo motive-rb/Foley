@@ -11,6 +11,6 @@ module Foley
   def self.cents(clip, from:, **heard)
     Numeric === from || raise(TypeError, "from takes a number of hertz, not #{from.inspect}")
 
-    Pitch.new(clip, **heard).cents(from)
+    Pitch.new(clip, **heard).cents(from * 1.0)
   end
 end

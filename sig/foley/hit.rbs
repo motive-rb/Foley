@@ -9,7 +9,7 @@ module Foley
     include Noisy
 
     # A hit of +length+ seconds.
-    def self.new: (noise: Float, pitch: Float, tone: Float, decay: Float, length: Float) -> instance
+    def self.new: (noise: Integer | Float, pitch: Integer | Float, tone: Integer | Float, decay: Integer | Float, length: Integer | Float) -> instance
 
     # How loud the noise is.
     attr_reader noise: Float
@@ -27,7 +27,7 @@ module Foley
     attr_reader length: Float
 
     # The level at +time+, given +drawn+, the noise there.
-    def level: (Float time, Float drawn) -> Float
+    def level: (Integer | Float time, Integer | Float drawn) -> Float
 
     # WhiteNoise.
     def source: () -> singleton(WhiteNoise)

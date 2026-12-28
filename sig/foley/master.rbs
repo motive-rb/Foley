@@ -8,7 +8,7 @@ module Foley
   class Master < Data
     # A master with these fades and drive. With a fade of 0 seconds, the
     # mix starts or ends at once.
-    def self.new: (fade_in: Float, fade_out: Float, drive: Float) -> instance
+    def self.new: (fade_in: Integer | Float, fade_out: Integer | Float, drive: Integer | Float) -> instance
 
     # How long the fade in takes, in seconds.
     attr_reader fade_in: Float

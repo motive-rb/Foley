@@ -35,13 +35,13 @@ module Foley
 
     # The sample nearest +seconds+, or the number of samples nearest to
     # that long.
-    def round: (Float seconds) -> Integer
+    def round: (Integer | Float seconds) -> Integer
 
     # The sample playing at +seconds+, or the number of whole samples that
     # fit in that long.
-    def floor: (Float seconds) -> Integer
+    def floor: (Integer | Float seconds) -> Integer
 
     # The number of samples it takes to hold +seconds+.
-    def ceil: (Float seconds) -> Integer
+    def ceil: (Integer | Float seconds) -> Integer
   end
 end

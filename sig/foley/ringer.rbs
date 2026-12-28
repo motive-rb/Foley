@@ -19,7 +19,7 @@ module Foley
   class Ringer < Data
     # A partial of +turns+ radians a second, at +loudness+, dying away as
     # <tt>e ** (-time * damping / decay)</tt>.
-    def self.new: (Float turns, Float loudness, Float damping, Float decay) -> instance
+    def self.new: (Integer | Float turns, Integer | Float loudness, Integer | Float damping, Integer | Float decay) -> instance
 
     # Radians a second.
     attr_reader turns: Float
@@ -34,6 +34,6 @@ module Foley
     attr_reader decay: Float
 
     # The level at +time+.
-    def at: (Float time) -> Float
+    def at: (Integer | Float time) -> Float
   end
 end

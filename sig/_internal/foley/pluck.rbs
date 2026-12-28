@@ -3,10 +3,10 @@
 
 module Foley
   class Pluck
-    private def tone: (Float time) -> Float
+    private def tone: (Integer | Float time) -> Float
 
-    private def dying: (Float time) -> Float
+    private def dying: (Integer | Float time) -> Float
 
-    private def rising: (Float time) -> Float
+    private def rising: (Integer | Float time) -> Float
   end
 end

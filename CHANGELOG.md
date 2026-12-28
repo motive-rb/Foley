@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The signatures take an Integer wherever they take a number, a time, or a length, so a type checker accepts `desk.play(:bass, note, at: 2)`. What your own `at`, `length`, or `level` answers can be an Integer too.
 - **Breaking:** How long a bell's tones ring is its `ring`, in seconds, as a `Foley::Metal`'s is: write `Foley::Bell.new(..., ring: 1.4)` where you wrote `decay: 1.4`, and read `bell.ring`. The sound is the same.
 - **Breaking:** What a value answers is a Float, even when you gave it an Integer: after `desk.play(:pad, sound, at: 2)`, the play's `at` is `2.0`. Values made with `2` and `2.0` are equal, and count as one in a Hash. What counts things, such as a rate, a seed, or a place in a clip, stays an Integer. If you show or serialize a value's numbers, a whole one now has its `.0`.
 

@@ -10,11 +10,11 @@ module Foley
     def self.start: (Array[Filter | Weighting] filters, Integer rate) -> Chain
 
     # The chain of `changes`, in order.
-    def initialize: (Array[_Change] changes) -> void
+    def initialize: (Array[Biquad] changes) -> void
 
     # `level`, the one at the sample `index`, after every change.
     def call: (Float level, Integer index) -> Float
 
-    @changes: Array[_Change]
+    @changes: Array[Biquad]
   end
 end

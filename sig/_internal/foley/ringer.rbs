@@ -3,10 +3,10 @@
 
 module Foley
   class Ringer
-    private def sounding: (Float time) -> Float
+    private def sounding: (Integer | Float time) -> Float
 
-    private def dying: (Float time) -> Float
+    private def dying: (Integer | Float time) -> Float
 
-    private def fading: (Float time) -> Float
+    private def fading: (Integer | Float time) -> Float
   end
 end

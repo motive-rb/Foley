@@ -6,7 +6,7 @@ module Foley
     # The delays +delays+, each +spread+ samples longer.
     def self.lengths: (Array[Integer] delays, Integer spread) -> Array[Integer]
 
-    private def combed: (Float input) -> Float
+    private def combed: (Integer | Float input) -> Float
 
     @combs: Array[Comb]
 

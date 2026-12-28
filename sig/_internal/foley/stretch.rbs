@@ -6,17 +6,17 @@ module Foley
   # it by +from+, so that a level of +from+ becomes +to+.
   class Stretch < Data
     # A change that takes +from+ to +to+.
-    def self.new: (Float to, Float from) -> instance
-                | (to: Float, from: Float) -> instance
+    def self.new: (Integer | Float to, Integer | Float from) -> instance
+                | (to: Integer | Float, from: Integer | Float) -> instance
 
     # The change that multiplies each level by +factor+. A Ride is one already,
     # by a factor that moves.
-    def self.by: (Float | Ride factor) -> (Stretch | Ride)
+    def self.by: (Integer | Float | Ride factor) -> (Stretch | Ride)
 
     attr_reader to: Float
 
     attr_reader from: Float
 
-    def call: (Float level, *untyped) -> Float
+    def call: (Integer | Float level, *untyped) -> Float
   end
 end

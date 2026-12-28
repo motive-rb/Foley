@@ -15,15 +15,15 @@ module Foley
     # The shape of each waveform but noise, as a level from its phase, from
     # 0 up to 1: a sine; a triangle from -1 through 1 and back; and a square
     # at 0.6, then -0.6.
-    SHAPES: Hash[Symbol, ^(Float) -> Float]
+    SHAPES: Hash[Symbol, ^(Integer | Float) -> Float]
 
     # A tone of +wave+ (+:sine+, +:triangle+, +:square+, or +:noise+, a
     # WhiteNoise, which has no pitch), gliding from +from+ to +to+ hertz over
     # +length+ seconds, and rising over +attack+ seconds.
-    def self.new: (wave: :sine | :triangle | :square | :noise, from: Float, to: Float, length: Float, attack: Float) -> instance
+    def self.new: (wave: :sine | :triangle | :square | :noise, from: Integer | Float, to: Integer | Float, length: Integer | Float, attack: Integer | Float) -> instance
 
     # Raises ArgumentError for another `wave`.
-    def initialize: (wave: :sine | :triangle | :square | :noise, from: Float, to: Float, length: Float, attack: Float) -> void
+    def initialize: (wave: :sine | :triangle | :square | :noise, from: Integer | Float, to: Integer | Float, length: Integer | Float, attack: Integer | Float) -> void
 
     # The waveform.
     attr_reader wave: :sine | :triangle | :square | :noise

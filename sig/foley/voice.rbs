@@ -47,6 +47,6 @@ module Foley
     def map: (_Change change) -> Voice
 
     # This voice with each level times `factor`.
-    def scaled: (Float factor) -> Voice
+    def scaled: (Integer | Float factor) -> Voice
   end
 end

@@ -9,7 +9,7 @@ module Foley
     include Timed
 
     # A pad of +length+ seconds.
-    def self.new: (pitches: Array[Float], detune: Float, chorus: Float, attack: Float, release: Float, length: Float) -> instance
+    def self.new: (pitches: Array[Integer | Float], detune: Integer | Float, chorus: Integer | Float, attack: Integer | Float, release: Integer | Float, length: Integer | Float) -> instance
 
     # The frequencies, in hertz.
     attr_reader pitches: Array[Float]
@@ -30,6 +30,6 @@ module Foley
     attr_reader length: Float
 
     # The level at +time+.
-    def level: (Float time) -> Float
+    def level: (Integer | Float time) -> Float
   end
 end

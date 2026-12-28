@@ -13,7 +13,7 @@ module Foley
 
     private def meter: () -> Meter
 
-    private def span: (Range[Float | nil] during) -> Span
+    private def span: (Range[Integer | Float | nil] during) -> Span
 
     @clips: Array[Clip]
 

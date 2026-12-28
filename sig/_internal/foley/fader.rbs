@@ -17,11 +17,11 @@ module Foley
 
     # A fader at `gain`, a factor, and `pan`, from -1 (left) through 0 (the
     # middle) to 1 (right).
-    def self.new: (?gain: Float | _Moving, ?pan: Float | _Moving) -> instance
+    def self.new: (?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving) -> instance
 
     # Raises TypeError for a `gain` or a `pan` that's neither a number nor a
     # _Moving.
-    def initialize: (?gain: Float | _Moving, ?pan: Float | _Moving) -> void
+    def initialize: (?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving) -> void
 
     # The factor each level is multiplied by.
     attr_reader gain: Float | _Moving
@@ -44,7 +44,7 @@ module Foley
 
     # The fader as it is at `time`, in seconds, with a number for each setting
     # that moves.
-    def at: (Float time) -> self
+    def at: (Integer | Float time) -> self
 
     # The method that gives the factors for each number of channels.
     LAYOUTS: Hash[Integer, Symbol]
@@ -61,6 +61,6 @@ module Foley
 
     private def angle: () -> Float
 
-    private def side: (Float angle) -> Float
+    private def side: (Integer | Float angle) -> Float
   end
 end

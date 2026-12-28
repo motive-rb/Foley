@@ -11,6 +11,6 @@ module Foley
 
     # The four filters of `kind`, `:lowpass` or `:highpass`, for a cutoff at
     # `pitch` hertz.
-    def self.filters: (:lowpass | :highpass kind, Float pitch) -> Array[Filter]
+    def self.filters: (:lowpass | :highpass kind, Integer | Float pitch) -> Array[Filter]
   end
 end

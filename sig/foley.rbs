@@ -106,7 +106,7 @@ module Foley
   # It works through all that you ask about, so ask about a stretch of a long
   # sound. Raises TypeError for a `from` that isn't a number, or a `during` that
   # isn't a range of them.
-  def self.cents: (Clip clip, from: Float, rate: Integer, ?during: Range[Float | nil]) -> (Float | nil)
+  def self.cents: (Clip clip, from: Integer | Float, rate: Integer, ?during: Range[Integer | Float | nil]) -> (Float | nil)
 
   # A setting that moves: anything that gives a number `at` each time, such as
   # one of DopeSheet's parts, or an object of yours. Where you give it, Foley
@@ -125,14 +125,14 @@ module Foley
   interface _Moving
     # The number at `time`, in seconds from the start of the sound, or of the
     # mix for a setting of a strip.
-    def at: (Float time) -> Float
+    def at: (Float time) -> (Integer | Float)
   end
 
   # Anything that gives a level for a sample's index when called, such as
   # a lambda.
   interface _Level
     # The level at the sample +index+.
-    def call: (Integer index) -> Float
+    def call: (Integer index) -> (Integer | Float)
   end
 
   # Anything that turns one level into another when called, such as a
@@ -140,7 +140,7 @@ module Foley
   interface _Change
     # What `level`, the one at the sample `index`, becomes. It's called once for
     # each level, in order, so it can remember those before.
-    def call: (Float level, Integer index) -> Float
+    def call: (Float level, Integer index) -> (Integer | Float)
   end
 
   # Anything that makes samples: it answers +voice+ with a Voice, as an

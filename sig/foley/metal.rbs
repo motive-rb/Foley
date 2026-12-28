@@ -10,7 +10,7 @@ module Foley
     include Timed
 
     # Metal ringing for +length+ seconds.
-    def self.new: (pitch: Float, partials: Array[Partial], ring: Float, beat: Float, spread: Float, attack: Float, length: Float) -> instance
+    def self.new: (pitch: Integer | Float, partials: Array[Partial], ring: Integer | Float, beat: Integer | Float, spread: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency of the ratio 1, in hertz.
     attr_reader pitch: Float
@@ -34,6 +34,6 @@ module Foley
     attr_reader length: Float
 
     # The level at +time+.
-    def level: (Float time) -> Float
+    def level: (Integer | Float time) -> Float
   end
 end

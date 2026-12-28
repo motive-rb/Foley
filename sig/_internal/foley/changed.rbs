@@ -7,7 +7,7 @@ module Foley
   class Changed
     def initialize: (_Level level, _Change change) -> void
 
-    def call: (Integer index) -> Float
+    def call: (Integer index) -> (Integer | Float)
 
     @level: _Level
 

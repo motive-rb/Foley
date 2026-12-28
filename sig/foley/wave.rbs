@@ -23,7 +23,7 @@ module Foley
     #
     # The highest level played is then about -1 dBTP or less. A mix that already
     # has that room is written as it is.
-    def initialize: (Array[Clip] clips, rate: Integer, ?loudest: Float | nil) -> void
+    def initialize: (Array[Clip] clips, rate: Integer, ?loudest: Integer | Float | nil) -> void
 
     # The file's contents, as binary.
     def encoded: () -> String

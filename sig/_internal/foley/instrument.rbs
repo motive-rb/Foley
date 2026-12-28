@@ -5,7 +5,7 @@ module Foley
   # What an Instrument needs from the class that includes it.
   interface _Instrument
     # How long the sound lasts, in seconds.
-    def length: () -> Float
+    def length: () -> (Integer | Float)
 
     # What gives the sound's level at each sample of `take`.
     def sounding: (Take take) -> _Level

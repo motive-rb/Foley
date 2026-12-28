@@ -40,7 +40,7 @@ module Foley
     # much longer, and lands that much later, whichever of its moments does.
     # Raises ArgumentError for less than 0: to start one sound of a layer before
     # the others, delay the others. Raises TypeError for anything but a number.
-    def delayed: (Float seconds) -> Sound
+    def delayed: (Integer | Float seconds) -> Sound
 
     # This sound played from its end to its start, as a cymbal swells into a
     # downbeat: `crash.backward`. Whatever moves in it, such as a filter, moves
@@ -67,7 +67,7 @@ module Foley
     #   burst.over(hit.shaped(0.4))
     #
     # 1 leaves the sound as loud as it was, and 0 silences it.
-    def shaped: (Float | _Moving level) -> Sound
+    def shaped: (Integer | Float | _Moving level) -> Sound
 
     # This sound with other noise: the same noise each time for the same number.
     # 0 leaves it as it was.
@@ -103,6 +103,6 @@ module Foley
     # Below 0, the sound starts that long after `at`. A gain or a pan that moves
     # goes by the time since the sound began, wherever it lands. Raises TypeError
     # for a `moment` that isn't a number.
-    def landing: (Float moment) -> Sound
+    def landing: (Integer | Float moment) -> Sound
   end
 end

@@ -5,20 +5,20 @@ module Foley
   # A sound with a +length+ in seconds and a +level+ at each time.
   interface _Timed
     # How long the sound lasts, in seconds.
-    def length: () -> Float
+    def length: () -> (Integer | Float)
 
     # The sound's level at +time+ seconds.
-    def level: (Float time) -> Float
+    def level: (Float time) -> (Integer | Float)
   end
 
   # A sound with a +length+, whose level at each time takes a draw from
   # its source of noise.
   interface _Noisy
     # How long the sound lasts, in seconds.
-    def length: () -> Float
+    def length: () -> (Integer | Float)
 
     # The sound's level at +time+ seconds, given +drawn+, the noise there.
-    def level: (Float time, Float drawn) -> Float
+    def level: (Float time, Float drawn) -> (Integer | Float)
 
     # The kind of noise it draws: WhiteNoise or Hiss.
     def source: () -> (singleton(WhiteNoise) | singleton(Hiss))

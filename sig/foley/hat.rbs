@@ -7,7 +7,7 @@ module Foley
     include Noisy
 
     # A hat of +length+ seconds.
-    def self.new: (decay: Float, length: Float) -> instance
+    def self.new: (decay: Integer | Float, length: Integer | Float) -> instance
 
     # How fast it dies away, a second.
     attr_reader decay: Float
@@ -16,7 +16,7 @@ module Foley
     attr_reader length: Float
 
     # The level at +time+, given +drawn+, the hiss there.
-    def level: (Float time, Float drawn) -> Float
+    def level: (Integer | Float time, Integer | Float drawn) -> Float
 
     # Hiss.
     def source: () -> singleton(Hiss)

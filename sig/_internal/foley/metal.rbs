@@ -3,7 +3,7 @@
 
 module Foley
   class Metal
-    private def struck: (Float time) -> Float
+    private def struck: (Integer | Float time) -> Float
 
     private def strikes: () -> Array[Strike]
   end

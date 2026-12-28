@@ -57,7 +57,7 @@ module Foley
     #
     # The first call filters every sample, so it takes longer than the ones after
     # it. Raises TypeError when `during` isn't a range of numbers.
-    def loudness: (?during: Range[Float | nil]) -> Float
+    def loudness: (?during: Range[Integer | Float | nil]) -> Float
 
     # The highest level that's played, in dBTP: decibels, where 0 is full scale,
     # the most that a file can hold. Or the highest `during` a range of seconds, as
@@ -76,7 +76,7 @@ module Foley
     # lasts: on Ruby 4.0 without YJIT, 2 seconds of stereo noise take about 4
     # seconds, and #loudness a quarter of a second. It does the work again at
     # each call, so keep the answer, and ask about a stretch of a long mix.
-    def peak: (?during: Range[Float | nil]) -> Float
+    def peak: (?during: Range[Integer | Float | nil]) -> Float
 
     # The level of what's left when the notes below `pitch` hertz are taken away, as
     # a small speaker takes them. A phone's can't play a bass line at all, so a mix
@@ -90,6 +90,6 @@ module Foley
     # above it is as loud as it was. The pitch is held between 20 Hz and 100 Hz
     # below half the rate, as a Filter's is. Raises TypeError for a `pitch` that
     # a Filter can't take.
-    def above: (Float pitch) -> Level
+    def above: (Integer | Float pitch) -> Level
   end
 end

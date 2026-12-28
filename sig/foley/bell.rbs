@@ -13,7 +13,7 @@ module Foley
     def voice: (Take take) -> Voice
 
     # A bell of +length+ seconds.
-    def self.new: (pitch: Float, partials: Array[Partial], ring: Float, damping: Float, attack: Float, length: Float) -> instance
+    def self.new: (pitch: Integer | Float, partials: Array[Partial], ring: Integer | Float, damping: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency, in hertz.
     attr_reader pitch: Float

@@ -8,7 +8,7 @@ module Foley
     def initialize: (_Timed sound, Take take) -> void
 
     # The level at the sample +index+.
-    def call: (Integer index) -> Float
+    def call: (Integer index) -> (Integer | Float)
 
     @sound: _Timed
 
@@ -22,7 +22,7 @@ module Foley
 
     # The level at the sample +index+; each index in turn, from 0, since
     # each draws the next noise.
-    def call: (Integer index) -> Float
+    def call: (Integer index) -> (Integer | Float)
 
     @sound: _Noisy
 

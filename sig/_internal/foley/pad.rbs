@@ -3,12 +3,12 @@
 
 module Foley
   class Pad
-    private def voices: (Float pitch, Float time) -> Float
+    private def voices: (Integer | Float pitch, Integer | Float time) -> Float
 
-    private def twin: (Float pitch, Float time) -> Float
+    private def twin: (Integer | Float pitch, Integer | Float time) -> Float
 
-    private def detuned: (Float pitch) -> Float
+    private def detuned: (Integer | Float pitch) -> Float
 
-    private def envelope: (Float time) -> Float
+    private def envelope: (Integer | Float time) -> Float
   end
 end

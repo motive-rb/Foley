@@ -3,9 +3,9 @@
 
 module Foley
   class Kick
-    private def cycles: (Float time) -> Float
+    private def cycles: (Integer | Float time) -> Float
 
-    private def drop: (Float time) -> Float
+    private def drop: (Integer | Float time) -> Float
 
     private def depth: () -> Float
   end

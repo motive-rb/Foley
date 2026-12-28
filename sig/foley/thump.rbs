@@ -13,7 +13,7 @@ module Foley
     def voice: (Take take) -> Voice
 
     # A thump of +length+ seconds.
-    def self.new: (pitch: Float, drop: Float, glide: Float, fall: Float, attack: Float, length: Float) -> instance
+    def self.new: (pitch: Integer | Float, drop: Integer | Float, glide: Integer | Float, fall: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency it starts at, in hertz.
     attr_reader pitch: Float

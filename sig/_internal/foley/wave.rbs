@@ -22,6 +22,6 @@ module Foley
 
     @rate: Integer
 
-    @loudest: Float | nil
+    @loudest: Integer | Float | nil
   end
 end

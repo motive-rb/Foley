@@ -12,10 +12,10 @@ module Foley
     def voice: (Take take) -> Voice
 
     # A burst of +length+ seconds.
-    def self.new: (filter: Filter, attack: Float, fall: Float, length: Float) -> instance
+    def self.new: (filter: Filter, attack: Integer | Float, fall: Integer | Float, length: Integer | Float) -> instance
 
     # Raises TypeError for a `filter` that isn't a Filter.
-    def initialize: (filter: Filter, attack: Float, fall: Float, length: Float) -> void
+    def initialize: (filter: Filter, attack: Integer | Float, fall: Integer | Float, length: Integer | Float) -> void
 
     # The filter the noise goes through.
     attr_reader filter: Filter

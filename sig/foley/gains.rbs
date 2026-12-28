@@ -9,8 +9,8 @@ module Foley
   # before. You give them to a Biquad.
   class Gains < Data
     # Gains `forward` and `backward`.
-    def self.new: (Array[Float] forward, Array[Float] backward) -> instance
-                | (forward: Array[Float], backward: Array[Float]) -> instance
+    def self.new: (Array[Integer | Float] forward, Array[Integer | Float] backward) -> instance
+                | (forward: Array[Integer | Float], backward: Array[Integer | Float]) -> instance
 
     # The gains on the input now and the two before: b0, b1, and b2 over a0.
     attr_reader forward: Array[Float]
@@ -19,7 +19,7 @@ module Foley
     attr_reader backward: Array[Float]
 
     # The gains of a filter whose output is that of this one times `factor`.
-    def scaled: (Float factor) -> Gains
+    def scaled: (Integer | Float factor) -> Gains
 
     # The gains of a filter whose output is that of this one and `gains` added up.
     # Both have to have the same gains on the outputs before, as a lowpass and a

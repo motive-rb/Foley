@@ -7,12 +7,12 @@ module Foley
   # equal, as two instruments with the same settings are.
   class Play < Data
     # A play of `sound` on the strip `strip`, landing `at` seconds.
-    def self.new: (strip: Symbol, sound: _Sound, at: Float, ?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer) -> instance
+    def self.new: (strip: Symbol, sound: _Sound, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> instance
                 | (strip: Symbol, sound: _Sound, **untyped) -> instance
 
     # Raises TypeError for a `sound` that isn't one, a `gain` or a `pan` that's
     # neither a number nor a _Moving, or an `at` that isn't a number.
-    def initialize: (?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer, **untyped placement) -> void
+    def initialize: (?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer, **untyped placement) -> void
 
     # The name of its strip.
     attr_reader strip: Symbol

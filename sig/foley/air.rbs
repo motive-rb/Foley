@@ -16,13 +16,13 @@ module Foley
     include Noisy
 
     # Air for `length` seconds.
-    def self.new: (length: Float) -> instance
+    def self.new: (length: Integer | Float) -> instance
 
     # How long it lasts, in seconds.
     attr_reader length: Float
 
     # `drawn`, the noise there, whatever the time.
-    def level: (Float time, Float drawn) -> Float
+    def level: (Integer | Float time, Integer | Float drawn) -> Float
 
     # WhiteNoise.
     def source: () -> singleton(WhiteNoise)

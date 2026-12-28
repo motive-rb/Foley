@@ -11,6 +11,6 @@ module Foley
     def read: () -> Float
 
     # Writes +level+, and moves on a sample.
-    def write: (Float level) -> Integer
+    def write: (Integer | Float level) -> Integer
   end
 end

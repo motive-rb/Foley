@@ -8,6 +8,6 @@ module Foley
     def initialize: (Integer size, Room room) -> void
 
     # The echo for +input+, the next level.
-    def call: (Float input) -> Float
+    def call: (Integer | Float input) -> Float
   end
 end

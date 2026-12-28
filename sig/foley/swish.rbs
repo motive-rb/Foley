@@ -13,10 +13,10 @@ module Foley
     def voice: (Take take) -> Voice
 
     # A swish of +length+ seconds.
-    def self.new: (band: Filter, span: Float, curve: Float, length: Float) -> instance
+    def self.new: (band: Filter, span: Integer | Float, curve: Integer | Float, length: Integer | Float) -> instance
 
     # Raises TypeError for a `band` that isn't a Filter.
-    def initialize: (band: Filter, span: Float, curve: Float, length: Float) -> void
+    def initialize: (band: Filter, span: Integer | Float, curve: Integer | Float, length: Integer | Float) -> void
 
     # The filter, at the pitch it starts from.
     attr_reader band: Filter

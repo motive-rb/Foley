@@ -10,7 +10,7 @@ module Foley
       @change = change
     end
 
-    def call(index) = @change.call(@level.call(index), index)
+    def call(index) = @change.call(@level.call(index) * 1.0, index)
   end
 
   private_constant :Changed

@@ -9,11 +9,11 @@ module Foley
 
     # The level at +time+:
     # <tt>(pair * 0.5 * level) * e ** (-time / tau)</tt>.
-    def at: (Float time) -> Float
+    def at: (Integer | Float time) -> Float
 
-    private def loud: (Float time) -> Float
+    private def loud: (Integer | Float time) -> Float
 
-    private def pair: (Float time) -> Float
+    private def pair: (Integer | Float time) -> Float
 
     private def twin: () -> Float
 

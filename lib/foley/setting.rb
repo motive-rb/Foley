@@ -14,7 +14,7 @@ module Foley
     def self.moves?(setting) = !(Numeric === setting)
 
     def self.at(setting, time)
-      return setting.at(time) unless Numeric === setting
+      return setting.at(time) * 1.0 unless Numeric === setting
 
       setting #: Float
     end
