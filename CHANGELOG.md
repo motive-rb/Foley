@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
 ### Changed
 
 - The signatures take an Integer wherever they take a number, a time, or a length, so a type checker accepts `desk.play(:bass, note, at: 2)`. What your own `at`, `length`, or `level` answers can be an Integer too.
@@ -197,7 +199,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/motive-rb/Foley/releases/tag/v0.8.0
 [0.7.0]: https://github.com/motive-rb/Foley/releases/tag/v0.7.0
 [0.6.0]: https://github.com/motive-rb/Foley/releases/tag/v0.6.0
 [0.5.2]: https://github.com/motive-rb/Foley/releases/tag/v0.5.2
