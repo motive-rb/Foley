@@ -9,9 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `Foley::Level#above`: the level of what's left without the notes below a pitch, as on a phone's speaker, which can't play a bass line: `level.above(200.0).loudness`.
+
+## [0.5.1] - 2026-12-28
+
+### Added
+
 - `Foley::Level`: how loud a sound is, in LUFS, as broadcasters measure it by [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en), so that you can compare a mix with other programs' numbers, and with what a service asks for: `Foley::Level.of(desk.record(take), rate: 48_000).loudness`. Ask about a stretch with `loudness(during: 12.0..14.5)`, and about one strip by recording it alone, with `desk.only(:bass).record(take)`. Silence is `-Float::INFINITY`.
 - `Foley::Level#peak`: the highest level that's played, in dBTP, between the samples too, where a bright sound can go 2 decibels past its loudest sample and distort. Give it a stretch as you give `loudness` one.
-- `Foley::Level#above`: the level of what's left without the notes below a pitch, as on a phone's speaker, which can't play a bass line: `level.above(200.0).loudness`.
 
 ## [0.5.0] - 2026-12-28
 
@@ -148,7 +153,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/motive-rb/Foley/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Foley/releases/tag/v0.5.0
 [0.4.3]: https://github.com/motive-rb/Foley/releases/tag/v0.4.3
 [0.4.2]: https://github.com/motive-rb/Foley/releases/tag/v0.4.2
