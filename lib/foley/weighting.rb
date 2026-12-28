@@ -10,7 +10,7 @@ module Foley
 
     HIGHEST = 24_000.0
 
-    def self.apply(clip, rate) = filters(rate).reduce(clip) { |heard, filter| heard.map(filter.start(rate)) }
+    def self.apply(clip, rate) = clip.map(Chain.start(filters(rate), rate))
 
     def self.filters(rate) = ceiling(rate) + [HEAD, LOWS]
 
