@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Fader
+    include Movable
+
+    # The method that gives the factors for each number of channels.
+    LAYOUTS: Hash[Integer, Symbol]
+
+    # A factor for each of `channels` channels, 1 or 2: #mono or #stereo.
+    # Raises KeyError for any other number.
+    def factors: (Integer channels) -> Array[Float]
+
+    # The #left and the #right through the samples of `take`: each a number, or,
+    # when a setting moves, a Ride.
+    def sides: (Take take) -> Array[Float | Ride]
+
+    private def settings: () -> Hash[Symbol, Float | _Moving]
+
+    private def angle: () -> Float
+
+    private def side: (Float angle) -> Float
+  end
+end

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Strip
+    include Movable
+
+    # The settings of a strip until you give others: everything as loud as it
+    # was and unfiltered, all of it sent to the room, and no dips.
+    UNTOUCHED: Hash[Symbol, untyped]
+
+    # How long before a strike a strip begins to fall, in seconds, so that it
+    # is at its lowest when the strike lands and doesn't click.
+    FALL: Float
+
+    # The strip, with settings that Foley can ask for as often as it likes, its
+    # filter's too.
+    def smooth: () -> self
+
+    # Whether it has been told how far to dip: by any number but 0, or by
+    # something that moves.
+    def dips?: () -> bool
+
+    # When the strip it dips under strikes on `desk`, in seconds.
+    def strikes: (Desk desk) -> Array[Float]
+
+    # Its dip, at the take's rate.
+    def dip: (Take take) -> Dip
+
+    # The factor that each side goes to the room by.
+    def sent: () -> Float
+
+    private def settings: () -> Hash[Symbol, Float | _Moving]
+  end
+end

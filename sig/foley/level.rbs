@@ -89,22 +89,5 @@ module Foley
     # below half the rate, as a Filter's is. Raises TypeError for a `pitch` that
     # a Filter can't take.
     def above: (Float pitch) -> Level
-
-    # The highest level that any of the clips plays in `span`.
-    private def highest: (Span span) -> Float
-
-    private def peaks: () -> Array[TruePeak]
-
-    private def meter: () -> Meter
-
-    private def span: (Range[Float | nil] during) -> Span
-
-    @clips: Array[Clip]
-
-    @rate: Integer
-
-    @meter: Meter | nil
-
-    @peaks: Array[TruePeak] | nil
   end
 end

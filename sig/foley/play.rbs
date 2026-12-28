@@ -36,13 +36,5 @@ module Foley
     # Which of the sound's variations it is (Take#varied). 0, unless told, is
     # the sound as Clip.record records it. It changes only noise.
     attr_reader variation: Integer
-
-    # Renders the sound in +take+ and adds it to +sides+, as much of it as
-    # fits before their end. Returns the sides.
-    def record: (Take take, Sides sides) -> Sides
-
-    private def voice: (Take take) -> Voice
-
-    private def factors: (Take take) -> Array[Float | Ride]
   end
 end

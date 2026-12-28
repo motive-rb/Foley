@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Play
+    # Renders the sound in +take+ and adds it to +sides+, as much of it as
+    # fits before their end. Returns the sides.
+    def record: (Take take, Sides sides) -> Sides
+
+    private def voice: (Take take) -> Voice
+
+    private def factors: (Take take) -> Array[Float | Ride]
+  end
+end

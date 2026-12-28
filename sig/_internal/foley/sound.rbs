@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  module Sound
+    # Raises TypeError for the first of `sounds` that doesn't answer `voice`.
+    def self.check: (*untyped sounds) -> void
+  end
+end

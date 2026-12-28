@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Room
+    # What each echo keeps of its highs: <tt>1 - damping</tt>.
+    def kept: () -> Float
+
+    private def padded: (Clip clip, Take take) -> Array[Float]
+
+    private def answer: (Array[Float] levels, Integer offset) -> Array[Float]
+  end
+end

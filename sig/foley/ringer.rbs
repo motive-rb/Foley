@@ -22,11 +22,5 @@ module Foley
 
     # The level at +time+.
     def at: (Float time) -> Float
-
-    private def sounding: (Float time) -> Float
-
-    private def dying: (Float time) -> Float
-
-    private def fading: (Float time) -> Float
   end
 end

@@ -35,9 +35,5 @@ module Foley
 
     # The level at +time+.
     def level: (Float time) -> Float
-
-    private def struck: (Float time) -> Float
-
-    private def strikes: () -> Array[Strike]
   end
 end

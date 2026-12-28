@@ -10,6 +10,7 @@ module Foley
       plays: [], #: Array[Play]
       unheard: {}, #: Hash[Symbol, Array[Float]]
     }.freeze
+    private_constant :EMPTY
 
     def initialize(seconds:, room: nil, stop: nil, **contents)
       contents = EMPTY.merge(contents).transform_values { it.dup.freeze }

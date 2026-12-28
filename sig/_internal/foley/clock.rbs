@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  module Timed
+    # A Clock.
+    def sounding: (Take take) -> Clock
+  end
+
+  module Noisy
+    # A NoisyClock.
+    def sounding: (Take take) -> NoisyClock
+  end
+end

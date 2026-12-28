@@ -14,14 +14,6 @@ module Foley
   #   opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
   #   Foley::Filter.new(:lowpass, opening, 0.7)
   class Filter < Data
-    include Movable
-
-    # The method of Tuning that gives each kind's numerators.
-    KINDS: Hash[Symbol, Symbol]
-
-    # Raises TypeError, with its name, for one of `filters` that isn't a Filter.
-    def self.check: (**untyped filters) -> void
-
     # A filter of `kind` (`:lowpass`, `:highpass`, or `:bandpass`).
     def self.new: (Symbol kind, Float | _Moving pitch, Float | _Moving q) -> instance
                 | (kind: Symbol, pitch: Float | _Moving, q: Float | _Moving) -> instance
@@ -47,15 +39,13 @@ module Foley
     # the filter would go on to give past the clip's end is cut off.
     def apply: (Clip clip, Take take) -> Clip
 
-    # What gives a running filter its response at `rate` samples a second: its
-    # #gains, or, for a filter that moves, its Sweep.
-    def tuning: (Integer rate) -> (Gains | Sweep)
-
     # The filter's gains at `rate` samples a second. Raises KeyError for a
     # kind it doesn't know. A filter that moves has other gains at each time:
     # `filter.at(0.5).gains(48_000)`.
     def gains: (Integer rate) -> Gains
 
-    private def settings: () -> Hash[Symbol, Float | _Moving]
+    # The filter as it is at `time`, in seconds, with a number for each setting
+    # that moves.
+    def at: (Float time) -> self
   end
 end

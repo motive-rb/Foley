@@ -31,9 +31,5 @@ module Foley
 
     # WhiteNoise.
     def source: () -> singleton(WhiteNoise)
-
-    private def rattle: (Float drawn) -> Float
-
-    private def ring: (Float time) -> Float
   end
 end

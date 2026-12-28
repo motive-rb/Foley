@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** The methods and constants that are there only for Foley's own parts are no longer in the signatures or the reference, such as `Strip#dip`, `Desk#unheard`, an instrument's `sounding`, `Sound.check`, and `Filter::KINDS`. If you call one, take it out. The constants are private now.
+- The reference is made from the signatures, so it no longer shows the source of Foley's methods.
+
 ## [0.5.2] - 2026-12-28
 
 ### Added

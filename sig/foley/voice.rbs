@@ -23,9 +23,6 @@ module Foley
     # said which does (Sound#landing).
     attr_reader lead: Integer | nil
 
-    # How long it is, and which of its samples lands.
-    def extent: () -> Extent
-
     # The levels from the first sample on, as many as the voice has, or
     # +limit+ when that is fewer.
     def levels: (?Integer limit) -> Array[Float]
@@ -50,9 +47,6 @@ module Foley
     def map: (_Change change) -> Voice
 
     # This voice with each level times `factor`.
-    def scaled: (Float | Ride factor) -> Voice
-
-    # A voice of that extent, whose level at an index the block gives.
-    private def reaching: (Extent extent) { (Integer index) -> Float } -> Voice
+    def scaled: (Float factor) -> Voice
   end
 end

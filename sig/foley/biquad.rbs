@@ -3,12 +3,12 @@
 
 module Foley
   # A running filter: it remembers its last two inputs and outputs, and gives
-  # each output by its gains, as Gains#response does. A filter that moves is
-  # wherever it should be at the time of each sample, counted from the first.
+  # each output by its gains (see Gains). A filter that moves is wherever it
+  # should be at the time of each sample, counted from the first.
   class Biquad
     # A running `filter` at `rate` samples a second. It starts with the filter's
     # gains, unless you give others.
-    def initialize: (Filter filter, Integer rate, ?(Gains | Sweep) gains) -> void
+    def initialize: (Filter filter, Integer rate, ?Gains gains) -> void
 
     # Moves the filter to `pitch` hertz, at `rate` samples a second, and
     # keeps what it remembers. Its `q`, if that moves, is what it is at the time
@@ -18,11 +18,5 @@ module Foley
     # Filters `input`, the next level, and gives the output. It ignores anything
     # else it's given, so it can change a clip (see _Change).
     def call: (Float input, *untyped) -> Float
-
-    @filter: Filter
-
-    @gains: Gains | Sweep
-
-    @memory: Memory
   end
 end

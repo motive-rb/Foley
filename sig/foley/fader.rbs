@@ -13,11 +13,6 @@ module Foley
   #   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 2.0)
   #   Foley::Fader.new(pan: crossing).at(1.0).stereo # => [1.0, 1.0]
   class Fader < Data
-    include Movable
-
-    # The method that gives the factors for each number of channels.
-    LAYOUTS: Hash[Integer, Symbol]
-
     # A fader at `gain`, a factor, and `pan`, from -1 (left) through 0 (the
     # middle) to 1 (right).
     def self.new: (?gain: Float | _Moving, ?pan: Float | _Moving) -> instance
@@ -32,10 +27,6 @@ module Foley
     # The place, from -1 (left) to 1 (right); one channel ignores it.
     attr_reader pan: Float | _Moving
 
-    # A factor for each of `channels` channels, 1 or 2: #mono or #stereo.
-    # Raises KeyError for any other number.
-    def factors: (Integer channels) -> Array[Float]
-
     # The one channel's factor, the gain.
     def mono: () -> Array[Float]
 
@@ -49,14 +40,8 @@ module Foley
     # The right's factor: the gain times `cos(angle) + sin(angle)`.
     def right: () -> Float
 
-    # The #left and the #right through the samples of `take`: each a number, or,
-    # when a setting moves, a Ride.
-    def sides: (Take take) -> Array[Float | Ride]
-
-    private def settings: () -> Hash[Symbol, Float | _Moving]
-
-    private def angle: () -> Float
-
-    private def side: (Float angle) -> Float
+    # The fader as it is at `time`, in seconds, with a number for each setting
+    # that moves.
+    def at: (Float time) -> self
   end
 end

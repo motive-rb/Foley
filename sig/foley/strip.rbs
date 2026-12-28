@@ -24,16 +24,6 @@ module Foley
   #     .turn(1.0, at: 5.0, over: 0.8)
   #   desk.strip(:music, gain: under_the_voice)
   class Strip < Data
-    include Movable
-
-    # The settings of a strip until you give others: everything as loud as it
-    # was and unfiltered, all of it sent to the room, and no dips.
-    UNTOUCHED: Hash[Symbol, untyped]
-
-    # How long before a strike a strip begins to fall, in seconds, so that it
-    # is at its lowest when the strike lands and doesn't click.
-    FALL: Float
-
     # A strip with these settings.
     def self.new: (?gain: Float | _Moving, ?filter: Filter | nil, ?share: Float | _Moving, ?dips: Float | _Moving, ?under: Symbol | nil, ?recovery: Float) -> instance
 
@@ -74,24 +64,5 @@ module Foley
     # The strip as it is at `time`, in seconds from the start of the mix, with a
     # number for each setting that moves, its filter's too.
     def at: (Float time) -> self
-
-    # The strip, with settings that Foley can ask for as often as it likes, its
-    # filter's too.
-    def smooth: () -> self
-
-    # Whether it has been told how far to dip: by any number but 0, or by
-    # something that moves.
-    def dips?: () -> bool
-
-    # When the strip it dips under strikes on `desk`, in seconds.
-    def strikes: (Desk desk) -> Array[Float]
-
-    # Its dip, at the take's rate.
-    def dip: (Take take) -> Dip
-
-    # The factor that each side goes to the room by.
-    def sent: () -> Float
-
-    private def settings: () -> Hash[Symbol, Float | _Moving]
   end
 end

@@ -29,15 +29,5 @@ module Foley
 
     # How long it lasts, in seconds: the nearest number of samples.
     attr_reader length: Float
-
-    # A Ringing.
-    def sounding: (Take take) -> Ringing
-
-    # A Ringer for each partial.
-    def ringers: () -> Array[Ringer]
-
-    private def ringer: (Float ratio, Float loudness) -> Ringer
-
-    private def turns: (Float ratio) -> Float
   end
 end

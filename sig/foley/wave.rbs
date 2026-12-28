@@ -4,9 +4,6 @@
 module Foley
   # A WAVE file of 16-bit PCM samples, in as many channels as it has clips.
   class Wave
-    # The layout of the header, for Array#pack.
-    HEADER: String
-
     # A file of +clips+ at +rate+ samples a second, their levels
     # interleaved. With +peak+, in decibels below full scale, every level
     # is scaled so that the loudest lands there, however far past full
@@ -17,23 +14,5 @@ module Foley
 
     # The file's contents, as binary.
     def encoded: () -> String
-
-    private def pcm: () -> String
-
-    private def frames: () -> Array[Float]
-
-    private def gain: () -> Float
-
-    private def loudest: () -> Float
-
-    private def ceiling: () -> Float
-
-    private def header: (Integer bytes) -> String
-
-    @clips: Array[Clip]
-
-    @rate: Integer
-
-    @peak: Float | nil
   end
 end

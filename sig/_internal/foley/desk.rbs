@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Desk
+    def initialize: (seconds: Float, ?room: Room | nil, ?stop: Float | nil, **untyped contents) -> void | ...
+
+    # What a desk holds before you add to it.
+    EMPTY: Hash[Symbol, untyped]
+
+    # When each strip that #only left out strikes, in seconds, by its name:
+    # those that a strip still on the desk dips under.
+    attr_reader unheard: Hash[Symbol, Array[Float]]
+
+    # The plays on the strips +names+, in the order they were added.
+    def on: (*Symbol names) -> Array[Play]
+
+    # When the mix falls silent, in seconds: when it stops, or when it ends.
+    def ending: () -> Float
+
+    private def times: (Symbol name) -> Array[Float]
+
+    private def named: (Symbol name) -> Strip
+  end
+end

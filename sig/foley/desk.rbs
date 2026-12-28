@@ -36,9 +36,6 @@ module Foley
   #   (groove.plays - desk.plays).size              # => 16
   #   groove.plays.select { it.at > 1.5 }.map(&:at) # => [2.0, 2.0, 1.625, 1.75, 1.875]
   class Desk < Data
-    # What a desk holds before you add to it.
-    EMPTY: Hash[Symbol, untyped]
-
     # A desk with nothing on it, for a mix +seconds+ long. With a +room+,
     # everything on the desk echoes in it, by each strip's share. With a
     # +stop+, the mix stops dead at that time, echoes included, and is silent
@@ -46,7 +43,7 @@ module Foley
     # room or its length, use +with+: <tt>desk.with(stop: 3.5)</tt>.
     def self.new: (seconds: Float, ?room: Room | nil, ?stop: Float | nil) -> instance
 
-    def initialize: (seconds: Float, ?room: Room | nil, ?stop: Float | nil, **untyped contents) -> void
+    def initialize: (seconds: Float, ?room: Room | nil, ?stop: Float | nil) -> void
 
     # How long the mix lasts, in seconds: the nearest number of samples.
     attr_reader seconds: Float
@@ -63,10 +60,6 @@ module Foley
 
     # Every Play, in the order it was added.
     attr_reader plays: Array[Play]
-
-    # When each strip that #only left out strikes, in seconds, by its name:
-    # those that a strip still on the desk dips under.
-    attr_reader unheard: Hash[Symbol, Array[Float]]
 
     # A desk whose strip `name` has the settings you give (those of Strip.new)
     # and keeps the others it had. The strip is new if the desk had none of
@@ -96,9 +89,6 @@ module Foley
     # have.
     def only: (*Symbol names) -> Desk
 
-    # The plays on the strips +names+, in the order they were added.
-    def on: (*Symbol names) -> Array[Play]
-
     # Whether the desk has the strip `name`, or #only left it out and a strip
     # still on the desk dips under it.
     def strip?: (Symbol name) -> bool
@@ -108,9 +98,6 @@ module Foley
     # dips.
     def strikes: (Symbol name) -> Array[Float]
 
-    # When the mix falls silent, in seconds: when it stops, or when it ends.
-    def ending: () -> Float
-
     # Renders the mix in `take`: the left and the right, as clips. The levels
     # add up as they are, and may go past 1, which a Wave with a peak scales
     # down.
@@ -119,9 +106,5 @@ module Foley
     # that the desk doesn't have, as when `:kick` is spelled `:kik`. Raises
     # ArgumentError when a strip has `dips` and not `under`.
     def record: (Take take) -> Array[Clip]
-
-    private def times: (Symbol name) -> Array[Float]
-
-    private def named: (Symbol name) -> Strip
   end
 end

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Scrape
+    # A Scraping.
+    def sounding: (Take take) -> Scraping
+
+    # The filter's pitch at +time+.
+    def pitch: (Float time) -> Float
+
+    # Whether the filter moves at the sample +index+.
+    def due?: (Integer index) -> bool
+
+    # The swell at +time+.
+    def swell: (Float time) -> Float
+
+    private def swept: (Float time) -> Float
+  end
+end

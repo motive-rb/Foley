@@ -6,6 +6,7 @@
 module Foley
   class Filter < Data.define(:kind, :pitch, :q)
     KINDS = { lowpass: :lowpass, highpass: :highpass, bandpass: :bandpass }.freeze
+    private_constant :KINDS
 
     include Movable
 

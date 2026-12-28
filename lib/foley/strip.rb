@@ -9,6 +9,7 @@ module Foley
 
     UNTOUCHED = { gain: 1.0, filter: nil, share: 1.0, dips: 0.0, under: nil, recovery: 0.25 }.freeze
     FALL = 0.005
+    private_constant :UNTOUCHED, :FALL
 
     def initialize(**settings)
       settings = UNTOUCHED.merge(settings)

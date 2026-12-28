@@ -9,13 +9,5 @@ module Foley
 
     # The echo for +input+, the next level.
     def call: (Float input) -> Float
-
-    private def damped: (Float echo) -> Float
-
-    @delay: Delay
-
-    @store: Float
-
-    @room: Room
   end
 end

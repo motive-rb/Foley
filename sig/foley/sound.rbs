@@ -23,9 +23,6 @@ module Foley
   # Every instrument and every Clip has these methods. To get them in a sound
   # class that you write, define `voice` (see _Sound) and include this module.
   module Sound : Object, _Sound
-    # Raises TypeError for the first of `sounds` that doesn't answer `voice`.
-    def self.check: (*untyped sounds) -> void
-
     # This sound and `sound` at once, as a clap is a burst over a hit. Their
     # levels add up, as those of two plays at the same time on a desk do.
     #

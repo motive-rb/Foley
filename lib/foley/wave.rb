@@ -6,6 +6,7 @@
 module Foley
   class Wave
     HEADER = "a4Va4a4VvvVVvva4V"
+    private_constant :HEADER
 
     def initialize(clips, rate:, peak: nil)
       @clips = clips

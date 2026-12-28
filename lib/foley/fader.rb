@@ -8,6 +8,7 @@ module Foley
     include Movable
 
     LAYOUTS = { 1 => :mono, 2 => :stereo }.freeze
+    private_constant :LAYOUTS
 
     def initialize(gain: 1.0, pan: 0.0)
       super

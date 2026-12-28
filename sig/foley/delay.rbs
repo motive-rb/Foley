@@ -12,9 +12,5 @@ module Foley
 
     # Writes +level+, and moves on a sample.
     def write: (Float level) -> Integer
-
-    @buffer: Array[Float]
-
-    @index: Integer
   end
 end

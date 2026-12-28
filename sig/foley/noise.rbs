@@ -10,8 +10,6 @@ module Foley
 
     # The next draw, from -1 up to 1.
     def next: () -> Float
-
-    @random: Random
   end
 
   # Hiss: white noise with its lows taken out, each draw minus the one
@@ -22,10 +20,6 @@ module Foley
 
     # The next draw minus the one before it (0 before the first).
     def next: () -> Float
-
-    @noise: WhiteNoise
-
-    @previous: Float
   end
 
   # Noise through a running filter, such as a bandpass that leaves the

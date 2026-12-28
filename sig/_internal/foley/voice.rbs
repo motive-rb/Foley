@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Voice
+    def scaled: (Float | Ride factor) -> Voice | ...
+
+    # How long it is, and which of its samples lands.
+    def extent: () -> Extent
+
+    # A voice of that extent, whose level at an index the block gives.
+    private def reaching: (Extent extent) { (Integer index) -> Float } -> Voice
+  end
+end

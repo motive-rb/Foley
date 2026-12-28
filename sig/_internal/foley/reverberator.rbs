@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Reverberator
+    # The delays +delays+, each +spread+ samples longer.
+    def self.lengths: (Array[Integer] delays, Integer spread) -> Array[Integer]
+
+    private def combed: (Float input) -> Float
+
+    @combs: Array[Comb]
+
+    @allpasses: Array[Allpass]
+  end
+end

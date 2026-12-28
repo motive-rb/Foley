@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Swish
+    # The swell at +progress+, from 0 to 1 through the swish.
+    def self.swell: (Float progress) -> Float
+
+    # A Swishing.
+    def sounding: (Take take) -> Swishing
+
+    # The filter's pitch at +progress+, from 0 to 1.
+    def pitch: (Float progress) -> Float
+
+    # The pitch that the sweep starts from, which moves when the band does.
+    private def start: (Float progress) -> Float
+
+    private def swept: (Float progress) -> Float
+  end
+end

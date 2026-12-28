@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Tone
+    private def source: (Take take, Integer size) -> (Oscillator | WhiteNoise)
+
+    private def noise?: () -> bool
+
+    private def oscillator: (Integer rate, Integer size) -> Oscillator
+
+    private def envelope: (Take take, Integer size) -> Envelope
+  end
+end

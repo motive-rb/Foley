@@ -28,11 +28,5 @@ module Foley
 
     # The level at +time+.
     def level: (Float time) -> Float
-
-    private def cycles: (Float time) -> Float
-
-    private def drop: (Float time) -> Float
-
-    private def depth: () -> Float
   end
 end

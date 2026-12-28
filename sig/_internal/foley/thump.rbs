@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Thump
+    # A Thumping.
+    def sounding: (Take take) -> Thumping
+
+    # The frequency at +time+, in hertz.
+    def frequency: (Float time) -> Float
+
+    # +level+, the sine at +time+, times the fall, then the rise.
+    def shape: (Float level, Float time) -> Float
+
+    private def dropped: (Float time) -> Float
+  end
+end

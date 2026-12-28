@@ -57,17 +57,11 @@ module Foley
   # its `level` at that sample's time.
   module Timed : Object, _Timed
     include Instrument
-
-    # A Clock.
-    def sounding: (Take take) -> Clock
   end
 
   # An instrument like a Timed one, whose level at each sample also takes
   # the next draw of its noise.
   module Noisy : Object, _Noisy
     include Instrument
-
-    # A NoisyClock.
-    def sounding: (Take take) -> NoisyClock
   end
 end

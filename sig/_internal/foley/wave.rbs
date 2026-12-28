@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Wave
+    # The layout of the header, for Array#pack.
+    HEADER: String
+
+    private def pcm: () -> String
+
+    private def frames: () -> Array[Float]
+
+    private def gain: () -> Float
+
+    private def loudest: () -> Float
+
+    private def ceiling: () -> Float
+
+    private def header: (Integer bytes) -> String
+
+    @clips: Array[Clip]
+
+    @rate: Integer
+
+    @peak: Float | nil
+  end
+end

@@ -29,16 +29,5 @@ module Foley
 
     # How long it lasts, in seconds.
     attr_reader length: Float
-
-    # A Thumping.
-    def sounding: (Take take) -> Thumping
-
-    # The frequency at +time+, in hertz.
-    def frequency: (Float time) -> Float
-
-    # +level+, the sine at +time+, times the fall, then the rise.
-    def shape: (Float level, Float time) -> Float
-
-    private def dropped: (Float time) -> Float
   end
 end

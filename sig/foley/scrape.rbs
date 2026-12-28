@@ -25,19 +25,5 @@ module Foley
 
     # How long it lasts, in seconds.
     attr_reader length: Float
-
-    # A Scraping.
-    def sounding: (Take take) -> Scraping
-
-    # The filter's pitch at +time+.
-    def pitch: (Float time) -> Float
-
-    # Whether the filter moves at the sample +index+.
-    def due?: (Integer index) -> bool
-
-    # The swell at +time+.
-    def swell: (Float time) -> Float
-
-    private def swept: (Float time) -> Float
   end
 end

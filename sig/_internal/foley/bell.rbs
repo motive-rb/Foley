@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Bell
+    # A Ringing.
+    def sounding: (Take take) -> Ringing
+
+    # A Ringer for each partial.
+    def ringers: () -> Array[Ringer]
+
+    private def ringer: (Float ratio, Float loudness) -> Ringer
+
+    private def turns: (Float ratio) -> Float
+  end
+end

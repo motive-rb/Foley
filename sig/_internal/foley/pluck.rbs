@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Pluck
+    private def tone: (Float time) -> Float
+
+    private def dying: (Float time) -> Float
+
+    private def rising: (Float time) -> Float
+  end
+end

@@ -10,10 +10,6 @@ module Foley
   class Slide < Data
     include Instrument
 
-    # The swell at +progress+, from 0 to 1 through the slide:
-    # <tt>sin(PI * progress ** 0.6) ** 1.5</tt>.
-    def self.swell: (Float progress) -> Float
-
     # A slide of +length+ seconds.
     def self.new: (band: Filter, sheen: Filter, grain: Filter, shimmer: Float, roughness: Float, length: Float) -> instance
 
@@ -38,17 +34,5 @@ module Foley
 
     # How long it lasts, in seconds.
     attr_reader length: Float
-
-    # A Sliding.
-    def sounding: (Take take) -> Sliding
-
-    # The grain's, the band's, and the sheen's filters, running at +rate+.
-    def filters: (Integer rate) -> Array[Biquad]
-
-    # The roughness from +grained+, the grain's filtered noise.
-    def rough: (Float grained) -> Float
-
-    # The band's and the sheen's filtered noise, together.
-    def blend: (Float banded, Float sheened) -> Float
   end
 end
