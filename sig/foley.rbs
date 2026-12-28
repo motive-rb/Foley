@@ -62,6 +62,11 @@
 # The time is the sound's, in seconds from its start, and on a strip, the
 # mix's. Foley asks for the number every 5 milliseconds (see _Moving).
 #
+# To find out how loud a mix is without listening, or how loud one of its strips
+# is, measure it (see Level):
+#
+#   Foley::Level.of(desk.record(take), rate: 48_000).loudness # => -16.2 or so
+#
 # Foley makes and mixes sounds; it doesn't decide when they play. You say
 # when each does, in seconds.
 module Foley

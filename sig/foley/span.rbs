@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A stretch of a sound, in samples: from the sample `first` up to the sample
+  # `last`, which isn't in it.
+  class Span < Data
+    # The stretch of a sound `size` samples long, at `rate` samples a second, that
+    # plays `during` a range of seconds. What the range has before the sound begins
+    # or after it's over is left out. Raises TypeError for anything but a range of
+    # numbers, either of which can be left out.
+    def self.of: (Range[Float | nil] during, Integer rate, Integer size) -> Span
+
+    # Raises TypeError for a `during` that isn't a range of numbers.
+    def self.check: (untyped during) -> void
+
+    # The sample nearest to `place`, in a sound `size` samples long.
+    def self.sample: (Float place, Integer size) -> Integer
+
+    # When a range starts and ends, in seconds: from 0, and forever, unless it says.
+    def self.times: (Range[Float | nil] during) -> [Float, Float]
+
+    # The stretch from `first` up to `last`.
+    def self.new: (Integer first, Integer last) -> instance
+                | (first: Integer, last: Integer) -> instance
+
+    # Holds nothing when `last` comes before `first`.
+    def initialize: (first: Integer, last: Integer) -> void
+
+    # The first sample in it.
+    attr_reader first: Integer
+
+    # The first sample after it, and never one before #first.
+    attr_reader last: Integer
+
+    # The number of samples in it.
+    def size: () -> Integer
+  end
+end

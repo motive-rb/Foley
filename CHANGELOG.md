@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Foley::Level`: how loud a sound is, in LUFS, as broadcasters measure it by [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en), so that you can compare a mix with other programs' numbers, and with what a service asks for: `Foley::Level.of(desk.record(take), rate: 48_000).loudness`. Ask about a stretch with `loudness(during: 12.0..14.5)`, and about one strip by recording it alone, with `desk.only(:bass).record(take)`. Silence is `-Float::INFINITY`.
+
 ### Changed
 
 - **Breaking:** To play one sound after another, write `creak.followed_by(thud)` where you wrote `creak.then(thud)`. A sound's `then` is the one that every Ruby object has: it takes a block, not a sound.

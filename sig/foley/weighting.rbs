@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One of the two filters by which ITU-R BS.1770 weighs a sound as ears do, which
+  # it calls K-weighting. It adds up a lowpass, a bandpass, and a highpass at one
+  # pitch, each with a share of its output.
+  #
+  # The standard gives the gains for 48,000 and 96,000 samples a second alone.
+  # HEAD and LOWS are the settings that its gains for 48,000 come from, so they
+  # give the gains at any rate.
+  class Weighting < Data
+    # What the listener's head does: it makes what's above about 1700 Hz louder, by
+    # up to 4 decibels.
+    HEAD: Weighting
+
+    # What ears do to low notes: the lower one is, the quieter they hear it.
+    LOWS: Weighting
+
+    # The highest pitch that counts, in hertz, as nobody hears anything above it.
+    HIGHEST: Float
+
+    # `clip`, at `rate` samples a second, weighed as ears weigh it. At 48,000 and
+    # at 96,000, that's to within 0.02 decibels as the standard does, and from
+    # 16,000 up, within 0.1. At 8,000, it can be off by 0.3.
+    def self.apply: (Clip clip, Integer rate) -> Clip
+
+    # The filters that a sound at `rate` samples a second goes through, one after
+    # another.
+    def self.filters: (Integer rate) -> Array[Filter | Weighting]
+
+    # The filters that take away what's above HIGHEST, when `rate` samples a second
+    # can hold it.
+    def self.ceiling: (Integer rate) -> Array[Filter]
+
+    # A weighting that adds up filters like `filter`, one of each kind in `parts`,
+    # with that much of each one's output.
+    def self.new: (Filter filter, Hash[Symbol, Float] parts) -> instance
+                | (filter: Filter, parts: Hash[Symbol, Float]) -> instance
+
+    # A filter with the pitch and the `q` that all of them have.
+    attr_reader filter: Filter
+
+    # How much there is of each kind of filter, by its name.
+    attr_reader parts: Hash[Symbol, Float]
+
+    # The weighting, running at `rate` samples a second, silent so far.
+    def start: (Integer rate) -> Biquad
+
+    # Its gains at `rate` samples a second.
+    def gains: (Integer rate) -> Gains
+
+    # The gains of each part, times its share.
+    private def shares: (Integer rate) -> Array[Gains]
+  end
+end

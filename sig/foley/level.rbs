@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How loud a sound is: for a mix, a stretch of one, or one of its strips. If you
+  # can't listen, or you mix for a video or a service that asks for a loudness,
+  # measure what you've recorded:
+  #
+  #   clips = desk.record(take)
+  #   level = Foley::Level.of(clips, rate: 48_000)
+  #   level.loudness                      # => -16.2 or so, in LUFS
+  #   level.loudness(during: 12.0..14.5)  # that stretch alone
+  #
+  #   bass = Foley::Level.of(desk.only(:bass).record(take), rate: 48_000)
+  #   level.loudness - bass.loudness      # how far the bass is below the mix
+  #
+  # Foley measures loudness as broadcasters do, by
+  # {ITU-R BS.1770}[https://www.itu.int/rec/R-REC-BS.1770/en], so you can compare
+  # it with what other programs say, and with what a service asks for. The unit is
+  # the LUFS, which the standard calls the LKFS. A sound that's 1 decibel louder
+  # is 1 LUFS louder, and 0 is about as loud as a file can be, so most mixes are
+  # between -30 and -10.
+  #
+  # A Level is of the clips that you give, and not of the file that you write. A
+  # Wave with a `peak` turns the whole mix up or down, and its loudness with it.
+  # To write a file at a loudness of your choice, scale the clips, and leave the
+  # `peak` out:
+  #
+  #   gain = 10 ** ((-14.0 - level.loudness) / 20)
+  #   file = Foley::Wave.new(clips.map { it.scaled(gain) }, rate: 48_000).encoded
+  class Level
+    # The level of `clips`, recorded at `rate` samples a second: a left and a
+    # right, as Desk#record gives them, or one clip for a sound from one speaker.
+    #
+    # Most players send a file with one channel to both speakers, which makes it 3
+    # LUFS louder than one speaker is. To measure what they play, give the clip
+    # twice: `Foley::Level.of([clip, clip], rate: 48_000)`.
+    def self.of: (Array[Clip] clips, rate: Integer) -> Level
+
+    # The same as Level.of.
+    def initialize: (Array[Clip] clips, Integer rate) -> void
+
+    # How loud the clips are, in LUFS, or how loud they are `during` a range of
+    # seconds, such as `2.0..4.5`, `2.0..`, or `..4.5`. Silence is
+    # `-Float::INFINITY`, and so is a stretch in which nothing plays, or a sound
+    # that never gets above -70 LUFS.
+    #
+    # It isn't a plain average. As the standard says, a low note counts for less
+    # than a high one at the same level, as it does to the ear, and stretches that
+    # are silent, or more than 10 LUFS quieter than the rest, don't count at all.
+    #
+    # The standard measures blocks of 400 milliseconds. Foley measures a shorter
+    # sound as if silence followed it, so a click of 50 milliseconds is quieter
+    # than a tone at the same level that goes on.
+    #
+    # The first call filters every sample, so it takes longer than the ones after
+    # it. Raises TypeError when `during` isn't a range of numbers.
+    def loudness: (?during: Range[Float | nil]) -> Float
+
+    private def meter: () -> Meter
+
+    private def span: (Range[Float | nil] during) -> Span
+
+    @clips: Array[Clip]
+
+    @rate: Integer
+
+    @meter: Meter | nil
+  end
+end
