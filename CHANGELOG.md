@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** The methods and constants that are there only for Foley's own parts are no longer in the signatures or the reference, such as `Strip#dip`, `Desk#unheard`, an instrument's `sounding`, `Sound.check`, and `Filter::KINDS`. If you call one, take it out. The constants are private now.
@@ -174,7 +176,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/motive-rb/Foley/releases/tag/v0.6.0
 [0.5.2]: https://github.com/motive-rb/Foley/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Foley/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Foley/releases/tag/v0.5.0
