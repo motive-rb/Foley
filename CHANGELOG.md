@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** A `Foley::Filter` of a kind that Foley doesn't have, such as `:lowpas`, and a `Foley::Tone` of a wave that it doesn't have raise `ArgumentError` where you make them, which lists what there is. They raised `KeyError` when you recorded, so if you rescue that, rescue `ArgumentError` where you make them.
@@ -185,7 +187,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/motive-rb/Foley/releases/tag/v0.7.0
 [0.6.0]: https://github.com/motive-rb/Foley/releases/tag/v0.6.0
 [0.5.2]: https://github.com/motive-rb/Foley/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Foley/releases/tag/v0.5.1
