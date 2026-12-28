@@ -20,10 +20,13 @@ module Foley
     # A tone of +wave+ (+:sine+, +:triangle+, +:square+, or +:noise+, a
     # WhiteNoise, which has no pitch), gliding from +from+ to +to+ hertz over
     # +length+ seconds, and rising over +attack+ seconds.
-    def self.new: (wave: Symbol, from: Float, to: Float, length: Float, attack: Float) -> instance
+    def self.new: (wave: :sine | :triangle | :square | :noise, from: Float, to: Float, length: Float, attack: Float) -> instance
+
+    # Raises ArgumentError for another `wave`.
+    def initialize: (wave: :sine | :triangle | :square | :noise, from: Float, to: Float, length: Float, attack: Float) -> void
 
     # The waveform.
-    attr_reader wave: Symbol
+    attr_reader wave: :sine | :triangle | :square | :noise
 
     # The frequency at the start, in hertz.
     attr_reader from: Float
@@ -37,8 +40,7 @@ module Foley
     # How long it takes to rise to its loudest, in seconds.
     attr_reader attack: Float
 
-    # Renders the tone in +take+. Raises KeyError for a wave it doesn't
-    # know.
+    # Renders the tone in +take+.
     def voice: (Take take) -> Voice
   end
 end

@@ -57,7 +57,9 @@
 #
 # A setting that's neither a number nor a _Moving raises TypeError where you give
 # it, as `gain: "0.8"` does. So does a filter that isn't a Filter, as in
-# `through(nil)`, and a time that isn't a number, as in `at: nil`.
+# `through(nil)`, and a time that isn't a number, as in `at: nil`. A filter of a
+# kind that Foley doesn't have, as in `Filter.new(:lowpas, 900.0, 0.7)`, and a
+# tone of a wave that it doesn't have raise ArgumentError where you make them.
 #
 # The time is the sound's, in seconds from its start, and on a strip, the
 # mix's. Foley asks for the number every 5 milliseconds (see _Moving).

@@ -5,8 +5,8 @@ module Foley
   class Filter
     include Movable
 
-    # The method of Tuning that gives each kind's numerators.
-    KINDS: Hash[Symbol, Symbol]
+    # The kinds there are, each a method of Tuning that gives its numerators.
+    KINDS: Array[Symbol]
 
     # Raises TypeError, with its name, for one of `filters` that isn't a Filter.
     def self.check: (**untyped filters) -> void

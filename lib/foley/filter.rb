@@ -5,7 +5,7 @@
 
 module Foley
   class Filter < Data.define(:kind, :pitch, :q)
-    KINDS = { lowpass: :lowpass, highpass: :highpass, bandpass: :bandpass }.freeze
+    KINDS = %i[lowpass highpass bandpass].freeze
     private_constant :KINDS
 
     include Movable
@@ -14,6 +14,7 @@ module Foley
 
     def initialize(**)
       super
+      Choice.check("a filter", kind, KINDS)
       Setting.check(**settings)
     end
 
@@ -23,7 +24,7 @@ module Foley
 
     def tuning(rate) = moves? ? Sweep.new(self, rate) : gains(rate)
 
-    def gains(rate) = Tuning.new(self, rate).gains(KINDS.fetch(kind))
+    def gains(rate) = Tuning.new(self, rate).gains(kind)
 
     private def settings = { pitch:, q: }
   end

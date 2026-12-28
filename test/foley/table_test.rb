@@ -48,7 +48,7 @@ class TableTest < Minitest::Test
     assert_equal Foley::Filter.new(:lowpass, 400, 1.0).gains(1000), Foley::Filter.new(:lowpass, 450, 1.0).gains(1000)
   end
 
-  def test_a_kind_it_doesnt_know_raises = assert_raises(KeyError) { Foley::Filter.new(:notch, 100, 1.0).gains(1000) }
+  def test_a_kind_it_doesnt_have_is_an_error_where_the_filter_is_made = [:lowpas, "lowpass", nil].each { |kind| assert_equal "a filter is :lowpass, :highpass, or :bandpass, and not #{kind.inspect}", assert_raises(ArgumentError) { Foley::Filter.new(kind, 100, 1.0) }.message }
 
   def test_retuning_keeps_what_the_filter_remembers
     retuned = Foley::Filter.new(:lowpass, 100, 0.707).start(1000).tap { it.call(1.0) }.tap { it.retune(200, 1000) }

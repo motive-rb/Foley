@@ -3,6 +3,9 @@
 
 module Foley
   class Tone
+    # The waves there are: each of SHAPES, and noise.
+    WAVES: Array[Symbol]
+
     private def source: (Take take, Integer size) -> (Oscillator | WhiteNoise)
 
     private def noise?: () -> bool

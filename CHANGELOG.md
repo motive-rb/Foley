@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** A `Foley::Filter` of a kind that Foley doesn't have, such as `:lowpas`, and a `Foley::Tone` of a wave that it doesn't have raise `ArgumentError` where you make them, which lists what there is. They raised `KeyError` when you recorded, so if you rescue that, rescue `ArgumentError` where you make them.
+- **Breaking:** The signatures list the kinds of a filter and the waves of a tone, so a type checker refuses any other, a `Symbol` that could be anything included.
 - **Breaking:** `Foley::Fader` is private, since nothing in Foley takes one. Give a play or a strip its `gain`, and a play its `pan`.
 - `Foley::Level.of` is how to make a level. `Foley::Level.new` is no longer in the signatures or the reference.
 - **Breaking:** The take comes last, as in `Foley::Clip.record(sound, take)`. Write `clip.faded(0.5, take)` where you wrote `clip.faded(take, 0.5)`, and `Foley::Clip.mix(clips, take, at: starts)` where you wrote `Foley::Clip.mix(take, clips, at: starts)`.

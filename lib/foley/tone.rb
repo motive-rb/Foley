@@ -13,6 +13,14 @@ module Foley
       square: -> (phase) { (phase < 0.5) ? 0.6 : -0.6 },
     }.freeze
 
+    WAVES = [*SHAPES.keys, :noise].freeze
+    private_constant :WAVES
+
+    def initialize(**)
+      super
+      Choice.check("a tone's wave", wave, WAVES)
+    end
+
     def voice(take)
       size = take.floor(length)
       Voice.new(size:, level: Player.new(source(take, size), envelope(take, size)))

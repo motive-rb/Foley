@@ -42,7 +42,7 @@ class ToneTest < Minitest::Test
     assert_equal [1.0, 1.414, 2.0, 2.828, 4.0], Array.new(5) { (glide.step(it) * 8).round(3) }
   end
 
-  def test_a_wave_it_has_no_shape_for_raises = assert_raises(KeyError) { tone(:sawtooth).voice(@take) }
+  def test_a_wave_it_doesnt_have_is_an_error_where_the_tone_is_made = [:sawtooth, "sine", nil].each { |wave| assert_equal "a tone's wave is :sine, :triangle, :square, or :noise, and not #{wave.inspect}", assert_raises(ArgumentError) { tone(wave) }.message }
 
   private def tone(wave, from: 2, to: 2, length: 0.5) = Tone.new(wave:, from:, to:, length:, attack: 0.25)
 end
