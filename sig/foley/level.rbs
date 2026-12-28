@@ -10,6 +10,7 @@ module Foley
   #   level = Foley::Level.of(clips, rate: 48_000)
   #   level.loudness                      # => -16.2 or so, in LUFS
   #   level.loudness(during: 12.0..14.5)  # that stretch alone
+  #   level.peak                          # => -5.7 or so, in dBTP
   #
   #   bass = Foley::Level.of(desk.only(:bass).record(take), rate: 48_000)
   #   level.loudness - bass.loudness      # how far the bass is below the mix
@@ -26,8 +27,12 @@ module Foley
   # To write a file at a loudness of your choice, scale the clips, and leave the
   # `peak` out:
   #
-  #   gain = 10 ** ((-14.0 - level.loudness) / 20)
+  #   louder = -14.0 - level.loudness
+  #   gain = 10 ** (louder / 20)
   #   file = Foley::Wave.new(clips.map { it.scaled(gain) }, rate: 48_000).encoded
+  #
+  # That adds as much to the peak. When `level.peak + louder` is above 0, the file
+  # can't hold the mix without distorting it, so choose a quieter one.
   class Level
     # The level of `clips`, recorded at `rate` samples a second: a left and a
     # right, as Desk#record gives them, or one clip for a sound from one speaker.
@@ -57,6 +62,25 @@ module Foley
     # it. Raises TypeError when `during` isn't a range of numbers.
     def loudness: (?during: Range[Float | nil]) -> Float
 
+    # The highest level that's played, in dBTP: decibels, where 0 is full scale,
+    # the most that a file can hold. Or the highest `during` a range of seconds, as
+    # #loudness takes one. Silence is `-Float::INFINITY`.
+    #
+    # A player rebuilds the sound between the samples, which can be louder than any
+    # of them, most of all with bright sounds such as square waves and noise. When
+    # the peak is above 0, a player can distort the sound, even though no sample is
+    # past full scale.
+    #
+    # The standard gives a way to estimate it, and any other that's as good will do,
+    # so programs differ by a few tenths of a decibel. Raises TypeError when
+    # `during` isn't a range of numbers.
+    def peak: (?during: Range[Float | nil]) -> Float
+
+    # The highest level that any of the clips plays in `span`.
+    private def highest: (Span span) -> Float
+
+    private def peaks: () -> Array[TruePeak]
+
     private def meter: () -> Meter
 
     private def span: (Range[Float | nil] during) -> Span
@@ -66,5 +90,7 @@ module Foley
     @rate: Integer
 
     @meter: Meter | nil
+
+    @peaks: Array[TruePeak] | nil
   end
 end

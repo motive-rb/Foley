@@ -23,5 +23,7 @@ module Foley
     end
 
     def size = last - first
+
+    def cut(levels, more) = levels[first, size + more] || []
   end
 end

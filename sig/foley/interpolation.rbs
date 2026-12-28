@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a player plays between the samples of a sound, worked out as ITU-R BS.1770
+  # describes: from the samples on either side, by a windowed sinc.
+  #
+  # The standard gives a filter of 12 taps, at 192,000 levels a second, as one that
+  # will do. It reads bright sounds, such as Foley's noise, up to 0.8 decibels low.
+  # This one has twice the taps, at twice the rate.
+  class Interpolation
+    # How many samples it takes from each side.
+    REACH: Integer
+
+    # How many samples it takes in all.
+    SIZE: Integer
+
+    # How many levels it works out for each second, at the least.
+    RATE: Float
+
+    # How much of each of SIZE samples there is in the level at `place`, from 0, the
+    # REACHth of them, up to 1, the next.
+    def self.taps: (Float place) -> Array[Float]
+
+    # How much of a sample there is in a level that's `distance` samples away.
+    def self.tap: (Float distance) -> Float
+
+    # The sine of `angle` over the angle, or 1 at 0.
+    def self.sinc: (Float angle) -> Float
+
+    # The level that `taps` make of `levels`, one for each.
+    def self.level: (Array[Float] taps, Array[Float] levels) -> Float
+
+    # The interpolation of a sound at `rate` samples a second.
+    def initialize: (Integer rate) -> void
+
+    # The highest level, ignoring sign, from the REACHth of SIZE `levels` up to the
+    # next one.
+    def highest: (Array[Float] levels) -> Float
+
+    # How many times higher than the highest of its samples a sound can play, at
+    # the most.
+    def spread: () -> Float
+
+    @taps: Array[Array[Float]]
+
+    @spread: Float | nil
+  end
+end

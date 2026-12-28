@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A few samples of a sound, with those on either side that what plays between
+  # them is worked out from.
+  class Passage
+    # The passage that `interpolation` makes of `levels`, which has REACH of them
+    # before its samples, and REACH after.
+    def initialize: (Array[Float] levels, Interpolation interpolation) -> void
+
+    # A level that nothing in the passage plays higher than.
+    attr_reader limit: Float
+
+    # `peak`, or the highest level that the passage plays, ignoring sign, if that's
+    # higher. It's worked out only when #limit is higher than `peak`, since that
+    # takes hundreds of multiplications for each sample.
+    def lift: (Float peak) -> Float
+
+    private def highest: () -> Float
+
+    # The levels that what follows each sample is worked out from.
+    private def windows: () -> Enumerator[Array[Float]]
+
+    @levels: Array[Float]
+
+    @interpolation: Interpolation
+  end
+end

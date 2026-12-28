@@ -35,5 +35,8 @@ module Foley
 
     # The number of samples in it.
     def size: () -> Integer
+
+    # Those of `levels` that are in it, and `more` after them.
+    def cut: (Array[Float] levels, Integer more) -> Array[Float]
   end
 end

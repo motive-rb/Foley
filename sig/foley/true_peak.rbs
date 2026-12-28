@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The highest level that one speaker plays, which can come between two samples.
+  # ITU-R BS.1770 calls it the true peak.
+  class TruePeak
+    # How many samples of the sound are worked out at a time: as many as make a
+    # difference on each side of a level.
+    PIECE: Integer
+
+    # What comes before a sound, and after it.
+    SILENCE: Array[Float]
+
+    # The peaks of `clip`, at `rate` samples a second.
+    def initialize: (Clip clip, Integer rate) -> void
+
+    # The highest level played from the first sample of `span` up to the end of it,
+    # ignoring sign, or 0 when there's nothing in it. It takes the passages that can
+    # play highest first, so that most of the others needn't be worked out.
+    def within: (Span span) -> Float
+
+    # Each piece of `span`, between the pieces on either side.
+    private def passages: (Span span) -> Array[Passage]
+
+    # The levels in `span`, and as many on either side as they're worked out from.
+    private def pieces: (Span span) -> Enumerator[Array[Float]]
+
+    @levels: Array[Float]
+
+    @interpolation: Interpolation
+  end
+end

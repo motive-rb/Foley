@@ -14,6 +14,12 @@ module Foley
 
     def loudness(during: 0.0..) = Gate.new(meter.powers(span(during))).loudness
 
+    def peak(during: 0.0..) = 20 * Math.log10(highest(span(during)))
+
+    private def highest(span) = peaks.map { it.within(span) }.max.to_f
+
+    private def peaks = @peaks ||= @clips.map { TruePeak.new(it, @rate) }
+
     private def meter = @meter ||= Meter.new(@clips, @rate)
 
     private def span(during) = Span.of(during, @rate, @clips.map(&:size).max.to_i)

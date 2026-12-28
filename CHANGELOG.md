@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `Foley::Level`: how loud a sound is, in LUFS, as broadcasters measure it by [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en), so that you can compare a mix with other programs' numbers, and with what a service asks for: `Foley::Level.of(desk.record(take), rate: 48_000).loudness`. Ask about a stretch with `loudness(during: 12.0..14.5)`, and about one strip by recording it alone, with `desk.only(:bass).record(take)`. Silence is `-Float::INFINITY`.
+- `Foley::Level#peak`: the highest level that's played, in dBTP, between the samples too, where a bright sound can go 2 decibels past its loudest sample and distort. Give it a stretch as you give `loudness` one.
 
 ## [0.5.0] - 2026-12-28
 
