@@ -19,7 +19,7 @@ class FloatTest < Minitest::Test
   VALUES = [
     -> (n) { Foley::Air.new(length: n.(1)) },
     -> (n) { Foley::Bass.new(pitch: n.(2), overtone: PARTIAL, attack: n.(1), decay: n.(1), release: n.(1), length: n.(1)) },
-    -> (n) { Foley::Bell.new(pitch: n.(2), partials: [PARTIAL], decay: n.(1), damping: n.(1), attack: n.(1), length: n.(1)) },
+    -> (n) { Foley::Bell.new(pitch: n.(2), partials: [PARTIAL], ring: n.(1), damping: n.(1), attack: n.(1), length: n.(1)) },
     -> (n) { Foley::Burst.new(filter: BAND, attack: n.(1), fall: n.(1), length: n.(1)) },
     -> (n) { Foley::Puff.new(filter: BAND, attack: n.(1), fall: n.(1), length: n.(1)) },
     -> (n) { Foley::Clip.new([n.(1), n.(0)]) },

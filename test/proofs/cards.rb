@@ -103,7 +103,7 @@ module CardsProof
     end
 
     def chime(notes:, length: 2.4, spacing: 0.09)
-      voices = notes.map { record(Foley::Bell.new(pitch: it, partials: CHIME, decay: 0.7, damping: 0, attack: 0.004, length:)) }
+      voices = notes.map { record(Foley::Bell.new(pitch: it, partials: CHIME, ring: 0.7, damping: 0, attack: 0.004, length:)) }
       mix(*voices.map { it.faded(0.4, @take) }, at: notes.each_index.map { at(it * spacing) })
     end
 

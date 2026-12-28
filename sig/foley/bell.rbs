@@ -5,7 +5,7 @@ module Foley
   # A bell, or a chime: partials at a bell's inharmonic ratios to +pitch+,
   # summed, the higher dying faster, under a rise over +attack+ seconds.
   # Each partial dies away as <tt>e ** (-time * (damping + ratio) /
-  # decay)</tt>, so +damping+ makes every partial die faster.
+  # ring)</tt>, so +damping+ makes every partial die faster.
   class Bell < Data
     include Sound
 
@@ -13,7 +13,7 @@ module Foley
     def voice: (Take take) -> Voice
 
     # A bell of +length+ seconds.
-    def self.new: (pitch: Float, partials: Array[Partial], decay: Float, damping: Float, attack: Float, length: Float) -> instance
+    def self.new: (pitch: Float, partials: Array[Partial], ring: Float, damping: Float, attack: Float, length: Float) -> instance
 
     # The frequency, in hertz.
     attr_reader pitch: Float
@@ -21,8 +21,9 @@ module Foley
     # The partials.
     attr_reader partials: Array[Partial]
 
-    # How long the partials ring, in seconds: the larger, the longer.
-    attr_reader decay: Float
+    # How long the partials ring, in seconds: the larger, the longer. A partial
+    # falls to 1/e in <tt>ring / (damping + ratio)</tt> seconds.
+    attr_reader ring: Float
 
     # How much faster than its ratio alone each partial dies away.
     attr_reader damping: Float

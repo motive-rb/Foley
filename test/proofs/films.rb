@@ -58,7 +58,7 @@ module FilmsProof
 
     def pluck(time, note, gain = 0.16, pan = 0.0) = add(:pluck, Foley::Pluck.new(pitch: Foley.hertz(note), overtone: Foley::Partial.new(3, 0.25), decay: 7, attack: 0.004, length: 0.6), time, gain, pan)
 
-    def bell(time, note, gain, decay) = add(:bell, Foley::Bell.new(pitch: Foley.hertz(note), partials: BELL, decay:, damping: 1.0, attack: 0.002, length: decay * 2.5), time, gain)
+    def bell(time, note, gain, ring) = add(:bell, Foley::Bell.new(pitch: Foley.hertz(note), partials: BELL, ring:, damping: 1.0, attack: 0.002, length: ring * 2.5), time, gain)
 
     # A key's click: its pitch and its place drawn from the take, in that
     # order.

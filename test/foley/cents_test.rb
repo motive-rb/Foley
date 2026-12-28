@@ -16,7 +16,7 @@ class CentsTest < Minitest::Test
     tone: -> (pitch) { Foley::Tone.new(wave: :triangle, from: pitch, to: pitch, length: 0.5, attack: 0.01) },
     bass: -> (pitch) { Foley::Bass.new(pitch:, overtone: OVERTONE, attack: 0.01, decay: 2.2, release: 0.03, length: 0.45) },
     pluck: -> (pitch) { Foley::Pluck.new(pitch:, overtone: Foley::Partial.new(3.0, 0.25), decay: 7.0, attack: 0.004, length: 0.6) },
-    bell: -> (pitch) { Foley::Bell.new(pitch:, partials: BELL, decay: 1.4, damping: 1.0, attack: 0.002, length: 1.0) },
+    bell: -> (pitch) { Foley::Bell.new(pitch:, partials: BELL, ring: 1.4, damping: 1.0, attack: 0.002, length: 1.0) },
     loud_overtone: -> (pitch) { Foley::Bass.new(pitch:, overtone: OVERTONE.with(level: 3.0), attack: 0.01, decay: 2.2, release: 0.03, length: 0.45) },
   }.freeze
 

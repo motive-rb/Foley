@@ -89,7 +89,7 @@ class InstrumentsTest < Minitest::Test
 
   def test_a_bells_partials_die_away_faster_the_higher_they_are
     partials = [Foley::Partial.new(1.0, 1.0), Foley::Partial.new(2.76, 0.45)]
-    bell = Foley::Bell.new(pitch: 1000.0, partials:, decay: 1.4, damping: 1.0, attack: 0.002, length: 3.5)
+    bell = Foley::Bell.new(pitch: 1000.0, partials:, ring: 1.4, damping: 1.0, attack: 0.002, length: 3.5)
     expected = [[1.0, 1.0], [2.76, 0.45]].sum { |ratio, level| level * Math.sin(TURN * 1000.0 * ratio * 0.5) * Math.exp(-0.5 * (1.0 + ratio) / 1.4) }
 
     assert_equal expected * 1, bell.voice(Foley::Take.new(rate: 2, seed: 1)).levels[1]

@@ -14,7 +14,7 @@ class NoAttackTest < Minitest::Test
   # An instrument of each class that has an attack, given the attack.
   INSTRUMENTS = {
     bass: -> (attack) { Foley::Bass.new(pitch: 100.0, overtone: OVERTONE, attack:, decay: 2.0, release: 0.1, length: 0.2) },
-    bell: -> (attack) { Foley::Bell.new(pitch: 100.0, partials: [OVERTONE], decay: 1.0, damping: 1.0, attack:, length: 0.2) },
+    bell: -> (attack) { Foley::Bell.new(pitch: 100.0, partials: [OVERTONE], ring: 1.0, damping: 1.0, attack:, length: 0.2) },
     burst: -> (attack) { Foley::Burst.new(filter: FILTER, attack:, fall: 0.1, length: 0.2) },
     puff: -> (attack) { Foley::Puff.new(filter: FILTER, attack:, fall: 0.1, length: 0.2) },
     crash: -> (attack) { Foley::Crash.new(decay: 2.0, attack:, release: 0.1, length: 0.2) },
