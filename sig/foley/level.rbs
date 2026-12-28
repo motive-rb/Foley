@@ -73,7 +73,7 @@ module Foley
     # `during` isn't a range of numbers.
     #
     # It takes much longer than #loudness, and can take longer than the sound
-    # lasts: on Ruby 4.0 without YJIT, 2 seconds of stereo noise take about 4
+    # lasts: on Ruby 4.1 without YJIT, 2 seconds of stereo noise take about 4
     # seconds, and #loudness a quarter of a second. It does the work again at
     # each call, so keep the answer, and ask about a stretch of a long mix.
     def peak: (?during: Range[Integer | Float | nil]) -> Float
