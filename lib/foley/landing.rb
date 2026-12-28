@@ -7,6 +7,11 @@ module Foley
   class Landing < Data.define(:sound, :moment)
     include Sound
 
+    def initialize(**)
+      super
+      Sound.check(sound)
+    end
+
     def voice(take) = sound.voice(take).with(lead: take.round(moment))
   end
 end

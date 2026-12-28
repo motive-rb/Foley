@@ -55,6 +55,9 @@
 #     .play(:birds, call, at: 3.0, pan: crossing)
 #     .strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
 #
+# A setting that's neither a number nor a _Moving raises TypeError where you give
+# it, as `gain: "0.8"` does.
+#
 # The time is the sound's, in seconds from its start, and on a strip, the
 # mix's. Foley asks for the number every 5 milliseconds (see _Moving).
 #

@@ -5,6 +5,8 @@
 
 module Foley
   module Setting
+    def self.check(**settings) = settings.each { |name, setting| Numeric === setting || Duck.answers?(setting, :at) || raise(TypeError, "#{name} takes a number or anything that answers at(time), not #{Duck.shown(setting)}") }
+
     def self.moves?(setting) = !(Numeric === setting)
 
     def self.at(setting, time)

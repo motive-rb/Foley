@@ -23,6 +23,10 @@ module Foley
     def self.new: (Symbol kind, Float | _Moving pitch, Float | _Moving q) -> instance
                 | (kind: Symbol, pitch: Float | _Moving, q: Float | _Moving) -> instance
 
+    # Raises TypeError for a `pitch` or a `q` that's neither a number nor a
+    # _Moving.
+    def initialize: (kind: Symbol, pitch: Float | _Moving, q: Float | _Moving) -> void
+
     # `:lowpass`, `:highpass`, or `:bandpass`.
     attr_reader kind: Symbol
 

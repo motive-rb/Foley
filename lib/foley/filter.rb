@@ -9,6 +9,11 @@ module Foley
 
     include Movable
 
+    def initialize(**)
+      super
+      Setting.check(**settings)
+    end
+
     def start(rate) = Biquad.new(self, rate)
 
     def apply(clip, take) = clip.map(start(take.rate))

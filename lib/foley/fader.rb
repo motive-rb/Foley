@@ -9,7 +9,10 @@ module Foley
 
     LAYOUTS = { 1 => :mono, 2 => :stereo }.freeze
 
-    def initialize(gain: 1.0, pan: 0.0) = super
+    def initialize(gain: 1.0, pan: 0.0)
+      super
+      Setting.check(**settings)
+    end
 
     def factors(channels) = public_send(LAYOUTS.fetch(channels))
 

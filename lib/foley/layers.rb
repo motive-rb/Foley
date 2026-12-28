@@ -7,6 +7,11 @@ module Foley
   class Layers < Data.define(:sound, :under)
     include Sound
 
+    def initialize(sound:, under:)
+      super
+      Sound.check(sound, under)
+    end
+
     def voice(take) = Ensemble.new([sound, under].map { it.voice(take) }).voice
   end
 end

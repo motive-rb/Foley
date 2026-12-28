@@ -13,6 +13,7 @@ module Foley
     def initialize(**settings)
       settings = UNTOUCHED.merge(settings)
       super
+      Setting.check(**self.settings)
     end
 
     def at(time) = super.with(filter: filter&.at(time))

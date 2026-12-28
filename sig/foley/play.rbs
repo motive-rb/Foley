@@ -10,6 +10,8 @@ module Foley
     def self.new: (strip: Symbol, sound: _Sound, at: Float, ?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer) -> instance
                 | (strip: Symbol, sound: _Sound, **untyped) -> instance
 
+    # Raises TypeError for a `sound` that isn't one, or a `gain` or a `pan`
+    # that's neither a number nor a _Moving.
     def initialize: (?gain: Float | _Moving, ?pan: Float | _Moving, ?variation: Integer, **untyped placement) -> void
 
     # The name of its strip.

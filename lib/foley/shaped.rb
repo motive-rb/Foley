@@ -8,6 +8,12 @@ module Foley
     include Sound
     include Movable
 
+    def initialize(**)
+      super
+      Sound.check(sound)
+      Setting.check(**settings)
+    end
+
     def voice(take) = sound.voice(take).scaled(factor(take, &:level))
 
     private def settings = { level: }

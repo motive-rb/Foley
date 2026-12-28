@@ -22,6 +22,8 @@ module Foley
     # middle) to 1 (right).
     def self.new: (?gain: Float | _Moving, ?pan: Float | _Moving) -> instance
 
+    # Raises TypeError for a `gain` or a `pan` that's neither a number nor a
+    # _Moving.
     def initialize: (?gain: Float | _Moving, ?pan: Float | _Moving) -> void
 
     # The factor each level is multiplied by.

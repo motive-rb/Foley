@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What can be asked of any object, even a BasicObject, which answers
+  # neither `respond_to?` nor `inspect`.
+  module Duck
+    # Whether `object` has a public method `name`.
+    def self.answers?: (untyped object, Symbol name) -> bool
+
+    # `object` as an error message shows it.
+    def self.shown: (untyped object) -> String
+  end
+end

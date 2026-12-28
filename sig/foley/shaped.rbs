@@ -11,6 +11,10 @@ module Foley
     def self.new: (_Sound sound, Float | _Moving level) -> instance
                 | (sound: _Sound, level: Float | _Moving) -> instance
 
+    # Raises TypeError for a `sound` that isn't one, or a `level` that's neither a
+    # number nor a _Moving.
+    def initialize: (sound: _Sound, level: Float | _Moving) -> void
+
     # The sound, as loud as it was.
     attr_reader sound: _Sound
 

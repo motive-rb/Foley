@@ -10,6 +10,9 @@ module Foley
     def self.new: (_Sound sound, Integer variation) -> instance
                 | (sound: _Sound, variation: Integer) -> instance
 
+    # Raises TypeError for a `sound` that isn't one.
+    def initialize: (sound: _Sound, variation: Integer) -> void
+
     # The sound, with the noise it has until it's varied.
     attr_reader sound: _Sound
 

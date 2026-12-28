@@ -7,6 +7,11 @@ module Foley
   class Sequence < Data.define(:first, :second)
     include Sound
 
+    def initialize(first:, second:)
+      super
+      Sound.check(first, second)
+    end
+
     def voice(take)
       before = first.voice(take)
       before.over(second.voice(take).delayed(before.size))

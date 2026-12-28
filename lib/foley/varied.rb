@@ -7,6 +7,11 @@ module Foley
   class Varied < Data.define(:sound, :variation)
     include Sound
 
+    def initialize(**)
+      super
+      Sound.check(sound)
+    end
+
     def voice(take) = sound.voice(take.varied(variation))
   end
 end

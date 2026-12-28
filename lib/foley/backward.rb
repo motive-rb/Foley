@@ -7,6 +7,11 @@ module Foley
   class Backward < Data.define(:sound)
     include Sound
 
+    def initialize(sound:)
+      super
+      Sound.check(sound)
+    end
+
     def voice(take) = sound.voice(take).backward
   end
 end

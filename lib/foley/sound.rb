@@ -5,6 +5,8 @@
 
 module Foley
   module Sound
+    def self.check(*sounds) = sounds.each { Duck.answers?(it, :voice) || raise(TypeError, "#{Duck.shown(it)} isn't a sound, which is anything that answers voice(take)") }
+
     def over(sound) = Layers.new(self, sound)
 
     def followed_by(sound) = Sequence.new(self, sound)

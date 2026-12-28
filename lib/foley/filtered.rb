@@ -7,6 +7,11 @@ module Foley
   class Filtered < Data.define(:sound, :filter)
     include Sound
 
+    def initialize(**)
+      super
+      Sound.check(sound)
+    end
+
     def voice(take) = sound.voice(take).map(filter.start(take.rate))
   end
 end

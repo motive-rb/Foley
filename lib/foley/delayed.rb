@@ -11,6 +11,7 @@ module Foley
       raise ArgumentError, "can't delay a sound by #{seconds} seconds: to start it before another, delay the other" if seconds.negative?
 
       super
+      Sound.check(sound)
     end
 
     def voice(take)

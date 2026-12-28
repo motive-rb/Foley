@@ -10,6 +10,9 @@ module Foley
     def self.new: (_Sound first, _Sound second) -> instance
                 | (first: _Sound, second: _Sound) -> instance
 
+    # Raises TypeError for anything that isn't a sound.
+    def initialize: (first: _Sound, second: _Sound) -> void
+
     # The sound that plays first.
     attr_reader first: _Sound
 
