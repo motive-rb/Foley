@@ -16,7 +16,7 @@ module Foley
   #     .play(:bass, note, at: 2.0, gain: 0.7, pan: -0.3)
   #
   #   take = Foley::Take.new(rate: 48_000, seed: 42)
-  #   file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
+  #   file = Foley::Wave.new(desk.record(take), rate: 48_000, loudest: -1.0).encoded
   #
   # A desk doesn't write music: you say when each thing plays. The same sound
   # played twice is the same twice, and sixteen hats exactly alike sound like
@@ -99,7 +99,7 @@ module Foley
     def strikes: (Symbol name) -> Array[Float]
 
     # Renders the mix in `take`: the left and the right, as clips. The levels
-    # add up as they are, and may go past 1, which a Wave with a peak scales
+    # add up as they are, and may go past 1, which a Wave with +loudest+ scales
     # down.
     #
     # Raises KeyError, before anything is rendered, when a strip dips under one

@@ -42,7 +42,7 @@ module FilmsProof
 
     def play(calls) = calls.each { |name, *arguments| public_send(name, *arguments) }
 
-    def wave = Foley::Wave.new(@desk.record(@take).map { it.mastered(MASTER, @take) }, rate: RATE, peak: -1).encoded
+    def wave = Foley::Wave.new(@desk.record(@take).map { it.mastered(MASTER, @take) }, rate: RATE, loudest: -1).encoded
 
     def kick(time, gain = 0.9) = add(:kick, KICK, time, gain)
 

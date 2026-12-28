@@ -12,7 +12,7 @@ module Foley
 
     private def gain: () -> Float
 
-    private def loudest: () -> Float
+    private def loudest_sample: () -> Float
 
     private def ceiling: () -> Float
 
@@ -22,6 +22,6 @@ module Foley
 
     @rate: Integer
 
-    @peak: Float | nil
+    @loudest: Float | nil
   end
 end

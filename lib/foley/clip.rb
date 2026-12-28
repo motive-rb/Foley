@@ -21,9 +21,9 @@ module Foley
 
     def scaled(factor) = map(Stretch.new(factor, 1.0))
 
-    def normalized(peak)
-      most = loudest
-      most.positive? ? map(Stretch.new(peak, most)) : self
+    def normalized(to)
+      from = loudest
+      from.positive? ? map(Stretch.new(to, from)) : self
     end
 
     def mastered(master, take) = map(Mastering.new(master, take.rate, size))

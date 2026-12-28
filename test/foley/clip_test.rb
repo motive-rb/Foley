@@ -18,9 +18,9 @@ class ClipTest < Minitest::Test
 
   def test_scaled_multiplies_each_level = assert_equal [0.5, -1.0], Foley::Clip.new([0.25, -0.5]).scaled(2.0).levels
 
-  def test_normalized_brings_the_loudest_level_to_the_peak = assert_equal [0.5, -1.0, 0.25], Foley::Clip.new([0.125, -0.25, 0.0625]).normalized(1.0).levels
+  def test_normalized_brings_the_loudest_level_to_what_it_is_given = assert_equal [0.5, -1.0, 0.25], Foley::Clip.new([0.125, -0.25, 0.0625]).normalized(1.0).levels
 
-  def test_normalized_multiplies_by_the_peak_before_it_divides
+  def test_normalized_multiplies_before_it_divides
     level = 0.1
 
     assert_equal [level * 0.7 / 0.3, 0.7], Foley::Clip.new([level, 0.3]).normalized(0.7).levels

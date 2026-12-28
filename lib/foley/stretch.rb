@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Stretch < Data.define(:peak, :most)
-    def call(level, *) = level * peak / most
+  class Stretch < Data.define(:to, :from)
+    def call(level, *) = level * to / from
   end
 
   private_constant :Stretch

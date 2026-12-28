@@ -5,12 +5,25 @@ module Foley
   # A WAVE file of 16-bit PCM samples, in as many channels as it has clips.
   class Wave
     # A file of +clips+ at +rate+ samples a second, their levels
-    # interleaved. With +peak+, in decibels below full scale, every level
-    # is scaled so that the loudest lands there, however far past full
-    # scale it starts; without it, a level of 1 is full scale and a louder
-    # one is cut. With a +peak+ above 0, what lands past full scale is cut.
-    # A silent file stays silent, whatever the +peak+.
-    def initialize: (Array[Clip] clips, rate: Integer, ?peak: Float | nil) -> void
+    # interleaved. With +loudest+, in decibels, where 0 is full scale, every
+    # level is scaled by one factor, so that the loudest sample of all the clips
+    # (Clip#loudest, which gives it as a factor) lands there, however far past
+    # full scale it starts. Without it, a level of 1 is full scale and a louder
+    # one is cut. With +loudest+ above 0, what lands past full scale is cut. A
+    # silent file stays silent.
+    #
+    # What's played can be louder than the loudest sample, by a few decibels for
+    # bright sounds such as square waves and noise, so a player can distort a
+    # file written with <tt>loudest: -1.0</tt>. To leave room, turn the clips
+    # down by what Level#peak says is played:
+    #
+    #   peak = Foley::Level.of(clips, rate: 48_000).peak
+    #   gain = 10 ** ([-1.0 - peak, 0.0].min / 20)
+    #   file = Foley::Wave.new(clips.map { it.scaled(gain) }, rate: 48_000).encoded
+    #
+    # The highest level played is then about -1 dBTP or less. A mix that already
+    # has that room is written as it is.
+    def initialize: (Array[Clip] clips, rate: Integer, ?loudest: Float | nil) -> void
 
     # The file's contents, as binary.
     def encoded: () -> String

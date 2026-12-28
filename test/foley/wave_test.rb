@@ -18,26 +18,26 @@ class WaveTest < Minitest::Test
     assert_equal [2, 100, 400, 4, [16_384, -16_384, 8192, -8192]], unpack(bytes).values_at(6, 7, 8, 9, 13)
   end
 
-  def test_scales_the_loudest_level_to_the_peak_in_decibels
-    bytes = Foley::Wave.new([Foley::Clip.new([0.1, -0.2])], rate: 100, peak: -6).encoded
+  def test_scales_the_loudest_sample_to_loudest_in_decibels
+    bytes = Foley::Wave.new([Foley::Clip.new([0.1, -0.2])], rate: 100, loudest: -6).encoded
 
     assert_equal [8211, -16_422], unpack(bytes).last
   end
 
-  def test_keeps_the_shape_of_a_mix_louder_than_full_scale_under_a_peak
-    bytes = Foley::Wave.new([Foley::Clip.new([2.0, 1.0]), Foley::Clip.new([-0.5, -2.0])], rate: 100, peak: -6).encoded
+  def test_keeps_the_shape_of_a_mix_louder_than_full_scale_under_loudest
+    bytes = Foley::Wave.new([Foley::Clip.new([2.0, 1.0]), Foley::Clip.new([-0.5, -2.0])], rate: 100, loudest: -6).encoded
 
     assert_equal [16_422, -4106, 8211, -16_422], unpack(bytes).last
   end
 
-  def test_cuts_what_a_peak_above_full_scale_pushes_past_it
-    bytes = Foley::Wave.new([Foley::Clip.new([0.25, 1.0, -1.0])], rate: 100, peak: 6).encoded
+  def test_cuts_what_a_loudest_above_full_scale_pushes_past_it
+    bytes = Foley::Wave.new([Foley::Clip.new([0.25, 1.0, -1.0])], rate: 100, loudest: 6).encoded
 
     assert_equal [16_345, 32_767, -32_767], unpack(bytes).last
   end
 
-  def test_a_silent_mix_stays_silent_under_a_peak
-    bytes = Foley::Wave.new([Foley::Clip.new([0.0, 0.0])], rate: 100, peak: -6).encoded
+  def test_a_silent_mix_stays_silent_under_loudest
+    bytes = Foley::Wave.new([Foley::Clip.new([0.0, 0.0])], rate: 100, loudest: -6).encoded
 
     assert_equal [0, 0], unpack(bytes).last
   end

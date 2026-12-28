@@ -23,9 +23,9 @@ module Foley
   # is 1 LUFS louder, and 0 is about as loud as a file can be.
   #
   # A Level is of the clips that you give, and not of the file that you write. A
-  # Wave with a `peak` turns the whole mix up or down, and its loudness with it.
-  # To write a file at a loudness of your choice, scale the clips, and leave the
-  # `peak` out:
+  # Wave with `loudest:` turns the whole mix up or down, and its loudness with it.
+  # To write a file at a loudness of your choice, scale the clips, and leave
+  # `loudest:` out:
   #
   #   louder = -14.0 - level.loudness
   #   gain = 10 ** (louder / 20)
@@ -74,6 +74,11 @@ module Foley
     # The standard gives a way to estimate it, and any other that's as good will do,
     # so programs differ by a few tenths of a decibel. Raises TypeError when
     # `during` isn't a range of numbers.
+    #
+    # It takes much longer than #loudness, and can take longer than the sound
+    # lasts: on Ruby 4.0 without YJIT, 2 seconds of stereo noise take about 4
+    # seconds, and #loudness a quarter of a second. It does the work again at
+    # each call, so keep the answer, and ask about a stretch of a long mix.
     def peak: (?during: Range[Float | nil]) -> Float
 
     # The level of what's left when the notes below `pitch` hertz are taken away, as

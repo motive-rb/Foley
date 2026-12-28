@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** To scale a file by its loudest sample, write `Foley::Wave.new(clips, rate: 48_000, loudest: -1.0)` where you wrote `peak: -1.0`. The samples are the same. What's played can be louder than that sample by a few decibels, and a "peak" in Foley is what's played, as `Foley::Level#peak` measures it.
+
 ## [0.6.0] - 2026-12-28
 
 ### Changed

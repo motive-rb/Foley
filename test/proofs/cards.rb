@@ -11,7 +11,7 @@ require "foley"
 # felt, and the table for the cards, and struck metal and bells for its
 # payoffs. Each sound has variants, each from its own seed, and each layer of
 # a variant is a different variation, so that no two share their noise. Each
-# variant is faded, normalized to the sound's peak, and written twice: dry,
+# variant is faded, normalized to the sound's loudest level, and written twice: dry,
 # in mono, and as a small room's answer to it, in stereo. cards.json holds
 # the SHA-256 of each variant's two WAVE files.
 #
@@ -20,7 +20,7 @@ require "foley"
 module CardsProof
   RATE = 44_100
   SOUNDS = JSON.parse(File.read(File.join(__dir__, "cards.json")))
-  PEAKS = {
+  LOUDEST = {
 "tick" => 0.7,
 "snap" => 0.6,
 "flick" => 0.5,
@@ -123,7 +123,7 @@ module CardsProof
     def clang = metal(base: 523.25, ratios: [[1.0, 1.0], [1.58, 0.7], [2.41, 0.55], [3.73, 0.35], [5.17, 0.2]], length: 1.6, tau: 0.45, attack_gain: 1.0, body: 0.8)
 
     # The variant's mono samples, faded and normalized, and its room.
-    def finish(clip, peak) = clip.faded(@take, 0.008).normalized(peak).then { [it, ROOM.apply(it, @take)] }
+    def finish(clip, loudest) = clip.faded(@take, 0.008).normalized(loudest).then { [it, ROOM.apply(it, @take)] }
   end
 
   RECIPES = {
@@ -149,7 +149,7 @@ module CardsProof
   def self.digest(key)
     name, variant = key.split("/")
     recipe = Recipe.new(name, variant.to_i)
-    mono, room = recipe.finish(recipe.instance_exec(&RECIPES.fetch(name)), PEAKS.fetch(name))
+    mono, room = recipe.finish(recipe.instance_exec(&RECIPES.fetch(name)), LOUDEST.fetch(name))
     { "dry" => sha(wave([mono])), "room" => sha(wave(room)) }
   end
 
