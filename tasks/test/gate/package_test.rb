@@ -42,6 +42,12 @@ class PackageTest < Minitest::Test
     assert_equal ["sig"], gem(root).documented
   end
 
+  def test_rdoc_reads_the_public_signatures_alone_once_some_are_private = in_folder do |root|
+    write(root, "lib/foley.rb", "sig/foley.rbs", "sig/_internal/foley/channel.rbs")
+
+    assert_equal ["sig/foley.rbs"], gem(root).documented
+  end
+
   def test_a_package_without_code_or_signatures_has_nothing_to_document = in_folder { |root| assert_empty gem(root).documented }
 
   private def gem(root) = Gate::Package.new(root:, path: ".")

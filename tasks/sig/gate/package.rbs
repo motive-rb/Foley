@@ -32,9 +32,16 @@ module Gate
     # Each Ruby file under #lib, relative to #root, in order.
     def lib_files: () -> Array[String]
 
-    # The folders that RDoc reads for the package's documentation: #lib and
-    # #sig, of those that exist.
+    # What RDoc reads for the package's documentation: #lib and #sig, of those
+    # that exist. With private signatures, the public ones alone, since RDoc
+    # makes a page for a private class that it reads in #lib.
     def documented: () -> Array[String]
+
+    private def folders: () -> Array[String]
+
+    private def directory?: (String name) -> bool
+
+    private def signatures: () -> Signatures
 
     private def gemspec: () -> String?
 

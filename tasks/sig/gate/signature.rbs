@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # One signature file.
+  class Signature < Data
+    # The file at +path+.
+    def self.new: (path: String) -> instance
+
+    # Where the file is.
+    attr_reader path: String
+
+    # The full name of each class, module, and constant that the file declares.
+    def constants: () -> Array[String]
+
+    private def tables: () -> Array[Hash[untyped, untyped]]
+
+    private def environment: () -> RBS::Environment
+  end
+end

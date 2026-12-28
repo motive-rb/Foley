@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # The signature files of one package.
+  class Signatures < Data
+    # Those in +folder+, relative to the repository's folder, +root+.
+    def self.new: (root: String, folder: String) -> instance
+
+    # The repository's folder.
+    attr_reader root: String
+
+    # The folder of the signatures, relative to #root.
+    attr_reader folder: String
+
+    # Whether the folder has private signatures, under its _internal/. RBS
+    # leaves a folder whose name starts with "_" out of what it loads for
+    # someone else's project.
+    def hidden?: () -> bool
+
+    # Each signature file that someone else's project gets, relative to #root,
+    # in order.
+    def public_files: () -> Array[String]
+
+    private def files: () -> Array[String]
+
+    private def internal: () -> String
+  end
+end

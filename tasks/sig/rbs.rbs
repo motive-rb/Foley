@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Only what the tooling calls of RBS, whose own signatures need those of
+# libraries that the tooling doesn't use.
+module RBS
+  # What finds signature files.
+  class EnvironmentLoader
+    # A loader of core's signatures from +core_root+, or of none of them.
+    def initialize: (core_root: nil) -> void
+
+    # Loads the signatures at +path+ too.
+    def add: (path: Pathname) -> void
+  end
+
+  # What signatures declare, by name.
+  class Environment
+    # What the signatures that +loader+ finds declare.
+    def self.from_loader: (EnvironmentLoader loader) -> Environment
+
+    # The classes and modules.
+    def class_decls: () -> Hash[untyped, untyped]
+
+    # The other names of classes and modules.
+    def class_alias_decls: () -> Hash[untyped, untyped]
+
+    # The constants.
+    def constant_decls: () -> Hash[untyped, untyped]
+  end
+end
