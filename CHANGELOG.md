@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** How long a `Foley::Ringer` rings is its `ring`, in seconds, as a bell's is: write `ring:` where you wrote `decay:`, and read `ringer.ring`. `Foley::Ringer.new` with its four numbers in order works as before, and the sound is the same.
@@ -203,7 +205,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/motive-rb/Foley/releases/tag/v0.9.0
 [0.8.0]: https://github.com/motive-rb/Foley/releases/tag/v0.8.0
 [0.7.0]: https://github.com/motive-rb/Foley/releases/tag/v0.7.0
 [0.6.0]: https://github.com/motive-rb/Foley/releases/tag/v0.6.0
