@@ -6,7 +6,7 @@
 require "test_helper"
 
 class FaderTest < Minitest::Test
-  Fader = Foley::Fader
+  Fader = Foley.const_get(:Fader)
 
   def test_sends_its_gain_alone_to_one_channel = assert_equal [0.5], Fader.new(gain: 0.5, pan: 1.0).factors(1)
 

@@ -39,4 +39,6 @@ module Foley
       level * (Math.cos(angle) + Math.sin(angle))
     end
   end
+
+  private_constant :Fader
 end

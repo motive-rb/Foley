@@ -29,8 +29,10 @@ module Foley
     # sound began.
     attr_reader gain: Float | _Moving
 
-    # Its place, from -1 (left) through 0 (the middle) to 1 (right), as a
-    # Fader pans. It can move as the gain can.
+    # Its place, from -1 (left) through 0 (the middle) to 1 (right). A sound in
+    # the middle goes to each side as loud as it is. Panned, it keeps the same
+    # power wherever it is, so all the way to one side it's 3 decibels louder
+    # there. It can move as the gain can.
     attr_reader pan: Float | _Moving
 
     # Which of the sound's variations it is (Take#varied). 0, unless told, is

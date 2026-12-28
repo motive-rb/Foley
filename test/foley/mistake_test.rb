@@ -8,6 +8,7 @@ require "test_helper"
 # What can't be a setting or a sound is an error where it's given, before
 # anything is rendered.
 class MistakeTest < Minitest::Test
+  Fader = Foley.const_get(:Fader)
   Backward = Foley.const_get(:Backward)
   Delayed = Foley.const_get(:Delayed)
   Filtered = Foley.const_get(:Filtered)
@@ -22,8 +23,8 @@ class MistakeTest < Minitest::Test
 
   # Each place that takes a setting, by the setting's name.
   SETTINGS = {
-    gain: [-> { DESK.play(:pad, KNOCK, at: 0.0, gain: it) }, -> { DESK.strip(:pad, gain: it) }, -> { Foley::Fader.new(gain: it) }],
-    pan: [-> { DESK.play(:pad, KNOCK, at: 0.0, pan: it) }, -> { Foley::Fader.new(pan: it) }],
+    gain: [-> { DESK.play(:pad, KNOCK, at: 0.0, gain: it) }, -> { DESK.strip(:pad, gain: it) }, -> { Fader.new(gain: it) }],
+    pan: [-> { DESK.play(:pad, KNOCK, at: 0.0, pan: it) }, -> { Fader.new(pan: it) }],
     share: [-> { DESK.strip(:pad, share: it) }],
     dips: [-> { DESK.strip(:pad, dips: it) }],
     pitch: [-> { Foley::Filter.new(:lowpass, it, 0.7) }],

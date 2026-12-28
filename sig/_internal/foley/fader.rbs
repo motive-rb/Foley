@@ -2,8 +2,49 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Fader
+  # How loud a sound goes into a mix, and, in stereo, where between the left
+  # and the right: a mixing desk's fader and pan pot. A sound in the middle
+  # goes to each side as loud as it is. Panned, it keeps the same power
+  # wherever it is, so all the way to one side it is 3 decibels louder there.
+  #
+  # The gain and the pan can each move while the sound plays (see _Moving). A
+  # fader that moves has other factors at each time:
+  #
+  #   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 2.0)
+  #   Fader.new(pan: crossing).at(1.0).stereo # => [1.0, 1.0]
+  class Fader < Data
     include Movable
+
+    # A fader at `gain`, a factor, and `pan`, from -1 (left) through 0 (the
+    # middle) to 1 (right).
+    def self.new: (?gain: Float | _Moving, ?pan: Float | _Moving) -> instance
+
+    # Raises TypeError for a `gain` or a `pan` that's neither a number nor a
+    # _Moving.
+    def initialize: (?gain: Float | _Moving, ?pan: Float | _Moving) -> void
+
+    # The factor each level is multiplied by.
+    attr_reader gain: Float | _Moving
+
+    # The place, from -1 (left) to 1 (right); one channel ignores it.
+    attr_reader pan: Float | _Moving
+
+    # The one channel's factor, the gain.
+    def mono: () -> Array[Float]
+
+    # The #left and the #right.
+    def stereo: () -> Array[Float]
+
+    # The left's factor: the gain times `cos(angle) - sin(angle)`, where the
+    # angle is `pan * PI / 4`.
+    def left: () -> Float
+
+    # The right's factor: the gain times `cos(angle) + sin(angle)`.
+    def right: () -> Float
+
+    # The fader as it is at `time`, in seconds, with a number for each setting
+    # that moves.
+    def at: (Float time) -> self
 
     # The method that gives the factors for each number of channels.
     LAYOUTS: Hash[Integer, Symbol]

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** `Foley::Fader` is private, since nothing in Foley takes one. Give a play or a strip its `gain`, and a play its `pan`.
+- `Foley::Level.of` is how to make a level. `Foley::Level.new` is no longer in the signatures or the reference.
 - **Breaking:** The take comes last, as in `Foley::Clip.record(sound, take)`. Write `clip.faded(0.5, take)` where you wrote `clip.faded(take, 0.5)`, and `Foley::Clip.mix(clips, take, at: starts)` where you wrote `Foley::Clip.mix(take, clips, at: starts)`.
 - **Breaking:** To scale a file by its loudest sample, write `Foley::Wave.new(clips, rate: 48_000, loudest: -1.0)` where you wrote `peak: -1.0`. The samples are the same. What's played can be louder than that sample by a few decibels, and a "peak" in Foley is what's played, as `Foley::Level#peak` measures it.
 

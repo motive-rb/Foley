@@ -3,6 +3,9 @@
 
 module Foley
   class Level
+    # What Level.of makes, and #above.
+    def initialize: (Array[Clip] clips, Integer rate) -> void
+
     # The highest level that any of the clips plays in `span`.
     private def highest: (Span span) -> Float
 

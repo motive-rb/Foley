@@ -2,7 +2,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One partial of a bell, ready to ring.
+  # One tone that rings and dies away by itself, as each of a bell's does.
+  #
+  # Reach for it when you write an instrument of your own out of such tones, as
+  # for a bar or a glass whose tones aren't a bell's: make one for each tone, and
+  # add up their levels at each time.
+  #
+  #   Glass = Data.define(:length) do
+  #     include Foley::Timed
+  #
+  #     def level(time) = [[880.0, 0.6], [2430.0, 0.25]].sum { |pitch, loudness| Foley::Ringer.new(Foley::Curve::TURN * pitch, loudness, 1.0, 0.8).at(time) }
+  #   end
+  #
+  # When each tone should die in step with its pitch, as a bell's do, use Bell,
+  # which makes the ringers for you.
   class Ringer < Data
     # A partial of +turns+ radians a second, at +loudness+, dying away as
     # <tt>e ** (-time * damping / decay)</tt>.

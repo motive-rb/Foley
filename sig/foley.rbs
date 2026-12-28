@@ -41,7 +41,7 @@
 # anything that answers `at(time)` with one, such as a `Tween` from
 # [DopeSheet](https://github.com/motive-rb/DopeSheet):
 #
-# - the `gain` and the `pan` of a play, or of a Fader
+# - the `gain` and the `pan` of a play
 # - the `gain`, the `share`, and the `dips` of a strip
 # - the `level` that shapes a sound (Sound#shaped)
 # - the `pitch` and the `q` of a Filter, wherever you use it

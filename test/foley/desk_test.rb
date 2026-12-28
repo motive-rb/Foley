@@ -6,6 +6,7 @@
 require "test_helper"
 
 class DeskTest < Minitest::Test
+  Fader = Foley.const_get(:Fader)
   HAT = Foley::Hat.new(decay: 70, length: 0.5)
 
   def setup = @take = Foley::Take.new(rate: 4, seed: 1)
@@ -18,7 +19,7 @@ class DeskTest < Minitest::Test
 
   def test_a_gain_of_1_leaves_a_sound_in_the_middle_as_loud_as_it_was = assert_equal [[0.1, -0.7]] * 2, levels(desk(seconds: 0.5).play(:drums, clip(0.1, -0.7), at: 0.0))
 
-  def test_pans_a_play_as_a_fader_does = assert_equal Foley::Fader.new(gain: 0.5, pan: 0.5).stereo, levels(desk(seconds: 0.25).play(:drums, clip(1.0), at: 0.0, gain: 0.5, pan: 0.5)).flatten
+  def test_pans_a_play_as_a_fader_does = assert_equal Fader.new(gain: 0.5, pan: 0.5).stereo, levels(desk(seconds: 0.25).play(:drums, clip(1.0), at: 0.0, gain: 0.5, pan: 0.5)).flatten
 
   def test_a_strips_gain_turns_down_every_play_on_it
     desk = desk(seconds: 0.5).play(:bass, clip(1.0), at: 0.0).play(:kick, clip(1.0), at: 0.0).play(:bass, clip(1.0), at: 0.25).strip(:bass, gain: 0.5)
@@ -30,7 +31,7 @@ class DeskTest < Minitest::Test
     @take = Foley::Take.new(rate: 1000, seed: 1)
     filter = Foley::Filter.new(:lowpass, 100, 0.707)
     desk = desk(seconds: 0.004).strip(:bass, filter:, gain: 0.5).play(:bass, clip(1.0, 0.5), at: 0.0).play(:bass, clip(-0.25), at: 0.002, pan: 1.0).play(:kick, clip(1.0), at: 0.0)
-    left, right = Foley::Fader.new(gain: -0.25, pan: 1.0).stereo
+    left, right = Fader.new(gain: -0.25, pan: 1.0).stereo
     expected = [left, right].map { |level| filter.apply(clip(1.0, 0.5, level, 0.0), @take).scaled(0.5).levels }.each { it[0] += 1.0 }
 
     assert_equal expected, levels(desk)

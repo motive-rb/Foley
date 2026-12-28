@@ -8,6 +8,7 @@ require "test_helper"
 # Plays whose gain and place move while they sound. The sound is a steady level
 # of 1, so that each sample is the gain there, at 1000 samples a second.
 class MovingPlayTest < Minitest::Test
+  Fader = Foley.const_get(:Fader)
   STEADY = Foley::Clip.new([1.0] * 500)
 
   def test_a_gain_moves_by_the_sounds_time_and_not_the_mixs
@@ -23,7 +24,7 @@ class MovingPlayTest < Minitest::Test
     crossing = play(at: 0.0, pan: Knob.new { (4 * it) - 1 })
 
     [[0, -1.0], [125, -0.5], [250, 0.0], [400, 0.6]].each do |index, pan|
-      Foley::Fader.new(pan:).stereo.zip(crossing) { |factor, levels| assert_in_delta factor, levels[index], 1e-12 }
+      Fader.new(pan:).stereo.zip(crossing) { |factor, levels| assert_in_delta factor, levels[index], 1e-12 }
     end
   end
 
@@ -44,7 +45,7 @@ class MovingPlayTest < Minitest::Test
     assert_operator gain.asked.last, :<=, 0.025
   end
 
-  def test_at_a_time_a_moving_fader_is_one_that_stays_there = assert_equal Foley::Fader.new(gain: 0.5, pan: -0.5), Foley::Fader.new(gain: Knob.new { it }, pan: Knob.new { it - 1 }).at(0.5)
+  def test_at_a_time_a_moving_fader_is_one_that_stays_there = assert_equal Fader.new(gain: 0.5, pan: -0.5), Fader.new(gain: Knob.new { it }, pan: Knob.new { it - 1 }).at(0.5)
 
   # The left and the right of a mix a second long with STEADY in it.
   private def play(at:, **) = Foley::Desk.new(seconds: 1.0).play(:hum, STEADY, at:, **).record(Foley::Take.new(rate: 1000, seed: 1)).map(&:levels)

@@ -42,9 +42,6 @@ module Foley
     # twice: `Foley::Level.of([clip, clip], rate: 48_000)`.
     def self.of: (Array[Clip] clips, rate: Integer) -> Level
 
-    # The same as Level.of.
-    def initialize: (Array[Clip] clips, Integer rate) -> void
-
     # How loud the clips are, in LUFS, or how loud they are `during` a range of
     # seconds, such as `2.0..4.5`, `2.0..`, or `..4.5`. Silence is
     # `-Float::INFINITY`, and so is a stretch in which nothing plays, or a sound

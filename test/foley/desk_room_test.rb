@@ -8,6 +8,7 @@ require "test_helper"
 # A desk whose strips echo in a room. The rate is low enough for the room's
 # first echo, 557 samples on, to come within the mix.
 class DeskRoomTest < Minitest::Test
+  Fader = Foley.const_get(:Fader)
   ROOM = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
   THUD = Foley::Clip.new([1.0, 0.5, -0.25])
 
@@ -24,7 +25,7 @@ class DeskRoomTest < Minitest::Test
   def test_whole_numbers_echo_as_decimals_do = assert_equal record(desk.play(:door, THUD, at: 0.0)), record(desk.strip(:door, gain: 1, share: 1).play(:door, THUD, at: 0.0))
 
   def test_the_room_hears_the_middle_of_a_panned_sound
-    left, right = Foley::Fader.new(pan: 0.5).stereo
+    left, right = Fader.new(pan: 0.5).stereo
     expected = echoes(THUD.scaled((left + right) / 2)).first
     dry = record(Foley::Desk.new(seconds: 1.0).play(:door, THUD, at: 0.0, pan: 0.5)).first
 
