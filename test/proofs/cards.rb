@@ -53,7 +53,7 @@ module CardsProof
     def at(seconds) = @take.round(seconds)
 
     # Layers, each faded first, from the samples +at+ gives.
-    def mix(*layers, at: [0] * layers.size) = Foley::Clip.mix(@take, layers.map { it.faded(@take, 0.008) }, at:)
+    def mix(*layers, at: [0] * layers.size) = Foley::Clip.mix(layers.map { it.faded(0.008, @take) }, @take, at:)
 
     def burst(length:, freq:, q:, tau:, attack: 0.0004, gain: 1.0) = record(Foley::Burst.new(filter: Foley::Filter.new(:bandpass, freq, q), attack:, fall: tau, length:), gain)
 
@@ -104,7 +104,7 @@ module CardsProof
 
     def chime(notes:, length: 2.4, spacing: 0.09)
       voices = notes.map { record(Foley::Bell.new(pitch: it, partials: CHIME, decay: 0.7, damping: 0, attack: 0.004, length:)) }
-      mix(*voices.map { it.faded(@take, 0.4) }, at: notes.each_index.map { at(it * spacing) })
+      mix(*voices.map { it.faded(0.4, @take) }, at: notes.each_index.map { at(it * spacing) })
     end
 
     def metal(base:, ratios:, length:, tau:, attack_gain: 0.6, body: 0.0)
@@ -123,7 +123,7 @@ module CardsProof
     def clang = metal(base: 523.25, ratios: [[1.0, 1.0], [1.58, 0.7], [2.41, 0.55], [3.73, 0.35], [5.17, 0.2]], length: 1.6, tau: 0.45, attack_gain: 1.0, body: 0.8)
 
     # The variant's mono samples, faded and normalized, and its room.
-    def finish(clip, loudest) = clip.faded(@take, 0.008).normalized(loudest).then { [it, ROOM.apply(it, @take)] }
+    def finish(clip, loudest) = clip.faded(0.008, @take).normalized(loudest).then { [it, ROOM.apply(it, @take)] }
   end
 
   RECIPES = {

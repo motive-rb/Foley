@@ -9,7 +9,7 @@ module Foley
 
     def self.record(sound, take, gain: 1.0) = sound.voice(take).clip.scaled(gain)
 
-    def self.mix(take, clips, at: [0] * clips.size) = Mixdown.new(take, clips, at).clip
+    def self.mix(clips, take, at: [0] * clips.size) = Mixdown.new(take, clips, at).clip
 
     def initialize(levels:, lead: nil) = super
 
@@ -30,6 +30,6 @@ module Foley
 
     def map(change) = with(levels: levels.each_with_index.map { |level, index| change.call(level, index) })
 
-    def faded(take, seconds) = map(Fade.new(size, take.round(seconds)))
+    def faded(seconds, take) = map(Fade.new(size, take.round(seconds)))
   end
 end

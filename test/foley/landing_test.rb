@@ -49,11 +49,11 @@ class LandingTest < Minitest::Test
 
   def test_a_sound_lands_by_the_first_moment_in_it = assert_equal [0.1, 0.2, 1.0, 0.5, 0.25], levels(SNIP.followed_by(CLICK.landing(0.0)), at: 0.002).first(5)
 
-  def test_a_clip_of_a_snip_still_lands_however_its_changed = assert_equal [0.05, 0.1, 0.5, 0.125], levels(recorded(gain: 0.5).faded(@take, 0.002), at: 0.002).first(4)
+  def test_a_clip_of_a_snip_still_lands_however_its_changed = assert_equal [0.05, 0.1, 0.5, 0.125], levels(recorded(gain: 0.5).faded(0.002, @take), at: 0.002).first(4)
 
-  def test_a_mix_of_clips_still_lands = assert_in_delta 1.0, levels(Foley::Clip.mix(@take, [CLICK, recorded], at: [0, 3]), at: 0.01)[10]
+  def test_a_mix_of_clips_still_lands = assert_in_delta 1.0, levels(Foley::Clip.mix([CLICK, recorded], @take, at: [0, 3]), at: 0.01)[10]
 
-  def test_a_mix_that_cuts_off_the_start_of_a_snip_still_lands = assert_in_delta 1.0, levels(Foley::Clip.mix(@take, [recorded], at: [-1]), at: 0.01)[10]
+  def test_a_mix_that_cuts_off_the_start_of_a_snip_still_lands = assert_in_delta 1.0, levels(Foley::Clip.mix([recorded], @take, at: [-1]), at: 0.01)[10]
 
   def test_the_echoes_of_a_snip_land_with_it
     room = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)

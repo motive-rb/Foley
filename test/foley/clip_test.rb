@@ -28,7 +28,7 @@ class ClipTest < Minitest::Test
 
   def test_a_silent_clip_stays_silent_when_normalized = assert_equal [0.0, 0.0], Foley::Clip.new([0.0, 0.0]).normalized(0.9).levels
 
-  def test_faded_falls_to_silence_over_its_last_samples = assert_equal [1.0, 1.0, 1.0, 2 / 3.0, 1 / 3.0], Foley::Clip.new([1.0] * 5).faded(@take, 0.3).levels
+  def test_faded_falls_to_silence_over_its_last_samples = assert_equal [1.0, 1.0, 1.0, 2 / 3.0, 1 / 3.0], Foley::Clip.new([1.0] * 5).faded(0.3, @take).levels
 
-  def test_a_fade_longer_than_the_clip_fades_all_of_it = assert_equal [1.0, 0.5], Foley::Clip.new([1.0, 1.0]).faded(@take, 1.0).levels
+  def test_a_fade_longer_than_the_clip_fades_all_of_it = assert_equal [1.0, 0.5], Foley::Clip.new([1.0, 1.0]).faded(1.0, @take).levels
 end

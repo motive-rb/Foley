@@ -150,18 +150,18 @@ class TableTest < Minitest::Test
   end
 
   def test_clips_mix_at_their_offsets_into_one_that_holds_them_all
-    mixed = Foley::Clip.mix(@take, [Foley::Clip.new([1.0, 1.0]), Foley::Clip.new([0.5])], at: [0, 2])
+    mixed = Foley::Clip.mix([Foley::Clip.new([1.0, 1.0]), Foley::Clip.new([0.5])], @take, at: [0, 2])
 
     assert_equal [1.0, 1.0, 0.5], mixed.levels
   end
 
-  def test_a_clip_before_the_mix_begins_loses_what_comes_before_it = assert_equal [2.0, 3.0], Foley::Clip.mix(@take, [Foley::Clip.new([1.0, 2.0, 3.0])], at: [-1]).levels
+  def test_a_clip_before_the_mix_begins_loses_what_comes_before_it = assert_equal [2.0, 3.0], Foley::Clip.mix([Foley::Clip.new([1.0, 2.0, 3.0])], @take, at: [-1]).levels
 
-  def test_a_mix_of_clips_over_before_it_begins_is_empty = assert_empty Foley::Clip.mix(@take, [Foley::Clip.new([1.0])], at: [-3]).levels
+  def test_a_mix_of_clips_over_before_it_begins_is_empty = assert_empty Foley::Clip.mix([Foley::Clip.new([1.0])], @take, at: [-3]).levels
 
-  def test_clips_mix_from_the_start_unless_told = assert_equal [1.5, 1.0], Foley::Clip.mix(@take, [Foley::Clip.new([1.0, 1.0]), Foley::Clip.new([0.5])]).levels
+  def test_clips_mix_from_the_start_unless_told = assert_equal [1.5, 1.0], Foley::Clip.mix([Foley::Clip.new([1.0, 1.0]), Foley::Clip.new([0.5])], @take).levels
 
-  def test_no_clips_mix_into_silence = assert_empty Foley::Clip.mix(@take, []).levels
+  def test_no_clips_mix_into_silence = assert_empty Foley::Clip.mix([], @take).levels
 
   # The noise that +burst+ draws in @take, through a fresh filter.
   private def filtered(burst, size)
