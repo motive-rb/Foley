@@ -24,7 +24,7 @@ module Foley
 
     private def oscillator(rate, size) = Oscillator.new(SHAPES.fetch(wave), Glide.new(self, rate, size))
 
-    private def envelope(take, size) = Envelope.new(attack * take.rate, size)
+    private def envelope(take, size) = Envelope.new((attack * take.rate).to_f, size)
   end
 end
 

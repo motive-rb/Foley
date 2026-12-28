@@ -20,7 +20,7 @@ module Foley
 
     private def twin = @frequency + @metal.beat + @index
 
-    private def tau = @metal.ring / (1 + (@index * @metal.spread))
+    private def tau = @metal.ring.fdiv(1 + (@index * @metal.spread))
   end
 
   private_constant :Strike

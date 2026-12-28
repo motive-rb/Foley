@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** `Foley::Instrument` is private. If your class includes it, include `Foley::Sound` instead, and define `voice`: `def voice(take) = Foley::Voice.new(size: take.round(length), level: sounding(take))`.
 - The reference is made from the signatures, so it no longer shows the source of Foley's methods.
 
+### Fixed
+
+- An instrument with an `attack` of 0 starts at its loudest. Recording one raised `ArgumentError`, except for a `Foley::Tone`.
+- A `Foley::Master` with a `fade_in` or a `fade_out` of 0 starts or ends the mix at once. It raised `ArgumentError` or `ZeroDivisionError`.
+- A whole number of seconds, such as `fade_in: 1`, does what `1.0` does. In a `Foley::Master`, it silenced the mix for as long as the fade. A `Foley::Tone` was silent for all of its `attack`, or never died away when the `attack` was 0. The `ring` of a `Foley::Metal` came out too short.
+
 ## [0.5.2] - 2026-12-28
 
 ### Added

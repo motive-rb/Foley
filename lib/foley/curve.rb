@@ -9,7 +9,7 @@ module Foley
 
     def self.sine(pitch, time, multiple = 1.0) = Math.sin(multiple * TURN * pitch * time)
 
-    def self.rise(time, attack) = [time / attack, 1.0].min
+    def self.rise(time, attack) = (time < attack) ? time / attack : 1.0
 
     def self.decay(time, rate) = Math.exp(-time * rate)
 

@@ -6,7 +6,8 @@ module Foley
   # last +fade_out+, and a soft clip, <tt>tanh</tt> of each level driven by
   # +drive+. Clip#mastered applies it.
   class Master < Data
-    # A master with these fades and drive.
+    # A master with these fades and drive. With a fade of 0 seconds, the
+    # mix starts or ends at once.
     def self.new: (fade_in: Float, fade_out: Float, drive: Float) -> instance
 
     # How long the fade in takes, in seconds.

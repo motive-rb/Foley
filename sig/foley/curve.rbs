@@ -13,7 +13,8 @@ module Foley
     # <tt>sin(multiple * TURN * pitch * time)</tt>.
     def self.sine: (Float pitch, Float time, ?Float multiple) -> Float
 
-    # A linear rise from 0 to 1 over +attack+ seconds, then 1.
+    # A linear rise from 0 to 1 over +attack+ seconds, then 1. With an
+    # +attack+ of 0, it's 1 from the start.
     def self.rise: (Float time, Float attack) -> Float
 
     # Exponential decay at +rate+ a second: <tt>e ** (-time * rate)</tt>.
