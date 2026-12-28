@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `Foley::Level#above`: the level of what's left without the notes below a pitch, as on a phone's speaker, which can't play a bass line: `level.above(200.0).loudness`.
+- `Foley.cents`: how far out of tune a sound is, in cents above or below the note it should be: `Foley.cents(clip, from: 440.0, rate: 48_000)`. It's `nil` for a sound without a clear pitch, such as noise, a drum, or a chord. Check one note of a tune with `during: 2.0..2.5`.
 
 ## [0.5.1] - 2026-12-28
 

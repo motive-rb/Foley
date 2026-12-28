@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Part of a Spectrum: the power at each of a run of pitches.
+  class Band < Data
+    # The band with these `powers`, `step` hertz apart, of which the first is `first`
+    # steps above 0 Hz.
+    def self.new: (Array[Float] powers, Integer first, Float step) -> instance
+                | (powers: Array[Float], first: Integer, step: Float) -> instance
+
+    # The power at each pitch.
+    attr_reader powers: Array[Float]
+
+    # How many steps above 0 Hz the first of them is.
+    attr_reader first: Integer
+
+    # How far apart they are, in hertz.
+    attr_reader step: Float
+
+    # The power of them all.
+    def power: () -> Float
+
+    # The pitch with the most power, in hertz.
+    def strongest: () -> Float
+
+    # The mean pitch, in hertz, each by its power.
+    def mean: () -> Float
+
+    # Each power times its pitch.
+    private def weighed: () -> Array[Float]
+
+    # The pitch at `index`, in hertz.
+    private def pitch: (Integer index) -> Float
+  end
+end

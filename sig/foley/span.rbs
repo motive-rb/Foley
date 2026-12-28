@@ -14,6 +14,10 @@ module Foley
     # Raises TypeError for a `during` that isn't a range of numbers.
     def self.check: (untyped during) -> void
 
+    # The levels that `clip`, at `rate` samples a second, plays `during` a range of
+    # seconds.
+    def self.heard: (Clip clip, Integer rate, Range[Float | nil] during) -> Array[Float]
+
     # The sample nearest to `place`, in a sound `size` samples long.
     def self.sample: (Float place, Integer size) -> Integer
 

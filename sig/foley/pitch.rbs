@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The pitch of a sound, if it has a clear one.
+  #
+  # A pitch is clear when most of the sound's power is in one note and its
+  # overtones. The strongest partial is that note, or one of its overtones when
+  # there's a partial at the note too. So a chord doesn't have a pitch far below its
+  # notes, and a bell has the pitch of its lowest partial, wherever the others are.
+  class Pitch
+    # Which partials of the note the strongest one can be.
+    PARTIALS: Range[Integer]
+
+    # Which partials count as the note's.
+    OVERTONES: Range[Integer]
+
+    # How much of the sound's power there has to be at a note for it to be one.
+    HEARD: Float
+
+    # How much of the sound's power is in a clear note and its overtones, at the
+    # least. A snare drum, a chord, and a slide of an octave have at most 0.55, and
+    # bells and struck metal have at least 0.65.
+    CLEAR: Float
+
+    # How far `to` hertz is above `from`, in cents.
+    def self.interval: (Float from, Float to) -> Float
+
+    # The pitch of `clip`, recorded at `rate` samples a second, or of what it plays
+    # `during` a range of seconds.
+    def self.new: (Clip clip, rate: Integer, ?during: Range[Float | nil]) -> instance
+                | (Clip clip, **untyped) -> instance
+
+    def initialize: (Clip clip, rate: Integer, ?during: Range[Float | nil]) -> void
+
+    # How far it is above `from` hertz, in cents, or `nil` when it isn't clear.
+    def cents: (Float from) -> (Float | nil)
+
+    # The clear note with the most power in it, if there is one.
+    private def clearest: () -> Array[Float]
+
+    # The notes that the sound could be.
+    private def notes: () -> Array[Float]
+
+    # Whether there's a partial at `note`.
+    private def heard?: (Float note) -> bool
+
+    # Whether most of the sound's power is in `note` and its overtones.
+    private def clear?: (Float note) -> bool
+
+    # The power in `note` and its overtones.
+    private def power: (Float note) -> Float
+
+    @spectrum: Spectrum
+
+    @whole: Band
+  end
+end

@@ -11,6 +11,8 @@ module Foley
       new(sample(first * rate, size), sample(last * rate, size))
     end
 
+    def self.heard(clip, rate, during) = of(during, rate, clip.size).cut(clip.levels, 0)
+
     def self.sample(place, size) = place.clamp(0, size).round
 
     def self.check(during) = (Range === during && times(during).all?(Numeric)) || raise(TypeError, "during takes a range of seconds, not #{during.inspect}")

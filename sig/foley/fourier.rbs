@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The fast Fourier transform, which finds how much of each frequency there is in
+  # a sound. The transform of a sound is made of two others, each of half as many
+  # numbers.
+  #
+  # Foley is pure Ruby and has no dependencies, and Ruby's standard library doesn't
+  # have a Fourier transform.
+  class Fourier
+    # The turns that the differences between two halves of a sound take, one for each
+    # of `half` numbers.
+    def self.turns: (Integer half) -> Array[Complex]
+
+    # The power that `number` stands for.
+    def self.power: (Complex number) -> Float
+
+    # The transform for twice as many numbers as `half`, a power of two, or for one
+    # number when it's 0.
+    def initialize: (Integer half) -> void
+
+    # The power in `levels` at each of `half` frequencies, from 0 up to half the
+    # rate. When there are fewer levels than the transform is for, silence makes up
+    # the rest.
+    def powers: (Array[Float] levels) -> Array[Float]
+
+    # The transform of `numbers`: one for each frequency from 0 up to the rate.
+    def transform: (Array[Complex] numbers) -> Array[Complex]
+
+    private def numbers: (Array[Float] levels) -> Array[Complex]
+
+    # What each number in the first half and the one at its place in the second add up
+    # to, and then their differences, turned. The transform of the sums has the even
+    # frequencies, and that of the differences the odd ones.
+    private def halves: (Array[Complex] numbers) -> Array[Array[Complex]]
+
+    # The difference between the two numbers of each pair, turned.
+    private def turned: (Array[Array[Complex]] pairs) -> Array[Complex]
+
+    @half: Integer
+
+    @turns: Array[Complex]
+
+    # The transform for half as many numbers.
+    @inner: Fourier
+  end
+end

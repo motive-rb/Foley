@@ -17,7 +17,7 @@ module Foley
   #   level.loudness - bass.loudness      # how far the bass is below the mix
   #
   # Foley measures loudness as broadcasters do, by
-  # {ITU-R BS.1770}[https://www.itu.int/rec/R-REC-BS.1770/en], so you can compare
+  # [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en), so you can compare
   # it with what other programs say, and with what a service asks for. The unit is
   # the LUFS, which the standard calls the LKFS. A sound that's 1 decibel louder
   # is 1 LUFS louder, and 0 is about as loud as a file can be.

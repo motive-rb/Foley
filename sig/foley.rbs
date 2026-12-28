@@ -67,12 +67,39 @@
 #
 #   Foley::Level.of(desk.record(take), rate: 48_000).loudness # => -16.2 or so
 #
+# To find out whether a sound is in tune, ask how far it is from its note:
+#
+#   Foley.cents(clip, from: 440.0, rate: 48_000) # => -31.2 or so
+#
 # Foley makes and mixes sounds; it doesn't decide when they play. You say
 # when each does, in seconds.
 module Foley
   # The frequency of the MIDI note +note+, in hertz, at 440 Hz for A4
   # (note 69): <tt>440.0 * 2 ** ((note - 69) / 12.0)</tt>.
   def self.hertz: (Integer | Float note) -> Float
+
+  # How far the sound in `clip`, recorded at `rate` samples a second, is from the
+  # note it should be, `from` hertz: in cents, of which a semitone has 100. Above 0
+  # it's sharp, and below 0 it's flat.
+  #
+  #   note = Foley::Clip.record(pluck, take)
+  #   Foley.cents(note, from: 440.0, rate: 48_000) # => -31.2 or so
+  #   Foley.cents(tune, from: Foley.hertz(69), rate: 48_000, during: 2.0..2.5)
+  #
+  # A note that's an octave too high is 1200 cents out. A steady one is measured to
+  # about a cent, and a low, short one, such as 41 Hz for a fifth of a second, to
+  # about 5. One that wavers or slides a little answers for the middle of it.
+  #
+  # Answers `nil` for a sound without a clear pitch, such as silence, noise, most
+  # drums, a chord, or several notes in turn. A pitch is clear when more than 60% of
+  # the sound's power is within a semitone of one note and its first overtones. To
+  # check one note of a tune, give the time that it sounds as `during`, and to check
+  # one part of a mix, record its strip alone (Desk#only).
+  #
+  # It works through all that you ask about, so ask about a stretch of a long
+  # sound. Raises TypeError for a `from` that isn't a number, or a `during` that
+  # isn't a range of them.
+  def self.cents: (Clip clip, from: Float, rate: Integer, ?during: Range[Float | nil]) -> (Float | nil)
 
   # A setting that moves: anything that gives a number `at` each time, such as
   # one of DopeSheet's parts, or an object of yours. Where you give it, Foley
