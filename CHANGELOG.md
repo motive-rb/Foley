@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Foley::Level`: how loud a sound is, in LUFS, as broadcasters measure it by [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en), so that you can compare a mix with other programs' numbers, and with what a service asks for: `Foley::Level.of(desk.record(take), rate: 48_000).loudness`. Ask about a stretch with `loudness(during: 12.0..14.5)`, and about one strip by recording it alone, with `desk.only(:bass).record(take)`. Silence is `-Float::INFINITY`.
 
+## [0.5.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** To play one sound after another, write `creak.followed_by(thud)` where you wrote `creak.then(thud)`. A sound's `then` is the one that every Ruby object has: it takes a block, not a sound.
@@ -144,7 +146,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.4.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/motive-rb/Foley/releases/tag/v0.5.0
 [0.4.3]: https://github.com/motive-rb/Foley/releases/tag/v0.4.3
 [0.4.2]: https://github.com/motive-rb/Foley/releases/tag/v0.4.2
 [0.4.1]: https://github.com/motive-rb/Foley/releases/tag/v0.4.1
