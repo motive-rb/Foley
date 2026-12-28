@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-28
+
 ### Added
 
 - `Foley::Level#above`: the level of what's left without the notes below a pitch, as on a phone's speaker, which can't play a bass line: `level.above(200.0).loudness`.
@@ -154,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/motive-rb/Foley/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Foley/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Foley/releases/tag/v0.5.0
 [0.4.3]: https://github.com/motive-rb/Foley/releases/tag/v0.4.3
