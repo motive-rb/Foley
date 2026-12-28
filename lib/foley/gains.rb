@@ -5,6 +5,10 @@
 
 module Foley
   class Gains < Data.define(:forward, :backward)
+    def scaled(factor) = with(forward: forward.map { it * factor })
+
+    def over(gains) = with(forward: forward.zip(gains.forward).map(&:sum))
+
     def response(input, memory) = fed(input, memory.inputs) - echo(0, memory) - echo(1, memory)
 
     private def fed(input, inputs) = current(input) + prior(1, inputs) + prior(2, inputs)

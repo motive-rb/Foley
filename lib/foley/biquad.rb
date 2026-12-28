@@ -5,9 +5,9 @@
 
 module Foley
   class Biquad
-    def initialize(filter, rate)
+    def initialize(filter, rate, gains = filter.tuning(rate))
       @filter = filter
-      @gains = filter.tuning(rate)
+      @gains = gains
       @memory = Memory.new
     end
 

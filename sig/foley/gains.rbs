@@ -15,6 +15,14 @@ module Foley
     # The gains on the two outputs before: a1 and a2 over a0.
     attr_reader backward: Array[Float]
 
+    # The gains of a filter whose output is that of this one times `factor`.
+    def scaled: (Float factor) -> Gains
+
+    # The gains of a filter whose output is that of this one and `gains` added up.
+    # Both have to have the same gains on the outputs before, as a lowpass and a
+    # highpass do that have one pitch and one `q`.
+    def over: (Gains gains) -> Gains
+
     # The output for `input`, given what the filter remembers of the samples
     # before it: `b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2`, in that order.
     def response: (Float input, Memory memory) -> Float

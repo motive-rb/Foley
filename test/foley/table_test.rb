@@ -29,6 +29,20 @@ class TableTest < Minitest::Test
     assert_equal [-2 * cos / (1 + alpha), (1 - alpha) / (1 + alpha)], Foley::Filter.new(:bandpass, 100, 0.5).gains(1000).backward
   end
 
+  def test_gains_can_be_scaled_and_added_up
+    lowpass, highpass = %i[lowpass highpass].map { Foley::Filter.new(it, 100, 0.707).gains(1000) }
+    both = lowpass.over(highpass.scaled(0.5))
+
+    assert_equal lowpass.forward.zip(highpass.forward).map { |low, high| low + (high * 0.5) }, both.forward
+    assert_equal lowpass.backward, both.backward
+  end
+
+  def test_a_running_filter_can_start_with_other_gains
+    lowpass, other = [100, 200].map { Foley::Filter.new(:lowpass, it, 0.707) }
+
+    assert_equal other.start(1000).call(1.0), Foley::Biquad.new(lowpass, 1000, other.gains(1000)).call(1.0)
+  end
+
   def test_a_filter_keeps_its_pitch_between_20_hertz_and_100_below_half_the_rate
     assert_equal Foley::Filter.new(:lowpass, 20, 1.0).gains(1000), Foley::Filter.new(:lowpass, 5, 1.0).gains(1000)
     assert_equal Foley::Filter.new(:lowpass, 400, 1.0).gains(1000), Foley::Filter.new(:lowpass, 450, 1.0).gains(1000)

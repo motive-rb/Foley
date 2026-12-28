@@ -6,8 +6,9 @@ module Foley
   # each output by its gains, as Gains#response does. A filter that moves is
   # wherever it should be at the time of each sample, counted from the first.
   class Biquad
-    # A running `filter` at `rate` samples a second.
-    def initialize: (Filter filter, Integer rate) -> void
+    # A running `filter` at `rate` samples a second. It starts with the filter's
+    # gains, unless you give others.
+    def initialize: (Filter filter, Integer rate, ?(Gains | Sweep) gains) -> void
 
     # Moves the filter to `pitch` hertz, at `rate` samples a second, and
     # keeps what it remembers. Its `q`, if that moves, is what it is at the time
