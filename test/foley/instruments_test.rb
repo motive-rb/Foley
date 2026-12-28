@@ -95,6 +95,12 @@ class InstrumentsTest < Minitest::Test
     assert_equal expected * 1, bell.voice(Foley::Take.new(rate: 2, seed: 1)).levels[1]
   end
 
+  def test_a_ringer_dies_away_over_its_ring
+    ringer = Foley::Ringer.new(turns: 3.0, loudness: 0.5, damping: 2.0, ring: 1.4)
+
+    assert_equal [1.4, 0.5 * Math.sin(3.0 * 0.25) * Math.exp(-0.25 * 2.0 / 1.4)], [ringer.ring, ringer.at(0.25)]
+  end
+
   def test_midi_note_69_is_440_hertz_and_each_octave_doubles = assert_equal [440.0, 880.0, 220.0], [69, 81, 57].map { Foley.hertz(it) }
 
   def test_mastering_fades_in_and_out_and_clips_softly

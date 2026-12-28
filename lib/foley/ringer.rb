@@ -4,13 +4,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Ringer < Measured.define(:turns, :loudness, :damping, :decay)
+  class Ringer < Measured.define(:turns, :loudness, :damping, :ring)
     def at(time) = loudness * sounding(time) * dying(time)
 
     private def sounding(time) = Math.sin(turns * time)
 
     private def dying(time) = Math.exp(fading(time))
 
-    private def fading(time) = -time * damping / decay
+    private def fading(time) = -time * damping / ring
   end
 end

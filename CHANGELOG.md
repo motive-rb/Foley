@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** How long a `Foley::Ringer` rings is its `ring`, in seconds, as a bell's is: write `ring:` where you wrote `decay:`, and read `ringer.ring`. `Foley::Ringer.new` with its four numbers in order works as before, and the sound is the same.
+
 ## [0.8.0] - 2026-12-28
 
 ### Changed

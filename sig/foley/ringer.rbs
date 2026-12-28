@@ -18,8 +18,8 @@ module Foley
   # which makes the ringers for you.
   class Ringer < Data
     # A partial of +turns+ radians a second, at +loudness+, dying away as
-    # <tt>e ** (-time * damping / decay)</tt>.
-    def self.new: (Integer | Float turns, Integer | Float loudness, Integer | Float damping, Integer | Float decay) -> instance
+    # <tt>e ** (-time * damping / ring)</tt>.
+    def self.new: (Integer | Float turns, Integer | Float loudness, Integer | Float damping, Integer | Float ring) -> instance
 
     # Radians a second.
     attr_reader turns: Float
@@ -30,8 +30,9 @@ module Foley
     # The partial's share of the bell's damping plus its ratio.
     attr_reader damping: Float
 
-    # The bell's decay.
-    attr_reader decay: Float
+    # How long it rings, in seconds, as its Bell's +ring+: it falls to 1/e in
+    # <tt>ring / damping</tt> seconds.
+    attr_reader ring: Float
 
     # The level at +time+.
     def at: (Integer | Float time) -> Float
