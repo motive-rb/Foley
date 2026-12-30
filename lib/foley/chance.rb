@@ -5,7 +5,7 @@
 
 module Foley
   class Chance
-    def self.check(human) = (Numeric === human && !human.negative?) || raise(ArgumentError, "human is a number, 0 or more, and not #{human.inspect}")
+    def self.check(human) = Rule.check("human is a number, 0 or more", human) { Numeric === it && !it.negative? }
 
     attr_reader :human
 

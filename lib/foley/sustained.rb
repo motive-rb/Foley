@@ -7,6 +7,11 @@ module Foley
   module Sustained
     include Instrument
 
+    def self.check(human, shake)
+      Chance.check(human)
+      Shake.check(shake)
+    end
+
     def sounding(take) = Sustaining.new(self, take)
   end
 

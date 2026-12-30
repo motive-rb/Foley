@@ -11,8 +11,7 @@ module Foley
       super
       Setting.check(pitch:, breath:)
       Section.check(players)
-      Shake.check(shake)
-      Chance.check(human)
+      Sustained.check(human, shake)
     end
 
     def seats(chance) = Section.new(players, cents).seats(length, chance)

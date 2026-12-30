@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What has to be true of something that Foley is given.
+  module Rule
+    # Raises ArgumentError, with the `rule` and what was given, unless the block says that
+    # `given` keeps to it.
+    def self.check: (String rule, untyped given) { (untyped given) -> boolish } -> void
+  end
+end

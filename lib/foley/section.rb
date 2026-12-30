@@ -5,7 +5,7 @@
 
 module Foley
   class Section < Data.define(:players, :cents)
-    def self.check(players) = (Integer === players && players.positive?) || raise(ArgumentError, "players is a whole number, 1 or more, and not #{players.inspect}")
+    def self.check(players) = Rule.check("players is a whole number, 1 or more", players) { Integer === it && it.positive? }
 
     def self.alone = [Seat.new(1.0, 0.0, 0.0, 0.0)]
 
