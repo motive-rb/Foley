@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-30
+
 ### Changed
 
 - `Foley::Level#peak` gives the same number sooner: a minute of mixed music takes about 1 second, where it took 14, and 2 seconds of stereo noise take 0.2 seconds, where they took 4.4.
@@ -236,7 +238,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/motive-rb/Foley/releases/tag/v0.10.1
 [0.10.0]: https://github.com/motive-rb/Foley/releases/tag/v0.10.0
 [0.9.2]: https://github.com/motive-rb/Foley/releases/tag/v0.9.2
 [0.9.1]: https://github.com/motive-rb/Foley/releases/tag/v0.9.1
