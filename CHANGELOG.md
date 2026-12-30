@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-30
+
 ### Added
 
 - `Foley::Twang`: a plucked string, by how bright it is, how far along the string it's plucked, and how many seconds it rings: `Foley::Twang.new(pitch: 196.0, bright: 0.9, place: 0.2, ring: 1.5, length: 3.0)`. Its higher tones die sooner than its lower ones, it's in tune to within a tenth of a cent, and each variation starts a little differently. `Foley::Pluck` stays as it is, a softer sound of two tones that fall together.
@@ -249,7 +251,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.3...HEAD
+[0.10.3]: https://github.com/motive-rb/Foley/releases/tag/v0.10.3
 [0.10.2]: https://github.com/motive-rb/Foley/releases/tag/v0.10.2
 [0.10.1]: https://github.com/motive-rb/Foley/releases/tag/v0.10.1
 [0.10.0]: https://github.com/motive-rb/Foley/releases/tag/v0.10.0
