@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Levels in decibels, where 0 is full scale, and as factors, where 1 is.
+  module Decibels
+    # The level `factor` in decibels: `-Float::INFINITY` for 0.
+    def self.of: (Float factor) -> Float
+
+    # The level `decibels` as a factor.
+    def self.factor: (Integer | Float decibels) -> Float
+
+    # What to multiply a sound by, so that the level `from`, a factor, gets to
+    # `decibels`. Silence can't get there, so it's left as it is.
+    def self.gain: (Integer | Float decibels, Float from) -> Float
+  end
+end

@@ -14,8 +14,6 @@ module Foley
 
     private def loudest_sample: () -> Float
 
-    private def ceiling: () -> Float
-
     private def header: (Integer bytes) -> String
 
     @clips: Array[Clip]

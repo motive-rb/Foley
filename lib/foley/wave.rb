@@ -23,12 +23,12 @@ module Foley
 
     private def frames = @clips.map(&:levels).transpose.flatten
 
-    private def gain = (@loudest && loudest_sample.positive?) ? ceiling / loudest_sample : 1.0
+    private def gain
+      loudest = @loudest
+      loudest ? Decibels.gain(loudest, loudest_sample) : 1.0
+    end
 
     private def loudest_sample = @clips.map(&:loudest).max #: Float
-
-    def ceiling = 10 ** (@loudest.to_f / 20.0) #: Float
-    private :ceiling #: Float
 
     private def header(bytes)
       channels = @clips.size
