@@ -17,7 +17,7 @@ module Foley
 
     def voice(*) = Voice.new(size:, level: levels.method(:fetch), lead:)
 
-    def loudest = levels.map(&:abs).max.to_f
+    def loudest = Loudest.of(levels)
 
     def scaled(factor) = changed(Stretch.new(factor, 1.0))
 

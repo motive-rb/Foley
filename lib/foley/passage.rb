@@ -10,7 +10,7 @@ module Foley
     def initialize(levels, interpolation)
       @levels = levels
       @interpolation = interpolation
-      @limit = levels.map(&:abs).max.to_f * interpolation.spread
+      @limit = Loudest.of(levels) * interpolation.spread
     end
 
     def lift(peak) = (limit > peak) ? [peak, highest].max : peak
