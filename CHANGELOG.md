@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-30
+
 ### Added
 
 - `Foley.hertz` takes a note's name in scientific pitch notation as well as its MIDI number: `Foley.hertz("Eb4")` is `Foley.hertz(63)`. Text that isn't a name raises `ArgumentError`, and what's neither a number nor text raises `TypeError`.
@@ -216,7 +218,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/motive-rb/Foley/releases/tag/v0.9.2
 [0.9.1]: https://github.com/motive-rb/Foley/releases/tag/v0.9.1
 [0.9.0]: https://github.com/motive-rb/Foley/releases/tag/v0.9.0
 [0.8.0]: https://github.com/motive-rb/Foley/releases/tag/v0.8.0
