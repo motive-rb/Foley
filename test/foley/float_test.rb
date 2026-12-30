@@ -30,6 +30,7 @@ class FloatTest < Minitest::Test
     -> (n) { Foley::Gains.new([n.(1)], [n.(0)]) },
     -> (n) { Foley::Hat.new(decay: n.(1), length: n.(1)) },
     -> (n) { Foley::Hit.new(noise: n.(1), pitch: n.(2), tone: n.(1), decay: n.(1), length: n.(1)) },
+    -> (n) { Foley::Horn.new(pitch: n.(2), harmonics: [n.(1)], breath: n.(1), attack: n.(1), release: n.(1), length: n.(1), cents: n.(10)) },
     -> (n) { Foley::Kick.new(pitch: n.(2), sweep: n.(1), snap: n.(1), decay: n.(1), length: n.(1)) },
     -> (n) { Foley::Master.new(fade_in: n.(1), fade_out: n.(1), drive: n.(1)) },
     -> (n) { Foley::Metal.new(pitch: n.(2), partials: [PARTIAL], ring: n.(1), beat: n.(1), spread: n.(1), attack: n.(1), length: n.(1)) },

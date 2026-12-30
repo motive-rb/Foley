@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Several players of one note, about as loud together as one. The root of their
+  # number divides the sum, since sounds that aren't in step add up by their power.
+  class Unison
+    def initialize: (Array[Held] players) -> void
+
+    # The level at `time`, in seconds; each sample's time in turn, from 0.
+    def next: (Float time) -> Float
+
+    @players: Array[Held]
+
+    @root: Float
+  end
+end

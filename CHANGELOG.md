@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Foley::Horn` holds a note that gets brighter and duller with its `breath`, which can move, as its `pitch` can. Its harmonics are a list of loudnesses, so it's a horn, a reed, a bowed string, an organ, a sawtooth, or a square. With `players`, it's a section, each a little out of tune: `Foley::Horn.new(pitch: 220.0, harmonics: [1.0, 0.8, 0.5, 0.3], breath: 0.8, attack: 0.05, release: 0.1, length: 3.0, players: 5, cents: 25.0)`.
+
 ## [0.10.3] - 2026-12-30
 
 ### Added

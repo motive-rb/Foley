@@ -21,14 +21,17 @@ class MistakeTest < Minitest::Test
   KNOCK = Foley::Clip.new([1.0, 0.5])
   DESK = Foley::Desk.new(seconds: 1.0)
 
+  HORN = Foley::Horn.new(pitch: 100.0, harmonics: [1.0], breath: 1.0, attack: 0.0, release: 0.0, length: 0.1)
+
   # Each place that takes a setting, by the setting's name.
   SETTINGS = {
     gain: [-> { DESK.play(:pad, KNOCK, at: 0.0, gain: it) }, -> { DESK.strip(:pad, gain: it) }, -> { Fader.new(gain: it) }],
     pan: [-> { DESK.play(:pad, KNOCK, at: 0.0, pan: it) }, -> { Fader.new(pan: it) }],
     share: [-> { DESK.strip(:pad, share: it) }],
     dips: [-> { DESK.strip(:pad, dips: it) }],
-    pitch: [-> { Foley::Filter.new(:lowpass, it, 0.7) }],
+    pitch: [-> { Foley::Filter.new(:lowpass, it, 0.7) }, -> { HORN.with(pitch: it) }],
     q: [-> { Foley::Filter.new(:lowpass, 400.0, it) }],
+    breath: [-> { HORN.with(breath: it) }],
     level: [-> { KNOCK.shaped(it) }],
   }.freeze
 

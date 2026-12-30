@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Horn
+    include Instrument
+
+    # A Blowing.
+    def sounding: (Take take) -> Blowing
+
+    # How much of its loudness the harmonic `number` keeps at `breath`, from 0 to 1.
+    def self.kept: (Float breath, Integer number) -> Float
+
+    # The note as its players hold it in `take`, before its rise and its release.
+    def held: (Take take) -> (Held | Unison)
+
+    # `level`, the players' at `time`, under the rise and the release.
+    def shape: (Float level, Float time) -> Float
+
+    private def envelope: (Float time) -> Float
+
+    # The note at each time.
+    private def notes: () -> Automation
+
+    # The note as it is at `time`, in seconds: its pitch, and the loudness that the
+    # breath leaves each harmonic.
+    private def note: (Float time) -> Note
+
+    # The breath at `time`, held between 0 and 1.
+    private def blown: (Float time) -> Float
+
+    private def breathed: (Float breath) -> Array[Float]
+  end
+end

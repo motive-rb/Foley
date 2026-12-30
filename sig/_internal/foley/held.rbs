@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One player's note, whose pitch and harmonics move.
+  class Held
+    # A note that starts at `phase`, in turns, and is at each time what `notes`, an
+    # Automation of a Note, says. A player who is sharp, at 1.01 times the pitch, is
+    # one who plays it at a `rate` 1.01 times lower, so the rate needn't be whole.
+    def initialize: (Automation notes, Integer | Float rate, Float phase) -> void
+
+    # The level at `time`, in seconds; each sample's time in turn, from 0.
+    def next: (Float time) -> Float
+
+    # How much of a turn the wave makes in the sample at `time`.
+    private def step: (Float time) -> Float
+
+    @notes: Automation
+
+    @rate: Integer | Float
+
+    @phase: Float
+
+    @sines: Automation
+  end
+end

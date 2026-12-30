@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a held note is at one time: its pitch, in hertz, and how loud each of its
+  # harmonics is, from the first up.
+  class Note < Data
+    def self.new: (Float pitch, Array[Float] loudnesses) -> instance
+
+    # The harmonics of the first of `notes` that stay below half of `rate` in all of
+    # them. The rest are its neighbors in time, so a harmonic has faded out by the
+    # time that it's too high.
+    def self.audible: (Array[Note] notes, Integer | Float rate) -> Sines
+
+    # The highest pitch of `notes`, whichever way its wave goes.
+    def self.highest: (Array[Note] notes) -> Float
+
+    attr_reader pitch: Float
+
+    attr_reader loudnesses: Array[Float]
+
+    # The pitch without its sign: a pitch below 0 is the same wave, backward.
+    def height: () -> Float
+
+    # The harmonics whose number is `below` the one given.
+    def sines: (below: Float) -> Sines
+  end
+end

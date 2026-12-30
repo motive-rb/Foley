@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Players of one note, and how far apart in tune they are.
+  class Section < Data
+    # Raises ArgumentError for `players` that aren't a whole number, 1 or more.
+    def self.check: (untyped players) -> void
+
+    def self.new: (Integer players, Float cents) -> instance
+
+    attr_reader players: Integer
+
+    attr_reader cents: Float
+
+    # The note as the players hold it, from what `notes`, an Automation of a Note,
+    # says it is at each time. Each of several has a place to itself in the cents,
+    # where `random` puts it, so that no two are in step for long, and starts
+    # anywhere in the wave. If all started together, each note would start with a
+    # bump.
+    def holding: (Automation notes, Integer rate, Random random) -> (Held | Unison)
+
+    # Each of several players.
+    private def apart: (Automation notes, Integer rate, Random random) -> Array[Held]
+
+    # Where each player is in the cents, from 0, the lowest, to 1.
+    private def places: (Random random) -> Array[Float]
+
+    # What a player at `place` multiplies the pitch by.
+    private def tuning: (Float place) -> Float
+  end
+end

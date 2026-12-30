@@ -1,0 +1,153 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A held note, brighter the harder it's blown. It's as much a reed, a bowed
+  # string, or an organ as a horn: `harmonics` says which.
+  #
+  # ```ruby
+  # class Swell < Data.define(:length)
+  #   def at(time) = Math.sin(Math::PI * time / length)
+  # end
+  #
+  # horn = Foley::Horn.new(pitch: 220.0, harmonics: [1.0, 0.8, 0.5, 0.3], breath: Swell.new(length: 3.0), attack: 0.05, release: 0.1, length: 3.0)
+  # desk.play(:horns, horn, at: 1.0, gain: 0.2)
+  # ```
+  #
+  # The harmonics are sines. The first is at the pitch, the second at twice the
+  # pitch, the third at three times, and so on. Each number in `harmonics` is how
+  # loud that sine is.
+  #
+  # ## The breath
+  #
+  # At a `breath` of 1, each harmonic is as loud as `harmonics` says. Below 1, Foley
+  # multiplies the first harmonic by the breath once, and each other harmonic by it
+  # once more for every octave that the harmonic is above the pitch:
+  # `loudness * breath ** (1 + Math.log2(number))`. So the higher a harmonic is, the
+  # more of its loudness it loses:
+  #
+  # | Breath | 1st | 2nd | 4th | 8th |
+  # | - | - | - | - | - |
+  # | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+  # | 0.5 | 0.5 | 0.25 | 0.125 | 0.0625 |
+  # | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+  #
+  # A breath below 0 is the same as 0, which is silent, and one above 1 is the same
+  # as 1. For an organ, whose notes don't swell, give `breath: 1.0`.
+  #
+  # The breath and the pitch can each move while the note sounds (see
+  # [_Moving](rdoc-ref:Foley::_Moving)), by
+  # the time since the note began.
+  #
+  # ## A lean and a shake
+  #
+  # To lean into the note or to shake it, give a pitch that moves. This one starts
+  # 80 cents flat, and is 5 cents flat after 0.17 seconds. A semitone has 100 cents:
+  #
+  # ```ruby
+  # class Lean < Data.define(:pitch, :cents, :over)
+  #   def at(time) = pitch * (2 ** (-cents * Math.exp(-time / over) / 1200))
+  # end
+  #
+  # leaning = Lean.new(pitch: 220.0, cents: 80.0, over: 0.06)
+  # horn.with(pitch: leaning)
+  # ```
+  #
+  # This one shakes 5.5 times a second, up to 20 cents either side of another pitch
+  # that moves:
+  #
+  # ```ruby
+  # class Shake < Data.define(:pitch, :cents, :rate)
+  #   def at(time) = pitch.at(time) * (2 ** (cents * Math.sin(Foley::Curve::TURN * rate * time) / 1200))
+  # end
+  #
+  # horn.with(pitch: Shake.new(pitch: leaning, cents: 20.0, rate: 5.5))
+  # ```
+  #
+  # ## A sawtooth and a square
+  #
+  # A sawtooth has every harmonic, each as loud as 1 over its number. A square has
+  # only those with an odd number:
+  #
+  # ```ruby
+  # sawtooth = Array.new(100) { |index| 1.0 / (index + 1) }
+  # square = Array.new(100) { |index| index.even? ? 1.0 / (index + 1) : 0.0 }
+  # ```
+  #
+  # Foley leaves out each harmonic that's at half the sample rate or above, where a
+  # clip can't store it and a false note would sound in its place. So one list does
+  # for every pitch. When a pitch that moves takes a harmonic that high, the harmonic
+  # fades out over 5 milliseconds and is silent by then. On the way down, it fades in
+  # again.
+  #
+  # ## A section
+  #
+  # With `players` above 1, that many play the same note, each a little out of tune,
+  # and `cents` is how far apart the lowest and the highest can be, 20 unless you
+  # give it. Foley divides those cents evenly among the players, with the note in the
+  # middle, and draws each player's place within one share from the seed and the
+  # variation, so the same take gives the same section. It draws where in the wave
+  # each player starts too, or every note would begin with all of them in step, and
+  # louder. One player is in tune, whatever the `cents`.
+  #
+  # ```ruby
+  # brass = horn.with(players: 5, cents: 25.0)
+  # desk.play(:horns, brass, at: 1.0).play(:horns, brass.with(pitch: 330.0), at: 1.0, variation: 1)
+  # ```
+  #
+  # A section is about as loud as one player. Give players in a section some `cents`:
+  # at 0 they're all in tune, and stay as they started, so some harmonics are louder
+  # than the list says, and some quieter, for the whole note.
+  #
+  # ## What to know
+  #
+  # Much of an instrument's character is in how its note starts, and a list of
+  # harmonics doesn't say that. Move the breath and the pitch as the note
+  # starts, or play a short noise over it, such as a Puff.
+  #
+  # The harmonics add up. The four in the first example can reach 2.6, so turn the
+  # note down with the `gain` of its play.
+  #
+  # The time that Foley takes goes up with the harmonics and with the players: a
+  # sawtooth of 100 harmonics takes about 8 times as long as a note of 4, and 5
+  # players take about 5 times as long as one.
+  class Horn < Data
+    include Sound
+
+    # Renders the note in `take`.
+    def voice: (Take take) -> Voice
+
+    # A note of `length` seconds.
+    def self.new: (pitch: Integer | Float | _Moving, harmonics: Array[Integer | Float], breath: Integer | Float | _Moving, attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?players: Integer, ?cents: Integer | Float) -> instance
+
+    # Raises TypeError for a `pitch` or a `breath` that's neither a number nor a
+    # _Moving, and ArgumentError for `players` that aren't a whole number, 1 or more.
+    def initialize: (pitch: Integer | Float | _Moving, harmonics: Array[Integer | Float], breath: Integer | Float | _Moving, attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?players: Integer, ?cents: Integer | Float) -> void
+
+    # The frequency of the first harmonic, in hertz.
+    attr_reader pitch: Float | _Moving
+
+    # How loud each harmonic is at a breath of 1, from the first up. With none, the
+    # note is silent.
+    attr_reader harmonics: Array[Float]
+
+    # How hard the note is blown, from 0 to 1.
+    attr_reader breath: Float | _Moving
+
+    # How long it takes to rise, in seconds. At 0, it starts at its loudest.
+    attr_reader attack: Float
+
+    # How long it takes to fall silent at the end, in seconds. At 0, it stops at
+    # once.
+    attr_reader release: Float
+
+    # How long it lasts, in seconds.
+    attr_reader length: Float
+
+    # How many play it: 1 unless you give it.
+    attr_reader players: Integer
+
+    # How far apart the lowest and the highest player can be, in cents.
+    attr_reader cents: Float
+  end
+end

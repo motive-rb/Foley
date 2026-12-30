@@ -60,6 +60,7 @@
 # - the `gain`, the `share`, and the `dips` of a strip
 # - the `level` that shapes a sound (Sound#shaped)
 # - the `pitch` and the `q` of a Filter, wherever you use it
+# - the `pitch` and the `breath` of a Horn
 #
 # A sound can follow how loud another one is, too: Clip#following makes such a
 # setting from a clip (see Follower).
@@ -77,7 +78,8 @@
 # it, as `gain: "0.8"` does. So does a filter that isn't a Filter, as in
 # `through(nil)`, and a time that isn't a number, as in `at: nil`. A filter of a
 # kind that Foley doesn't have, as in `Filter.new(:lowpas, 900.0, 0.7)`, and a
-# tone of a wave that it doesn't have raise ArgumentError where you make them.
+# tone of a wave that it doesn't have raise ArgumentError where you make them, and
+# so does a Horn without a player.
 #
 # Where Foley takes a number, a time, or a length, give it an Integer or a
 # Float: `at: 2` is `at: 2.0`. What a value answers is a Float, so two made with

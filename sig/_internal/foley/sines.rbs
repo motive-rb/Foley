@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Sines at whole multiples of a pitch, added up.
+  class Sines
+    # Harmonics as loud as `loudnesses` says, from the first up.
+    def initialize: (Array[Float] loudnesses) -> void
+
+    # The level at `phase`, in turns of the first harmonic.
+    def at: (Float phase) -> Float
+
+    # The sum of the sines, over the sine of the angle whose cosine is half of
+    # `doubled`.
+    private def summed: (Float doubled) -> Float
+
+    @highest_first: Array[Float]
+  end
+end

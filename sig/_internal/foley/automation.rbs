@@ -6,6 +6,11 @@ module Foley
   # a sound. It asks for the thing every 5 milliseconds, and in between it moves
   # in a straight line from one answer to the next.
   class Automation
+    # How many answers come before the one that `count` others come before, the one
+    # after it, and the one before it, in that order. The first of all has nothing
+    # before it, so it stands in for that.
+    def self.beside: (Integer count) -> [Integer, Integer, Integer]
+
     # Which answer comes last before `time`, counting from 0, and how much of the
     # way to the next one `time` is, from 0 to 1.
     def self.place: (Float time) -> [Integer, Float]
@@ -29,6 +34,9 @@ module Foley
     # of several: what it makes of the answer before, moving toward what it
     # makes of the answer after.
     def blend: (Float time) { (untyped answer) -> Float } -> Float
+
+    # The answer nearest to `time`, then the answers on either side of it.
+    def near: (Float time) -> Array[untyped]
 
     # The answer that `count` others come before, kept once it's given.
     private def answer: (Integer count) -> untyped
