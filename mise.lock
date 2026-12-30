@@ -363,29 +363,29 @@ url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/9746129
 provenance = "github-attestations"
 
 [[tools."http:outfit-ruby"]]
-version = "1.1.0"
+version = "1.4.0"
 backend = "http:outfit-ruby"
-specifiers = ["1.1.0"]
+specifiers = ["1.4.0"]
 
 [tools."http:outfit-ruby"."platforms.linux-arm64"]
-checksum = "sha256:35bda3f75083a5e970b054902f569b06dbcfd6979e850b3dcdbf8df33d348704"
-url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.arm64_linux.tar.gz"
+checksum = "sha256:9f66b2d270fc454a841e401281c63db81813aeeb3c643fb72f2d22683aa7e001"
+url = "https://github.com/outfit-rb/builds/releases/download/v1.4.0/ruby-4.1.0.arm64_linux.tar.gz"
 
 [tools."http:outfit-ruby"."platforms.linux-x64"]
-checksum = "sha256:ec4e82abd81f6c62d3bbbfb6dc1308a7cc233b163b6a6f0aea7ed47f4ba2352d"
-url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.x86_64_linux.tar.gz"
+checksum = "sha256:8b22780d6809050bbbe8126fe2b7256b03af43073d6ead4c03122f9be988292e"
+url = "https://github.com/outfit-rb/builds/releases/download/v1.4.0/ruby-4.1.0.x86_64_linux.tar.gz"
 
 [tools."http:outfit-ruby"."platforms.macos-arm64"]
-checksum = "sha256:c8001df4157af45b84954428d533d5b378e356d44abf433c3c42d6aa925c6412"
-url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.macos.tar.gz"
+checksum = "sha256:a1a6ef136ea3908799d626945826344de3b520ad4df8228c68f531a1d1d878bb"
+url = "https://github.com/outfit-rb/builds/releases/download/v1.4.0/ruby-4.1.0.macos.tar.gz"
 
 [tools."http:outfit-ruby"."platforms.windows-arm64"]
-checksum = "sha256:a110a2645727f6cd8791d1ac5199155fdfa583a59bf409ef15f09248e71599b5"
-url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.arm64_windows.tar.gz"
+checksum = "sha256:a220ac3b6acdc748e840ad88607a2ab2e8f56e9505c796d9999ef15012781f0e"
+url = "https://github.com/outfit-rb/builds/releases/download/v1.4.0/ruby-4.1.0.arm64_windows.tar.gz"
 
 [tools."http:outfit-ruby"."platforms.windows-x64"]
-checksum = "sha256:cee1fcbfbd11ac63774e150b8d47f8bfd7287e13e6d337a95fc7f578095fa400"
-url = "https://github.com/outfit-rb/builds/releases/download/v1.1.0/ruby-4.1.0.x86_64_windows.tar.gz"
+checksum = "sha256:6bf0dcdb3c2dc640c732e2a62250ae52f12334be1d7859dedc4eb6bae6e3f955"
+url = "https://github.com/outfit-rb/builds/releases/download/v1.4.0/ruby-4.1.0.x86_64_windows.tar.gz"
 
 [[tools.jq]]
 version = "1.8.2"

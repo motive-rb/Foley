@@ -174,7 +174,7 @@ platforms.windows-arm64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
 # that every project on the computer shares, and each release builds Ruby anew.
 # mise puts the archive's bin folder on PATH.
 [tools."http:outfit-ruby"]
-version = "1.1.0"
+version = "1.4.0"
 platforms.macos-arm64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.macos.tar.gz"
 platforms.linux-x64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.x86_64_linux.tar.gz"
 platforms.linux-arm64.url = "https://github.com/outfit-rb/builds/releases/download/v{{version}}/ruby-4.1.0.arm64_linux.tar.gz"
