@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Foley.hertz` takes a note's name in scientific pitch notation as well as its MIDI number: `Foley.hertz("Eb4")` is `Foley.hertz(63)`. Text that isn't a name raises `ArgumentError`, and what's neither a number nor text raises `TypeError`.
 
+## [0.9.1] - 2026-12-30
+
 ### Fixed
 
 - A pitch that falls in no time is at its end from the start, and one that never falls stays where it starts: a `Foley::Thump` with a `glide` of 0, and a `Foley::Kick` with a `snap` of 0 or `Float::INFINITY`. Their levels weren't numbers, and writing them to a `Foley::Wave` raised an error.
@@ -214,7 +216,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/motive-rb/Foley/releases/tag/v0.9.1
 [0.9.0]: https://github.com/motive-rb/Foley/releases/tag/v0.9.0
 [0.8.0]: https://github.com/motive-rb/Foley/releases/tag/v0.8.0
 [0.7.0]: https://github.com/motive-rb/Foley/releases/tag/v0.7.0
