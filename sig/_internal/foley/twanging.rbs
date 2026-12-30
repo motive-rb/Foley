@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The levels of a Twang's string, before its body.
+  class Twanging
+    # The levels of `twang`, rendered in `take`.
+    def initialize: (Twang twang, Take take) -> void
+
+    # The level at the sample `index`; each index in turn, from 0.
+    def call: (Integer index) -> Float
+
+    private def vibration: (Float time) -> Float
+
+    @twang: Twang
+
+    @take: Take
+
+    @harmonics: Harmonics
+
+    @finger: Finger
+  end
+end

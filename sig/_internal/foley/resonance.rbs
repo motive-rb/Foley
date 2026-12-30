@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Resonance
+    # A running filter at `rate` samples a second, which gives what the resonance
+    # adds to each level.
+    def start: (Integer rate) -> Biquad
+
+    private def filter: () -> Filter
+  end
+end

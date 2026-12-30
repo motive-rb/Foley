@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A sum of cosines, the first of an angle, the second of twice that angle, and so
+  # on, each `ratio` times as large as the one before it: a geometric series.
+  class Series
+    # The series whose first cosine is of the angle `turns` times round. The `ratio`
+    # is from 0 up to, and not including, 1.
+    def initialize: (Float turns, Float ratio) -> void
+
+    # The sum of the first `count` terms, 0 for none: that of them all, less that of
+    # those past the last, so hundreds take no longer than one.
+    def sum: (Integer count) -> Float
+
+    private def past: (Integer count) -> Float
+
+    private def step: (Integer count) -> Float
+
+    private def spread: () -> Float
+
+    private def doubled: () -> Float
+
+    private def cosine: (Integer multiple) -> Float
+
+    @angle: Float
+
+    @ratio: Float
+  end
+end

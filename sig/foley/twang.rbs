@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A plucked string, by itself or on a body, such as a guitar's:
+  #
+  # ```ruby
+  # string = Foley::Twang.new(pitch: 196.0, bright: 0.9, place: 0.2, ring: 1.5, length: 3.0)
+  # guitar = [Foley::Resonance.new(102.0, 0.6, 12.0), Foley::Resonance.new(193.0, 0.5, 15.0)]
+  # desk = Foley::Desk.new(seconds: 8.0)
+  #   .play(:guitar, string.with(body: guitar), at: 0.0)
+  #   .play(:guitar, string.with(body: guitar, pitch: 247.0), at: 1.0, variation: 1)
+  # ```
+  #
+  # A string sounds many tones at once, its harmonics: the lowest at `pitch`, the
+  # second at twice that, the third at three times it, and so on. Those above half
+  # the sample rate are left out, so they don't come back as false notes. The higher
+  # a tone is, the sooner it dies, so a note gets duller as it rings: the second
+  # falls to 1/e in half the lowest one's time, and the third in a third of it.
+  #
+  # The string is in tune to within a tenth of a cent, high notes included. A pitch
+  # above half the sample rate, or one that isn't above 0, leaves only the noise of
+  # the pluck.
+  #
+  # That noise is the finger or the pick on the string. It starts a tenth as loud as
+  # full scale and falls to 1/e in 4 milliseconds. The seed and the variation choose
+  # it, so give each pluck of a tune a different variation (Desk#play), and no two
+  # start quite alike.
+  #
+  # It plays one string. For a chord, play one Twang for each note, a few
+  # hundredths of a second apart for a strum. For a softer pluck that isn't a
+  # string, use Pluck, which renders in less than half the time. A low note, with
+  # hundreds of tones, takes no longer than a high one, and each Resonance of a body
+  # adds about as much as putting a sound through a Filter does.
+  class Twang < Data
+    include Sound
+
+    # Renders the sound in `take`.
+    def voice: (Take take) -> Voice
+
+    # A string that sounds for `length` seconds, on `body`. Without one, the string
+    # sounds alone.
+    def self.new: (pitch: Integer | Float, bright: Integer | Float, place: Integer | Float, ring: Integer | Float, length: Integer | Float, ?body: Array[Resonance]) -> instance
+
+    def initialize: (pitch: Integer | Float, bright: Integer | Float, place: Integer | Float, ring: Integer | Float, length: Integer | Float, ?body: Array[Resonance]) -> void
+
+    # The frequency of the lowest tone, in hertz. Foley.hertz gives a note's.
+    attr_reader pitch: Float
+
+    # How bright the pluck is, from 0 to 1: how loud each tone starts, as a share of
+    # the one below it. At 0 there is only the lowest tone, and at 1 they all start
+    # alike. `place` then makes some of them quieter. Because a low note has more
+    # tones to hear, the same number sounds duller on it than on a high one. A number
+    # outside the range does what the nearer end of it does.
+    #
+    # The string's level stays from -1 to 1 however bright it is, so a brighter one
+    # isn't louder at its peak, and its lowest tone is quieter.
+    attr_reader bright: Float
+
+    # How far along the string it's plucked, from 0 at one end to 1 at the other.
+    #
+    # Plucked at its middle, 0.5, a string lacks every second harmonic, and sounds
+    # hollow. Nearer an end, it's thinner, brighter, and quieter. At 0 or 1, only
+    # the noise of the pluck is left. 0.8 sounds as 0.2 does.
+    attr_reader place: Float
+
+    # How long it rings, in seconds: the time in which the lowest tone falls to 1/e,
+    # as a Bell's `ring` is with a `damping` of 0. At 0, only the noise of the pluck
+    # is left, and at `Float::INFINITY`, nothing dies away.
+    attr_reader ring: Float
+
+    # What the string is on: a Resonance for each pitch at which the body rings by
+    # itself, in any order. Each is added to the string, so a body can make a note
+    # louder than full scale. If it does, turn it down with a play's `gain`.
+    #
+    # An empty one, which is what you get when you leave it out, is the string alone.
+    # The same string on another body is another instrument.
+    attr_reader body: Array[Resonance]
+
+    # How long it lasts, in seconds, to the nearest sample. A string that still rings
+    # then is cut off, which can click. After 5 times its `ring`, it's 43 dB quieter
+    # than it was. To stop it sooner, record it and call Clip#faded.
+    attr_reader length: Float
+  end
+end

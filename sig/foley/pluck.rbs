@@ -2,8 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A plucked string: a sine at +pitch+ and one overtone, multiplied by its
-  # decay at +decay+ a second, then by its rise over +attack+ seconds.
+  # A soft pluck: a sine at `pitch` and one overtone, which fall together at `decay`
+  # a second, under a rise over `attack` seconds.
+  #
+  # It isn't a string, whose many tones die one after another. For a guitar or a
+  # harp, use Twang.
   class Pluck < Data
     include Timed
 
