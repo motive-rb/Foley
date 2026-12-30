@@ -12,6 +12,10 @@ theme "folio"
 // A reader arrives at the newest release's docs, not at a list of versions.
 root "latest"
 
+// GitHub Pages and foley.setdef.com both publish the site, and a search engine
+// is to show the second.
+canonical-root "https://foley.setdef.com/docs/"
+
 // The site is for the people who use the gem. These serve the people who
 // change it, who read them in the repository.
 exclude "AGENTS.md" "CLAUDE.md" "Gemfile" "*.lock" "Rakefile" "Steepfile"
