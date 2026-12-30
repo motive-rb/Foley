@@ -10,14 +10,12 @@ module Foley
     HEARD = 0.03
     CLEAR = 0.6
 
-    def self.interval(from, to) = 1200 * Math.log2(to / from)
-
     def initialize(clip, rate:, during: 0.0..)
       @spectrum = Spectrum.new(Span.heard(clip, rate, during), rate)
       @whole = @spectrum.audible
     end
 
-    def cents(from) = clearest.map { Pitch.interval(from, @spectrum.center(it)) }.first
+    def cents(from) = clearest.map { Cents.between(from, @spectrum.center(it)) }.first
 
     private def clearest = notes.select { clear?(it) }.max_by(1) { power(it) }
 

@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How far apart two pitches are, in cents, of which an octave has 1200.
+  module Cents
+    # How far `to` hertz is above `from`, in cents.
+    def self.between: (Float from, Float to) -> Float
+  end
+end

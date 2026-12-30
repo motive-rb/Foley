@@ -23,9 +23,6 @@ module Foley
     # bells and struck metal have at least 0.65.
     CLEAR: Float
 
-    # How far `to` hertz is above `from`, in cents.
-    def self.interval: (Float from, Float to) -> Float
-
     # The pitch of `clip`, recorded at `rate` samples a second, or of what it plays
     # `during` a range of seconds.
     def self.new: (Clip clip, rate: Integer, ?during: Range[Integer | Float | nil]) -> instance
