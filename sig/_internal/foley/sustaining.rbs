@@ -2,18 +2,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The levels of a Horn, at each sample.
-  class Blowing
-    # The levels of `horn`, rendered in `take`.
-    def initialize: (Horn horn, Take take) -> void
+  # The levels of a Sustained note, at each sample.
+  class Sustaining
+    # The levels of `note`, rendered in `take`.
+    def initialize: (Sustained note, Take take) -> void
 
     # The level at the sample `index`; each index in turn, from 0.
     def call: (Integer index) -> Float
 
-    @horn: Horn
+    @note: Sustained
 
     @take: Take
 
-    @held: Held | Unison
+    @held: _Held
   end
 end

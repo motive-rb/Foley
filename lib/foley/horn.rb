@@ -5,7 +5,7 @@
 
 module Foley
   class Horn < Measured.define(:pitch, :harmonics, :breath, :attack, :release, :length, :players, :cents, but: [:players])
-    include Instrument
+    include Sustained
 
     def self.kept(breath, number) = breath ** (1 + Math.log2(number)) #: Float
 
@@ -15,13 +15,7 @@ module Foley
       Section.check(players)
     end
 
-    def sounding(take) = Blowing.new(self, take)
-
     def held(take) = Section.new(players, cents).holding(notes, take.rate, take.stream(self))
-
-    def shape(level, time) = level * envelope(time)
-
-    private def envelope(time) = Curve.rise(time, attack) * Curve.release(time, length, release)
 
     private def notes = Automation.new { note(it) }
 

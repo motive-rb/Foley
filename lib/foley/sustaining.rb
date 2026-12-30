@@ -4,18 +4,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  class Blowing
-    def initialize(horn, take)
-      @horn = horn
+  class Sustaining
+    def initialize(note, take)
+      @note = note
       @take = take
-      @held = horn.held(take)
+      @held = note.held(take)
     end
 
     def call(index)
       time = @take.time(index)
-      @horn.shape(@held.next(time), time)
+      @note.shape(@held.next(time), time)
     end
   end
 
-  private_constant :Blowing
+  private_constant :Sustaining
 end
