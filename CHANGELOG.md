@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-30
+
 ### Added
 
 - An instrument that you write needs only a `length` in seconds and a `level` at each time, and one with noise a `source` too. `Foley::Desk#play`, `Foley::Clip.record`, `Foley::Sound#over`, and `Foley::Sound#followed_by` take it without anything of Foley's in its class. The interfaces `Foley::_Instrument` and `Foley::_NoisyInstrument` say what it has to have, so a type checker refuses a class that doesn't.
@@ -230,7 +232,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.9.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/motive-rb/Foley/releases/tag/v0.10.0
 [0.9.2]: https://github.com/motive-rb/Foley/releases/tag/v0.9.2
 [0.9.1]: https://github.com/motive-rb/Foley/releases/tag/v0.9.1
 [0.9.0]: https://github.com/motive-rb/Foley/releases/tag/v0.9.0
