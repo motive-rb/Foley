@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-30
+
 ### Added
 
 - `Foley::Wave.new(clips, rate: 48_000, peak: -1.0)` turns the whole file up or down so that the highest level played, between the samples too, is at -1 dBTP, as `Foley::Level#peak` measures it. Use it in place of `loudest:`, which counts the samples alone, so that a player doesn't distort bright sounds. Giving both raises `ArgumentError`.
@@ -242,7 +244,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.2...HEAD
+[0.10.2]: https://github.com/motive-rb/Foley/releases/tag/v0.10.2
 [0.10.1]: https://github.com/motive-rb/Foley/releases/tag/v0.10.1
 [0.10.0]: https://github.com/motive-rb/Foley/releases/tag/v0.10.0
 [0.9.2]: https://github.com/motive-rb/Foley/releases/tag/v0.9.2
