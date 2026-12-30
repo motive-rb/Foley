@@ -12,7 +12,7 @@ module Foley
 
     def between(first, last) = before(last) - before(first)
 
-    private def before(index) = @totals.fetch(index) { @totals.last }
+    private def before(index) = @totals.fetch([index, 0].max) { @totals.last }
   end
 
   private_constant :Energy

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Follower
+    def self.new: (clip: Clip, over: Integer | Float, rate: Integer, ?silent: Integer | Float, ?full: Integer | Float) -> instance
+
+    def initialize: (clip: Clip, over: Integer | Float, rate: Integer, ?silent: Integer | Float, ?full: Integer | Float) -> void
+
+    # The clip it follows.
+    attr_reader clip: Clip
+
+    # How long a stretch each answer counts, in seconds.
+    attr_reader over: Float
+
+    # The samples a second that the clip was recorded at.
+    attr_reader rate: Integer
+
+    # What #at returns where the clip is silent.
+    attr_reader silent: Float
+
+    # What #at returns where the clip is at full scale.
+    attr_reader full: Float
+
+    @rms: Rms
+  end
+end

@@ -9,7 +9,7 @@ require "foley"
 # one takes a minor release, and changing or removing one a major.
 class PublicNamesTest < Minitest::Test
   # For making and mixing.
-  MIXING = %i[Clip Desk Filter Level Master Play Room Strip Take Wave].freeze
+  MIXING = %i[Clip Desk Filter Follower Level Master Play Room Strip Take Wave].freeze
 
   # The instruments, and what some of them take.
   INSTRUMENTS = %i[Air Bass Bell Burst Crash Hat Hit Kick Metal Pad Partial Pluck Puff Scrape Slide Swish Thump Tone].freeze

@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - An instrument that you write needs only a `length` in seconds and a `level` at each time, and one with noise a `source` too. `Foley::Desk#play`, `Foley::Clip.record`, `Foley::Sound#over`, and `Foley::Sound#followed_by` take it without anything of Foley's in its class. The interfaces `Foley::_Instrument` and `Foley::_NoisyInstrument` say what it has to have, so a type checker refuses a class that doesn't.
 - `Foley::Sound.of` gives your instrument the methods of a sound, such as `through`, `shaped`, and `varied`, without including anything in its class.
+- A sound can follow how loud another one is. `Foley::Clip#following` makes a `Foley::Follower`, a setting that moves with the clip's loudness, between two numbers that you choose: `wind.through(Foley::Filter.new(:lowpass, thunder.following(over: 0.05, rate: 48_000).between(300.0, 4_000.0), 0.7))`. Give it wherever Foley takes a setting that moves, such as a gain, a pan, or a strip's `dips`.
 
 ### Changed
 

@@ -32,6 +32,8 @@ module Foley
 
     def faded(seconds, take) = changed(Fade.new(size, take.round(seconds)))
 
+    def following(over:, rate:) = Follower.new(clip: self, over:, rate:)
+
     private def changed(change) = Measured.as_is(self.class, levels: each_changed(change), lead:)
 
     private def each_changed(change) = levels.each_with_index.map { |level, index| change.call(level, index) }

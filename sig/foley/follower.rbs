@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How loud a Clip is at each time, as a setting that moves (see _Moving):
+  # Clip#following makes one. Use it wherever Foley takes such a setting, so
+  # that the wind's filter opens as the thunder swells, or the music makes way
+  # for a growl for as long as it growls:
+  #
+  #   # The growl plays 2 seconds into the mix, so record it that late.
+  #   late = Foley::Clip.record(growl.delayed(2.0), take)
+  #   voice = late.following(over: 0.2, rate: 48_000)
+  #   desk.strip(:music, gain: voice.between(1.0, 0.2)).play(:voices, growl, at: 2.0)
+  #
+  # The number at a time is the root mean square of the clip's levels in a
+  # stretch with that time at its middle, so it neither lags behind the sound
+  # nor jumps at each sample: from 0, silence, to 1, full scale, where a sine at
+  # full scale is at 0.71. A clip louder than full scale is at 1. A stretch that
+  # reaches past either end of the clip counts silence there. Before the clip
+  # starts and after it ends, the number is 0.
+  #
+  # A short stretch, such as 0.01 seconds, follows every crackle, and a long one,
+  # such as 0.5, follows the swell. Foley asks a setting for its number every 5
+  # milliseconds (see _Moving), so with a stretch shorter than that, Foley misses
+  # some of the sound.
+  #
+  # Time 0 is the clip's first sample, whichever of its moments lands
+  # (Sound#landing). The time that Foley asks with is that of what you give the
+  # follower to: a play's gain and pan, and a filter or a level of a sound, go by
+  # the sound's time, and a strip's settings by the mix's, as the gain of the
+  # music does with the growl.
+  #
+  # A follower reads every sample of its clip when you first ask it for a number,
+  # and not again.
+  #
+  # The clip doesn't have to be heard in the mix. A follower is a value: two made
+  # the same way from equal clips are equal.
+  class Follower < Data
+    # The number at `time`, in seconds from the start of the clip. The same time
+    # gives the same number, whatever you asked before.
+    def at: (Integer | Float time) -> Float
+
+    # A follower of the same clip that returns `silent` where the clip is silent
+    # and `full` where it's at full scale, and moves in proportion in between.
+    # Either can be the larger, so one sound can make way for another:
+    #
+    #   swell.between(300.0, 4_000.0) # A filter that opens.
+    #   swell.between(1.0, 0.2)       # A gain that turns down.
+    #
+    # It replaces the numbers of an earlier #between.
+    #
+    # Few sounds have a root mean square near 1, even when their loudest sample
+    # is at full scale, so the number seldom gets to `full`. To move further,
+    # follow a louder copy of the clip, which nobody has to hear:
+    #
+    #   thunder.scaled(4.0).following(over: 0.05, rate: 48_000)
+    #
+    # Raises TypeError unless both are numbers.
+    def between: (Integer | Float silent, Integer | Float full) -> Follower
+  end
+end

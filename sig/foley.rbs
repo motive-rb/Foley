@@ -61,6 +61,9 @@
 # - the `level` that shapes a sound (Sound#shaped)
 # - the `pitch` and the `q` of a Filter, wherever you use it
 #
+# A sound can follow how loud another one is, too: Clip#following makes such a
+# setting from a clip (see Follower).
+#
 # So what moves a picture can move its sound, and the two land together. Here a
 # bird's call crosses with the bird, and the music opens up:
 #
