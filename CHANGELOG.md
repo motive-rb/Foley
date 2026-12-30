@@ -11,9 +11,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Foley::Horn` holds a note that gets brighter and duller with its `breath`, which can move, as its `pitch` can. Its harmonics are a list of loudnesses, so it's a horn, a reed, a bowed string, an organ, a sawtooth, or a square. With `players`, it's a section, each a little out of tune: `Foley::Horn.new(pitch: 220.0, harmonics: [1.0, 0.8, 0.5, 0.3], breath: 0.8, attack: 0.05, release: 0.1, length: 3.0, players: 5, cents: 25.0)`.
 - Foley is on RubyGems.org: run `gem install foley`, or `bundle add foley` in a project with a `Gemfile`.
-
-### Added
-
 - `Foley::Twang`: a plucked string, by how bright it is, how far along the string it's plucked, and how many seconds it rings: `Foley::Twang.new(pitch: 196.0, bright: 0.9, place: 0.2, ring: 1.5, length: 3.0)`. Its higher tones die sooner than its lower ones, it's in tune to within a tenth of a cent, and each variation starts a little differently. `Foley::Pluck` stays as it is, a softer sound of two tones that fall together.
 - `Foley::Resonance`: a pitch at which a body rings by itself, with a loudness and a sharpness. Give a `Foley::Twang` a list of them as its `body`, and the same string becomes another instrument: `string.with(body: [Foley::Resonance.new(102.0, 0.6, 12.0), Foley::Resonance.new(193.0, 0.5, 15.0)])`.
 
