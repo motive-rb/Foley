@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-30
+
 ### Added
 
 - `Foley::Shake`: how wide, how fast, and how soon a player shakes a note. Give it to a `Foley::Horn` as its `shake`: `horn.with(shake: Foley::Shake.new(width: 25.0, speed: 5.5, after: 0.4))`. No two turns of it are alike, and the note gets louder and brighter with it.
@@ -262,7 +264,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/motive-rb/Foley/releases/tag/v0.11.0
 [0.10.3]: https://github.com/motive-rb/Foley/releases/tag/v0.10.3
 [0.10.2]: https://github.com/motive-rb/Foley/releases/tag/v0.10.2
 [0.10.1]: https://github.com/motive-rb/Foley/releases/tag/v0.10.1
