@@ -11,9 +11,9 @@ module Foley
 
     def self.rise(time, attack) = (time < attack) ? time * 1.0 / attack : 1.0
 
-    def self.decay(time, rate) = Math.exp(-time * 1.0 * rate)
+    def self.decay(time, rate) = (rate == Float::INFINITY) ? 0.0 : Math.exp(-time * 1.0 * rate)
 
-    def self.fall(time, tau) = Math.exp(-time * 1.0 / tau)
+    def self.fall(time, tau) = tau.zero? ? 0.0 : Math.exp(-time * 1.0 / tau)
 
     def self.release(time, length, over) = [((length * 1.0) - time) / over, 1.0].min
   end

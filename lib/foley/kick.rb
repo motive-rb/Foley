@@ -11,7 +11,9 @@ module Foley
 
     private def cycles(time) = (pitch * time) + drop(time)
 
-    private def drop(time) = depth * (1 - Curve.decay(time, snap))
+    private def drop(time) = snap.zero? ? sweep * time : swept(time)
+
+    private def swept(time) = depth * (1 - Curve.decay(time, snap))
 
     private def depth = sweep.fdiv(snap)
   end

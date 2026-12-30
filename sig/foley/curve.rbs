@@ -17,10 +17,12 @@ module Foley
     # +attack+ of 0, it's 1 from the start.
     def self.rise: (Integer | Float time, Integer | Float attack) -> Float
 
-    # Exponential decay at +rate+ a second: <tt>e ** (-time * rate)</tt>.
+    # Exponential decay at +rate+ a second: <tt>e ** (-time * rate)</tt>. With a
+    # +rate+ of Float::INFINITY, it's 0 from the start.
     def self.decay: (Integer | Float time, Integer | Float rate) -> Float
 
-    # Exponential fall to 1/e in +tau+ seconds: <tt>e ** (-time / tau)</tt>.
+    # Exponential fall to 1/e in +tau+ seconds: <tt>e ** (-time / tau)</tt>. With
+    # a +tau+ of 0, it's 0 from the start.
     def self.fall: (Integer | Float time, Integer | Float tau) -> Float
 
     # 1 until +over+ seconds before +length+, then a linear fall to 0 at

@@ -17,7 +17,9 @@ module Foley
     # How far above +pitch+ it starts, in hertz.
     attr_reader sweep: Float
 
-    # How fast the sweep dies away, a second.
+    # How fast the sweep dies away, a second. With a +snap+ of 0 the kick stays
+    # at <tt>pitch + sweep</tt> hertz, and with Float::INFINITY it's at +pitch+
+    # from the start.
     attr_reader snap: Float
 
     # How fast the kick dies away, a second.

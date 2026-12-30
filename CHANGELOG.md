@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A pitch that falls in no time is at its end from the start, and one that never falls stays where it starts: a `Foley::Thump` with a `glide` of 0, and a `Foley::Kick` with a `snap` of 0 or `Float::INFINITY`. Their levels weren't numbers, and writing them to a `Foley::Wave` raised an error.
+- `Foley::Curve.fall` with a `tau` of 0, and `Foley::Curve.decay` with a `rate` of `Float::INFINITY`, are 0 from the start. A sound built with one of them, such as a `Foley::Burst` with a `fall` of 0, is silent, and writing it to a `Foley::Wave` raised an error.
+
 ## [0.9.0] - 2026-12-28
 
 ### Changed

@@ -21,7 +21,8 @@ module Foley
     # How much of +pitch+ it falls by, from 0 to 1.
     attr_reader drop: Float
 
-    # How long the pitch takes to fall by 1 - 1/e of the drop, in seconds.
+    # How long the pitch takes to fall by 1 - 1/e of the drop, in seconds. With
+    # a +glide+ of 0 it has fallen all of the drop from the start.
     attr_reader glide: Float
 
     # How long the thump takes to fall to 1/e, in seconds.

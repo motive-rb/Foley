@@ -7,6 +7,8 @@ module Foley
 
     private def drop: (Integer | Float time) -> Float
 
+    private def swept: (Integer | Float time) -> Float
+
     private def depth: () -> Float
   end
 end
