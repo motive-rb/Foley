@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One player's note from its start to its end.
+  class Stroke
+    # The stroke with which the player in `seat` plays `note`.
+    def initialize: (Sustained note, Seat seat, Chance chance) -> void
+
+    # How long the player has played by `time`, in seconds: 0 before the start.
+    def since: (Float time) -> Float
+
+    # How loud the note is at `time`, as a share of the whole.
+    def level: (Float time) -> Float
+
+    # How bright the start and the end leave the note, as the power of its number that a
+    # harmonic's loudness is multiplied by: 0 once it's as bright as it gets, and
+    # `-Float::INFINITY` when only the lowest harmonic sounds.
+    def octave: (Float time) -> Float
+
+    private def brightness: (Float time) -> Float
+
+    @onset: Onset
+
+    @ending: Ending
+
+    @human: Float
+  end
+end

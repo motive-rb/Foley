@@ -8,10 +8,6 @@ module Foley
     include Instrument
 
     def sounding(take) = Sustaining.new(self, take)
-
-    def shape(level, time) = level * envelope(time)
-
-    private def envelope(time) = Curve.rise(time, attack) * Curve.release(time, length, release)
   end
 
   private_constant :Sustained

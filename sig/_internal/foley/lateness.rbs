@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How far apart the players of a section start or stop.
+  class Lateness
+    # How far from the beat a player can be, in seconds, which has a standard deviation of
+    # 31 milliseconds. Orchestral violinists have 40 to 50 (Pätynen, A virtual symphony
+    # orchestra for studies on concert hall acoustics, 2011, section 7.2). Two players of
+    # a wind trio have 32 between them, which is 23 for each (Rasch, 1979, as Wing, Endo,
+    # and Yates cite it in Perception of string quartet synchronization, 2014).
+    REACH: Float
+
+    # The most that a player can be behind the first, as a share of the note's length, so
+    # that everyone has time to play a short one.
+    SHARE: Float
+
+    # How long each of `players` is behind the first one, `most` seconds at most.
+    def self.drawn: (Integer players, Float most, Chance chance) -> Array[Float]
+
+    # How far each of `leans` is above the lowest.
+    def self.behind: (Array[Float] leans) -> Array[Float]
+
+    # The lateness of `players` in a note of `length` seconds.
+    def initialize: (Integer players, Float length, Chance chance) -> void
+
+    # The `seats`, one for each player, with how late that player starts, and how early
+    # they stop.
+    def apart: (Array[Seat] seats) -> Array[Seat]
+
+    # How far behind a player is at one side of the note: 0 for its start, and 1 for its
+    # end.
+    private def lag: (Integer side, Integer index) -> Float
+
+    @lags: Array[Array[Float]]
+  end
+end

@@ -19,7 +19,11 @@ module Foley
       Automation.between(yield(answer(count)), yield(answer(count + 1)), share)
     end
 
-    def near(time) = Automation.beside((time * PER_SECOND).round).map { answer(it) }
+    def near(time) = Automation.beside(Automation.nearest(time)).map { answer(it) }
+
+    def nearest_to(time) = answer(Automation.nearest(time))
+
+    def self.nearest(time) = (time * PER_SECOND).round
 
     def self.beside(count) = [count, count + 1, [count - 1, 0].max]
 

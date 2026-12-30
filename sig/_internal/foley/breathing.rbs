@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The breath or the bow in a note: noise, loudest as the note starts, and in
+  # proportion to how loud the note is. The numbers here are judged and not measured.
+  class Breathing
+    # What the noise is heard through.
+    BAND: Filter
+
+    # How loud it is while the note is held, as a share of the note. It's then about 48
+    # decibels below the harmonics.
+    HELD: Float
+
+    # How much louder it starts.
+    START: Float
+
+    # How long that takes to fall to 1/e, in seconds.
+    FALL: Float
+
+    # How loud it is, as a share of the note, `since` seconds after the player starts.
+    def self.share: (Float since) -> Float
+
+    # The breath of a player this `human` in `rendition`, made of `noise`.
+    def initialize: (ColoredNoise noise, Rendition rendition, Float human) -> void
+
+    # The noise at `time`, in seconds; each sample's time in turn, from 0.
+    def next: (Float time) -> Float
+
+    @noise: ColoredNoise
+
+    @loudness: Automation
+  end
+end

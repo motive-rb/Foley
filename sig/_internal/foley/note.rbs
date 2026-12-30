@@ -22,6 +22,27 @@ module Foley
     # The pitch without its sign: a pitch below 0 is the same wave, backward.
     def height: () -> Float
 
+    # How loud the harmonics are together: the root of the sum of their squares, since
+    # they add up by their power.
+    def strength: () -> Float
+
+    # The note at a `breath` from 0 to 1. Each harmonic loses the breath once, and once
+    # more for every octave that it's above the pitch.
+    def blown: (Float breath) -> Note
+
+    # The note this many `cents` higher.
+    def bent: (Float cents) -> Note
+
+    # The note with each harmonic multiplied by `factor`.
+    def scaled: (Float factor) -> Note
+
+    # The note this many `decibels` louder.
+    def louder: (Float decibels) -> Note
+
+    # The note with each harmonic multiplied by its number to the power `octave`. Above
+    # 0, the note is brighter, and below, duller.
+    def tilted: (Float octave) -> Note
+
     # The harmonics whose number is `below` the one given.
     def sines: (below: Float) -> Sines
   end

@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How wide a shake is as a note goes on.
+  class Widening
+    # How long it takes to reach its width, in seconds. A player took about 0.2 in
+    # Yang, Chew, and Rajab's Vibrato Performance Style (2013), section 3.4.
+    GROWTH: Float
+
+    # The standard deviation of the width, as a share of it. Six violinists had 0.04 of
+    # 0.14 semitones (their Table 3).
+    UNEVEN: Float
+
+    def initialize: (Shake shake, Chance chance) -> void
+
+    # How many cents wide it is, `time` seconds after the note starts.
+    def at: (Float time) -> Float
+
+    # How much of its width it has reached, from 0 to 1.
+    private def grown: (Float time) -> Float
+
+    @width: Float
+
+    @after: Float
+
+    @uneven: Wander
+  end
+end

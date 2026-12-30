@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a player leaves to chance: draws that reach further, the more human the player
+  # is. At 0 they're all 0, so what's made with them is exact.
+  class Chance
+    # Raises ArgumentError for a `human` that isn't a number, 0 or more.
+    def self.check: (untyped human) -> void
+
+    # How far the draws reach, where a measured player's is 1.
+    attr_reader human: Float
+
+    def initialize: (Float human, Random random) -> void
+
+    # An even draw from 0 up to 1, however human the player is.
+    def place: () -> Float
+
+    # A number up to `reach` either side of 0, more often near it than far: the sum of
+    # two even draws, whose standard deviation is 0.41 of the reach. Unlike a normal
+    # draw, it's never far out.
+    def lean: (Float reach) -> Float
+
+    # A number within a `share` of `number`, either way.
+    def near: (Float number, Float share) -> Float
+
+    # How much of a sound is left when a `share` of the time is, from 0 to 1. For an exact
+    # player it's as much, and the more human the player, the less, so that a sound
+    # changes quickest at first, as one that dies by itself does.
+    def curved: (Float share) -> Float
+
+    # A Wander whose standard deviation is `spread`.
+    def wander: (Float spread) -> Wander
+
+    # A sine for a Wander: its rate, in the `band` that's given, and where it starts.
+    private def wave: (Integer band) -> [Float, Float]
+
+    @random: Random
+  end
+end

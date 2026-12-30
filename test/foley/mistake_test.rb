@@ -84,6 +84,8 @@ class MistakeTest < Minitest::Test
 
   def test_something_that_isnt_a_filter_is_an_error_where_a_sound_gets_it = FILTERS.each { |name, places| places.product([nil, "x"]) { |place, given| assert_refused "#{name} takes a Foley::Filter, not #{given.inspect}", place, given } }
 
+  def test_something_that_isnt_a_shake_is_an_error_where_a_horn_gets_it = [nil, 20.0].each { |given| assert_refused "shake takes a Foley::Shake, not #{given.inspect}", -> { HORN.with(shake: it) }, given }
+
   def test_a_strip_takes_a_filter_or_nil_and_nothing_else
     ["x", false].each { |given| assert_refused "filter takes a Foley::Filter, not #{given.inspect}", -> { DESK.strip(:pad, filter: it) }, given }
     assert_nil DESK.strip(:pad, filter: nil).strips.fetch(:pad).filter

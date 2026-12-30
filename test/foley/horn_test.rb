@@ -5,11 +5,11 @@
 
 require "test_helper"
 
-# A held note: its harmonics, its breath, its pitch, and its players.
+# A held note that's exact: its harmonics, its breath, its pitch, and its players.
 class HornTest < Minitest::Test
   TURN = 2 * Math::PI
   RATE = 8000
-  HORN = Foley::Horn.new(pitch: 200.0, harmonics: [1.0, 0.8, 0.5, 0.3], breath: 1.0, attack: 0.0, release: 0.0, length: 0.1)
+  HORN = Foley::Horn.new(pitch: 200.0, harmonics: [1.0, 0.8, 0.5, 0.3], breath: 1.0, attack: 0.0, release: 0.0, length: 0.1, human: 0)
   SAWTOOTH = Array.new(100) { 1.0 / (it + 1) }
 
   def test_at_a_breath_of_1_each_harmonic_is_as_loud_as_the_list_says

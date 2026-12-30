@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A note as one player plays it.
+  class Rendition
+    # What becomes of `notes`, an Automation of the note as it's written.
+    def initialize: (Automation notes, Stroke stroke, Touch touch) -> void
+
+    # How loud the start and the end leave the note at `time`, as a share of the whole.
+    def level: (Float time) -> Float
+
+    # How long the player has played by `time`, in seconds: 0 before the start.
+    def since: (Float time) -> Float
+
+    # How loud the note is written to be at `time`.
+    def strength: (Float time) -> Float
+
+    # The note at `time`, without its level.
+    def note: (Float time) -> Note
+
+    private def written: (Float time) -> Note
+
+    private def touched: (Note note, Float since) -> Note
+
+    @notes: Automation
+
+    @stroke: Stroke
+
+    @touch: Touch
+  end
+end

@@ -79,7 +79,7 @@
 # `through(nil)`, and a time that isn't a number, as in `at: nil`. A filter of a
 # kind that Foley doesn't have, as in `Filter.new(:lowpas, 900.0, 0.7)`, and a
 # tone of a wave that it doesn't have raise ArgumentError where you make them, and
-# so does a Horn without a player.
+# so do a Horn without a player and one with a `human` below 0.
 #
 # Where Foley takes a number, a time, or a length, give it an Integer or a
 # Float: `at: 2` is `at: 2.0`. What a value answers is a Float, so two made with

@@ -5,22 +5,14 @@ module Foley
   class Horn
     include Sustained
 
-    # How much of its loudness the harmonic `number` keeps at `breath`, from 0 to 1.
-    def self.kept: (Float breath, Integer number) -> Float
+    # A seat for each player.
+    def seats: (Chance chance) -> Array[Seat]
 
-    # The note as its players hold it in `take`, before its rise and its release.
-    def held: (Take take) -> (Held | Unison)
-
-    # The note at each time.
-    private def notes: () -> Automation
-
-    # The note as it is at `time`, in seconds: its pitch, and the loudness that the
-    # breath leaves each harmonic.
-    private def note: (Float time) -> Note
+    # The note as it's written for `time`, in seconds: its pitch, and the loudness that
+    # the breath leaves each harmonic.
+    def note: (Float time) -> Note
 
     # The breath at `time`, held between 0 and 1.
     private def blown: (Float time) -> Float
-
-    private def breathed: (Float breath) -> Array[Float]
   end
 end

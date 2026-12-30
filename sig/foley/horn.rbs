@@ -39,39 +39,72 @@ module Foley
   # [_Moving](rdoc-ref:Foley::_Moving)), by
   # the time since the note began.
   #
-  # ## A lean and a shake
+  # ## A player, or a machine
   #
-  # To lean into the note or to shake it, give a pitch that moves. This one starts
-  # 80 cents flat, and is 5 cents flat after 0.17 seconds. A semitone has 100 cents:
+  # A note sounds as if someone plays it, unless you say otherwise. `human` is how far
+  # it is from exact: 1 unless you give it, which is about as unsteady as good players
+  # are when someone measures them. At 2, everything strays twice as
+  # far. At 0, the note is exact, as an organ or a synthesizer is:
+  #
+  # ```ruby
+  # organ = horn.with(human: 0, breath: 1.0)
+  # ```
+  #
+  # | | At a `human` of 0 | At 1 |
+  # | - | - | - |
+  # | The start | Every harmonic rises in a straight line over the `attack`. | The first harmonic rises quickly, then levels off. The higher a harmonic is, the later it's as loud as it gets: up to about 0.05 seconds after the note starts, or as long as the `attack` if that's longer. |
+  # | The end | Every harmonic falls in a straight line over the `release`. | The higher a harmonic is, the sooner it dies, so the note gets duller. |
+  # | The pitch | It's the one you give. | It starts about 5 to 35 cents flat, gets there within 0.08 seconds, and then strays by about 6 cents. A semitone has 100. |
+  # | The loudness and the brightness | They're what the breath makes them. | Each strays by itself: the loudness by about half a decibel, and the brightness by about as much for each octave above the pitch. |
+  # | Breath, or the bow | There's none. | There's a little noise, loudest at the start. |
+  #
+  # The seed and the variation choose how a note strays, so the same take gives the
+  # same samples. Give each note of a tune a different variation, or they all stray
+  # alike:
+  #
+  # ```ruby
+  # tune = %w[A3 C#4 E4 A4]
+  # tune.each_with_index.inject(desk) do |playing, (name, index)|
+  #   playing.play(:horns, horn.with(pitch: Foley.hertz(name), length: 0.5), at: index * 0.5, variation: index)
+  # end
+  # ```
+  #
+  # The numbers come from people who measured players, where someone has: the start of
+  # a note from Luce and Clark's
+  # [Physical Correlates of Brass-Instrument Tones](https://doi.org/10.1121/1.1910710),
+  # and how far it strays from
+  # [18 brass players](https://pmc.ncbi.nlm.nih.gov/articles/PMC13175724/) and
+  # [eight singers](https://www.speech.kth.se/qpsr/1989/1989_30_3_001-014.pdf). The
+  # noise goes by no measurement.
+  #
+  # ## A shake and a lean
+  #
+  # To shake the note, as a singer or a violinist does, give it a Shake:
+  #
+  # ```ruby
+  # horn.with(shake: Foley::Shake.new(width: 25.0, speed: 5.5, after: 0.4))
+  # ```
+  #
+  # To lean into the note, give a pitch that moves. This one starts 80 cents flat, and
+  # is 5 cents flat after 0.17 seconds. What's human about the note is added to it:
   #
   # ```ruby
   # class Lean < Data.define(:pitch, :cents, :over)
   #   def at(time) = pitch * (2 ** (-cents * Math.exp(-time / over) / 1200))
   # end
   #
-  # leaning = Lean.new(pitch: 220.0, cents: 80.0, over: 0.06)
-  # horn.with(pitch: leaning)
-  # ```
-  #
-  # This one shakes 5.5 times a second, up to 20 cents either side of another pitch
-  # that moves:
-  #
-  # ```ruby
-  # class Shake < Data.define(:pitch, :cents, :rate)
-  #   def at(time) = pitch.at(time) * (2 ** (cents * Math.sin(Foley::Curve::TURN * rate * time) / 1200))
-  # end
-  #
-  # horn.with(pitch: Shake.new(pitch: leaning, cents: 20.0, rate: 5.5))
+  # horn.with(pitch: Lean.new(pitch: 220.0, cents: 80.0, over: 0.06))
   # ```
   #
   # ## A sawtooth and a square
   #
   # A sawtooth has every harmonic, each as loud as 1 over its number. A square has
-  # only those with an odd number:
+  # only those with an odd number. For the sound of a machine, give a `human` of 0:
   #
   # ```ruby
   # sawtooth = Array.new(100) { |index| 1.0 / (index + 1) }
   # square = Array.new(100) { |index| index.even? ? 1.0 / (index + 1) : 0.0 }
+  # synthesizer = horn.with(harmonics: sawtooth, breath: 1.0, human: 0)
   # ```
   #
   # Foley leaves out each harmonic that's at half the sample rate or above, where a
@@ -90,8 +123,15 @@ module Foley
   # each player starts too, or every note would begin with all of them in step, and
   # louder. One player is in tune, whatever the `cents`.
   #
+  # Each player strays and shakes alone, and is a little brighter or duller than the
+  # next one. They don't start or stop at one moment, either. The first starts when the
+  # note does, and at a `human` of 1, the others up to 0.15 seconds later, though never
+  # later than a sixth of the note's `length`. The last stops when the note does, and the others as much
+  # sooner. With a `human` of 0, they start and stop together, and are alike but for
+  # their tuning.
+  #
   # ```ruby
-  # brass = horn.with(players: 5, cents: 25.0)
+  # brass = horn.with(players: 5, cents: 25.0, shake: Foley::Shake.new(width: 10.0))
   # desk.play(:horns, brass, at: 1.0).play(:horns, brass.with(pitch: 330.0), at: 1.0, variation: 1)
   # ```
   #
@@ -101,16 +141,14 @@ module Foley
   #
   # ## What to know
   #
-  # Much of an instrument's character is in how its note starts, and a list of
-  # harmonics doesn't say that. Move the breath and the pitch as the note
-  # starts, or play a short noise over it, such as a Puff.
-  #
   # The harmonics add up. The four in the first example can reach 2.6, so turn the
-  # note down with the `gain` of its play.
+  # note down with the `gain` of its play. Leave some room above that for a note that
+  # isn't exact, since it's sometimes a little louder than written.
   #
   # The time that Foley takes goes up with the harmonics and with the players: a
-  # sawtooth of 100 harmonics takes about 8 times as long as a note of 4, and 5
-  # players take about 5 times as long as one.
+  # sawtooth of 100 harmonics takes about 5 times as long as a note of 4, and 5
+  # players take about 5 times as long as one. An exact note takes as long as a human
+  # one.
   class Horn < Data
     include Sound
 
@@ -118,11 +156,12 @@ module Foley
     def voice: (Take take) -> Voice
 
     # A note of `length` seconds.
-    def self.new: (pitch: Integer | Float | _Moving, harmonics: Array[Integer | Float], breath: Integer | Float | _Moving, attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?players: Integer, ?cents: Integer | Float) -> instance
+    def self.new: (pitch: Integer | Float | _Moving, harmonics: Array[Integer | Float], breath: Integer | Float | _Moving, attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?players: Integer, ?cents: Integer | Float, ?human: Integer | Float, ?shake: Shake) -> instance
 
     # Raises TypeError for a `pitch` or a `breath` that's neither a number nor a
-    # _Moving, and ArgumentError for `players` that aren't a whole number, 1 or more.
-    def initialize: (pitch: Integer | Float | _Moving, harmonics: Array[Integer | Float], breath: Integer | Float | _Moving, attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?players: Integer, ?cents: Integer | Float) -> void
+    # _Moving, or a `shake` that isn't a Shake, and ArgumentError for `players` that
+    # aren't a whole number, 1 or more, or a `human` that isn't a number, 0 or more.
+    def initialize: (pitch: Integer | Float | _Moving, harmonics: Array[Integer | Float], breath: Integer | Float | _Moving, attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?players: Integer, ?cents: Integer | Float, ?human: Integer | Float, ?shake: Shake) -> void
 
     # The frequency of the first harmonic, in hertz.
     attr_reader pitch: Float | _Moving
@@ -134,7 +173,8 @@ module Foley
     # How hard the note is blown, from 0 to 1.
     attr_reader breath: Float | _Moving
 
-    # How long it takes to rise, in seconds. At 0, it starts at its loudest.
+    # How long it takes to rise, in seconds. At 0, it starts at its loudest, though the
+    # higher harmonics of a `human` note still come in after the first.
     attr_reader attack: Float
 
     # How long it takes to fall silent at the end, in seconds. At 0, it stops at
@@ -149,5 +189,13 @@ module Foley
 
     # How far apart the lowest and the highest player can be, in cents.
     attr_reader cents: Float
+
+    # How far it is from exact, where 0 is a machine, and 1, unless you give it, is a
+    # good player.
+    attr_reader human: Float
+
+    # How it shakes. Unless you give one, it doesn't, and this is a Shake with a `width`
+    # of 0.
+    attr_reader shake: Shake
   end
 end

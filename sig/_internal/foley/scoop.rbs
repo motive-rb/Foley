@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How a player finds the pitch of a note: from below it, past it by a little, and
+  # back.
+  #
+  # Luce and Clark (Physical Correlates of Brass-Instrument Tones, Journal of the
+  # Acoustical Society of America 42(6), 1967, page 1238) found trumpets 1% to 3% flat,
+  # which is 17 to 53 cents, for the first 50 milliseconds, then sharp, and in tune
+  # after 150. They found it in only a few notes of a trombone. This one starts as flat
+  # as the least of a trumpet's, and goes less far past the pitch.
+  class Scoop
+    # How flat the note starts, in cents, on average.
+    CENTS: Float
+
+    # How much of that varies from one note to the next.
+    UNEVEN: Float
+
+    # How long it takes to come 1/e as near, in seconds.
+    FALL: Float
+
+    # How fast it swings about the pitch, in radians a second. It first gets there after
+    # a quarter of a swing, 75 milliseconds.
+    SWING: Float
+
+    def self.drawn: (Chance chance) -> Scoop
+
+    # A note that starts this many `cents` flat.
+    def initialize: (Float cents) -> void
+
+    # How far from the pitch the note is, `time` seconds after it starts.
+    def cents: (Float time) -> Float
+
+    @cents: Float
+  end
+end

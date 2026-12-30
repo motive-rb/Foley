@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How one player stops a note.
+  class Ending
+    # The end of `note` by the player in `seat`.
+    def initialize: (Sustained note, Seat seat, Chance chance) -> void
+
+    # How much of the note is left at `time`, from 1 to 0: along a straight line for an
+    # exact player, and quickest at the start of the release for a human one.
+    def level: (Float time) -> Float
+
+    # How much of the release is left at `time`, from 1 to 0.
+    def left: (Float time) -> Float
+
+    private def dying: (Float time) -> Float
+
+    @stop: Float
+
+    @release: Float
+
+    @chance: Chance
+  end
+end

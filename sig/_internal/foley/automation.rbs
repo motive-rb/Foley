@@ -11,6 +11,9 @@ module Foley
     # before it, so it stands in for that.
     def self.beside: (Integer count) -> [Integer, Integer, Integer]
 
+    # Which answer is nearest to `time`, counting from 0.
+    def self.nearest: (Float time) -> Integer
+
     # Which answer comes last before `time`, counting from 0, and how much of the
     # way to the next one `time` is, from 0 to 1.
     def self.place: (Float time) -> [Integer, Float]
@@ -34,6 +37,9 @@ module Foley
     # of several: what it makes of the answer before, moving toward what it
     # makes of the answer after.
     def blend: (Float time) { (untyped answer) -> Float } -> Float
+
+    # The answer nearest to `time`.
+    def nearest_to: (Float time) -> untyped
 
     # The answer nearest to `time`, then the answers on either side of it.
     def near: (Float time) -> Array[untyped]

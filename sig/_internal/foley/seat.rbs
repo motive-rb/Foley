@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What sets one player of a section apart from the rest.
+  class Seat < Data
+    def self.new: (Float tuning, Float phase, Float late, Float early) -> instance
+
+    # What the player multiplies the pitch by.
+    attr_reader tuning: Float
+
+    # Where in the wave the player starts, in turns.
+    attr_reader phase: Float
+
+    # How long after the first player this one starts, in seconds.
+    attr_reader late: Float
+
+    # How long before the last player this one stops, in seconds.
+    attr_reader early: Float
+
+    # The harmonics of `rendition` from this seat, at `rate` samples a second.
+    def held: (Rendition rendition, Integer rate) -> Held
+  end
+end

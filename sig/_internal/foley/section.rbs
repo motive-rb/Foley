@@ -7,24 +7,30 @@ module Foley
     # Raises ArgumentError for `players` that aren't a whole number, 1 or more.
     def self.check: (untyped players) -> void
 
+    # The seat of someone who plays alone: in tune, and on time.
+    def self.alone: () -> Array[Seat]
+
     def self.new: (Integer players, Float cents) -> instance
 
     attr_reader players: Integer
 
     attr_reader cents: Float
 
-    # The note as the players hold it, from what `notes`, an Automation of a Note,
-    # says it is at each time. Each of several has a place to itself in the cents,
-    # where `random` puts it, so that no two are in step for long, and starts
-    # anywhere in the wave. If all started together, each note would start with a
-    # bump.
-    def holding: (Automation notes, Integer rate, Random random) -> (Held | Unison)
+    # A seat for each player of a note of `length` seconds. Each of several has a place
+    # to itself in the cents, where `chance` puts it, so that no two are in step for
+    # long, and starts anywhere in the wave. If all started at one place in it, each note
+    # would start with a bump. The first starts with the note, and the last stops with
+    # it, so the note is as long as it says.
+    def seats: (Float length, Chance chance) -> Array[Seat]
 
-    # Each of several players.
-    private def apart: (Automation notes, Integer rate, Random random) -> Array[Held]
+    # The seats of several.
+    private def apart: (Float length, Chance chance) -> Array[Seat]
+
+    # A seat for each player, all on time.
+    private def tuned: (Chance chance) -> Array[Seat]
 
     # Where each player is in the cents, from 0, the lowest, to 1.
-    private def places: (Random random) -> Array[Float]
+    private def places: (Chance chance) -> Array[Float]
 
     # What a player at `place` multiplies the pitch by.
     private def tuning: (Float place) -> Float

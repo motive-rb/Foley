@@ -5,15 +5,33 @@ module Foley
   # The levels of a Sustained note, at each sample.
   class Sustaining
     # The levels of `note`, rendered in `take`.
-    def initialize: (Sustained note, Take take) -> void
+    def initialize: (Object & Sustained note, Take take) -> void
 
     # The level at the sample `index`; each index in turn, from 0.
     def call: (Integer index) -> Float
 
-    @note: Sustained
+    # Every player of the note. Each draws from a variation of the take, so that no two
+    # draw the same.
+    private def players: () -> Array[Player]
+
+    private def seats: () -> Array[Seat]
+
+    private def player: (Seat seat, Take take) -> Player
+
+    private def rendition: (Seat seat, Chance chance) -> Rendition
+
+    private def breathing: (Rendition rendition, Take take) -> Breathing
+
+    private def chance: (Take take) -> Chance
+
+    @note: Object & Sustained
 
     @take: Take
 
-    @held: _Held
+    # The note as it's written, which all its players read from, so that a setting that
+    # moves is asked for each time once.
+    @notes: Automation
+
+    @unison: Unison
   end
 end

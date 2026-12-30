@@ -7,11 +7,15 @@ module Foley
   class Section < Data.define(:players, :cents)
     def self.check(players) = (Integer === players && players.positive?) || raise(ArgumentError, "players is a whole number, 1 or more, and not #{players.inspect}")
 
-    def holding(notes, rate, random) = (players == 1) ? Held.new(notes, rate, 0.0) : Unison.new(apart(notes, rate, random))
+    def self.alone = [Seat.new(1.0, 0.0, 0.0, 0.0)]
 
-    private def apart(notes, rate, random) = places(random).map { Held.new(notes, rate / tuning(it), random.rand) }
+    def seats(length, chance) = (players == 1) ? Section.alone : apart(length, chance)
 
-    private def places(random) = Array.new(players) { (it + random.rand) / players }
+    private def apart(length, chance) = tuned(chance).then { Lateness.new(players, length, chance).apart(it) }
+
+    private def tuned(chance) = places(chance).map { Seat.new(tuning(it), chance.place, 0.0, 0.0) }
+
+    private def places(chance) = Array.new(players) { (it + chance.place) / players }
 
     private def tuning(place) = Cents.factor(cents * (place - 0.5))
   end

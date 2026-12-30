@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How a player shakes a note: how wide, how fast, and how soon. A musician calls it
+  # vibrato. Give it to a Horn as its `shake`:
+  #
+  # ```ruby
+  # horn.with(shake: Foley::Shake.new)
+  # horn.with(shake: Foley::Shake.new(width: 35.0, speed: 5.0, after: 0.6))
+  # ```
+  #
+  # The pitch goes up and down, and the shake takes 0.3 seconds from its start to get
+  # as wide as it's going to.
+  #
+  # With a Horn's `human` above 0, no two turns are alike. The speed and the width
+  # vary as the note goes on, and each play of the note with another variation, and
+  # each player of a section, has a slightly different speed, width, and start. The
+  # note gets louder and brighter as the pitch goes up, and quieter and duller as it
+  # goes down, a little out of step with it. With a `human` of 0, the pitch alone
+  # moves, in a sine.
+  #
+  # The defaults are near what people have measured. N. H. Fletcher gives about 20
+  # cents either side for a violin and an oboe, and 10 for a flute, in
+  # [Vibrato in music](https://www.acoustics.asn.au/conference_proceedings/ICA2010/cdrom-ISMA2010/papers/p59.pdf).
+  # Six violinists shook 5.8 to 7.3 times a second in
+  # [a study by Yang, Chew, and Rajab](https://luweiyang.com/wp-content/uploads/2016/05/cmmr2013_luwei_yang.pdf).
+  # Singers of German songs started to shake a note after 0.28 seconds on average, in
+  # [a study of their vibrato](https://www.acoustics.asn.au/conference_proceedings/ICA2010/cdrom-ISMA2010/papers/p58.pdf).
+  class Shake < Data
+    # A shake. `Foley::Shake.new` is one that suits most notes.
+    def self.new: (?width: Integer | Float, ?speed: Integer | Float, ?after: Integer | Float) -> instance
+
+    def initialize: (?width: Integer | Float, ?speed: Integer | Float, ?after: Integer | Float) -> void
+
+    # How far it goes either side of the pitch, in cents, of which a semitone has
+    # 100: 20 unless you give it. At 0, there's no shake.
+    attr_reader width: Float
+
+    # How many times a second it goes up and down: 6 unless you give it. At 20 or
+    # more, it's a rough sound and not a shake, and Foley, which moves the pitch every
+    # 5 milliseconds, draws it less and less exactly.
+    attr_reader speed: Float
+
+    # How long after the note starts the shake does, in seconds: 0.3 unless you give
+    # it. A note that's over by then doesn't shake.
+    attr_reader after: Float
+  end
+end

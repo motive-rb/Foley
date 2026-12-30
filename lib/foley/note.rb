@@ -11,6 +11,18 @@ module Foley
 
     def height = pitch.abs
 
+    def strength = Math.sqrt(loudnesses.sum { it * it })
+
+    def blown(breath) = tilted(Math.log2(breath)).scaled(breath)
+
+    def bent(cents) = with(pitch: pitch * Cents.factor(cents))
+
+    def scaled(factor) = with(loudnesses: loudnesses.map { it * factor })
+
+    def louder(decibels) = scaled(Decibels.factor(decibels))
+
+    def tilted(octave) = with(loudnesses: loudnesses.map.with_index(1) { |loudness, number| loudness * (number ** octave) })
+
     def sines(below:) = Sines.new(loudnesses.select.with_index(1) { |_, number| number < below })
   end
 

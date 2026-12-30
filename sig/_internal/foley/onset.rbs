@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How one player starts a note.
+  class Onset
+    # The least time that the high tones take to follow the lowest one, in seconds. Luce
+    # and Clark (1967, page 1240) found that the changes at the start of a brass note
+    # last about 50 milliseconds, 20 more or less on average, whatever the instrument
+    # and the note, and that the higher a tone is, the later it's as loud as it gets.
+    SETTLING: Float
+
+    # How much of that varies from one note to the next.
+    UNEVEN: Float
+
+    # The start of `note` by the player in `seat`.
+    def initialize: (Sustained note, Seat seat, Chance chance) -> void
+
+    # How long the player has played by `time`, in seconds: 0 before the start.
+    def since: (Float time) -> Float
+
+    # How far the note has risen at `time`, from 0 to 1: in a straight line for an exact
+    # player, and quickest at the start for a human one.
+    def level: (Float time) -> Float
+
+    # How far the high tones have come in by `time`, from 0 to 1.
+    def spoken: (Float time) -> Float
+
+    private def left: (Float time) -> Float
+
+    @start: Float
+
+    @attack: Float
+
+    @chance: Chance
+
+    @settling: Float
+  end
+end

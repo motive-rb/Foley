@@ -2,12 +2,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What gives a note's levels one after another, such as one player's.
-  interface _Held
-    # The level at `time`, in seconds; each sample's time in turn, from 0.
-    def next: (Float time) -> Float
-  end
-
   # What Sustained needs from the class that includes it.
   interface _Sustainable
     # How long the note takes to rise, in seconds.
@@ -19,20 +13,24 @@ module Foley
     # How long it lasts, in seconds.
     def length: () -> Float
 
-    # The note as it's held in `take`, before its rise and its release.
-    def held: (Take take) -> _Held
+    # How human the players are, where 0 is exact.
+    def human: () -> Float
+
+    def shake: () -> Shake
+
+    # A seat for each player.
+    def seats: (Chance chance) -> Array[Seat]
+
+    # The note as it's written for `time`, in seconds, whoever plays it.
+    def note: (Float time) -> Note
   end
 
-  # A note that rises, stays for as long as someone likes, and is released.
+  # A note that people play: it rises, stays for as long as someone likes, and is
+  # released.
   module Sustained : Object, _Sustainable
     include Instrument
 
     # A Sustaining.
     def sounding: (Take take) -> Sustaining
-
-    # `level`, the held note's at `time`, under the rise and the release.
-    def shape: (Float level, Float time) -> Float
-
-    private def envelope: (Float time) -> Float
   end
 end

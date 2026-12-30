@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Foley::Shake`: how wide, how fast, and how soon a player shakes a note. Give it to a `Foley::Horn` as its `shake`: `horn.with(shake: Foley::Shake.new(width: 25.0, speed: 5.5, after: 0.4))`. No two turns of it are alike, and the note gets louder and brighter with it.
+
+### Changed
+
+- **Breaking:** `Foley::Horn` sounds as if someone plays it. Its high tones come in after its low ones and die before them, it finds its pitch in the first moments, there's a little breath in it, and its pitch, loudness, and brightness wander. Each player of a section starts, stops, and wanders alone, and some are brighter than others. The seed and the variation choose how, so give each note of a tune a different variation. `human` says how much of this there is: 1 unless you give it, and 0 for the exact note that a horn was, as in `horn.with(human: 0)`.
+
 ## [0.10.3] - 2026-12-30
 
 ### Added

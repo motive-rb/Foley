@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The levels of one player's note.
+  class Player
+    # The levels of `rendition`, whose harmonics are `held` and whose noise is
+    # `breathing`.
+    def initialize: (Rendition rendition, Held held, Breathing breathing) -> void
+
+    # The level at `time`, in seconds; each sample's time in turn, from 0.
+    def next: (Float time) -> Float
+
+    @rendition: Rendition
+
+    @held: Held
+
+    @breathing: Breathing
+  end
+end
