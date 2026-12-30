@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A note's name in scientific pitch notation, such as Eb4.
+  class NoteName
+    # A whole name: its letter, its sharp or flat, and its octave.
+    PATTERN: Regexp
+
+    # How many semitones each letter is above the C of its octave.
+    NATURALS: Hash[String, Integer]
+
+    # How many semitones a sharp or a flat moves its letter.
+    SHIFTS: Hash[String, Integer]
+
+    @parts: MatchData
+
+    # The MIDI number of `note`, which is that number already, or its name.
+    def self.midi: (untyped note) -> (Integer | Float)
+
+    # The parts of `name`, or the error that says what it has to be.
+    def self.parts: (untyped name) -> MatchData
+
+    # The bytes of `name`, if it's text.
+    def self.bytes: (untyped name) -> String
+
+    def initialize: (untyped name) -> void
+
+    # The note's number as MIDI has it, where C4 is 60.
+    def midi: () -> Integer
+
+    private def octave: () -> Integer
+
+    # How far the letter and its sharp or flat are above the C of the octave.
+    private def semitones: () -> Integer
+
+    private def part: (Symbol key) -> String
+  end
+end

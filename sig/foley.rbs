@@ -81,9 +81,20 @@
 # Foley makes and mixes sounds; it doesn't decide when they play. You say
 # when each does, in seconds.
 module Foley
-  # The frequency of the MIDI note +note+, in hertz, at 440 Hz for A4
-  # (note 69): <tt>440.0 * 2 ** ((note - 69) / 12.0)</tt>.
-  def self.hertz: (Integer | Float note) -> Float
+  # The frequency of +note+ in hertz, at 440 Hz for A4. A number is a MIDI note,
+  # of which A4 is 69: <tt>440.0 * 2 ** ((note - 69) / 12.0)</tt>. A String is a
+  # note's name, in scientific pitch notation:
+  #
+  #   Foley.hertz("Eb4") # => 311.13 or so, the same as Foley.hertz(63)
+  #
+  # A name is a capital letter from A to G, then <tt>#</tt> or <tt>b</tt> if the
+  # note is sharp or flat, then the octave. C4 is middle C, MIDI note 60. An
+  # octave starts at its C and goes with the letter, so Cb4 is the B below middle
+  # C, and B#3 is middle C. Octaves can be below 0, as in A-1.
+  #
+  # Raises ArgumentError for any other String, and TypeError for what's neither
+  # a number nor a String.
+  def self.hertz: (Integer | Float | String note) -> Float
 
   # How far the sound in `clip`, recorded at `rate` samples a second, is from the
   # note it should be, `from` hertz: in cents, of which a semitone has 100. Above 0
