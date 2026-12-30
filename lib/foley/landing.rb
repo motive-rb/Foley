@@ -13,7 +13,7 @@ module Foley
       Take.check(landing: moment)
     end
 
-    def voice(take) = sound.voice(take).with(lead: take.round(moment))
+    def voice(take) = take.render(sound).with(lead: take.round(moment))
   end
 
   private_constant :Landing

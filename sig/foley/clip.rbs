@@ -7,8 +7,9 @@ module Foley
   class Clip < Data
     include Sound
 
-    # Renders +sound+ whole in +take+, each level times +gain+.
-    def self.record: (_Sound sound, Take take, ?gain: Integer | Float) -> Clip
+    # Renders `sound` whole in `take`, each level times `gain`. Raises TypeError
+    # for a `sound` that isn't one.
+    def self.record: (_Sound | _Instrument | _NoisyInstrument sound, Take take, ?gain: Integer | Float) -> Clip
 
     # +clips+ mixed into one long enough to hold them all, each from its
     # sample in `at`, or all from the start. That's where a clip starts,

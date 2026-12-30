@@ -79,7 +79,7 @@ module Foley
     #
     #   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
     #   desk.play(:birds, call, at: 3.0, pan: crossing)
-    def play: (Symbol name, _Sound sound, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> Desk
+    def play: (Symbol name, _Sound | _Instrument | _NoisyInstrument sound, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> Desk
 
     # A desk with only the strips +names+, and their plays. They sound alone
     # as they do in the mix, dips and echoes included, so all the strips

@@ -13,7 +13,7 @@ module Foley
       Filter.check(filter:)
     end
 
-    def voice(take) = sound.voice(take).map(filter.start(take.rate))
+    def voice(take) = take.render(sound).map(filter.start(take.rate))
   end
 
   private_constant :Filtered

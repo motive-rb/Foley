@@ -21,6 +21,8 @@ module Foley
 
     def varied(variation) = variation.zero? ? self : Take.new(rate:, seed: derived(variation))
 
+    def render(sound) = Sound.of(sound).voice(self)
+
     def stream(sound) = Random.new(derived(sound.class.name))
 
     def time(index) = index.to_f / rate

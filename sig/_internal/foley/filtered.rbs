@@ -7,15 +7,15 @@ module Foley
     include Sound
 
     # `sound` through `filter`.
-    def self.new: (_Sound sound, Filter filter) -> instance
-                | (sound: _Sound, filter: Filter) -> instance
+    def self.new: (playable sound, Filter filter) -> instance
+                | (sound: playable, filter: Filter) -> instance
 
     # Raises TypeError for a `sound` that isn't one, or a `filter` that isn't a
     # Filter.
-    def initialize: (sound: _Sound, filter: Filter) -> void
+    def initialize: (sound: playable, filter: Filter) -> void
 
     # The sound, unfiltered.
-    attr_reader sound: _Sound
+    attr_reader sound: playable
 
     # The filter it goes through.
     attr_reader filter: Filter

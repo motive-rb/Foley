@@ -7,14 +7,14 @@ module Foley
     include Sound
 
     # `sound`, backward.
-    def self.new: (_Sound sound) -> instance
-                | (sound: _Sound) -> instance
+    def self.new: (playable sound) -> instance
+                | (sound: playable) -> instance
 
     # Raises TypeError for anything that isn't a sound.
-    def initialize: (sound: _Sound) -> void
+    def initialize: (sound: playable) -> void
 
     # The sound, as it is forward.
-    attr_reader sound: _Sound
+    attr_reader sound: playable
 
     # Renders all of the sound in `take`, since its end comes first.
     def voice: (Take take) -> Voice

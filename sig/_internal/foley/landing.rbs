@@ -7,15 +7,15 @@ module Foley
     include Sound
 
     # `sound`, whose moment `moment` seconds from its start is the one to place.
-    def self.new: (_Sound sound, Integer | Float moment) -> instance
-                | (sound: _Sound, moment: Integer | Float) -> instance
+    def self.new: (playable sound, Integer | Float moment) -> instance
+                | (sound: playable, moment: Integer | Float) -> instance
 
     # Raises TypeError for a `sound` that isn't one, or a `moment` that isn't a
     # number.
-    def initialize: (sound: _Sound, moment: Integer | Float) -> void
+    def initialize: (sound: playable, moment: Integer | Float) -> void
 
     # The sound.
-    attr_reader sound: _Sound
+    attr_reader sound: playable
 
     # When the moment that lands comes, in seconds from the start of the sound.
     attr_reader moment: Float

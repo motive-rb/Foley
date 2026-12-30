@@ -7,17 +7,17 @@ module Foley
     include Sound
 
     # `sound` over `under`, both from the start.
-    def self.new: (_Sound sound, _Sound under) -> instance
-                | (sound: _Sound, under: _Sound) -> instance
+    def self.new: (playable sound, playable under) -> instance
+                | (sound: playable, under: playable) -> instance
 
     # Raises TypeError for anything that isn't a sound.
-    def initialize: (sound: _Sound, under: _Sound) -> void
+    def initialize: (sound: playable, under: playable) -> void
 
     # One of the sounds.
-    attr_reader sound: _Sound
+    attr_reader sound: playable
 
     # The other, which it's over.
-    attr_reader under: _Sound
+    attr_reader under: playable
 
     # Renders both in `take`.
     def voice: (Take take) -> Voice

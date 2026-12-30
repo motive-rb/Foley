@@ -5,12 +5,12 @@ module Foley
   # The levels of a sound whose level is a function of time.
   class Clock
     # The levels of +sound+, rendered in +take+.
-    def initialize: (_Timed sound, Take take) -> void
+    def initialize: (_Instrument sound, Take take) -> void
 
     # The level at the sample +index+.
     def call: (Integer index) -> (Integer | Float)
 
-    @sound: _Timed
+    @sound: _Instrument
 
     @take: Take
   end
@@ -18,13 +18,13 @@ module Foley
   # The levels of a sound whose level is a function of time and noise.
   class NoisyClock
     # The levels of +sound+, rendered in +take+, with its noise there.
-    def initialize: (Object & _Noisy sound, Take take) -> void
+    def initialize: (Object & _NoisyInstrument sound, Take take) -> void
 
     # The level at the sample +index+; each index in turn, from 0, since
     # each draws the next noise.
     def call: (Integer index) -> (Integer | Float)
 
-    @sound: _Noisy
+    @sound: _NoisyInstrument
 
     @take: Take
 

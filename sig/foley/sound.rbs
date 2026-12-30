@@ -20,21 +20,37 @@ module Foley
   # Making a sound of something that isn't one, as `burst.over(nil)` would,
   # raises TypeError, and so does putting it on a desk.
   #
-  # Every instrument and every Clip has these methods. To get them in a sound
-  # class that you write, define `voice` (see _Sound) and include this module.
+  # Every instrument of Foley's and every Clip has these methods. An instrument
+  # that you write gets them from Sound.of, or from Timed or Noisy when you include
+  # one in its class. In a class with a `voice` (see
+  # [_Sound](rdoc-ref:Foley::_Sound)), include this module.
   module Sound : Object, _Sound
+    # `sound`, as a sound with all of these methods. It's for an instrument that you
+    # write, whose class doesn't have to include anything (see
+    # [_Instrument](rdoc-ref:Foley::_Instrument)):
+    #
+    # ```ruby
+    # trumpet = Foley::Sound.of(Trumpet.new(pitch: 440.0, length: 0.5))
+    # desk.play(:tune, trumpet.shaped(0.5).over(hit), at: 1.0)
+    # ```
+    #
+    # It sounds as `sound` does. Those of two equal instruments are equal. One that
+    # has the methods already comes back as it is. Raises TypeError for what isn't a
+    # sound.
+    def self.of: (_Sound | _Instrument | _NoisyInstrument sound) -> Sound
+
     # This sound and `sound` at once, as a clap is a burst over a hit. Their
     # levels add up, as those of two plays at the same time on a desk do.
     #
     # Both start together, unless one of them lands by a later moment (#landing).
     # Then they land together, and the other waits. To have one of them later,
     # delay it: `burst.over(hit.delayed(0.01))`.
-    def over: (_Sound sound) -> Sound
+    def over: (_Sound | _Instrument | _NoisyInstrument sound) -> Sound
 
     # This sound, and then `sound`, as a door creaks and then thuds:
     # `creak.followed_by(thud)`. The second starts on the sample after the last of
     # the first.
-    def followed_by: (_Sound sound) -> Sound
+    def followed_by: (_Sound | _Instrument | _NoisyInstrument sound) -> Sound
 
     # This sound after `seconds` of silence, to the nearest sample. It lasts that
     # much longer, and lands that much later, whichever of its moments does.

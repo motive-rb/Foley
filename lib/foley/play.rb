@@ -17,7 +17,7 @@ module Foley
       sides.add(voice, voice.extent.start(take.round(at)), factors(take))
     end
 
-    private def voice(take) = sound.voice(take.varied(variation))
+    private def voice(take) = take.varied(variation).render(sound)
 
     private def factors(take) = Fader.new(gain:, pan:).smooth.sides(take)
   end

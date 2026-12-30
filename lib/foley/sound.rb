@@ -5,11 +5,9 @@
 
 module Foley
   module Sound
-    def self.check(*sounds) = sounds.each do |sound|
-      sound.public_method(:voice)
-    rescue NameError
-      raise TypeError, "#{sound.inspect} isn't a sound, which is anything that answers voice(take)"
-    end
+    def self.of(sound) = Offered.new(sound).sound
+
+    def self.check(*sounds) = sounds.each { of(it) }
 
     def over(sound) = Layers.new(self, sound)
 

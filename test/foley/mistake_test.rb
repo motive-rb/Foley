@@ -35,6 +35,8 @@ class MistakeTest < Minitest::Test
   # Each place that takes a sound.
   SOUNDS = [
     -> { DESK.play(:pad, it, at: 0.0) },
+    -> { Foley::Clip.record(it, Foley::Take.new(rate: 1000, seed: 1)) },
+    -> { Foley::Sound.of(it) },
     -> { KNOCK.over(it) },
     -> { KNOCK.followed_by(it) },
     -> { Layers.new(it, KNOCK) },
@@ -75,7 +77,7 @@ class MistakeTest < Minitest::Test
 
   def test_a_setting_thats_no_number_and_cant_move_is_an_error_that_names_it = SETTINGS.each { |name, places| places.product([nil, "0.8"]) { |place, given| assert_refused "#{name} takes a number or anything that answers at(time), not #{given.inspect}", place, given } }
 
-  def test_something_that_isnt_a_sound_is_an_error_where_it_becomes_part_of_one = SOUNDS.product([nil, 3]) { |place, given| assert_refused "#{given.inspect} isn't a sound, which is anything that answers voice(take)", place, given }
+  def test_something_that_isnt_a_sound_is_an_error_where_it_becomes_part_of_one = SOUNDS.product([nil, 3, :trumpet, Foley::Take.new(rate: 1000, seed: 1)]) { |place, given| assert_refused "#{given.inspect} isn't a sound, which is anything with a voice(take), or with a length and a level(time)", place, given }
 
   def test_something_that_isnt_a_filter_is_an_error_where_a_sound_gets_it = FILTERS.each { |name, places| places.product([nil, "x"]) { |place, given| assert_refused "#{name} takes a Foley::Filter, not #{given.inspect}", place, given } }
 

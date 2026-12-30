@@ -12,7 +12,7 @@ module Foley
       Sound.check(sound, under)
     end
 
-    def voice(take) = Ensemble.new([sound, under].map { it.voice(take) }).voice
+    def voice(take) = Ensemble.new([sound, under].map { take.render(it) }).voice
   end
 
   private_constant :Layers

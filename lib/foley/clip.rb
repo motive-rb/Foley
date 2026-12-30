@@ -7,7 +7,7 @@ module Foley
   class Clip < Measured.define(:levels, :lead, but: [:lead])
     include Sound
 
-    def self.record(sound, take, gain: 1.0) = sound.voice(take).clip.scaled(gain)
+    def self.record(sound, take, gain: 1.0) = take.render(sound).clip.scaled(gain)
 
     def self.mix(clips, take, at: [0] * clips.size) = Mixdown.new(take, clips, at).clip
 

@@ -7,8 +7,8 @@ module Foley
   # equal, as two instruments with the same settings are.
   class Play < Data
     # A play of `sound` on the strip `strip`, landing `at` seconds.
-    def self.new: (strip: Symbol, sound: _Sound, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> instance
-                | (strip: Symbol, sound: _Sound, **untyped) -> instance
+    def self.new: (strip: Symbol, sound: _Sound | _Instrument | _NoisyInstrument, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> instance
+                | (strip: Symbol, sound: _Sound | _Instrument | _NoisyInstrument, **untyped) -> instance
 
     # Raises TypeError for a `sound` that isn't one, a `gain` or a `pan` that's
     # neither a number nor a _Moving, or an `at` that isn't a number.
@@ -17,8 +17,9 @@ module Foley
     # The name of its strip.
     attr_reader strip: Symbol
 
-    # What sounds.
-    attr_reader sound: _Sound
+    # What sounds, as it was given. Sound.of gives a sound with a `voice`, whichever
+    # of the three it is.
+    attr_reader sound: _Sound | _Instrument | _NoisyInstrument
 
     # When it lands, in seconds from the start of the mix. It starts then, unless
     # another moment of the sound is the one that lands (Sound#landing).

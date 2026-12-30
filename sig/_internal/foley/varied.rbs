@@ -7,14 +7,14 @@ module Foley
     include Sound
 
     # `sound` in the variation numbered `variation`.
-    def self.new: (_Sound sound, Integer variation) -> instance
-                | (sound: _Sound, variation: Integer) -> instance
+    def self.new: (playable sound, Integer variation) -> instance
+                | (sound: playable, variation: Integer) -> instance
 
     # Raises TypeError for a `sound` that isn't one.
-    def initialize: (sound: _Sound, variation: Integer) -> void
+    def initialize: (sound: playable, variation: Integer) -> void
 
     # The sound, with the noise it has until it's varied.
-    attr_reader sound: _Sound
+    attr_reader sound: playable
 
     # Which variation it is (Take#varied).
     attr_reader variation: Integer

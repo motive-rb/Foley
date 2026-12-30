@@ -13,8 +13,8 @@ module Foley
     end
 
     def voice(take)
-      before = first.voice(take)
-      before.over(second.voice(take).delayed(before.size))
+      before = take.render(first)
+      before.over(take.render(second).delayed(before.size))
     end
   end
 

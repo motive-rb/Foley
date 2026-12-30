@@ -37,6 +37,21 @@
 #   snip = slide.followed_by(blades).landing(0.11)
 #   desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
 #
+# You can write an instrument too. Anything with a `length` in seconds and a
+# `level` at each time is one, and it can go wherever Foley's can:
+#
+# ```ruby
+# class Trumpet < Data.define(:pitch, :length)
+#   def level(time) = Math.sin(time * pitch * 2 * Math::PI) * Math.exp(-3 * time)
+# end
+#
+# desk.play(:tune, Trumpet.new(pitch: 440.0, length: 0.5), at: 1.0)
+# ```
+#
+# [_Instrument](rdoc-ref:Foley::_Instrument) is all that an instrument has to have,
+# and [_NoisyInstrument](rdoc-ref:Foley::_NoisyInstrument) is that for one with
+# noise.
+#
 # A setting can move while a sound plays. Each of these can be a number, or
 # anything that answers `at(time)` with one, such as a `Tween` from
 # [DopeSheet](https://github.com/motive-rb/DopeSheet):
@@ -154,11 +169,14 @@ module Foley
     def call: (Float level, Integer index) -> (Integer | Float)
   end
 
-  # Anything that makes samples: it answers +voice+ with a Voice, as an
-  # instrument or a Clip does. A sound with noise draws it from a WhiteNoise
-  # or a Hiss made for each voice, <tt>Foley::WhiteNoise.new(self, take)</tt>,
-  # so that nothing else in the mix changes it. Foley finds its +voice+ with
-  # <tt>public_method</tt>, so it can't be a BasicObject.
+  # Anything that makes its samples by itself: its `voice` returns a Voice, as a
+  # Clip's does. Write one when a level needs more than its time and its noise, as
+  # when each sample goes by the one before it. For anything else, an
+  # [_Instrument](rdoc-ref:Foley::_Instrument) is less to write.
+  #
+  # A sound with noise draws it from a WhiteNoise or a Hiss made for each voice,
+  # `Foley::WhiteNoise.new(self, take)`, so that nothing else in the mix changes it.
+  # Foley finds its `voice` with `public_method`, so it can't be a BasicObject.
   #
   # A Desk, a Clip, and the methods of Sound take any such object. To call those
   # methods on a sound of a class that you write, include Sound in the class.

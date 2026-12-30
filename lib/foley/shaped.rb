@@ -14,7 +14,7 @@ module Foley
       Setting.check(**settings)
     end
 
-    def voice(take) = sound.voice(take).scaled(factor(take, &:level))
+    def voice(take) = take.render(sound).scaled(factor(take, &:level))
 
     private def settings = { level: }
   end

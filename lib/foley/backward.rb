@@ -12,7 +12,7 @@ module Foley
       Sound.check(sound)
     end
 
-    def voice(take) = sound.voice(take).backward
+    def voice(take) = take.render(sound).backward
   end
 
   private_constant :Backward

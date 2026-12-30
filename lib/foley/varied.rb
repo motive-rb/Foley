@@ -12,7 +12,7 @@ module Foley
       Sound.check(sound)
     end
 
-    def voice(take) = sound.voice(take.varied(variation))
+    def voice(take) = take.varied(variation).render(sound)
   end
 
   private_constant :Varied

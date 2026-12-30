@@ -8,13 +8,13 @@ module Foley
 
     # `sound` after `seconds` of silence. Raises ArgumentError for less than 0, and
     # TypeError for a `sound` that isn't one or `seconds` that isn't a number.
-    def self.new: (_Sound sound, Integer | Float seconds) -> instance
-                | (sound: _Sound, seconds: Integer | Float) -> instance
+    def self.new: (playable sound, Integer | Float seconds) -> instance
+                | (sound: playable, seconds: Integer | Float) -> instance
 
-    def initialize: (sound: _Sound, seconds: Integer | Float) -> void
+    def initialize: (sound: playable, seconds: Integer | Float) -> void
 
     # The sound.
-    attr_reader sound: _Sound
+    attr_reader sound: playable
 
     # How long the silence before it lasts.
     attr_reader seconds: Float

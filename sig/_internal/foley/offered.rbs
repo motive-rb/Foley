@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What someone gave where a sound goes. One with a `voice` is a sound already,
+  # whatever else it has, so a sound that makes a Voice by itself is never timed as
+  # an instrument.
+  class Offered
+    def initialize: (untyped object) -> void
+
+    # It, as a sound with the methods of Sound. Raises TypeError for anything that
+    # isn't one.
+    def sound: () -> Sound
+
+    private def voiced: () -> Sound
+
+    private def clock: () -> _Clockwork
+
+    # Whether it has all of the public `methods`.
+    private def has?: (*Symbol methods) -> bool
+
+    @object: untyped
+  end
+end
