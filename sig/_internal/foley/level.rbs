@@ -9,6 +9,7 @@ module Foley
     # The highest level that any of the clips plays in `span`.
     private def highest: (Span span) -> Float
 
+    # Those of each clip, but for clips that play the same.
     private def peaks: () -> Array[TruePeak]
 
     private def meter: () -> Meter

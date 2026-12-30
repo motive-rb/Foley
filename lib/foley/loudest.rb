@@ -5,7 +5,7 @@
 
 module Foley
   module Loudest
-    def self.of(levels) = levels.map(&:abs).max.to_f
+    def self.of(levels) = levels.minmax.map { it.to_f.abs }.max
   end
 
   private_constant :Loudest

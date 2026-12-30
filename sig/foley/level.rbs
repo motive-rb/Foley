@@ -72,10 +72,11 @@ module Foley
     # so programs differ by a few tenths of a decibel. Raises TypeError when
     # `during` isn't a range of numbers.
     #
-    # It takes much longer than #loudness, and can take longer than the sound
-    # lasts: on Ruby 4.1 without YJIT, 2 seconds of stereo noise take about 4
-    # seconds, and #loudness a quarter of a second. It does the work again at
-    # each call, so keep the answer, and ask about a stretch of a long mix.
+    # It takes about as long as #loudness, and far less than recording a mix does:
+    # on Ruby 4.1 without YJIT, a minute of film music with drums, bass, and pads
+    # takes 1 second to measure, and 16 to record. A sound that's as loud
+    # throughout, such as a steady tone, takes the longest: about 11 seconds for a
+    # minute of stereo. It does the work again at each call, so keep the answer.
     def peak: (?during: Range[Integer | Float | nil]) -> Float
 
     # The level of what's left when the notes below `pitch` hertz are taken away, as

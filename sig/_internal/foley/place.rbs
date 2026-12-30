@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A place between two samples, and how to work out what plays there from the
+  # samples on either side: exactly, for one level at a time, or nearly, in Lanes,
+  # for a whole Passage at once.
+  class Place
+    # The whole number that a tap of 1 is in Lanes.
+    TAP: Integer
+
+    # The whole number that the loudest sample of a Passage is in Lanes. Times TAP
+    # and SPREAD, it's less than 2 ** 30.
+    SAMPLE: Integer
+
+    # More than the #spread of any place.
+    SPREAD: Float
+
+    # How far off a level in Lanes can be, as a share of the loudest sample, at the
+    # most. Each sample and each tap was rounded to a whole number, and so changed by
+    # half of 1 or less.
+    ERROR: Float
+
+    # The place that `taps` work out, one for each of Interpolation::SIZE samples.
+    def initialize: (Array[Float] taps) -> void
+
+    # The taps, last first, so that a row of samples times them has the level at this
+    # place in the lane of the last sample that it's worked out from.
+    def lanes: () -> Lanes
+
+    # How many times higher than the highest of its samples a sound can play here,
+    # at the most.
+    def spread: () -> Float
+
+    # What plays here, ignoring sign, worked out from the first of `levels`, one for
+    # each tap.
+    def level: (Array[Float] levels) -> Float
+
+    @taps: Array[Float]
+
+    @lanes: Lanes | nil
+
+    @spread: Float | nil
+  end
+end

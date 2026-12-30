@@ -9,8 +9,6 @@ require "test_helper"
 # which EBU Tech 3341 tests a meter. One that it accepts reads at most 0.2 high
 # and 0.4 low.
 class PeakTest < Minitest::Test
-  Interpolation = Foley.const_get(:Interpolation)
-
   RATE = 48_000
   SILENT = -Float::INFINITY
 
@@ -52,17 +50,15 @@ class PeakTest < Minitest::Test
 
   def test_a_sound_that_starts_at_once_jumps = assert_operator(peak(Foley::Clip.new([1.0] * 100)), :>, 0.5)
 
-  # The passages that can't play higher than what was found are left out.
-  def test_no_level_thats_left_out_is_higher
-    random = Random.new(3)
-    levels = Array.new(103) { (random.rand * 2) - 1 }
-    interpolation = Interpolation.new(RATE)
-    every = [*[0.0] * 11, *levels, *[0.0] * 12].each_cons(24).map { interpolation.highest(it) }
+  # Most levels are only worked out nearly, and those that can't be the highest are
+  # left out.
+  def test_no_level_thats_left_out_is_higher = { noise: noise(1200), tone: wave(218, 0.0).levels.first(1200), quiet: noise(700).map { it * 1e-310 }, loud: noise(700).map { it * -40.0 }, short: noise(8), fading: noise(1200).each_with_index.map { |level, index| level / (index + 1) } }.each do |name, levels|
+    every = played(levels)
 
-    [[0, 103], [5, 42], [17, 20]].each do |first, last|
-      from, to = [first, last].map { it.fdiv(RATE) }
+    [[0, levels.size], [3, levels.size / 2], [levels.size / 2, (levels.size / 2) + 1]].each do |first, last|
+      highest = 20 * Math.log10(every[first...last].max)
 
-      assert_in_delta 20 * Math.log10(every[first...last].max), peak(Foley::Clip.new(levels), during: from..to), 1e-9
+      assert_equal highest, peak(Foley::Clip.new(levels), during: (first.fdiv(RATE))..(last.fdiv(RATE))), "#{name} from #{first} up to #{last}"
     end
   end
 
@@ -73,6 +69,14 @@ class PeakTest < Minitest::Test
   end
 
   def test_a_stretch_that_isnt_a_range_of_times_is_an_error = assert_raises(TypeError) { peak(Foley::Clip.new([1.0]), during: 3.0) }
+
+  # The highest level from each sample up to the next, all worked out exactly.
+  private def played(levels)
+    places = Foley.const_get(:Interpolation).new(RATE).places
+    [*[0.0] * 11, *levels, *[0.0] * 12].each_cons(24).map { |near| [near[11], *places.map { it.level(near) }].map(&:abs).max }
+  end
+
+  private def noise(size, random = Random.new(3)) = Array.new(size) { (random.rand * 2) - 1 }
 
   private def assert_peak(expected, clip) = assert_includes((expected - 0.4)..(expected + 0.2), peak(clip))
 

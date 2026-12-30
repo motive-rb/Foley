@@ -5,19 +5,25 @@
 
 module Foley
   class TruePeak
-    PIECE = Interpolation::REACH
-    SILENCE = Array.new(PIECE, 0.0).freeze
+    PIECE = 512
+    MORE = Interpolation::SIZE - 1
+    WIDE = PIECE + MORE
+    BEFORE = Array.new(Interpolation::REACH - 1, 0.0).freeze
+    AFTER = Array.new(Interpolation::REACH, 0.0).freeze
+
+    def self.pieces(levels, size) = Array.new(size.ceildiv(PIECE)) { levels.drop(it * PIECE).first(WIDE) }
 
     def initialize(clip, rate)
-      @levels = SILENCE + clip.levels + SILENCE
+      @clip = clip
+      @levels = BEFORE + clip.levels + AFTER
       @interpolation = Interpolation.new(rate)
     end
 
-    def within(span) = passages(span).sort_by { -it.limit }.reduce(0.0) { |peak, passage| passage.lift(peak) }
+    def within(span) = passages(span).sort_by { -it.limit }.reduce(loudest(span)) { |peak, passage| passage.lift(peak) }
 
-    private def passages(span) = pieces(span).each_cons(3).map { Passage.new(it.flatten, @interpolation) }
+    private def loudest(span) = Loudest.of(span.cut(@clip.levels, 0))
 
-    private def pieces(span) = span.cut(@levels, 2 * PIECE).each_slice(PIECE)
+    private def passages(span) = TruePeak.pieces(span.cut(@levels, MORE), span.size).map { Passage.new(it, @interpolation) }
   end
 
   private_constant :TruePeak

@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Place
+    TAP = 1 << 15
+    SAMPLE = 1 << 13
+    SPREAD = 2.4
+    ERROR = ((SPREAD / SAMPLE) + (Interpolation::SIZE / TAP.to_f)) / 2
+
+    def initialize(taps) = @taps = taps
+
+    def lanes = @lanes ||= Lanes.of(@taps.reverse.map { (it * TAP).round })
+
+    def spread = @spread ||= @taps.sum(&:abs)
+
+    def level(levels) = @taps.each_with_index.sum(0.0) { |tap, index| tap * levels.fetch(index) }.abs
+  end
+
+  private_constant :Place
+end

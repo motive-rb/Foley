@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `Foley::Level#peak` gives the same number sooner: a minute of mixed music takes about 1 second, where it took 14, and 2 seconds of stereo noise take 0.2 seconds, where they took 4.4.
+
 ## [0.10.0] - 2026-12-30
 
 ### Added

@@ -25,24 +25,22 @@ module Foley
     # How much of a sample there is in a level that's `distance` samples away.
     def self.tap: (Float distance) -> Float
 
-    # The sine of `angle` over the angle, or 1 at 0.
+    # The sine of `angle` over the angle, which isn't 0, since no place that it works
+    # out is at a sample.
     def self.sinc: (Float angle) -> Float
 
-    # The level that `taps` make of `levels`, one for each.
-    def self.level: (Array[Float] taps, Array[Float] levels) -> Float
+    # The places that part the way from one sample to the next into `steps`.
+    def self.places: (Integer steps) -> Array[Place]
 
     # The interpolation of a sound at `rate` samples a second.
     def initialize: (Integer rate) -> void
 
-    # The highest level, ignoring sign, from the REACHth of SIZE `levels` up to the
-    # next one.
-    def highest: (Array[Float] levels) -> Float
+    # The places between two samples at which it works out a level.
+    attr_reader places: Array[Place]
 
     # How many times higher than the highest of its samples a sound can play, at
     # the most.
     def spread: () -> Float
-
-    @taps: Array[Array[Float]]
 
     @spread: Float | nil
   end

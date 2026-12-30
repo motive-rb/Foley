@@ -20,7 +20,7 @@ module Foley
 
     private def highest(span) = peaks.map { it.within(span) }.max.to_f
 
-    private def peaks = @peaks ||= @clips.map { TruePeak.new(it, @rate) }
+    private def peaks = @peaks ||= @clips.uniq.map { TruePeak.new(it, @rate) }
 
     private def meter = @meter ||= Meter.new(@clips, @rate)
 

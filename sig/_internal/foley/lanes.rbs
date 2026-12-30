@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Whole numbers side by side in one big Integer, each in a lane of 32 bits, so
+  # that Ruby multiplies, adds, and compares hundreds of them at once, in C. A
+  # loop over the same numbers takes many times longer, since Ruby spends most of it
+  # on the loop.
+  #
+  # Multiplying two rows of lanes convolves them, as multiplying two polynomials
+  # does: lane `n` of the product is the sum of every lane of one times the lane of
+  # the other that makes `n` with it.
+  #
+  # Nothing keeps a number inside its lane, so whoever makes a row sees to it that
+  # none reaches 2 ** 30, in the row or in what it's multiplied by.
+  class Lanes
+    # How many bits are in a lane.
+    WIDTH: Integer
+
+    # Half of what a lane has room for: the value of its highest bit.
+    HALF: Integer
+
+    # The most lanes that #last_above can look through: a Passage has 535.
+    LIMIT: Integer
+
+    # A row with a 1 in every lane.
+    ONES: Integer
+
+    # A row with the highest bit of every lane set.
+    TOPS: Integer
+
+    # A row of `numbers`, the first in lane 0.
+    def self.of: (Array[Integer] numbers) -> Lanes
+
+    # A row with the highest bit of each of its first `size` lanes set.
+    def self.tops: (Integer size) -> Integer
+
+    # `numbers` as one Integer, each with HALF added, so that none is below 0.
+    def self.lifted: (Array[Integer] numbers) -> Integer
+
+    # The hexadecimal digits of a row of `numbers`, none below 0.
+    def self.digits: (Array[Integer] numbers) -> String
+
+    # A row whose lanes add up to `sum`, each times 2 ** WIDTH to the power of its
+    # place.
+    def initialize: (Integer sum) -> void
+
+    # The two rows convolved.
+    def *: (Lanes other) -> Lanes
+
+    # The row with every number negated.
+    def -@: () -> Lanes
+
+    # The last lane before the lane `before` whose number is above `number`, or -1
+    # when there's none. It's where the highest bit is that's still set in what #raised gives.
+    def last_above: (Integer number, Integer before) -> Integer
+
+    # Every lane with as much added as brings a number above `number` to HALF or more,
+    # and no other that far.
+    private def raised: (Integer number) -> Integer
+
+    attr_reader sum: Integer
+  end
+end

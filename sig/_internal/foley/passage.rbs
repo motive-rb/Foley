@@ -2,28 +2,50 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A few samples of a sound, with those on either side that what plays between
-  # them is worked out from.
+  # A few hundred samples of a sound, with those on either side that what plays
+  # between them is worked out from.
+  #
+  # Working out one level takes a multiplication for each of Interpolation::SIZE
+  # samples, and there are several levels between two samples, which is too much
+  # for a loop. So a Passage first works all of them out nearly, in Lanes, and then
+  # exactly only those near enough to the peak to be above it. It never passes over
+  # one that's higher, so the peak is the same as if it had worked out every one.
   class Passage
-    # The passage that `interpolation` makes of `levels`, which has REACH of them
-    # before its samples, and REACH after.
+    # The passage that `interpolation` makes of `levels`, which has REACH - 1 of
+    # them before its samples, and REACH after.
     def initialize: (Array[Float] levels, Interpolation interpolation) -> void
 
-    # A level that nothing in the passage plays higher than.
-    attr_reader limit: Float
+    # The number of samples, with those on either side.
+    def size: () -> Integer
 
-    # `peak`, or the highest level that the passage plays, ignoring sign, if that's
-    # higher. It's worked out only when #limit is higher than `peak`, since that
-    # takes hundreds of multiplications for each sample.
+    # A level that nothing in the passage plays higher than.
+    def limit: () -> Float
+
+    # The least that `level` can be in Lanes, for any place.
+    def least: (Float level) -> Integer
+
+    # What plays at `place`, ignoring sign, worked out from the samples up to the one
+    # at `last`.
+    def level: (Place place, Integer last) -> Float
+
+    # `peak`, or the highest level that the passage plays between its samples,
+    # ignoring sign, if that's higher.
     def lift: (Float peak) -> Float
 
-    private def highest: () -> Float
+    # The levels at every place, on both sides of silence.
+    private def crests: () -> Array[Crests]
 
-    # The levels that what follows each sample is worked out from.
-    private def windows: () -> Enumerator[Array[Float]]
+    private def both: (Place place, Lanes near) -> Array[Crests]
+
+    # `level` as a share of the loudest sample.
+    private def share: (Float level) -> Float
+
+    private def lanes: () -> Lanes
 
     @levels: Array[Float]
 
     @interpolation: Interpolation
+
+    @loudest: Float
   end
 end

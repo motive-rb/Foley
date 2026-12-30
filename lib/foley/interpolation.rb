@@ -16,18 +16,15 @@ module Foley
       sinc(angle) * (Math.cos(angle / SIZE) ** 2)
     end
 
-    def self.sinc(angle) = angle.zero? ? 1.0 : Math.sin(angle) / angle
+    def self.sinc(angle) = Math.sin(angle) / angle
 
-    def self.level(taps, levels) = taps.each_with_index.sum(0.0) { |tap, index| tap * levels.fetch(index) }
+    def self.places(steps) = Array.new(steps - 1) { Place.new(taps((it + 1).fdiv(steps))) }
 
-    def initialize(rate)
-      steps = (RATE / rate).ceil
-      @taps = Array.new(steps) { Interpolation.taps(it.fdiv(steps)) }
-    end
+    attr_reader :places
 
-    def highest(levels) = @taps.map { Interpolation.level(it, levels).abs }.max.to_f
+    def initialize(rate) = @places = Interpolation.places((RATE / rate).ceil)
 
-    def spread = @spread ||= @taps.map { |taps| taps.sum(&:abs) }.max.to_f
+    def spread = @spread ||= [1.0, *places.map(&:spread)].max
   end
 
   private_constant :Interpolation
