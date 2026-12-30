@@ -8,6 +8,9 @@ module Foley
     # The first lane that's worked out from as many samples as there are taps.
     FIRST: Integer
 
+    # Those on both sides of silence.
+    def self.both: (Passage passage, Place place, Lanes near) -> Array[Crests]
+
     # The levels of `passage` at `place`, which are `near`.
     def initialize: (Passage passage, Place place, Lanes near) -> void
 

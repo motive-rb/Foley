@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A sound as a meter hears it, drawn in stretches of about a millisecond: enough to
+  # work out how loud the sound would be with gains that move slowly, hundreds of
+  # times sooner than with every sample. It's off by a few hundredths of a LUFS in most
+  # sounds, and by more in deep bass, whose waves are longer than the gains take to
+  # move.
+  class Outline
+    # Each of `roots` times the one of `gains` in its place.
+    def self.turned: (Array[Float] roots, Array[Float] gains) -> Clip
+
+    # The outline of a sound whose stretches have these `roots` of their mean power,
+    # for each speaker, `rate` of them a second.
+    def initialize: (Array[Array[Float]] roots, Float rate) -> void
+
+    # How loud the sound would be with each stretch times one of the `gains`, in LUFS.
+    def loudness: (Array[Float] gains) -> Float
+
+    @roots: Array[Array[Float]]
+
+    @rate: Float
+
+    @span: Span
+  end
+end

@@ -16,6 +16,10 @@ module Foley
     # clip are silent.
     def root: (Integer first, Integer size) -> Float
 
+    # The root mean square of every `step` samples. The last can have fewer, and
+    # silence after them.
+    def roots: (Integer step) -> Array[Float]
+
     # The energy of every sample before `index`.
     private def before: (Integer index) -> Float
 

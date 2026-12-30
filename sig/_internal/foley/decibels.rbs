@@ -10,6 +10,10 @@ module Foley
     # The level `decibels` as a factor.
     def self.factor: (Integer | Float decibels) -> Float
 
+    # The level `decibels` as a factor to 9 places, which is the same on every system. The
+    # systems' math libraries differ in the last digits of what they work out.
+    def self.exact: (Integer | Float decibels) -> Float
+
     # What to multiply a sound by, so that the level `from`, a factor, gets to
     # `decibels`. Silence can't get there, so it's left as it is.
     def self.gain: (Integer | Float decibels, Float from) -> Float

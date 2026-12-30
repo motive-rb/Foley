@@ -15,18 +15,22 @@ module Foley
 
     def limit = @loudest * @interpolation.spread
 
-    def least(level) = ((share(level) - Place::ERROR) * Place::TAP * Place::SAMPLE).floor
+    def least(level) = Place.least(share(level))
 
     def level(place, last) = place.level(@levels.drop(last - Crests::FIRST))
 
     def lift(peak) = (limit > peak) ? crests.reduce(peak) { |highest, crests| crests.lift(highest) } : peak
 
-    private def crests
+    def samples = @levels.drop(Interpolation::REACH - 1).first(size - Crests::FIRST)
+
+    def rows
       samples = lanes
-      @interpolation.places.flat_map { |place| both(place, samples * place.lanes) }
+      @interpolation.places.to_h { [it, samples * it.lanes] }
     end
 
-    private def both(place, near) = [near, -near].map { Crests.new(self, place, it) }
+    def most(near) = Place.most(near) * @loudest
+
+    private def crests = rows.flat_map { |place, near| Crests.both(self, place, near) }
 
     private def share(level) = level / @loudest
 

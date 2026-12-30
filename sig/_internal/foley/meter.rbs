@@ -22,6 +22,9 @@ module Foley
     # How loud `span` is, in LUFS.
     def loudness: (Span span) -> Float
 
+    # The outline of the sounds, in stretches of `step` samples.
+    def outline: (Integer step) -> Outline
+
     # The mean power of each block of `span`, all speakers together. It leaves out
     # what the last whole block leaves over. A span shorter than a block is one
     # block, with silence after it.
@@ -33,6 +36,8 @@ module Foley
     private def blocks: (Span span) -> Integer
 
     private def power: (Integer first, Integer last) -> Float
+
+    @rate: Integer | Float
 
     # How far apart the blocks start, in samples.
     @step: Float

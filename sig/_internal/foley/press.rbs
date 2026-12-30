@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A sound turned up or down by one gain, with its peaks held under a ceiling.
+  class Press
+    # How many stretches the sound is in for each second.
+    PER_SECOND: Float
+
+    # How many samples a stretch can have. In fewer than 8, the gain would move too much
+    # within the samples that a peak is worked out from.
+    SIZES: Range[Integer]
+
+    # How far below the ceiling the Limiter holds the peaks, in decibels. The gain
+    # moves a little even within the samples that a peak is worked out from, which can
+    # bring it out higher.
+    ROOM: Float
+
+    # The sound of `level`, with nothing played above `peak` decibels.
+    def initialize: (Level level, Float peak) -> void
+
+    # How loud the sound is about to be, in LUFS, turned up by `gain` decibels.
+    def loudness: (Float gain) -> Float
+
+    # The sound itself, turned up by `gain` decibels.
+    def level: (Float gain) -> Level
+
+    # Whether nothing in `level` is played above the ceiling.
+    def under?: (Level level) -> bool
+
+    private def envelope: (Float gain) -> Envelope
+
+    # The gains, which are all `factor`, the same as `gain` decibels, when no peak
+    # would pass the ceiling.
+    private def gains: (Float gain, Float factor) -> Array[Float]
+
+    # How many gains there are: one where each stretch starts, and one at the end.
+    private def points: () -> Integer
+
+    # The most that the sound can be turned up before a peak passes the ceiling, in
+    # decibels.
+    private def room: () -> Float
+
+    private def outline: () -> Outline
+
+    private def limiter: () -> Limiter
+
+    @level: Level
+
+    @peak: Float
+
+    @step: Integer
+
+    @loudness: Hash[Float, Float]
+
+    @room: Float | nil
+
+    @outline: Outline | nil
+
+    @limiter: Limiter | nil
+  end
+end

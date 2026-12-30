@@ -32,10 +32,18 @@ module Foley
     # ignoring sign, if that's higher.
     def lift: (Float peak) -> Float
 
+    # The samples, without those on either side.
+    def samples: () -> Array[Float]
+
+    # The levels at each place, nearly worked out: each in the lane of the last sample
+    # that it's worked out from. A silent passage can't have them.
+    def rows: () -> Hash[Place, Lanes]
+
+    # The most that a level can be that's `near` in Lanes.
+    def most: (Float near) -> Float
+
     # The levels at every place, on both sides of silence.
     private def crests: () -> Array[Crests]
-
-    private def both: (Place place, Lanes near) -> Array[Crests]
 
     # `level` as a share of the loudest sample.
     private def share: (Float level) -> Float

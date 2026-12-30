@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Holds a sound's peaks under a ceiling, by turning the whole sound down around
+  # each. The sound is known in advance, so it turns down before a peak and comes back
+  # up after it, equally smoothly.
+  #
+  # It works in stretches of about a millisecond. The gain at a point is first the
+  # least that any stretch WIDTH or less away needs, and then two averages, each over
+  # WIDTH points, round the corners off. No average reaches further than the least did,
+  # so the gain is never more than a stretch needs. The least of so wide a stretch also
+  # stays still through each wave of a tone, down to about 30 Hz. A gain that followed
+  # the wave would change its shape, which is distortion.
+  class Limiter
+    # How many stretches on either side of a point its least gain comes from, and how many
+    # points each average is over, so the sound is turned down for twice as many
+    # stretches, less one, before a peak and after it. It's a power of 2, so that the average of equal gains is that gain exactly, and
+    # what no peak is near is only made louder.
+    WIDTH: Integer
+
+    # The mean of each WIDTH of `gains` in a row.
+    def self.averages: (Array[Float] gains) -> Array[Float]
+
+    # `gains` with `size` more of the first before them, and of the last after them.
+    def self.padded: (Array[Float] gains, Integer size) -> Array[Float]
+
+    # Holds stretches with these `highs`, the highest level played in each, under
+    # `ceiling`.
+    def initialize: (Array[Float] highs, Float ceiling) -> void
+
+    # The gain where each stretch starts, and where the last one ends, for a sound
+    # that's turned up by `gain` where no peak is near.
+    def gains: (Float gain) -> Array[Float]
+
+    # The least gain that the stretches around each point need.
+    private def least: (Float gain) -> Array[Float]
+
+    # The gain that each stretch needs, and WIDTH more at each end.
+    private def needed: (Float gain) -> Array[Float]
+
+    # The most gain that each stretch can have.
+    @most: Array[Float]
+  end
+end

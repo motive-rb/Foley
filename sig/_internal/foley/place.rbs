@@ -21,6 +21,13 @@ module Foley
     # half of 1 or less.
     ERROR: Float
 
+    # The least that a level can be in Lanes, when it's a `share` of the loudest sample.
+    def self.least: (Float share) -> Integer
+
+    # The most that a level can be, as a share of the loudest sample, when it's `near` in
+    # Lanes.
+    def self.most: (Float near) -> Float
+
     # The place that `taps` work out, one for each of Interpolation::SIZE samples.
     def initialize: (Array[Float] taps) -> void
 

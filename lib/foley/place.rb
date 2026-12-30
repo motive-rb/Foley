@@ -10,6 +10,10 @@ module Foley
     SPREAD = 2.4
     ERROR = ((SPREAD / SAMPLE) + (Interpolation::SIZE / TAP.to_f)) / 2
 
+    def self.least(share) = ((share - ERROR) * TAP * SAMPLE).floor
+
+    def self.most(near) = (near / TAP / SAMPLE) + ERROR
+
     def initialize(taps) = @taps = taps
 
     def lanes = @lanes ||= Lanes.of(@taps.reverse.map { (it * TAP).round })

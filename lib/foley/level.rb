@@ -7,6 +7,8 @@ module Foley
   class Level
     def self.of(clips, rate:) = new(clips, rate)
 
+    attr_reader :clips, :rate
+
     def initialize(clips, rate)
       @clips = clips
       @rate = rate
@@ -18,12 +20,21 @@ module Foley
 
     def above(pitch) = Level.new(@clips.map { it.map(Chain.start(Cutoff.filters(:highpass, pitch), @rate)) }, @rate)
 
+    def reaching(loudness, peak:)
+      Loudening.check(loudness, peak)
+      Loudening.new(self, loudness, peak).clips
+    end
+
+    def size = @clips.map(&:size).max.to_i
+
+    def highs(step) = Highs.loudest(peaks.map { it.highs(step) })
+
+    def meter = @meter ||= Meter.of(@clips, @rate)
+
     private def highest(span) = peaks.map { it.within(span) }.max.to_f
 
     private def peaks = @peaks ||= @clips.uniq.map { TruePeak.new(it, @rate) }
 
-    private def meter = @meter ||= Meter.of(@clips, @rate)
-
-    private def span(during) = Span.of(during, @rate, @clips.map(&:size).max.to_i)
+    private def span(during) = Span.of(during, @rate, size)
   end
 end

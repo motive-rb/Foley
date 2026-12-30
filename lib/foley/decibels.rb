@@ -9,6 +9,8 @@ module Foley
 
     def self.factor(decibels) = 10 ** (decibels.to_f / 20.0) #: Float
 
+    def self.exact(decibels) = factor(decibels).round(9) #: Float
+
     def self.gain(decibels, from) = from.positive? ? factor(decibels) / from : 1.0
   end
 

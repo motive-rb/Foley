@@ -14,6 +14,8 @@ module Foley
 
     def root(first, size) = Math.sqrt(between(first, first + size) / size)
 
+    def roots(step) = Array.new(@totals.size.pred.ceildiv(step)) { root(it * step, step) }
+
     private def before(index) = @totals.fetch([index, 0].max) { @totals.last }
   end
 

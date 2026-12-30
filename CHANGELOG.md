@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `Foley::Level#reaching` brings a mix to the loudness that a service asks for, with its peaks held down: `Foley::Level.of(clips, rate: 48_000).reaching(-14.0, peak: -1.0)` returns clips that measure -14 LUFS, with nothing played above -1 dBTP. It turns the whole mix down smoothly around each peak that would pass that, and raises `ArgumentError` when the clips can't get there.
 - `Foley::Horn` holds a note that gets brighter and duller with its `breath`, which can move, as its `pitch` can. Its harmonics are a list of loudnesses, so it's a horn, a reed, a bowed string, an organ, a sawtooth, or a square. With `players`, it's a section, each a little out of tune: `Foley::Horn.new(pitch: 220.0, harmonics: [1.0, 0.8, 0.5, 0.3], breath: 0.8, attack: 0.05, release: 0.1, length: 3.0, players: 5, cents: 25.0)`.
 - Foley is on RubyGems.org: run `gem install foley`, or `bundle add foley` in a project with a `Gemfile`.
 - `Foley::Twang`: a plucked string, by how bright it is, how far along the string it's plucked, and how many seconds it rings: `Foley::Twang.new(pitch: 196.0, bright: 0.9, place: 0.2, ring: 1.5, length: 3.0)`. Its higher tones die sooner than its lower ones, it's in tune to within a tenth of a cent, and each variation starts a little differently. `Foley::Pluck` stays as it is, a softer sound of two tones that fall together.

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A gain that moves from one stretch of a sound to the next, in a straight line
+  # across each. It's a change to a clip (see _Change).
+  class Envelope
+    # The gain that's each of `gains` in turn, one every `step` samples, from the
+    # first sample up to the end of the last stretch.
+    def initialize: (Array[Float] gains, Integer step) -> void
+
+    # The mean gain in each stretch.
+    def means: () -> Array[Float]
+
+    # `level`, the one at the sample `index`, turned up or down.
+    def call: (Float level, Integer index) -> Float
+
+    private def between: (Integer place, Float share) -> Float
+
+    @gains: Array[Float]
+
+    @step: Integer
+  end
+end

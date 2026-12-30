@@ -29,17 +29,12 @@ module Foley
     # A row with the highest bit of every lane set.
     TOPS: Integer
 
-    # A row of `numbers`, the first in lane 0.
+    # A row of `numbers`, the first in lane 0. The 32 bits of a number below 0 are 2 ** 32
+    # too high, and turning its highest bit over and taking HALF away puts that right.
     def self.of: (Array[Integer] numbers) -> Lanes
 
     # A row with the highest bit of each of its first `size` lanes set.
     def self.tops: (Integer size) -> Integer
-
-    # `numbers` as one Integer, each with HALF added, so that none is below 0.
-    def self.lifted: (Array[Integer] numbers) -> Integer
-
-    # The hexadecimal digits of a row of `numbers`, none below 0.
-    def self.digits: (Array[Integer] numbers) -> String
 
     # A row whose lanes add up to `sum`, each times 2 ** WIDTH to the power of its
     # place.
@@ -54,6 +49,10 @@ module Foley
     # The last lane before the lane `before` whose number is above `number`, or -1
     # when there's none. It's where the highest bit is that's still set in what #raised gives.
     def last_above: (Integer number, Integer before) -> Integer
+
+    # The number in every lane. TOPS makes them all positive, so that none takes 1 from the
+    # lane after it, and is then taken out of each lane by itself.
+    def numbers: () -> Array[Integer]
 
     # Every lane with as much added as brings a number above `number` to HALF or more,
     # and no other that far.

@@ -7,6 +7,8 @@ module Foley
   class Crests
     FIRST = Interpolation::SIZE - 1
 
+    def self.both(passage, place, near) = [near, -near].map { new(passage, place, it) }
+
     def initialize(passage, place, near)
       @passage = passage
       @place = place

@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The search for the least gain that makes a sound as loud as asked, among those from a
+  # gain up. The least holds down the fewest peaks. All in decibels and LUFS.
+  #
+  # It tries each gain 1 decibel above the last, and then looks closer. More gain can
+  # make a sound quieter, when a stretch that was too quiet for the standard to count
+  # begins to, so halving the whole range could pass over the least.
+  class Search
+    # How many parts it counts a decibel in.
+    PARTS: Integer
+
+    # How much more than the first gain it tries, in parts: up to 60 decibels, with which
+    # even what's 60 decibels below the peaks is as loud as they are, and more would do
+    # nothing.
+    MORE: Array[Integer]
+
+    # How far below a loudness counts as reaching it, so that rounding doesn't.
+    NEAR: Float
+
+    # A search from `gain` up, for a sound that's as loud at each gain as the block
+    # gives.
+    def initialize: (Float gain) { (Float gain) -> Float } -> void
+
+    # The least gain that brings the sound to `loudness`, or nil when none does.
+    def least: (Float loudness) -> (Float | nil)
+
+    # The gain that makes the sound loudest.
+    def loudest: () -> Float
+
+    # The gain that's `more` parts above the first.
+    private def gain: (Integer more) -> Float
+
+    # The least that's enough in the decibel up to `more`, which is.
+    private def nearer: (Integer more, Float loudness) -> Integer
+
+    private def loud?: (Integer more, Float loudness) -> bool
+
+    private def heard: (Integer more) -> Float
+
+    @gain: Float
+
+    @loudness: ^(Float) -> Float
+  end
+end

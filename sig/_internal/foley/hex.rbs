@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # Numbers of 32 bits side by side in one big Integer, the first in its lowest bits.
+  # Ruby turns numbers into bytes, bytes into hexadecimal digits, and digits into an
+  # Integer all in C, and back again.
+  module Hex
+    # How many digits a number has.
+    DIGITS: Integer
+
+    # The Integer that `numbers` make side by side, each as the 32 bits of a signed
+    # integer.
+    def self.join: (Array[Integer] numbers) -> Integer
+
+    # The first `size` of the numbers side by side in `whole`, each as the 32 bits of a
+    # signed integer.
+    def self.split: (Integer whole, Integer size) -> Array[Integer]
+
+    def self.unpacked: (String digits) -> Array[Integer]
+  end
+end

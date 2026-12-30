@@ -11,16 +11,12 @@ module Foley
     ONES = ((1 << (WIDTH * LIMIT)) - 1) / ((1 << WIDTH) - 1)
     TOPS = ONES * HALF
 
-    def self.of(numbers) = new(lifted(numbers) - tops(numbers.size))
+    def self.of(numbers)
+      tops = tops(numbers.size)
+      new((Hex.join(numbers) ^ tops) - tops)
+    end
 
     def self.tops(size) = TOPS[0, WIDTH * size]
-
-    # Ruby reads a String of hexadecimal digits into an Integer in linear time.
-    def self.lifted(numbers) = digits(numbers.map { it + HALF }).to_i(16)
-    private_class_method :lifted
-
-    def self.digits(numbers) = numbers.pack("L<*").reverse.unpack1("H*").to_s
-    private_class_method :digits
 
     def initialize(sum) = @sum = sum
 
@@ -29,6 +25,8 @@ module Foley
     def -@ = Lanes.new(-sum)
 
     def last_above(number, before) = (raised(number) & Lanes.tops(before)).bit_length.div(WIDTH) - 1
+
+    def numbers = Hex.split((sum + TOPS) ^ TOPS, LIMIT)
 
     private def raised(number) = sum + TOPS - (ONES * (number + 1))
 

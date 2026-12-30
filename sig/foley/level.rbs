@@ -22,17 +22,15 @@ module Foley
   # the LUFS, which the standard calls the LKFS. A sound that's 1 decibel louder
   # is 1 LUFS louder, and 0 is about as loud as a file can be.
   #
+  # To write a file at a loudness that a service asks for, bring the clips to it,
+  # and hold their peaks down (#reaching):
+  #
+  #   clips = level.reaching(-14.0, peak: -1.0)
+  #   file = Foley::Wave.new(clips, rate: 48_000).encoded
+  #
   # A Level is of the clips that you give, and not of the file that you write. A
   # Wave with `peak:` or `loudest:` turns the whole mix up or down, and its loudness
-  # with it. To write a file at a loudness of your choice, scale the clips, and leave
-  # both out:
-  #
-  #   louder = -14.0 - level.loudness
-  #   gain = 10 ** (louder / 20)
-  #   file = Foley::Wave.new(clips.map { it.scaled(gain) }, rate: 48_000).encoded
-  #
-  # That adds as much to the peak. When `level.peak + louder` is above 0, the file
-  # or its player distorts the mix, so choose a quieter one.
+  # with it.
   class Level
     # The level of `clips`, recorded at `rate` samples a second: a left and a
     # right, as Desk#record gives them, or one clip for a sound from one speaker.
@@ -78,6 +76,38 @@ module Foley
     # throughout, such as a steady tone, takes the longest: about 11 seconds for a
     # minute of stereo. It does the work again at each call, so keep the answer.
     def peak: (?during: Range[Integer | Float | nil]) -> Float
+
+    # The clips brought to `loudness`, in LUFS, with nothing played above `peak`, in
+    # dBTP: the two numbers that a service asks for. Turning a mix up brings its peaks
+    # up with it, so Foley turns the mix down around each one that would pass `peak`:
+    #
+    #   clips = Foley::Level.of(desk.record(take), rate: 48_000).reaching(-14.0, peak: -1.0)
+    #   file = Foley::Wave.new(clips, rate: 48_000).encoded
+    #
+    # What comes back is as long as what you gave, lands at the same moments, and
+    # measures within 0.1 LUFS of `loudness`, and at `peak` or less. Write it without
+    # `peak:` or `loudest:`, which would turn it up or down again.
+    #
+    # When no peak would pass `peak`, Foley multiplies every level by one factor, as it
+    # does to bring a loud mix down. Otherwise, it multiplies by that factor wherever no
+    # peak is near, and less for about 15 milliseconds before a peak and after it. The
+    # gain moves smoothly, without a click, and it's the same for every clip, so nothing
+    # moves to one side.
+    #
+    # The more that peaks are in the way, the less is left of the difference between
+    # loud and quiet: a drum stands out less, and what's quiet comes up. If a mix sounds
+    # flat, ask for less, or turn down the strip that peaks.
+    #
+    # Raises ArgumentError when the clips can't get there, and says how near they come.
+    # That's so for silence, which is anything whose #loudness is `-Float::INFINITY`,
+    # and for a mix whose peaks leave no more room. Raises it too for a number that
+    # isn't finite, and TypeError for what isn't a number.
+    #
+    # The same clips and numbers give the same result on every system.
+    #
+    # It measures the loudness and the peak, turns the clips up, and measures again. On
+    # Ruby 4.1 without YJIT, a minute of film music in stereo takes 20 to 30 seconds.
+    def reaching: (Integer | Float loudness, peak: Integer | Float) -> Array[Clip]
 
     # The level of what's left when the notes below `pitch` hertz are taken away, as
     # a small speaker takes them. A phone's can't play a bass line at all, so a mix

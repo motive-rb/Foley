@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a caller asks for when they bring clips to a loudness: checked, and either met or
+  # refused with the reason.
+  class Loudening
+    # Raises TypeError for one that isn't a number, and ArgumentError for one that
+    # isn't finite.
+    def self.check: (untyped loudness, untyped peak) -> void
+
+    # Brings the sound of `level` to `loudness`, in LUFS, with nothing played above
+    # `peak`, in dBTP.
+    def initialize: (Level level, Integer | Float loudness, Integer | Float peak) -> void
+
+    # What it comes to. Raises ArgumentError when it can't get there.
+    def clips: () -> Array[Clip]
+
+    private def out_of_reach: () -> String
+
+    # How loud the sound was, in LUFS.
+    @start: Float
+
+    @loudness: Float
+
+    @peak: Float
+
+    @tries: Tries
+  end
+end

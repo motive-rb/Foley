@@ -11,17 +11,14 @@ module Foley
     # How many more samples a piece is worked out from than it has.
     MORE: Integer
 
-    # How many levels a piece is worked out from.
-    WIDE: Integer
-
     # What comes before a sound, as far as what plays at its start depends on it.
     BEFORE: Array[Float]
 
     # What comes after a sound, as far as what plays at its end depends on it.
     AFTER: Array[Float]
 
-    # The first `size` of `levels`, PIECE at a time, each with MORE of those after it.
-    def self.pieces: (Array[Float] levels, Integer size) -> Array[Array[Float]]
+    # The first `size` of `levels`, `piece` at a time, each with MORE of those after it.
+    def self.pieces: (Array[Float] levels, Integer size, Integer piece) -> Array[Array[Float]]
 
     # The peaks of `clip`, at `rate` samples a second.
     def initialize: (Clip clip, Integer rate) -> void
@@ -32,10 +29,16 @@ module Foley
     # the others needn't be worked out.
     def within: (Span span) -> Float
 
+    # The highest level played in every `step` samples of the sound, up to PIECE of
+    # them, as Highs gives them.
+    def highs: (Integer step) -> Array[Float]
+
+    private def whole: () -> Span
+
     # The level of the loudest sample in `span`.
     private def loudest: (Span span) -> Float
 
-    private def passages: (Span span) -> Array[Passage]
+    private def passages: (Span span, ?Integer piece) -> Array[Passage]
 
     @clip: Clip
 

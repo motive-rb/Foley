@@ -11,6 +11,7 @@ module Foley
     def self.of(clips, rate) = new(clips.map { Energy.new(Weighting.apply(it, rate)) }, rate)
 
     def initialize(energies, rate)
+      @rate = rate
       @step = rate.fdiv(PER_SECOND)
       @size = (BLOCK * rate).round
       @energies = energies
@@ -19,6 +20,8 @@ module Foley
     def powers(span) = starts(span).map { power(it, [it + @size, span.last].min) }
 
     def loudness(span) = Gate.new(powers(span)).loudness
+
+    def outline(step) = Outline.new(@energies.map { it.roots(step) }, @rate.fdiv(step))
 
     private def starts(span) = Array.new(blocks(span)) { span.first + (it * @step).round }
 
