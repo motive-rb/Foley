@@ -7,11 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.9.2] - 2026-12-30
-
 ### Added
 
-- `Foley.hertz` takes a note's name in scientific pitch notation as well as its MIDI number: `Foley.hertz("Eb4")` is `Foley.hertz(63)`. Text that isn't a name raises `ArgumentError`, and what's neither a number nor text raises `TypeError`.
 - An instrument that you write needs only a `length` in seconds and a `level` at each time, and one with noise a `source` too. `Foley::Desk#play`, `Foley::Clip.record`, `Foley::Sound#over`, and `Foley::Sound#followed_by` take it without anything of Foley's in its class. The interfaces `Foley::_Instrument` and `Foley::_NoisyInstrument` say what it has to have, so a type checker refuses a class that doesn't.
 - `Foley::Sound.of` gives your instrument the methods of a sound, such as `through`, `shaped`, and `varied`, without including anything in its class.
 
@@ -20,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** The interfaces `_Timed` and `_Noisy` are `_Instrument` and `_NoisyInstrument`. If your signatures name one, write its new name. The modules `Foley::Timed` and `Foley::Noisy` are as they were.
 - **Breaking:** In the signatures, the `sound` of a `Foley::Play` can be an `_Instrument` or a `_NoisyInstrument`, which don't have a `voice`. Where a type checker refuses `play.sound.voice(take)`, write `Foley::Sound.of(play.sound).voice(take)`.
 - `Foley::Clip.record` raises `TypeError` for what isn't a sound, as `Foley::Desk#play` does. It raised `NoMethodError`.
+
+## [0.9.2] - 2026-12-30
+
+### Added
+
+- `Foley.hertz` takes a note's name in scientific pitch notation as well as its MIDI number: `Foley.hertz("Eb4")` is `Foley.hertz(63)`. Text that isn't a name raises `ArgumentError`, and what's neither a number nor text raises `TypeError`.
 
 ## [0.9.1] - 2026-12-30
 
