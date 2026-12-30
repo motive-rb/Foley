@@ -23,9 +23,9 @@ module Foley
   # is 1 LUFS louder, and 0 is about as loud as a file can be.
   #
   # A Level is of the clips that you give, and not of the file that you write. A
-  # Wave with `loudest:` turns the whole mix up or down, and its loudness with it.
-  # To write a file at a loudness of your choice, scale the clips, and leave
-  # `loudest:` out:
+  # Wave with `peak:` or `loudest:` turns the whole mix up or down, and its loudness
+  # with it. To write a file at a loudness of your choice, scale the clips, and leave
+  # both out:
   #
   #   louder = -14.0 - level.loudness
   #   gain = 10 ** (louder / 20)

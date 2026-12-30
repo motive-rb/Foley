@@ -8,10 +8,10 @@ module Foley
     HEADER = "a4Va4a4VvvVVvva4V"
     private_constant :HEADER
 
-    def initialize(clips, rate:, loudest: nil)
+    def initialize(clips, rate:, loudest: nil, peak: nil)
       @clips = clips
       @rate = rate
-      @loudest = loudest
+      @trim = Trim.new(loudest, peak)
     end
 
     def encoded
@@ -19,16 +19,9 @@ module Foley
       (header(data.bytesize) + data).b
     end
 
-    private def pcm = Pcm.new(gain).pack(frames)
+    private def pcm = Pcm.new(@trim.gain(@clips, @rate)).pack(frames)
 
     private def frames = @clips.map(&:levels).transpose.flatten
-
-    private def gain
-      loudest = @loudest
-      loudest ? Decibels.gain(loudest, loudest_sample) : 1.0
-    end
-
-    private def loudest_sample = @clips.map(&:loudest).max #: Float
 
     private def header(bytes)
       channels = @clips.size

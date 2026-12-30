@@ -10,16 +10,12 @@ module Foley
 
     private def frames: () -> Array[Float]
 
-    private def gain: () -> Float
-
-    private def loudest_sample: () -> Float
-
     private def header: (Integer bytes) -> String
 
     @clips: Array[Clip]
 
     @rate: Integer
 
-    @loudest: Integer | Float | nil
+    @trim: Trim
   end
 end

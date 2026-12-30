@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How far to turn a whole file up or down, by its loudest sample or by the highest
+  # level that's played.
+  class Trim
+    # Brings the loudest sample to `loudest`, or the highest level played to `peak`,
+    # both in decibels, or neither. Raises ArgumentError for both at once, and
+    # TypeError for a `peak` that isn't a number.
+    def initialize: (Integer | Float | nil loudest, Integer | Float | nil peak) -> void
+
+    # What to multiply every level of `clips` by, at `rate` samples a second.
+    def gain: (Array[Clip] clips, Integer rate) -> Float
+
+    # The factor that brings the peak that the block gives, in decibels, to `peak`,
+    # or nil without one. It asks the block only when it needs it, since measuring a
+    # peak takes a while.
+    private def to_peak: () { () -> Float } -> (Float | nil)
+
+    private def to_loudest: (Array[Clip] clips) -> (Float | nil)
+
+    @loudest: Integer | Float | nil
+
+    @peak: Integer | Float | nil
+  end
+end

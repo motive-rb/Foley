@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Foley::Wave.new(clips, rate: 48_000, peak: -1.0)` turns the whole file up or down so that the highest level played, between the samples too, is at -1 dBTP, as `Foley::Level#peak` measures it. Use it in place of `loudest:`, which counts the samples alone, so that a player doesn't distort bright sounds. Giving both raises `ArgumentError`.
+
 ## [0.10.1] - 2026-12-30
 
 ### Changed
