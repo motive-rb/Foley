@@ -13,7 +13,14 @@ module Foley
     PER_SECOND: Integer
 
     # A meter of `clips`, one for each speaker, at `rate` samples a second.
-    def initialize: (Array[Clip] clips, Integer rate) -> void
+    def self.of: (Array[Clip] clips, Integer rate) -> Meter
+
+    # A meter of sounds with these `energies`, one for each speaker, already weighed,
+    # at `rate` samples a second.
+    def initialize: (Array[Energy] energies, Integer | Float rate) -> void
+
+    # How loud `span` is, in LUFS.
+    def loudness: (Span span) -> Float
 
     # The mean power of each block of `span`, all speakers together. It leaves out
     # what the last whole block leaves over. A span shorter than a block is one

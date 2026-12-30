@@ -24,9 +24,6 @@ module Foley
     # The first sample of the stretch with the sample `middle` at its middle.
     private def first: (Integer | Float middle) -> Integer
 
-    # The root mean square of the stretch from the sample `first`.
-    private def root: (Integer first) -> Float
-
     # The clip's energy, added up when first asked for, so that a follower
     # that nobody asks costs nothing.
     private def energy: () -> Energy

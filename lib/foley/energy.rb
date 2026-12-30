@@ -12,6 +12,8 @@ module Foley
 
     def between(first, last) = before(last) - before(first)
 
+    def root(first, size) = Math.sqrt(between(first, first + size) / size)
+
     private def before(index) = @totals.fetch([index, 0].max) { @totals.last }
   end
 

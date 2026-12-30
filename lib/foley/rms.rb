@@ -16,13 +16,11 @@ module Foley
       @width = [(over * rate).round, 1].max
     end
 
-    def at(place) = has?(place) ? [root(first(place)), 1.0].min : 0.0
+    def at(place) = has?(place) ? [energy.root(first(place), @width), 1.0].min : 0.0
 
     private def has?(place) = (0...(@clip.size)).cover?(place)
 
     private def first(middle) = (middle - (@width / 2.0)).round
-
-    private def root(first) = Math.sqrt(energy.between(first, first + @width) / @width)
 
     private def energy = @energy ||= Energy.new(@clip)
   end
