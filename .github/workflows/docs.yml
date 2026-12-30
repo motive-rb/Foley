@@ -25,7 +25,7 @@ jobs:
   docs:
     # Keep this release the one mise.toml lists, so that checks.yml builds what
     # this workflow publishes.
-    uses: setdef/RDoculous/.github/workflows/github-pages.yml@a593acceedd8cca2fe976fdbf3c9a754a637cba5 # v0.12.4
+    uses: setdef/RDoculous/.github/workflows/github-pages.yml@0db60517cd0339ebe7189319f380e8a2e311151d # v0.17.2
     permissions:
       contents: read
       pages: write

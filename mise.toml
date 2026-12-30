@@ -70,7 +70,7 @@ description = "Fail when RDoculous can't build the documentation site, as at a b
 run = "rdoculous build"
 
 [tasks.site.tools."github:setdef/RDoculous"]
-version = "0.12.4"
+version = "0.17.2"
 strip_components = 1
 bin_path = "."
 platforms.macos-arm64.asset_pattern = "rdoculous-arm64-darwin.tar.gz"
