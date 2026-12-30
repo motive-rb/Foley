@@ -12,8 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Horn` holds a note that gets brighter and duller with its `breath`, which can move, as its `pitch` can. Its harmonics are a list of loudnesses, so it's a horn, a reed, a bowed string, an organ, a sawtooth, or a square. With `players`, it's a section, each a little out of tune: `Foley::Horn.new(pitch: 220.0, harmonics: [1.0, 0.8, 0.5, 0.3], breath: 0.8, attack: 0.05, release: 0.1, length: 3.0, players: 5, cents: 25.0)`.
 - Foley is on RubyGems.org: run `gem install foley`, or `bundle add foley` in a project with a `Gemfile`.
 
-## [0.10.3] - 2026-12-30
-
 ### Added
 
 - `Foley::Twang`: a plucked string, by how bright it is, how far along the string it's plucked, and how many seconds it rings: `Foley::Twang.new(pitch: 196.0, bright: 0.9, place: 0.2, ring: 1.5, length: 3.0)`. Its higher tones die sooner than its lower ones, it's in tune to within a tenth of a cent, and each variation starts a little differently. `Foley::Pluck` stays as it is, a softer sound of two tones that fall together.
@@ -256,8 +254,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.3...HEAD
-[0.10.3]: https://github.com/motive-rb/Foley/releases/tag/v0.10.3
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.2...HEAD
 [0.10.2]: https://github.com/motive-rb/Foley/releases/tag/v0.10.2
 [0.10.1]: https://github.com/motive-rb/Foley/releases/tag/v0.10.1
 [0.10.0]: https://github.com/motive-rb/Foley/releases/tag/v0.10.0
