@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-30
+
 ### Added
 
 - `Foley::Level#reaching` brings a mix to the loudness that a service asks for, with its peaks held down: `Foley::Level.of(clips, rate: 48_000).reaching(-14.0, peak: -1.0)` returns clips that measure -14 LUFS, with nothing played above -1 dBTP. It turns the whole mix down smoothly around each peak that would pass that, and raises `ArgumentError` when the clips can't get there.
@@ -252,7 +254,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.10.3...HEAD
+[0.10.3]: https://github.com/motive-rb/Foley/releases/tag/v0.10.3
 [0.10.2]: https://github.com/motive-rb/Foley/releases/tag/v0.10.2
 [0.10.1]: https://github.com/motive-rb/Foley/releases/tag/v0.10.1
 [0.10.0]: https://github.com/motive-rb/Foley/releases/tag/v0.10.0
