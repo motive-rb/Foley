@@ -11,15 +11,27 @@ Foley works out every sample in Ruby, 48,000 for each second of each sound. A mi
 
 Ruby's compiler, YJIT, about halves the time. It's off until you ask for it:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 ruby --yjit mix.rb
 ```
+<!-- SPDX-SnippetEnd -->
 
 To have it on for every program that you start from a shell, set `RUBYOPT=--yjit`. To turn it on inside a program, call it before you render:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 RubyVM::YJIT.enable if defined?(RubyVM::YJIT.enable)
 ```
+<!-- SPDX-SnippetEnd -->
 
 The files are the same with it and without it.
 
@@ -33,6 +45,11 @@ The files are the same with it and without it.
 
 A strip sounds the same alone as in the mix. So in a program that stays open, such as `irb`, keep each strip that you've rendered, and mix the kept ones:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -46,6 +63,7 @@ def render(desk, take)
   parts.transpose.map { |sides| Foley::Clip.mix(sides, take) }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Change one part of the desk, call `render` again with the same take, and only that part is rendered. This works because equal desks are equal keys, so any [class of yours](write-an-instrument.md) that's in a desk has to be a `Data` or a `Struct`, or have an `eql?` and a `hash`.
 
@@ -53,6 +71,11 @@ Change one part of the desk, call `render` again with the same take, and only th
 
 Ruby runs one thread at a time, so use processes. With [the parallel gem](https://github.com/grosser/parallel), on a system that can fork, such as Linux or macOS:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "parallel"
 
@@ -61,6 +84,7 @@ def render_side_by_side(desk, take)
   parts.transpose.map { |sides| Foley::Clip.mix(sides, take) }
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 It helps as far as your strips take equally long. One slow strip still takes as long as it does.
 
@@ -84,6 +108,11 @@ A filter adds 0.6, and one that moves 1.5. A room adds 4 for each second of the 
 - **Give a `Horn` fewer harmonics,** or fewer `players`. Three sound nearly as full as five.
 - **Reuse a slow sound.** Record it to a clip once, and play the clip as often as you like. Every play is then exactly alike, so [vary something else](vary-repeated-sounds.md#move-the-settings-a-little).
 
+  <!--
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT-0
+  SPDX-SnippetCopyrightText: 2026 setdef
+  -->
   ```ruby
   take = Foley::Take.new(rate: 48_000, seed: 42)
   section = Foley::Horn.new(pitch: 220.0, harmonics: [0.5, 0.4, 0.25, 0.15], breath: 0.8, attack: 0.05, release: 0.1, length: 1.0, players: 5)
@@ -91,4 +120,5 @@ A filter adds 0.6, and one that moves 1.5. A room adds 4 for each second of the 
   desk = Foley::Desk.new(seconds: 4.0)
   4.times { |bar| desk = desk.play(:horns, chord, at: bar * 1.0, gain: 0.2) }
   ```
+  <!-- SPDX-SnippetEnd -->
 - **Measure once.** [`Level#loudness`](https://foley.setdef.com/docs/Foley/Level.html#method-i-loudness) and [`Level#peak`](https://foley.setdef.com/docs/Foley/Level.html#method-i-peak) go through the whole mix. Keep the answer, and leave measuring out of drafts.

@@ -9,6 +9,11 @@ This guide shows you how to set how loud each part of a mix is, and where it is 
 
 The examples use this mix of drums, a bass, and a tune:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -27,6 +32,7 @@ desk = Foley::Desk.new(seconds: 3.0)
 end
 take = Foley::Take.new(rate: 48_000, seed: 42)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Give each part a strip
 
@@ -38,6 +44,11 @@ Put everything that you'd turn up or down together on one strip. All the hats be
 2. Bring in the others one by one, the most important first. Start each at a gain of 0, and raise it until it's where you want it.
 3. Listen to the whole mix very quietly. Whatever you can still hear is what leads. If that isn't what should, change it.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 desk = desk
   .strip(:tune, gain: 0.7)
@@ -45,30 +56,49 @@ desk = desk
   .strip(:bass, gain: 0.2)
   .strip(:hats, gain: 0.1)
 ```
+<!-- SPDX-SnippetEnd -->
 
 A gain multiplies, so 0.5 is half the level, which is [6 decibels](../reference/units.md#level) quieter. To think in decibels, convert them:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 def decibels(number) = 10**(number / 20.0)
 
 decibels(-6).round(2) # => 0.5
 ```
+<!-- SPDX-SnippetEnd -->
 
 > [!WARNING]
 > `strip` puts a strip on the desk when there's none by that name. So with a misspelled name, or a String where the plays have a Symbol, you hear no change and don't get an error. When a gain seems to do nothing, look at the strips:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 desk.strips.keys # => [:kick, :hats, :bass, :tune]
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Listen to one part
 
 `only` gives you a desk with the strips that you name. They sound exactly as they do in the mix, with their dips and their echoes:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 rhythm = desk.only(:kick, :hats)
 File.binwrite("rhythm.wav", Foley::Wave.new(rhythm.record(take), rate: 48_000).encoded)
 ```
+<!-- SPDX-SnippetEnd -->
 
 To hand such files to somebody else, see [how to write a file for each strip](write-a-file-for-each-strip.md).
 
@@ -88,19 +118,31 @@ A pan keeps the power of a sound, so moving it doesn't change how loud it seems.
 
 Ears get tired, and every pair of headphones makes some pitches louder than others, so check with numbers. This prints how loud each strip is, in [LUFS](../explanation/loudness-and-peaks.md#loudness), where 1 less is 1 decibel quieter:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 desk.strips.each_key do |name|
   level = Foley::Level.of(desk.only(name).record(take), rate: 48_000)
   puts format("%-5s %6.1f LUFS  %6.1f on a small speaker", name, level.loudness, level.above(200.0).loudness)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 kick   -18.2 LUFS   -36.7 on a small speaker
 hats   -33.0 LUFS   -33.0 on a small speaker
 bass   -20.3 LUFS   -42.2 on a small speaker
 tune   -19.5 LUFS   -19.5 on a small speaker
 ```
+<!-- SPDX-SnippetEnd -->
 
 The last column leaves out what's below 200 hertz, as a phone's speaker does. The kick and the bass all but vanish there. If your listeners have phones, give a low part some higher tones: a louder `overtone` on the bass, or a [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html) with the kick.
 
@@ -108,10 +150,16 @@ The last column leaves out what's below 200 hertz, as a phone's speaker does. Th
 
 Many speakers play both sides as one. Hear what they play:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 clips = desk.record(take)
 mono = Foley::Clip.mix(clips, take).scaled(0.5)
 File.binwrite("mono.wav", Foley::Wave.new([mono], rate: 48_000).encoded)
 ```
+<!-- SPDX-SnippetEnd -->
 
 If something disappears, its two sides cancel each other out. That can't happen with a pan. It can in a recording, or in echoes, so move that part to the middle or give it a smaller [`share` of the room](put-a-mix-in-a-room.md#set-how-much-there-is).

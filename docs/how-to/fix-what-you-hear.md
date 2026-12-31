@@ -15,6 +15,11 @@ The sound was cut off while it was still going.
 - **The desk ended,** or its `stop` came. Give the desk more `seconds`.
 - **You want it that short.** Record it, and fade the last moments:
 
+  <!--
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT-0
+  SPDX-SnippetCopyrightText: 2026 setdef
+  -->
   ```ruby
   require "foley"
 
@@ -22,6 +27,7 @@ The sound was cut off while it was still going.
   string = Foley::Twang.new(pitch: 196.0, bright: 0.9, place: 0.2, ring: 1.5, length: 0.5)
   short = Foley::Clip.record(string, take).faded(0.05, take)
   ```
+  <!-- SPDX-SnippetEnd -->
 
 ## A click at the start of a sound
 
@@ -33,11 +39,17 @@ A click before a sound that has a `landing` can be the start of the mix. What ca
 
 The levels went past full scale, and a file can't hold more than that, so they were cut off flat. Look at the peak, which has to be below 0:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
 desk = Foley::Desk.new(seconds: 0.5).play(:kick, kick, at: 0.0, gain: 3.0)
 Foley::Level.of(desk.record(take), rate: 48_000).peak.round(1) # => 9.4
 ```
+<!-- SPDX-SnippetEnd -->
 
 - **Write the file with `peak: -1.0`,** which turns the whole mix down to fit.
 - **If one sound is harsh in a mix that fits,** it's louder than you think. A chord on a [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html), a [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) with many harmonics, and a layer of several sounds all add up. Turn its play down.

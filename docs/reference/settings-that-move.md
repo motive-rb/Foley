@@ -51,6 +51,11 @@ An object without an `at` method raises `TypeError` where you give it. What `at`
 
 This one of yours goes in a straight line from one number to another:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 Ramp = Data.define(:from, :to, :start, :seconds) do
   def at(time) = from + ((to - from) * ((time - start) / seconds).clamp(0.0, 1.0))
@@ -58,5 +63,6 @@ end
 
 Ramp.new(from: 0.0, to: 1.0, start: 2.0, seconds: 4.0).at(3.0) # => 0.25
 ```
+<!-- SPDX-SnippetEnd -->
 
 Make it a `Data`, so that desks which have equal ones are equal.

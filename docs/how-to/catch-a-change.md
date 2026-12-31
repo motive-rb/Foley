@@ -11,6 +11,11 @@ You change one instrument, and want to be sure that the others are as they were.
 
 The same description, rate, and seed give [the same file](../reference/wave-files.md#what-stays-the-same), byte for byte, on every system. So keep a digest of each file, and compare:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "digest"
 require "foley"
@@ -20,9 +25,15 @@ kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length
 file = Foley::Wave.new([Foley::Clip.record(kick, take)], rate: 48_000).encoded
 Digest::SHA256.hexdigest(file)[0, 16] # => "3a62f346595489f4"
 ```
+<!-- SPDX-SnippetEnd -->
 
 In a project, make that a test. This one uses [Minitest](https://github.com/minitest/minitest). It needs a `sounds.json` beside it, with the digest that you expect for each name:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 # test/sounds_test.rb
 require "digest"
@@ -47,6 +58,7 @@ class SoundsTest < Minitest::Test
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 When you change a sound on purpose, listen to it, and then put its new digest in `sounds.json`.
 
@@ -57,6 +69,11 @@ When you change a sound on purpose, listen to it, and then put its new digest in
 
 The digest of a whole mix changes when anything in it does. Take a digest of each strip as well, and you can see which part it was:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 desk = Foley::Desk.new(seconds: 1.0)
   .play(:kick, kick, at: 0.0)
@@ -67,6 +84,7 @@ digests = desk.strips.keys.to_h do |name|
 end
 digests.keys # => [:kick, :hats]
 ```
+<!-- SPDX-SnippetEnd -->
 
 A change to the kick leaves the digest of the hats alone.
 
@@ -74,12 +92,18 @@ A change to the kick leaves the digest of the hats alone.
 
 [Descriptions are values](../explanation/descriptions-and-takes.md), so you can compare them with `==`. That's immediate, and it shows what somebody changed in the code:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 changed = desk.play(:hats, Foley::Hat.new(decay: 70.0, length: 0.06), at: 0.75, variation: 1)
 changed == desk # => false
 (changed.plays - desk.plays).map(&:at) # => [0.75]
 changed.only(:kick) == desk.only(:kick) # => true
 ```
+<!-- SPDX-SnippetEnd -->
 
 It can't show that a new version of Foley renders the same description differently. Only the files can.
 

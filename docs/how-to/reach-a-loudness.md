@@ -21,6 +21,11 @@ If nobody has given you a number, as for a game or your own website, skip to [th
 
 ## Measure the mix
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -37,15 +42,27 @@ clips = desk.record(take)
 level = Foley::Level.of(clips, rate: 48_000)
 puts "#{level.loudness.round(1)} LUFS, #{level.peak.round(1)} dBTP"
 ```
+<!-- SPDX-SnippetEnd -->
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 -17.0 LUFS, -3.3 dBTP
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Bring it there
 
 `reaching` returns the clips at the loudness that you ask for, with nothing above the peak:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 finished = level.reaching(-14.0, peak: -1.0)
 File.binwrite("mix.wav", Foley::Wave.new(finished, rate: 48_000).encoded)
@@ -53,10 +70,17 @@ File.binwrite("mix.wav", Foley::Wave.new(finished, rate: 48_000).encoded)
 reached = Foley::Level.of(finished, rate: 48_000)
 puts "#{reached.loudness.round(1)} LUFS, #{reached.peak.round(1)} dBTP"
 ```
+<!-- SPDX-SnippetEnd -->
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```text
 -14.0 LUFS, -1.0 dBTP
 ```
+<!-- SPDX-SnippetEnd -->
 
 > [!IMPORTANT]
 > Write the result without a `peak:` or a `loudest:`. Either one turns the whole file up or down again, and it's no longer at your target.
@@ -82,8 +106,14 @@ To keep the distance between quiet and loud, turn the whole mix up by one amount
 
 Give [`Wave`](https://foley.setdef.com/docs/Foley/Wave.html) a `peak`. It turns the whole mix up or down by one factor, so that its highest moment is there:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 File.binwrite("mix.wav", Foley::Wave.new(clips, rate: 48_000, peak: -1.0).encoded)
 ```
+<!-- SPDX-SnippetEnd -->
 
 Do this for sound effects, for a scene, and for anything that you'll mix again later.

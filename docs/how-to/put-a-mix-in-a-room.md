@@ -9,6 +9,11 @@ Sounds without echoes seem to come from nowhere. This guide shows you how to put
 
 ## Give the desk a room
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -20,6 +25,7 @@ desk = Foley::Desk.new(seconds: 4.0, room:)
   .play(:door, knock, at: 0.5, gain: 0.6)
   .play(:voice, voice, at: 1.5, gain: 0.3)
 ```
+<!-- SPDX-SnippetEnd -->
 
 Everything on the desk now echoes. The sounds themselves don't change, because the desk adds the echoes to them.
 
@@ -51,9 +57,15 @@ The `damping` is how much of its highs each echo loses, from 0 to 1.
 - **For a room with furniture,** use 0.4 to 0.6.
 - **For curtains and carpet,** use 0.7 to 0.9.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 bathroom = room.with(feedback: 0.85, damping: 0.15)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Set how much there is
 
@@ -61,11 +73,17 @@ The room's `level` multiplies all of the echoes. Start at 0.15 to 0.25. People n
 
 A strip's `share` is how much of that part goes to the room, from 0 to 1, and it's all of it until you say otherwise. More echo sounds farther away:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 desk = desk
   .strip(:voice, share: 0.4)
   .strip(:door, share: 1.0)
 ```
+<!-- SPDX-SnippetEnd -->
 
 Give a small share, or none, to these:
 
@@ -77,6 +95,11 @@ Give a small share, or none, to these:
 
 A `share` [can move](change-a-sound-while-it-plays.md#move-a-whole-strip), so a sound can walk away. This one needs [DopeSheet](https://github.com/motive-rb/DopeSheet), or a class of yours with an `at` method:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "dope_sheet"
 
@@ -86,17 +109,24 @@ desk = desk.strip(
   share: DopeSheet::Tween.new(from: 0.2, to: 1.0, start: 1.5, duration: 2.0),
 )
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Give one clip echoes
 
 Without a desk, `apply` returns the echoes of a clip alone, left and right. Here the `tail` counts: it's how long the echoes go on after the clip. Mix them with the clip:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 take = Foley::Take.new(rate: 48_000, seed: 42)
 clip = Foley::Clip.record(knock, take)
 sides = room.with(tail: 0.5).apply(clip, take).map { |echoes| Foley::Clip.mix([clip, echoes], take) }
 File.binwrite("knock.wav", Foley::Wave.new(sides, rate: 48_000, peak: -1.0).encoded)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## If the room changes size
 

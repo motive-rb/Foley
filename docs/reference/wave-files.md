@@ -22,6 +22,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 A file has 44 bytes, and 2 for each sample of each channel. A minute in stereo at 48,000 samples a second is 11.5 megabytes.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -30,6 +35,7 @@ file = Foley::Wave.new([clip], rate: 48_000).encoded
 file.bytesize                 # => 52
 file.byteslice(44..).unpack("s<*") # => [0, 32767, -32767, 16384]
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## From levels to samples
 

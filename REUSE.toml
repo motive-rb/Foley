@@ -5,7 +5,9 @@ version = 1
 
 # The project's code and configuration are AGPL-3.0-or-later, and its
 # documentation CC-BY-SA-4.0. Both are copyleft, so each file states its
-# license in an SPDX header. The files below have no room for one.
+# license in an SPDX header. The files below have no room for one. Each example
+# in the user documentation is MIT-0, between SPDX snippet comments, so that
+# whoever copies one owes nothing.
 
 # The project's rules, its security policy, and its changelog begin as they were
 # written, with no SPDX header, so their license is listed here.

@@ -11,6 +11,11 @@ Foley takes about as long to make some sounds as they last, so make them before 
 
 Keep the descriptions in one file, `sounds.rb`:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -36,9 +41,15 @@ module Sounds
   end
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Then let Rake write each one, and only when `sounds.rb` or your version of Foley has changed. This is the `Rakefile` of a project that has Foley in its `Gemfile`:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 # Rakefile
 directory "assets"
@@ -54,6 +65,7 @@ sources = ["sounds.rb", "Gemfile.lock"]
   task sounds: path
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Run `rake sounds` before you start or package the program.
 
@@ -63,14 +75,25 @@ Run `rake sounds` before you start or package the program.
 
 If size matters, convert the files with [FFmpeg](https://ffmpeg.org). A WAVE file of one channel takes 88,200 bytes a second at this rate:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```sh
 ffmpeg -i assets/coin.wav assets/coin.ogg
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Hand over samples
 
 If your library takes samples, you don't need a file. A clip's `levels` are Floats, by convention from -1 to 1. Most libraries want 32-bit floats, one frame after another:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 take = Foley::Take.new(rate: 44_100, seed: 42)
 clip = Foley::Clip.record(Sounds.coin, take)
@@ -79,6 +102,7 @@ mono = clip.levels.pack("e*")
 stereo = Foley::Desk.new(seconds: 1.0).play(:coin, Sounds.coin, at: 0.0, pan: -0.5).record(take)
 interleaved = stereo.map(&:levels).transpose.flatten.pack("e*")
 ```
+<!-- SPDX-SnippetEnd -->
 
 A library that reads sound files can often read one from memory: give it what `Sounds.file` returns, which is [a whole WAVE file](../reference/wave-files.md). Levels past 1 aren't cut off here, as they are in a file, so check `clip.loudest` first.
 
@@ -86,6 +110,11 @@ A library that reads sound files can often read one from memory: give it what `S
 
 A loop clicks if its end doesn't lead into its start. For steady sounds, such as wind, rain, or a motor, record a little more than you need, and blend the extra into the beginning:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 # The clip, shorter by `seconds`, which blend its end into its start.
 def looped(clip, seconds, take)
@@ -102,5 +131,6 @@ wind = Foley::Air.new(length: 5.0).through(Foley::Filter.new(:bandpass, 450.0, 2
 loop = looped(Foley::Clip.record(wind, take), 1.0, take)
 File.binwrite("wind.wav", Foley::Wave.new([loop], rate: 44_100, peak: -6.0).encoded)
 ```
+<!-- SPDX-SnippetEnd -->
 
 That gives 4 seconds that can go round for as long as you like. Listeners notice a gust that comes back, so make a loop that has one at least 20 seconds long.

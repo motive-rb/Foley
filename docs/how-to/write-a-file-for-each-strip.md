@@ -11,6 +11,11 @@ A video editor or a mixing engineer often wants the parts of a mix as separate f
 
 Each strip recorded alone sounds as it does in the mix, so the files add up to the whole. That's only true if you turn them all up or down alike. So measure the whole mix, and use that one factor for every file:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -34,13 +39,20 @@ desk.strips.each_key do |name|
   File.binwrite("#{name}.wav", Foley::Wave.new(clips, rate: 48_000).encoded)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 # Wrong: each file is turned up by a different amount, and the balance is gone.
 desk.strips.each_key do |name|
   File.binwrite("#{name}.wav", Foley::Wave.new(desk.only(name).record(take), rate: 48_000, peak: -1.0).encoded)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 All the files start at 0 and are as long as the mix, so whoever gets them can line them up without being told where anything goes.
 

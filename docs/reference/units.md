@@ -13,6 +13,11 @@ Every time and length is in seconds, but for these, which are in samples: [`Clip
 
 A [`Take`](https://foley.setdef.com/docs/Foley/Take.html) converts between the two:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -20,6 +25,7 @@ take = Foley::Take.new(rate: 48_000, seed: 1)
 take.round(0.35)  # => 16800
 take.time(16_800) # => 0.35
 ```
+<!-- SPDX-SnippetEnd -->
 
 A sound lasts the nearest whole number of samples to its `length`. A [`Tone`](https://foley.setdef.com/docs/Foley/Tone.html) lasts as many as fit.
 
@@ -76,11 +82,17 @@ Two things count decibels: a [`Wave`](https://foley.setdef.com/docs/Foley/Wave.h
 | 0.1 | -20.0 |
 | 0.01 | -40.0 |
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 factor = 10**(-6 / 20.0)
 factor.round(3) # => 0.501
 (20 * Math.log10(0.5)).round(1) # => -6.0
 ```
+<!-- SPDX-SnippetEnd -->
 
 `Level` measures two more:
 

@@ -11,6 +11,11 @@ Play one footstep ten times, and nobody hears somebody walking. This guide shows
 
 A sound with noise in it, or with a player in it, takes a `variation`: any whole number. Each number gives the sound other noise, or another way of being played.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -22,6 +27,7 @@ desk = Foley::Desk.new(seconds: 2.5)
   desk = desk.play(:hats, hat, at: index * 0.125, gain: 0.2, variation: index)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 That's all it takes for a [`Hat`](https://foley.setdef.com/docs/Foley/Hat.html), [`Hit`](https://foley.setdef.com/docs/Foley/Hit.html), [`Crash`](https://foley.setdef.com/docs/Foley/Crash.html), [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html), [`Puff`](https://foley.setdef.com/docs/Foley/Puff.html), [`Slide`](https://foley.setdef.com/docs/Foley/Slide.html), [`Swish`](https://foley.setdef.com/docs/Foley/Swish.html), [`Scrape`](https://foley.setdef.com/docs/Foley/Scrape.html), [`Air`](https://foley.setdef.com/docs/Foley/Air.html), [`Twang`](https://foley.setdef.com/docs/Foley/Twang.html), [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html), or [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html), and for any sound made of them.
 
@@ -31,6 +37,11 @@ It does nothing for a [`Kick`](https://foley.setdef.com/docs/Foley/Kick.html), [
 
 No two footsteps have the same weight or fall exactly on time. Draw a small change for each play:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 heel = Foley::Thump.new(pitch: 85.0, drop: 0.4, glide: 0.02, fall: 0.03, attack: 0.002, length: 0.15)
 sole = Foley::Burst.new(filter: Foley::Filter.new(:lowpass, 1200.0, 0.7), attack: 0.002, fall: 0.02, length: 0.12)
@@ -42,6 +53,7 @@ walk = Foley::Desk.new(seconds: 6.0)
   walk = walk.play(:steps, sound, at: (step * 0.52) + chance.rand(-0.02..0.02), gain: chance.rand(0.4..0.6), variation: step)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 `take.varied(step).random` gives each step random numbers that depend on the seed and the step, and on nothing else.
 
@@ -54,6 +66,11 @@ How far to move a setting depends on what repeats. For something that people hea
 
 A `Horn` and a `Mouth` are played by somebody unless you say otherwise. Each note starts a little flat, finds its pitch, and wanders. The variation chooses how, so give each note another:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 horn = Foley::Horn.new(pitch: 220.0, harmonics: [0.5, 0.4, 0.25, 0.15], breath: 0.7, attack: 0.05, release: 0.1, length: 0.5)
 tune = Foley::Desk.new(seconds: 2.5)
@@ -61,6 +78,7 @@ tune = Foley::Desk.new(seconds: 2.5)
   tune = tune.play(:horn, horn.with(pitch: Foley.hertz(note)), at: index * 0.5, gain: 0.4, variation: index)
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 - **For a looser player,** raise `human`: 2 strays twice as far.
 - **For a longer note with vibrato,** add a `shake`, as in `horn.with(length: 2.0, shake: Foley::Shake.new(width: 25.0))`.
@@ -71,6 +89,11 @@ end
 
 Two sounds of the same class have the same noise, so a layer of two bursts is one burst, twice as loud. Call `varied` on one of them:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 burst = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 1500.0, 1.0), attack: 0.001, fall: 0.02, length: 0.1)
 
@@ -79,5 +102,6 @@ burst.over(burst)
 
 burst.over(burst.varied(1))
 ```
+<!-- SPDX-SnippetEnd -->
 
 Do this whatever their settings are. A low burst and a high one still have the same noise under their filters.

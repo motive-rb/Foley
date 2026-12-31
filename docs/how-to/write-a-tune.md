@@ -11,12 +11,18 @@ This guide shows you how to turn a list of notes into a melody with a bass and c
 
 Write a tune as pairs: a note's name, and how many beats it lasts. `nil` is a rest.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
 BEAT = 60.0 / 96 # 96 beats a minute, in seconds.
 MELODY = [["E4", 1], ["G4", 1], ["A4", 1.5], ["G4", 0.5], ["E4", 1], [nil, 1], ["D4", 2]]
 ```
+<!-- SPDX-SnippetEnd -->
 
 A name is a capital letter, then `#` for a sharp or `b` for a flat, then the octave, as in `"F#3"` or `"Bb4"`. Middle C is `"C4"`. [`Foley.hertz`](https://foley.setdef.com/docs/Foley.html#method-c-hertz) turns a name into a frequency, which is what an instrument's `pitch` takes.
 
@@ -24,6 +30,11 @@ A name is a capital letter, then `#` for a sharp or `b` for a flat, then the oct
 
 Choose one from [the instruments](../reference/instruments.md), describe it once, and use `with` for each note. Keep the time as you go:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 string = Foley::Twang.new(pitch: 440.0, bright: 0.7, place: 0.2, ring: 0.8, length: 2.5)
 desk = Foley::Desk.new(seconds: (8 * BEAT) + 2.5)
@@ -34,6 +45,7 @@ MELODY.each_with_index do |(note, beats), index|
   time += beats * BEAT
 end
 ```
+<!-- SPDX-SnippetEnd -->
 
 Three things in there are easy to miss:
 
@@ -43,16 +55,27 @@ Three things in there are easy to miss:
 
 An instrument that holds its note, such as a [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html), a [`Bass`](https://foley.setdef.com/docs/Foley/Bass.html), or a [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html), stops when its `length` says. Give each note the length of its beats:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 horn = Foley::Horn.new(pitch: 220.0, harmonics: [0.5, 0.4, 0.25, 0.15], breath: 0.7, attack: 0.05, release: 0.1, length: 1.0)
 note, beats = MELODY.first
 horn.with(pitch: Foley.hertz(note), length: beats * BEAT)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Add a bass and chords
 
 Give each part a strip, so that you can [balance them later](balance-a-mix.md). A `Pad` plays a whole chord, and its notes add up, so its gain is low:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 CHORDS = [%w[E3 G3 B3], %w[D3 F#3 A3]]
 ROOTS = %w[E2 D2]
@@ -68,16 +91,23 @@ take = Foley::Take.new(rate: 48_000, seed: 42)
 clips = desk.record(take)
 File.binwrite("tune.wav", Foley::Wave.new(clips, rate: 48_000, peak: -1.0).encoded)
 ```
+<!-- SPDX-SnippetEnd -->
 
 ## Move the tune up or down
 
 To play a tune in another key, multiply every frequency by the same number. A semitone is the twelfth root of 2:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 def up(note, semitones) = Foley.hertz(note) * (2**(semitones / 12.0))
 
 up("E4", 5).round(2) # => 440.0
 ```
+<!-- SPDX-SnippetEnd -->
 
 Use a number below 0 to go down.
 
@@ -87,10 +117,16 @@ A note can come out wrong in [a sound that you built yourself](write-an-instrume
 
 Record the melody alone, and measure one note of it, here the first:
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 melody = desk.only(:melody).record(take).first
 Foley.cents(melody, from: Foley.hertz("E4"), rate: 48_000, during: 0.0..BEAT).abs < 5 # => true
 ```
+<!-- SPDX-SnippetEnd -->
 
 Above 0 is sharp, and below 0 is flat. When the answer surprises you:
 

@@ -7,6 +7,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 Foley is a Ruby gem that makes sounds and mixes them. You describe a sound in code: its pitch, what it's made of, and how fast it dies away. Foley works out every sample, and gives you the bytes of a WAVE file.
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```ruby
 require "foley"
 
@@ -17,6 +22,7 @@ take = Foley::Take.new(rate: 48_000, seed: 42)
 clip = Foley::Clip.record(chime, take)
 File.binwrite("chime.wav", Foley::Wave.new([clip], rate: 48_000, peak: -1.0).encoded)
 ```
+<!-- SPDX-SnippetEnd -->
 
 This program writes `chime.wav`, 5 seconds of a chime. Run it again, and the file is the same, byte for byte. Change `pitch`, and the chime is higher or lower, and nothing else about it is different.
 
@@ -42,3 +48,7 @@ On GitHub, these pages describe the code beside them, which can be ahead of the 
 ## Help
 
 Ask a question on [the forum](https://forum.setdef.com/c/motive). If something in these pages is wrong or missing, or Foley doesn't do what they say, [open an issue](https://github.com/motive-rb/Foley/issues). Report a security problem [in private](../SECURITY.md).
+
+## License
+
+Copy any example in these pages into your project without giving credit: the examples are under MIT-0. The rest of the text is under [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt), and Foley is under the [GNU Affero General Public License](../LICENSES/AGPL-3.0-or-later.txt), version 3 or later.

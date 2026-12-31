@@ -21,6 +21,11 @@ What you get for it is this. You can hold two versions of a mix at once and ask 
 
 To get samples, you need two facts that the description doesn't have: how many samples there are in a second, and what the chance in it comes out as. Those two, a rate and [a seed](seeds-and-variations.md), are a [`Take`](https://foley.setdef.com/docs/Foley/Take.html).
 
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
 ```mermaid
 flowchart LR
     I[Instruments] --> D[Desk]
@@ -28,6 +33,7 @@ flowchart LR
     C -->|measure| L[Level]
     C -->|encoded| W[Bytes of a WAVE file]
 ```
+<!-- SPDX-SnippetEnd -->
 
 On the left of `record`, there are only descriptions, which take hardly any time to make. On the right, there are samples, and that's where the work is. A program that seems slow is slow at that one arrow, which is where [to look for speed](../how-to/render-faster.md).
 
