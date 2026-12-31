@@ -16,8 +16,9 @@ root "latest"
 // is to show the second.
 canonical-root "https://foley.setdef.com/docs/"
 
-// The project's root has no README, so each version opens with the map of its
-// docs. A version from before docs/ opens as it did.
+// Each version opens with the map of its docs, and not with the README at the
+// project's root, which is for GitHub. A version from before docs/ opens as it
+// did.
 main-page "docs/README.md"
 
 // What a reader comes for, in the order that a newcomer needs it.
