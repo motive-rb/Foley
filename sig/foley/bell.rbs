@@ -5,20 +5,14 @@ module Foley
   # A bell, or a chime: sines at ratios to one pitch, of which the higher die
   # sooner.
   #
-  # Its tones die in step with their pitches. In a marimba's bar, a glass, or a
-  # coin, each tone dies in a time of its own. For one of those, layer a Bell
-  # for each tone, with a `damping` of 0:
-  #
   # ```ruby
-  # # Each tone: its ratio to the pitch, how loud it is, and the seconds in which it falls to 1/e.
-  # tones = [[1.0, 0.5, 0.8], [3.9, 0.3, 0.1], [9.2, 0.15, 0.05]]
-  #
-  # bells = tones.map do |ratio, level, seconds|
-  #   Foley::Bell.new(pitch: 220.0, partials: [Foley::Partial.new(ratio, level)], ring: seconds * ratio, damping: 0.0, attack: 0.002, length: 2.0)
-  # end
-  # bar = bells.reduce(:over)
-  # desk = Foley::Desk.new(seconds: 2.0).play(:marimba, bar, at: 0.0)
+  # partials = [Foley::Partial.new(1.0, 0.5), Foley::Partial.new(2.76, 0.25), Foley::Partial.new(5.4, 0.12)]
+  # chime = Foley::Bell.new(pitch: 880.0, partials:, ring: 1.5, damping: 0.5, attack: 0.002, length: 5.0)
   # ```
+  #
+  # In a marimba or a glass, each tone dies in a time of its own. Layer a Bell
+  # for each tone (Sound#over), with one partial at a ratio of 1 and a `damping`
+  # of 0, and the tone falls to 1/e in its `ring`.
   class Bell < Data
     include Sound
 
