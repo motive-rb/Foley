@@ -17,8 +17,7 @@ module Foley
 
     def voice(take)
       voice = take.render(sound)
-      # If the silence lengthened the lead too, a desk would start the sound that
-      # much earlier, and nobody would hear the delay.
+      # With the lead delayed too, a desk would start the sound that much earlier, and undo the delay.
       voice.delayed(take.round(seconds)).with(lead: voice.lead)
     end
   end

@@ -20,8 +20,10 @@ module Foley
     def self.parts(name) = PATTERN.match(bytes(name)) ||
       raise(ArgumentError, "#{name.inspect} isn't a note's name, which is a letter from A to G, then # or b if it's sharp or flat, then the octave, as in Eb4")
 
-    # As bytes, since matching text that isn't valid in its encoding raises an error that doesn't show it.
-    def self.bytes(name) = (String === name) ? name.b : raise(TypeError, "hertz takes a MIDI note's number or its name, such as Eb4, not #{name.inspect}")
+    def self.bytes(name)
+      # Matching text that's invalid in its encoding raises an error that doesn't show the text.
+      (String === name) ? name.b : raise(TypeError, "hertz takes a MIDI note's number or its name, such as Eb4, not #{name.inspect}")
+    end
     private_class_method :bytes
 
     def initialize(name) = @parts = NoteName.parts(name)

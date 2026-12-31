@@ -14,8 +14,7 @@ module Foley
     def room(at) = [size - at, 0].max
 
     def add(levels, at, factor)
-      # A number is applied in the loop that adds the levels, which takes half as
-      # long as another loop before it, and most factors are numbers.
+      # Most factors are numbers, and mixing applies one without a second pass over the levels.
       return add(factor.apply(levels), at, 1.0) if factor.is_a?(Ride)
 
       mix(Channel.heard(levels, at), [at, 0].max, factor)

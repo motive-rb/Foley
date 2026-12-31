@@ -6,7 +6,7 @@
 module Foley
   class Series
     def initialize(turns, ratio)
-      # A whole turn changes nothing, and the angle of thousands is less exact.
+      # Whole turns don't change a cosine, but they make the angle less exact.
       @angle = Curve::TURN * (turns % 1)
       @ratio = ratio
     end

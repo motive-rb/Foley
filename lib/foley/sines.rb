@@ -24,8 +24,7 @@ module Foley
     end
 
     private def summed(doubled)
-      # Clenshaw's recurrence adds up any number of harmonics with one sine and one
-      # cosine.
+      # Clenshaw's recurrence, which takes one sine and one cosine for any number of harmonics.
       sum = above = 0.0
       @highest_first.each { |loudness| sum, above = loudness + (doubled * sum) - above, sum }
       sum

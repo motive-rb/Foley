@@ -6,7 +6,7 @@
 module Foley
   class Follower < Measured.define(:clip, :over, :rate, :silent, :full, but: [:clip, :rate])
     def initialize(clip:, over:, rate:, silent: 0.0, full: 1.0)
-      # Data freezes itself in super, so the instance variable comes first.
+      # Data's initialize freezes the value, so @rms can't be set after super.
       @rms = Rms.new(clip, over, rate)
       super
     end

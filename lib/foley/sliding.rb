@@ -14,8 +14,10 @@ module Foley
 
     def call(index) = textured(Slide.swell(index.to_f / @size))
 
-    # The grain's draw comes first, then the band's and the sheen's.
-    private def textured(swell) = rubbed(swell, @slide.rough(drawn(0)))
+    private def textured(swell)
+      # The grain is an argument so that it draws first: the band and the sheen draw from the same noise.
+      rubbed(swell, @slide.rough(drawn(0)))
+    end
 
     private def rubbed(swell, rough) = blended * swell * rough
 

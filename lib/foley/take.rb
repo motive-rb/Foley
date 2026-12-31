@@ -3,8 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Seeds come from a digest, since Object#hash differs from one Ruby process to
-# the next.
+# Seeds come from a digest because Object#hash differs in every Ruby process.
 require "digest"
 
 module Foley

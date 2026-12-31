@@ -7,7 +7,7 @@ module Foley
   module Abridged
     def inspect = "#<data #{self.class} #{size} #{(size == 1) ? 'sample' : 'samples'}, lead=#{lead.inspect}>"
 
-    alias to_s inspect # Data's to_s is an alias of its inspect, which an override leaves as it was.
+    alias to_s inspect
 
     def pretty_print(printer) = printer.text(inspect)
   end

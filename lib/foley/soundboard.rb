@@ -8,10 +8,9 @@ module Foley
     def initialize(body, rate) = @resonances = body.map { it.start(rate) }
 
     def call(level, *)
-      # A resonance has to hear each sample once, and Ruby 4.0.6 to 4.0.10 call
-      # the block of Array#sum twice for the first element when the sum starts at
-      # a Float (https://bugs.ruby-lang.org/issues/22092 brought that in). So the
-      # sum starts at zero, and the level is added after.
+      # With sum(level), the first resonance would hear each sample twice: in Ruby
+      # 4.0.6 to 4.0.10, Array#sum calls its block twice for the first element when
+      # it starts at a Float (https://github.com/ruby/ruby/pull/19022).
       level + @resonances.sum { it.call(level) } #: Float
     end
   end
