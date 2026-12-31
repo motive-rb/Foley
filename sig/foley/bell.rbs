@@ -36,7 +36,7 @@ module Foley
   class Bell < Data
     include Sound
 
-    # Renders the sound in +take+.
+    # Renders the sound in `take`.
     def voice: (Take take) -> Voice
 
     # A bell of `length` seconds.

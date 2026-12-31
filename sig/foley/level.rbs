@@ -6,15 +6,17 @@ module Foley
   # can't listen, or you mix for a video or a service that asks for a loudness,
   # measure what you've recorded:
   #
-  #   clips = desk.record(take)
-  #   level = Foley::Level.of(clips, rate: 48_000)
-  #   level.loudness                      # => -16.2 or so, in LUFS
-  #   level.loudness(during: 12.0..14.5)  # that stretch alone
-  #   level.peak                          # => -5.7 or so, in dBTP
-  #   level.above(200.0).loudness         # what's left on a small speaker
+  # ```ruby
+  # clips = desk.record(take)
+  # level = Foley::Level.of(clips, rate: 48_000)
+  # level.loudness                      # => -16.2 or so, in LUFS
+  # level.loudness(during: 12.0..14.5)  # that stretch alone
+  # level.peak                          # => -5.7 or so, in dBTP
+  # level.above(200.0).loudness         # what's left on a small speaker
   #
-  #   bass = Foley::Level.of(desk.only(:bass).record(take), rate: 48_000)
-  #   level.loudness - bass.loudness      # how far the bass is below the mix
+  # bass = Foley::Level.of(desk.only(:bass).record(take), rate: 48_000)
+  # level.loudness - bass.loudness      # how far the bass is below the mix
+  # ```
   #
   # Foley measures loudness as broadcasters do, by
   # [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en), so you can compare
@@ -25,8 +27,10 @@ module Foley
   # To write a file at a loudness that a service asks for, bring the clips to it,
   # and hold their peaks down (#reaching):
   #
-  #   clips = level.reaching(-14.0, peak: -1.0)
-  #   file = Foley::Wave.new(clips, rate: 48_000).encoded
+  # ```ruby
+  # clips = level.reaching(-14.0, peak: -1.0)
+  # file = Foley::Wave.new(clips, rate: 48_000).encoded
+  # ```
   #
   # A Level is of the clips that you give, and not of the file that you write. A
   # Wave with `peak:` or `loudest:` turns the whole mix up or down, and its loudness
