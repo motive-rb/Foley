@@ -44,7 +44,7 @@ module Foley
     # ```
     #
     # To see the levels, ask for #levels. Two clips of the same length and #lead
-    # look alike here, so compare clips with <tt>==</tt>.
+    # look alike here, so compare clips with `==`.
     def inspect: () -> String
 
     # The same as #inspect.
