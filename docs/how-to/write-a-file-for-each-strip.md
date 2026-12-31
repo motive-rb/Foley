@@ -64,4 +64,4 @@ All the files start at 0 and are as long as the mix, so whoever gets them can li
 
 ## Say what they are
 
-Tell whoever gets the files that they're [16-bit WAVE files](../reference/wave-files.md), how many samples a second they have, and that they add up to the mix with every fader at 0 decibels. If you [brought the mix to a loudness](reach-a-loudness.md) with [`Level#reaching`](https://foley.setdef.com/docs/Foley/Level.html#method-i-reaching), the parts won't add up to that, because it turned the whole mix down around its peaks. Send the parts from before.
+Tell whoever gets the files that they're [16-bit WAVE files](../reference/wave-files.md), how many samples a second they have, and that they add up to the mix with every fader at 0 decibels. If you [brought the mix to a loudness](reach-a-loudness.md) with [`Level#reaching`](https://foley.setdef.com/docs/latest/Foley/Level.html#method-i-reaching), the parts won't add up to that, because it turned the whole mix down around its peaks. Send the parts from before.

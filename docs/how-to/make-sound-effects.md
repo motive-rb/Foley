@@ -367,4 +367,4 @@ Change one number at a time, and [listen after each](hear-a-sound.md). [What a s
 | Rounder, with less noise | Turn the noise down, with `noise` or `shaped` |
 | Different each time | [Give each play another `variation`](vary-repeated-sounds.md) |
 
-When one sound isn't enough, add what's missing with `over`, or put what comes next after it with `followed_by`. Two sounds of the same class, such as two [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html)s, have the same noise, so [call `varied(1)`](vary-repeated-sounds.md#vary-the-parts-of-one-sound) on one of them.
+When one sound isn't enough, add what's missing with `over`, or put what comes next after it with `followed_by`. Two sounds of the same class, such as two [`Burst`](https://foley.setdef.com/docs/latest/Foley/Burst.html)s, have the same noise, so [call `varied(1)`](vary-repeated-sounds.md#vary-the-parts-of-one-sound) on one of them.

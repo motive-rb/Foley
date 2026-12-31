@@ -43,7 +43,7 @@ File.binwrite("whistle.wav", Foley::Wave.new([clip], rate: 48_000, peak: -3.0).e
 ```
 <!-- SPDX-SnippetEnd -->
 
-- **[`Foley::Curve`](https://foley.setdef.com/docs/Foley/Curve.html)** has the shapes that most instruments are made of: `sine`, `rise`, `decay`, `fall`, and `release`. Here, the tone rises over 30 milliseconds and falls silent over its last 80. A sound that starts or stops at once clicks.
+- **[`Foley::Curve`](https://foley.setdef.com/docs/latest/Foley/Curve.html)** has the shapes that most instruments are made of: `sine`, `rise`, `decay`, `fall`, and `release`. Here, the tone rises over 30 milliseconds and falls silent over its last 80. A sound that starts or stops at once clicks.
 - **`include Foley::Timed`** adds the methods of a sound, such as `delayed` and `through`. A desk and a clip can play your class without it.
 
 The class can now do all that Foley's can:
@@ -60,7 +60,7 @@ desk = Foley::Desk.new(seconds: 2.0)
 ```
 <!-- SPDX-SnippetEnd -->
 
-For tones that ring and die away, add up [`Foley::Ringer`](https://foley.setdef.com/docs/Foley/Ringer.html)s, one for each tone:
+For tones that ring and die away, add up [`Foley::Ringer`](https://foley.setdef.com/docs/latest/Foley/Ringer.html)s, one for each tone:
 
 <!--
 SPDX-SnippetBegin
@@ -82,7 +82,7 @@ end
 
 ## Add noise
 
-Add a `source`, which returns the kind of noise: [`Foley::WhiteNoise`](https://foley.setdef.com/docs/Foley/WhiteNoise.html), or [`Foley::Hiss`](https://foley.setdef.com/docs/Foley/Hiss.html), which has less of the lows. Foley then calls `level` with the time and the noise there:
+Add a `source`, which returns the kind of noise: [`Foley::WhiteNoise`](https://foley.setdef.com/docs/latest/Foley/WhiteNoise.html), or [`Foley::Hiss`](https://foley.setdef.com/docs/latest/Foley/Hiss.html), which has less of the lows. Foley then calls `level` with the time and the noise there:
 
 <!--
 SPDX-SnippetBegin
@@ -109,7 +109,7 @@ The noise [goes by the name of the class](../explanation/seeds-and-variations.md
 
 ## Remember what came before
 
-Some sounds feed on themselves. In a plucked string, each level is made of two from one swing earlier. For those, write a `voice`, which takes the take and returns a [`Foley::Voice`](https://foley.setdef.com/docs/Foley/Voice.html): how many samples there are, and what gives each one.
+Some sounds feed on themselves. In a plucked string, each level is made of two from one swing earlier. For those, write a `voice`, which takes the take and returns a [`Foley::Voice`](https://foley.setdef.com/docs/latest/Foley/Voice.html): how many samples there are, and what gives each one.
 
 <!--
 SPDX-SnippetBegin

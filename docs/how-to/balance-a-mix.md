@@ -144,7 +144,7 @@ tune   -19.5 LUFS   -19.5 on a small speaker
 ```
 <!-- SPDX-SnippetEnd -->
 
-The last column leaves out what's below 200 hertz, as a phone's speaker does. The kick and the bass all but vanish there. If your listeners have phones, give a low part some higher tones: an `overtone` at 4 times the pitch of the bass instead of 2, or a [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html) with the kick.
+The last column leaves out what's below 200 hertz, as a phone's speaker does. The kick and the bass all but vanish there. If your listeners have phones, give a low part some higher tones: an `overtone` at 4 times the pitch of the bass instead of 2, or a [`Burst`](https://foley.setdef.com/docs/latest/Foley/Burst.html) with the kick.
 
 ## Check it in one channel
 

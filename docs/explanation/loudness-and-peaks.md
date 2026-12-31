@@ -37,7 +37,7 @@ There's a third number. A file has samples, and a speaker needs a smooth curve, 
 
 For a low note, the difference is nothing. For something bright, it can be large. Foley's white noise has no sample above full scale, and a player makes over 5 decibels more of it. A mix whose loudest sample is just below the ceiling can still crackle on someone's phone.
 
-So Foley measures the curve. That's what [`Level#peak`](https://foley.setdef.com/docs/Foley/Level.html#method-i-peak) is, and what a [`Wave`](https://foley.setdef.com/docs/Foley/Wave.html)'s `peak:` goes by. `loudest:` goes by the samples, which is what many programs mean by a peak. It's there for when you need exactly that, and it's rarely what you want.
+So Foley measures the curve. That's what [`Level#peak`](https://foley.setdef.com/docs/latest/Foley/Level.html#method-i-peak) is, and what a [`Wave`](https://foley.setdef.com/docs/latest/Foley/Wave.html)'s `peak:` goes by. `loudest:` goes by the samples, which is what many programs mean by a peak. It's there for when you need exactly that, and it's rarely what you want.
 
 And that's why so many targets say -1 rather than 0. Players differ a little in how they draw the curve, and turning a file into an MP3 or a video moves it again. One decibel is room for both.
 
@@ -47,7 +47,7 @@ There are two ways to make a mix louder.
 
 **Turn all of it up by one amount.** Nothing about the mix changes but its volume. You can go on until the highest peak reaches the ceiling, and no further. A `peak:` does this.
 
-**Hold the peaks down, and turn up the rest.** Now you can go further. Around each peak that would pass the ceiling, the whole mix dips for a moment, and you don't hear the dip as such. This is what a limiter does, and it's how [`Level#reaching`](https://foley.setdef.com/docs/Foley/Level.html#method-i-reaching) [gets to the number that you ask for](../how-to/reach-a-loudness.md).
+**Hold the peaks down, and turn up the rest.** Now you can go further. Around each peak that would pass the ceiling, the whole mix dips for a moment, and you don't hear the dip as such. This is what a limiter does, and it's how [`Level#reaching`](https://foley.setdef.com/docs/latest/Foley/Level.html#method-i-reaching) [gets to the number that you ask for](../how-to/reach-a-loudness.md).
 
 The second has a price. What you hold down is the difference between loud and quiet, and that difference is the drama. In music that's dense already, you can take a few decibels from it, and nobody minds. In a scene, it can be the whole point. A knock at the door is frightening because the room was so quiet. Bring that scene to the loudness of a pop song, and the knock can't get any louder, so the quiet comes up to meet it.
 

@@ -9,17 +9,9 @@
 name "Foley"
 theme "folio"
 
-// A reader arrives at the newest release's docs, not at a list of versions.
-root "latest"
-
 // GitHub Pages and foley.setdef.com both publish the site, and a search engine
 // is to show the second.
 canonical-root "https://foley.setdef.com/docs/"
-
-// Each version opens with the map of its docs, and not with the README at the
-// project's root, which is for GitHub. A version from before docs/ opens as it
-// did.
-main-page "docs/README.md"
 
 // What a reader comes for, in the order that a newcomer needs it.
 section "Tutorials" path="docs/tutorials/**"

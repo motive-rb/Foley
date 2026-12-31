@@ -85,7 +85,7 @@ clips = mix.record(take).map { Foley::Clip.record(it.shaped(fade), take) }
 ```
 <!-- SPDX-SnippetEnd -->
 
-A [`Master`](https://foley.setdef.com/docs/Foley/Master.html) has a `fade_in` and a `fade_out` too, but it's more than a fade. It bends every level so that none passes full scale, so even with a `drive` of 1, a level of 0.9 comes out as 0.72.
+A [`Master`](https://foley.setdef.com/docs/latest/Foley/Master.html) has a `fade_in` and a `fade_out` too, but it's more than a fade. It bends every level so that none passes full scale, so even with a `drive` of 1, a level of 0.9 comes out as 0.72.
 
 To stop a mix dead, echoes and all, give the desk a `stop`:
 
@@ -117,7 +117,7 @@ desk = Foley::Desk.new(seconds: 8.0).play(:cars, engine, at: 3.0, pan: crossing)
 
 ## Open or close a filter
 
-Both the `pitch` and the `q` of a [`Filter`](https://foley.setdef.com/docs/Foley/Filter.html) can move. People hear pitch in steps that multiply, so ease the sweep in, or most of it seems to happen at the start:
+Both the `pitch` and the `q` of a [`Filter`](https://foley.setdef.com/docs/latest/Foley/Filter.html) can move. People hear pitch in steps that multiply, so ease the sweep in, or most of it seems to happen at the start:
 
 <!--
 SPDX-SnippetBegin
@@ -132,7 +132,7 @@ swept = hush.through(Foley::Filter.new(:lowpass, opening, 2.0))
 
 ## Bend a pitch
 
-A [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) takes a `pitch` that moves, and so does a [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html). A `Horn`'s `breath` can move too, which makes a note swell and get brighter:
+A [`Horn`](https://foley.setdef.com/docs/latest/Foley/Horn.html) takes a `pitch` that moves, and so does a [`Mouth`](https://foley.setdef.com/docs/latest/Foley/Mouth.html). A `Horn`'s `breath` can move too, which makes a note swell and get brighter:
 
 <!--
 SPDX-SnippetBegin
@@ -146,7 +146,7 @@ horn = Foley::Horn.new(pitch: bend, harmonics: [0.5, 0.4, 0.25, 0.15], breath: s
 ```
 <!-- SPDX-SnippetEnd -->
 
-The other instruments' pitches are numbers. For a beep that glides, use a [`Tone`](https://foley.setdef.com/docs/Foley/Tone.html), which has a `from` and a `to`.
+The other instruments' pitches are numbers. For a beep that glides, use a [`Tone`](https://foley.setdef.com/docs/latest/Foley/Tone.html), which has a `from` and a `to`.
 
 ## Move a whole strip
 
@@ -168,7 +168,7 @@ desk = desk
 
 ## Let one sound move another
 
-[`Clip#following`](https://foley.setdef.com/docs/Foley/Clip.html#method-i-following) makes a setting out of how loud a clip is. The same can [turn music down under a voice](make-way-for-a-sound.md#follow-a-voice). Here, thunder opens the filter on the wind:
+[`Clip#following`](https://foley.setdef.com/docs/latest/Foley/Clip.html#method-i-following) makes a setting out of how loud a clip is. The same can [turn music down under a voice](make-way-for-a-sound.md#follow-a-voice). Here, thunder opens the filter on the wind:
 
 <!--
 SPDX-SnippetBegin

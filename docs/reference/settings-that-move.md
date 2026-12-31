@@ -11,25 +11,25 @@ A setting that can move takes a number, or any object with an `at` method that t
 
 | Setting | Counts | Time 0 is |
 | - | - | - |
-| [`Filter#pitch`](https://foley.setdef.com/docs/Foley/Filter.html#attribute-i-pitch) | Hertz | When the sound starts. In a strip's `filter`, when the mix starts |
-| [`Filter#q`](https://foley.setdef.com/docs/Foley/Filter.html#attribute-i-q) | How sharp | As for `Filter#pitch` |
-| [`Horn#breath`](https://foley.setdef.com/docs/Foley/Horn.html#attribute-i-breath) | From 0 to 1 | When the note starts |
-| [`Horn#pitch`](https://foley.setdef.com/docs/Foley/Horn.html#attribute-i-pitch) | Hertz | When the note starts |
-| [`Mouth#pitch`](https://foley.setdef.com/docs/Foley/Mouth.html#attribute-i-pitch) | Hertz | When the voice starts |
-| [`Play#gain`](https://foley.setdef.com/docs/Foley/Play.html#attribute-i-gain), the `gain:` of [`Desk#play`](https://foley.setdef.com/docs/Foley/Desk.html#method-i-play) | A factor | When the sound starts |
-| [`Play#pan`](https://foley.setdef.com/docs/Foley/Play.html#attribute-i-pan), the `pan:` of `Desk#play` | From -1 to 1 | When the sound starts |
-| [`Sound#shaped`](https://foley.setdef.com/docs/Foley/Sound.html#method-i-shaped) | A factor | When the sound starts |
-| [`Strip#dips`](https://foley.setdef.com/docs/Foley/Strip.html#attribute-i-dips), the `dips:` of [`Desk#strip`](https://foley.setdef.com/docs/Foley/Desk.html#method-i-strip) | From 0 to 1 | When the mix starts |
-| [`Strip#gain`](https://foley.setdef.com/docs/Foley/Strip.html#attribute-i-gain), the `gain:` of `Desk#strip` | A factor | When the mix starts |
-| [`Strip#share`](https://foley.setdef.com/docs/Foley/Strip.html#attribute-i-share), the `share:` of `Desk#strip` | From 0 to 1 | When the mix starts |
+| [`Filter#pitch`](https://foley.setdef.com/docs/latest/Foley/Filter.html#attribute-i-pitch) | Hertz | When the sound starts. In a strip's `filter`, when the mix starts |
+| [`Filter#q`](https://foley.setdef.com/docs/latest/Foley/Filter.html#attribute-i-q) | How sharp | As for `Filter#pitch` |
+| [`Horn#breath`](https://foley.setdef.com/docs/latest/Foley/Horn.html#attribute-i-breath) | From 0 to 1 | When the note starts |
+| [`Horn#pitch`](https://foley.setdef.com/docs/latest/Foley/Horn.html#attribute-i-pitch) | Hertz | When the note starts |
+| [`Mouth#pitch`](https://foley.setdef.com/docs/latest/Foley/Mouth.html#attribute-i-pitch) | Hertz | When the voice starts |
+| [`Play#gain`](https://foley.setdef.com/docs/latest/Foley/Play.html#attribute-i-gain), the `gain:` of [`Desk#play`](https://foley.setdef.com/docs/latest/Foley/Desk.html#method-i-play) | A factor | When the sound starts |
+| [`Play#pan`](https://foley.setdef.com/docs/latest/Foley/Play.html#attribute-i-pan), the `pan:` of `Desk#play` | From -1 to 1 | When the sound starts |
+| [`Sound#shaped`](https://foley.setdef.com/docs/latest/Foley/Sound.html#method-i-shaped) | A factor | When the sound starts |
+| [`Strip#dips`](https://foley.setdef.com/docs/latest/Foley/Strip.html#attribute-i-dips), the `dips:` of [`Desk#strip`](https://foley.setdef.com/docs/latest/Foley/Desk.html#method-i-strip) | From 0 to 1 | When the mix starts |
+| [`Strip#gain`](https://foley.setdef.com/docs/latest/Foley/Strip.html#attribute-i-gain), the `gain:` of `Desk#strip` | A factor | When the mix starts |
+| [`Strip#share`](https://foley.setdef.com/docs/latest/Foley/Strip.html#attribute-i-share), the `share:` of `Desk#strip` | From 0 to 1 | When the mix starts |
 
 "When the sound starts" is its first sample, also when [another moment of it is the one that lands](../explanation/time-and-cues.md#landing).
 
-`Mouth#pitch` and [`Mouth#vowel`](https://foley.setdef.com/docs/Foley/Mouth.html#attribute-i-vowel) also take points: a Hash whose keys are times and whose values are what the voice is then, such as `{ 0.0 => 165.0, 0.9 => 110.0 }`. In between, the voice moves in a straight line.
+`Mouth#pitch` and [`Mouth#vowel`](https://foley.setdef.com/docs/latest/Foley/Mouth.html#attribute-i-vowel) also take points: a Hash whose keys are times and whose values are what the voice is then, such as `{ 0.0 => 165.0, 0.9 => 110.0 }`. In between, the voice moves in a straight line.
 
 Every other setting is a number, and stays what it is for the whole sound.
 
-The filter inside a `Burst`, a `Puff`, a `Slide`, a [`Swish`](https://foley.setdef.com/docs/Foley/Swish.html), or a [`Scrape`](https://foley.setdef.com/docs/Foley/Scrape.html) can move, as any `Filter` can. A `Swish` and a `Scrape` add their rise to wherever its pitch is.
+The filter inside a `Burst`, a `Puff`, a `Slide`, a [`Swish`](https://foley.setdef.com/docs/latest/Foley/Swish.html), or a [`Scrape`](https://foley.setdef.com/docs/latest/Foley/Scrape.html) can move, as any `Filter` can. A `Swish` and a `Scrape` add their rise to wherever its pitch is.
 
 ## When Foley asks
 
@@ -45,7 +45,7 @@ An object without an `at` method raises `TypeError` where you give it. What `at`
 
 | Object | From | Moves |
 | - | - | - |
-| [`Follower`](https://foley.setdef.com/docs/Foley/Follower.html) | [`Clip#following`](https://foley.setdef.com/docs/Foley/Clip.html#method-i-following) | With how loud a clip is |
+| [`Follower`](https://foley.setdef.com/docs/latest/Foley/Follower.html) | [`Clip#following`](https://foley.setdef.com/docs/latest/Foley/Clip.html#method-i-following) | With how loud a clip is |
 | `Tween`, `Fade`, `Dial`, and a channel of a `Track` | [DopeSheet](https://github.com/motive-rb/DopeSheet) | As you write it |
 | A class of yours | | As you write it |
 

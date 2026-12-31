@@ -104,7 +104,7 @@ To keep the distance between quiet and loud, turn the whole mix up by one amount
 
 ## If you only need it loud enough
 
-Give [`Wave`](https://foley.setdef.com/docs/Foley/Wave.html) a `peak`. It turns the whole mix up or down by one factor, so that its highest moment is there:
+Give [`Wave`](https://foley.setdef.com/docs/latest/Foley/Wave.html) a `peak`. It turns the whole mix up or down by one factor, so that its highest moment is there:
 
 <!--
 SPDX-SnippetBegin

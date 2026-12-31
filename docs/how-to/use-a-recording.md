@@ -11,7 +11,7 @@ Before you publish a recording that somebody else made, check that its license l
 
 ## Read the file
 
-Install the gem with `gem install wavefile`. Then read the file as numbers from -1 to 1, in one channel, and make a [`Clip`](https://foley.setdef.com/docs/Foley/Clip.html) of them:
+Install the gem with `gem install wavefile`. Then read the file as numbers from -1 to 1, in one channel, and make a [`Clip`](https://foley.setdef.com/docs/latest/Foley/Clip.html) of them:
 
 <!--
 SPDX-SnippetBegin

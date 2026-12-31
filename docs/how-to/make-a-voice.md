@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to make a voice
 
-This guide shows you how to make a person, a creature, or a robot that sings, sighs, or growls. [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) makes vowels. It can't make consonants, so it can't say words.
+This guide shows you how to make a person, a creature, or a robot that sings, sighs, or growls. [`Mouth`](https://foley.setdef.com/docs/latest/Foley/Mouth.html) makes vowels. It can't make consonants, so it can't say words.
 
 ## Sing a note
 

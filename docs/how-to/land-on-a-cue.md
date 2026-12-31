@@ -9,7 +9,7 @@ This guide shows you how to make a sound come at the same moment as something th
 
 ## Work out the time of the cue
 
-[`Desk#play`](https://foley.setdef.com/docs/Foley/Desk.html#method-i-play) takes a time in seconds from the start of the mix. If your cue is a frame of a video, divide by the frame rate. In an editor that counts frames from 0, frame 84 of a video with 24 frames a second starts at 3.5 seconds:
+[`Desk#play`](https://foley.setdef.com/docs/latest/Foley/Desk.html#method-i-play) takes a time in seconds from the start of the mix. If your cue is a frame of a video, divide by the frame rate. In an editor that counts frames from 0, frame 84 of a video with 24 frames a second starts at 3.5 seconds:
 
 <!--
 SPDX-SnippetBegin

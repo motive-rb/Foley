@@ -19,7 +19,7 @@ What you get for it is this. You can hold two versions of a mix at once and ask 
 
 ## A take is a performance
 
-To get samples, you need two facts that the description doesn't have: how many samples there are in a second, and what the chance in it comes out as. Those two, a rate and [a seed](seeds-and-variations.md), are a [`Take`](https://foley.setdef.com/docs/Foley/Take.html).
+To get samples, you need two facts that the description doesn't have: how many samples there are in a second, and what the chance in it comes out as. Those two, a rate and [a seed](seeds-and-variations.md), are a [`Take`](https://foley.setdef.com/docs/latest/Foley/Take.html).
 
 <!--
 SPDX-SnippetBegin
@@ -41,7 +41,7 @@ Keeping the two apart means that a description can be rendered in more than one 
 
 ## A voice is what's in between
 
-While a sound is rendered, something has to remember where it is: how far a string has swung, or what went through the filter last. A description can't, since the same kick may be playing in five places. So Foley makes a voice from it, which remembers, and which is thrown away at the end. You only meet a [`Voice`](https://foley.setdef.com/docs/Foley/Voice.html) when you [write a sound that needs one](../how-to/write-an-instrument.md#remember-what-came-before).
+While a sound is rendered, something has to remember where it is: how far a string has swung, or what went through the filter last. A description can't, since the same kick may be playing in five places. So Foley makes a voice from it, which remembers, and which is thrown away at the end. You only meet a [`Voice`](https://foley.setdef.com/docs/latest/Foley/Voice.html) when you [write a sound that needs one](../how-to/write-an-instrument.md#remember-what-came-before).
 
 How long a voice lasts is settled before it starts. This is why every sound in Foley has an end, the wind included, and why a filtered sound stops when the sound does, though a filter might ring on a little.
 

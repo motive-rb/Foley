@@ -24,7 +24,7 @@ MELODY = [["E4", 1], ["G4", 1], ["A4", 1.5], ["G4", 0.5], ["E4", 1], [nil, 1], [
 ```
 <!-- SPDX-SnippetEnd -->
 
-A name is a capital letter, then `#` for a sharp or `b` for a flat, then the octave, as in `"F#3"` or `"Bb4"`. Middle C is `"C4"`. [`Foley.hertz`](https://foley.setdef.com/docs/Foley.html#method-c-hertz) turns a name into a frequency, which is what an instrument's `pitch` takes.
+A name is a capital letter, then `#` for a sharp or `b` for a flat, then the octave, as in `"F#3"` or `"Bb4"`. Middle C is `"C4"`. [`Foley.hertz`](https://foley.setdef.com/docs/latest/Foley.html#method-c-hertz) turns a name into a frequency, which is what an instrument's `pitch` takes.
 
 ## Play them one after another
 
@@ -53,7 +53,7 @@ Three things in there are easy to miss:
 - **The desk is longer than the tune,** by the 2.5 seconds that the last note rings for. A sound that's still going when the desk ends is cut off.
 - **The notes overlap.** A plucked string rings on while the next one starts, as on a guitar.
 
-An instrument that holds its note, such as a [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html), a [`Bass`](https://foley.setdef.com/docs/Foley/Bass.html), or a [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html), stops at the end of its `length`. Give each note the length of its beats:
+An instrument that holds its note, such as a [`Horn`](https://foley.setdef.com/docs/latest/Foley/Horn.html), a [`Bass`](https://foley.setdef.com/docs/latest/Foley/Bass.html), or a [`Pad`](https://foley.setdef.com/docs/latest/Foley/Pad.html), stops at the end of its `length`. Give each note the length of its beats:
 
 <!--
 SPDX-SnippetBegin
@@ -113,7 +113,7 @@ Use a number below 0 to go down.
 
 ## Check the tuning
 
-A note can come out wrong in [a sound that you built yourself](write-an-instrument.md). [`Foley.cents`](https://foley.setdef.com/docs/Foley.html#method-c-cents) measures how far a recording is from the pitch that you meant. There are 100 cents in a semitone, and few listeners notice less than 5.
+A note can come out wrong in [a sound that you built yourself](write-an-instrument.md). [`Foley.cents`](https://foley.setdef.com/docs/latest/Foley.html#method-c-cents) measures how far a recording is from the pitch that you meant. There are 100 cents in a semitone, and few listeners notice less than 5.
 
 Record the melody alone, and measure one note of it, here the first:
 

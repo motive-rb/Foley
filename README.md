@@ -195,7 +195,7 @@ An instrument can sound different in another version of Foley. Bundler keeps you
 - [Tutorials](docs/tutorials/README.md): two lessons for people who are new to audio. In the first you make a beat, and in the second you put sound to a scene.
 - [How-to guides](docs/how-to/README.md): one job each, such as [making common sound effects](docs/how-to/make-sound-effects.md), [hearing a sound while you work on it](docs/how-to/hear-a-sound.md), or [writing an instrument](docs/how-to/write-an-instrument.md).
 - [Reference](docs/reference/README.md): tables of the instruments, the units, and the settings that can move while a sound plays, and a list of Foley's terms beside those of other audio programs.
-- [API reference](https://foley.setdef.com/docs/Foley.html): every class and method, with its types, its defaults, and the errors that it raises.
+- [API reference](https://foley.setdef.com/docs/latest/Foley.html): every class and method, with its types, its defaults, and the errors that it raises.
 - [Explanation](docs/explanation/README.md): the ideas behind Foley, such as seeds, cues, and loudness.
 - [Changelog](CHANGELOG.md): what's different for you in each release.
 

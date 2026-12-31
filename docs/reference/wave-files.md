@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # WAVE files
 
-[`Wave#encoded`](https://foley.setdef.com/docs/Foley/Wave.html#method-i-encoded) returns the bytes of a WAVE file, as a String in the encoding `ASCII-8BIT`. Write it with `File.binwrite`.
+[`Wave#encoded`](https://foley.setdef.com/docs/latest/Foley/Wave.html#method-i-encoded) returns the bytes of a WAVE file, as a String in the encoding `ASCII-8BIT`. Write it with `File.binwrite`.
 
 > [!WARNING]
 > `File.write` can damage the file on Windows, where Ruby turns each byte 10 into the bytes 13 and 10.
@@ -43,8 +43,8 @@ file.byteslice(44..).unpack("s<*") # => [0, 32767, -32767, 16384]
 
    | Give | And this lands at that many decibels |
    | - | - |
-   | `peak:` | The highest level that a player makes, as [`Level#peak`](https://foley.setdef.com/docs/Foley/Level.html#method-i-peak) measures it |
-   | `loudest:` | The loudest sample, as [`Clip#loudest`](https://foley.setdef.com/docs/Foley/Clip.html#method-i-loudest) measures it |
+   | `peak:` | The highest level that a player makes, as [`Level#peak`](https://foley.setdef.com/docs/latest/Foley/Level.html#method-i-peak) measures it |
+   | `loudest:` | The loudest sample, as [`Clip#loudest`](https://foley.setdef.com/docs/latest/Foley/Clip.html#method-i-loudest) measures it |
 
 2. What's past 1 or -1 is cut off there.
 3. Each level is multiplied by 32,767, and rounded to the nearest whole number. Foley doesn't add dither.
@@ -55,6 +55,6 @@ The same description, rate, and seed give the same bytes on every system, with o
 
 ## Limits
 
-- **All the clips have to have the same length.** A [`Desk`](https://foley.setdef.com/docs/Foley/Desk.html) returns two that do. With others, `encoded` raises `IndexError`.
+- **All the clips have to have the same length.** A [`Desk`](https://foley.setdef.com/docs/latest/Foley/Desk.html) returns two that do. With others, `encoded` raises `IndexError`.
 - **Foley writes this format alone.** For 24 bits, or for another kind of file, hand a clip's `levels` to a library that writes it, or convert the file.
 - **Foley doesn't read files.** Another gem can, and Foley can [mix what it reads](../how-to/use-a-recording.md).
