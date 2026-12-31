@@ -16,15 +16,11 @@ Foley is a Ruby gem for the sounds in your game, app, or video. You describe a l
 
 ## How Foley compares
 
-- **The exact sound you want.** On [Freesound](https://freesound.org/), you search until somebody else's door is close enough. With Foley, you make the door, and you decide how heavy it is and how much it creaks.
-- **Nobody to credit.** On Freesound, you have to credit the author of many sounds, and some you can't use in anything that you sell. The sounds that you make with Foley are yours, to sell and license as you choose.
+- **The exact sound you want.** On [Freesound](https://freesound.org/), you search until somebody else's door is close enough, and you often owe its author credit. With Foley, you make the door, you decide how heavy it is and how much it creaks, and it's yours to sell.
 - **More than bleeps.** [jsfxr](https://sfxr.me/) makes 8-bit effects. Foley makes those, and footsteps, thunder, guitars, horns, and a voice that sings, and puts them all in a room that echoes.
 - **Players who breathe.** [RubyDSP](https://github.com/cichrrad/rubyDSP) gives you sine, square, and sawtooth waves, and white noise. Foley gives you a horn section: each player comes in at a slightly different moment and drifts a little out of tune, with breath in the note.
-- **Nothing to compile.** Everyone who installs RubyDSP needs a C++ compiler. Foley is Ruby alone, so `gem install foley` is all it takes, on Linux, macOS, and Windows.
 - **A build step, not a performance.** With [Sonic Pi](https://sonic-pi.net/), you press Record and wait while your music plays. With Foley, `rake` writes your sound files, on your computer or on a CI server without speakers.
-- **Changes that you can review.** Edit a recording, and all that Git can tell you is that binary files differ. Edit a sound in Foley, and the diff shows that `pitch: 140` is now `pitch: 120`.
 - **The same file, byte for byte.** The same code makes the same file every time, on Linux, macOS, and Windows. Change one sound in a mix, and the samples of all the others stay the same.
-- **Your AI agent can do it too.** It writes a sound in Ruby, and Foley measures the pitch and the loudness of what comes out, so an agent can check a sound that it can't hear.
 
 ## A first sound
 
