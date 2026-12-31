@@ -4,11 +4,11 @@
 module Foley
   # One strip of a desk being recorded, before its gain.
   class StripRecording
-    # The recording of +plays+, all those on +strip+, in +take+.
+    # The recording of `plays`, all those on `strip`, in `take`.
     def initialize: (Strip strip, Array[Play] plays, Take take) -> void
 
-    # The left and the right, +size+ samples long, through the strip's filter
-    # and dipping at +strikes+ seconds.
+    # The left and the right, `size` samples long, through the strip's filter
+    # and dipping at `strikes` seconds.
     def clips: (Integer size, Array[Float] strikes) -> Array[Clip]
 
     private def played: (Integer size) -> Array[Clip]

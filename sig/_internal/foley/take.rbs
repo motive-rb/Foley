@@ -3,7 +3,7 @@
 
 module Foley
   class Take
-    # Raises TypeError, with its name, for one of +times+ that isn't a number.
+    # Raises TypeError, with its name, for one of `times` that isn't a number.
     def self.check: (**untyped times) -> void
 
     # Renders `sound` in this take.

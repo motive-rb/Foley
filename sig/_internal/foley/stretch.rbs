@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A change to a clip that multiplies each level by +to+, then divides
-  # it by +from+, so that a level of +from+ becomes +to+.
+  # A change to a clip that multiplies each level by `to`, then divides
+  # it by `from`, so that a level of `from` becomes `to`.
   class Stretch < Data
-    # A change that takes +from+ to +to+.
+    # A change that takes `from` to `to`.
     def self.new: (Integer | Float to, Integer | Float from) -> instance
                 | (to: Integer | Float, from: Integer | Float) -> instance
 
-    # The change that multiplies each level by +factor+. A Ride is one already,
+    # The change that multiplies each level by `factor`. A Ride is one already,
     # by a factor that moves.
     def self.by: (Integer | Float | Ride factor) -> (Stretch | Ride)
 

@@ -4,11 +4,11 @@
 module Foley
   # One partial of struck metal.
   class Strike
-    # The partial +partial+, the +index+th, of +metal+.
+    # The partial `partial`, the `index`th, of `metal`.
     def initialize: (Metal metal, Partial partial, Integer index) -> void
 
-    # The level at +time+:
-    # <tt>(pair * 0.5 * level) * e ** (-time / tau)</tt>.
+    # The level at `time`:
+    # `(pair * 0.5 * level) * e ** (-time / tau)`.
     def at: (Integer | Float time) -> Float
 
     private def loud: (Integer | Float time) -> Float

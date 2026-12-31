@@ -4,10 +4,10 @@
 module Foley
   # The levels of a Swish.
   class Swishing
-    # The levels of +swish+, rendered in +take+.
+    # The levels of `swish`, rendered in `take`.
     def initialize: (Swish swish, Take take) -> void
 
-    # The level at the sample +index+; each index in turn, from 0.
+    # The level at the sample `index`; each index in turn, from 0.
     def call: (Integer index) -> Float
 
     private def swished: (Float progress) -> Float

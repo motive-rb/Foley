@@ -4,7 +4,7 @@
 module Foley
   # What is left of a desk when only some of its strips sound.
   class Solo
-    # The strips +names+ of +desk+, alone.
+    # The strips `names` of `desk`, alone.
     def initialize: (Desk desk, Array[Symbol] names) -> void
 
     # The desk that is left. Raises KeyError for a strip the desk doesn't

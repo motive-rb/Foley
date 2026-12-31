@@ -5,13 +5,13 @@ module Foley
   class Swish
     include Instrument
 
-    # The swell at +progress+, from 0 to 1 through the swish.
+    # The swell at `progress`, from 0 to 1 through the swish.
     def self.swell: (Integer | Float progress) -> Float
 
     # A Swishing.
     def sounding: (Take take) -> Swishing
 
-    # The filter's pitch at +progress+, from 0 to 1.
+    # The filter's pitch at `progress`, from 0 to 1.
     def pitch: (Integer | Float progress) -> Float
 
     # The pitch that the sweep starts from, which moves when the band does.

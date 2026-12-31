@@ -4,10 +4,10 @@
 module Foley
   # The levels of a Slide.
   class Sliding
-    # The levels of +slide+, rendered in +take+.
+    # The levels of `slide`, rendered in `take`.
     def initialize: (Slide slide, Take take) -> void
 
-    # The level at the sample +index+; each index in turn, from 0.
+    # The level at the sample `index`; each index in turn, from 0.
     def call: (Integer index) -> Float
 
     private def textured: (Float swell) -> Float
