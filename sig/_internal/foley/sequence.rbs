@@ -2,24 +2,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One sound and then another, which Sound#followed_by makes.
+  # What Sound#followed_by makes.
   class Sequence < Data
     include Sound
 
-    # `first`, and then `second`.
     def self.new: (playable first, playable second) -> instance
                 | (first: playable, second: playable) -> instance
 
-    # Raises TypeError for anything that isn't a sound.
+    # Raises TypeError for what isn't a sound.
     def initialize: (first: playable, second: playable) -> void
 
-    # The sound that plays first.
     attr_reader first: playable
 
-    # The sound that starts where the first ends.
     attr_reader second: playable
 
-    # Renders both in `take`.
     def voice: (Take take) -> Voice
   end
 end

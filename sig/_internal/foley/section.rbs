@@ -16,23 +16,16 @@ module Foley
 
     attr_reader cents: Float
 
-    # A seat for each player of a note of `length` seconds. Each of several has a place
-    # to itself in the cents, where `chance` puts it, so that no two are in step for
-    # long, and starts anywhere in the wave. If all started at one place in it, each note
-    # would start with a bump. The first starts with the note, and the last stops with
-    # it, so the note is as long as it says.
+    # A seat for each player of a note of `length` seconds. The first starts
+    # with the note, and the last stops with it.
     def seats: (Float length, Chance chance) -> Array[Seat]
 
-    # The seats of several.
     private def apart: (Float length, Chance chance) -> Array[Seat]
 
-    # A seat for each player, all on time.
     private def tuned: (Chance chance) -> Array[Seat]
 
-    # Where each player is in the cents, from 0, the lowest, to 1.
     private def places: (Chance chance) -> Array[Float]
 
-    # What a player at `place` multiplies the pitch by.
     private def tuning: (Float place) -> Float
   end
 end

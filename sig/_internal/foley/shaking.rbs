@@ -2,33 +2,34 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A Shake as one player does it.
+  # A Shake as one player does it. Each time is in seconds from the note's
+  # start.
   class Shaking
-    # How far from the width, the speed, and the start that are asked for a player can
-    # be, as a share of each. The mean speeds of six violinists were up to 13% from the
-    # mean of them all (Yang, Chew, and Rajab, 2013, Table 3).
+    # How far from the width, the speed, and the start that are asked for a
+    # player can be, as a share of each.
     APART: Float
 
-    # How much of a turn the loudness can be ahead of the pitch, or behind it. This and
-    # DECIBELS are judged and not measured.
+    # How much of a turn the loudness can be ahead of the pitch, or behind it.
     LAG: Float
 
-    # How much louder the note gets for each cent that the shake raises it, in decibels.
+    # How much louder the note gets for each cent that the shake raises it, in
+    # decibels.
     DECIBELS: Float
 
     # `shake`, as someone does it who leaves this much to `chance`.
     def self.of: (Shake shake, Chance chance) -> Shaking
 
-    # `shake`, a little wider or narrower, faster or slower, and sooner or later.
+    # `shake`, a little wider or narrower, faster or slower, and sooner or
+    # later.
     def self.varied: (Shake shake, Chance chance) -> Shake
 
     def initialize: (Shake shake, Chance chance) -> void
 
-    # How far the shake takes the note from its pitch, `time` seconds after it starts.
+    # How far the shake takes the note from its pitch at `time`.
     def cents: (Float time) -> Float
 
-    # How much louder it makes the note, in decibels, and how much brighter, in
-    # decibels for each octave above the pitch.
+    # How much louder it makes the note at `time`, in decibels, and how much
+    # brighter, in decibels for each octave above the pitch.
     def push: (Float time) -> Float
 
     @width: Widening

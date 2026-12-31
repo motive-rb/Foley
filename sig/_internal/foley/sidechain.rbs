@@ -2,16 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a strip of a desk dips under. Producers call the strip that makes
-  # another dip its sidechain.
+  # What a strip of a desk dips under.
   class Sidechain
-    # The sidechain of `strip`, whose name on `desk` is `name`.
     def initialize: (Symbol name, Strip strip, Desk desk) -> void
 
-    # When the strip it dips under strikes, in seconds, or an empty array when
-    # it dips under none. Raises KeyError when the desk doesn't have the strip
-    # that this one dips under, and ArgumentError when this one is told how far
-    # to dip and not under what.
+    # When the strip it dips under strikes, in seconds: an empty array when it
+    # dips under none. Raises KeyError when the desk doesn't have that strip,
+    # and ArgumentError when this one has `dips` and not `under`.
     def strikes: () -> Array[Float]
 
     private def check_dips: () -> void

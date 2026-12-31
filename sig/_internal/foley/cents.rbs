@@ -7,7 +7,7 @@ module Foley
     # How far `to` hertz is above `from`, in cents.
     def self.between: (Float from, Float to) -> Float
 
-    # What a pitch is multiplied by to move it up by `cents`.
+    # What to multiply a pitch by to move it up by `cents`.
     def self.factor: (Float cents) -> Float
   end
 end

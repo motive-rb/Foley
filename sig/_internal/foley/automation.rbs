@@ -3,48 +3,43 @@
 
 module Foley
   # Something that moves, such as a setting or a filter's gains, at any time in
-  # a sound. It asks for the thing every 5 milliseconds, and in between it moves
-  # in a straight line from one answer to the next.
+  # a sound. It asks for an answer every 5 milliseconds, and moves in a straight
+  # line from each to the next. Every time is in seconds.
   class Automation
-    # How many answers come before the one that `count` others come before, the one
-    # after it, and the one before it, in that order. The first of all has nothing
-    # before it, so it stands in for that.
+    # The places of three answers: the one at `count`, the one after it, and the
+    # one before it, or the first again when there's none before.
     def self.beside: (Integer count) -> [Integer, Integer, Integer]
 
-    # Which answer is nearest to `time`, counting from 0.
+    # The place of the answer nearest to `time`, from 0.
     def self.nearest: (Float time) -> Integer
 
-    # Which answer comes last before `time`, counting from 0, and how much of the
-    # way to the next one `time` is, from 0 to 1.
+    # The place of the last answer by `time`, from 0, and how much of the way to
+    # the next one `time` is, from 0 to 1.
     def self.place: (Float time) -> [Integer, Float]
 
     # The number a `share` of the way, from 0 to 1, between `from` and `to`.
     def self.between: (Float from, Float to, Float share) -> Float
 
-    # How many times it asks for each second of sound: often enough that nobody
-    # hears a jump as late, and seldom enough that a jump, drawn out from one
-    # answer to the next, doesn't click.
+    # How many answers it asks for in each second.
     PER_SECOND: Integer
 
-    # The automation of what the block gives for each time, in seconds. It calls
-    # the block once for each time, when it first needs that answer.
+    # The automation of what the block gives for each time. It calls the block
+    # once for each, when it first needs that answer.
     def initialize: () { (Float time) -> untyped } -> void
 
     # The number at `time`, for a block that gives numbers.
     def at: (Float time) -> Float
 
     # The number at `time` that the block makes of an answer, such as one gain
-    # of several: what it makes of the answer before, moving toward what it
-    # makes of the answer after.
+    # of several, moving from one answer's to the next's.
     def blend: (Float time) { (untyped answer) -> Float } -> Float
 
     # The answer nearest to `time`.
     def nearest_to: (Float time) -> untyped
 
-    # The answer nearest to `time`, then the answers on either side of it.
+    # The answer nearest to `time`, then the one after it and the one before it.
     def near: (Float time) -> Array[untyped]
 
-    # The answer that `count` others come before, kept once it's given.
     private def answer: (Integer count) -> untyped
 
     @ask: ^(Float) -> untyped

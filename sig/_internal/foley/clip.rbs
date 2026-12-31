@@ -5,11 +5,8 @@ module Foley
   class Clip
     include Abridged
 
-    # A copy changed by one of Foley's changes, which give measured levels for
-    # measured ones.
     private def changed: (_Change change) -> Clip
 
-    # What `change` gives for each level.
     private def each_changed: (_Change change) -> Array[Integer | Float]
   end
 end

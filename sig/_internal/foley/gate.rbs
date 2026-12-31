@@ -2,28 +2,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The gate of ITU-R BS.1770, which leaves the quiet blocks of a sound out of its
-  # loudness. Without it, a pause would make a mix quieter.
+  # The gate of ITU-R BS.1770, which leaves the quiet blocks of a sound out of
+  # its loudness.
   class Gate
-    # What the standard adds to the power in decibels, so that a tone of 997 Hz is
-    # as loud as it would be without the weighting.
+    # What the standard adds to the power in decibels.
     OFFSET: Float
 
-    # The power of a block at -70 LUFS. No block that quiet counts.
+    # The power of a block at -70 LUFS. Only a louder one counts.
     SILENCE: Float
 
     # The mean of `powers`, or 0 when there are none.
     def self.mean: (Array[Float] powers) -> Float
 
-    # The gate for blocks of these `powers`.
     def initialize: (Array[Float] powers) -> void
 
     # The loudness of the blocks that count, in LUFS, or `-Float::INFINITY` when
     # none do.
     def loudness: () -> Float
 
-    # The blocks that count: those less than 10 LUFS below the mean of all that
-    # aren't silent.
     private def loud: () -> Array[Float]
 
     @powers: Array[Float]

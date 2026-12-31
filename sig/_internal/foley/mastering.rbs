@@ -2,14 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A Master applied to a clip of a given size at a given rate.
+  # A Master applied to a clip, as a _Change.
   class Mastering
     # `master` for a clip of `size` samples at `rate` samples a second.
     def initialize: (Master master, Integer rate, Integer size) -> void
 
-    # `level`, the one at `index`, mastered:
-    # `tanh(level * fade_in * fade_out * drive)`, multiplied in that
-    # order.
     def call: (Float level, Integer index) -> Float
 
     private def rising: (Integer index) -> Float

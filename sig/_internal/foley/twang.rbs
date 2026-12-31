@@ -5,16 +5,16 @@ module Foley
   class Twang
     include Instrument
 
-    # A Twanging.
     def sounding: (Take take) -> Twanging
 
     # The harmonics that fit below half of `rate` samples a second.
     def harmonics: (Integer rate) -> Harmonics
 
-    # How many times the lowest harmonic has gone round at `time`.
+    # How many times the lowest harmonic has gone round at `time`, in seconds.
     def turns: (Float time) -> Float
 
-    # How much of the lowest harmonic's loudness is left at `time`.
+    # How much of the lowest harmonic's loudness is left at `time`, in seconds,
+    # from 1 to 0.
     def left: (Float time) -> Float
   end
 end

@@ -2,29 +2,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a player does to a note that nobody wrote, except to start and stop it. Each
-  # time is in seconds since the player started.
+  # What a player does to a note that nobody wrote, except to start and stop it.
   class Touch
     # How many decibels a sound gains when its level doubles.
     OCTAVE: Float
 
-    # The touch of someone who shakes the note this way and leaves this much to `chance`.
     def initialize: (Shake shake, Chance chance) -> void
 
-    # The `note` as it's written for `time`, with this touch.
+    # The `note` with this touch, `time` seconds after the player starts.
     def on: (Note note, Float time) -> Note
 
-    # The `note` with the loudness and the brightness that it has at `time`.
     private def colored: (Note note, Float time) -> Note
 
-    # How far the note is from its pitch.
     private def cents: (Float time) -> Float
 
-    # How much louder it is than written, in decibels.
     private def loudness: (Float time) -> Float
 
-    # How much brighter it is than written, as the power of its number that a harmonic's
-    # loudness is multiplied by.
     private def octave: (Float time) -> Float
 
     @scoop: Scoop

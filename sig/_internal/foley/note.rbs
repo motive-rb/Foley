@@ -2,17 +2,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a held note is at one time: its pitch, in hertz, and how loud each of its
-  # harmonics is, from the first up. What a player does to the note comes before the way
-  # it goes from there, so the peaks of a mouth stay where they are when the pitch shakes.
+  # What a held note is at one time: its pitch, in hertz, and how loud each of
+  # its harmonics is, from the first up, before they go their way (see _Way).
   class Note < Data
     def self.new: (Float pitch, Array[Float] loudnesses, ?_Way way) -> instance
 
     def initialize: (pitch: Float, loudnesses: Array[Float], ?way: _Way) -> void
 
-    # The harmonics of the first of `notes` that stay below half of `rate` in all of
-    # them. The rest are its neighbors in time, so a harmonic has faded out by the
-    # time that it's too high.
+    # The harmonics of the first of `notes` that stay below half of `rate` in
+    # all of them.
     def self.audible: (Array[Note] notes, Integer | Float rate) -> Sines
 
     # The highest pitch of `notes`, whichever way its wave goes.
@@ -22,6 +20,7 @@ module Foley
 
     attr_reader loudnesses: Array[Float]
 
+    # What the harmonics go through before they're heard.
     attr_reader way: _Way
 
     # The pitch without its sign: a pitch below 0 is the same wave, backward.
@@ -30,27 +29,26 @@ module Foley
     # The harmonics as loud as they are once they've gone their way.
     def heard: () -> Sines
 
-    # The note as loud as makes its harmonics add up to 1 once they've gone their way.
+    # The note as loud as makes its harmonics add up to 1 once they've gone
+    # their way.
     def evened: () -> Note
 
-    # The note at a `breath` from 0 to 1. Each harmonic loses the breath once, and once
-    # more for every octave that it's above the pitch.
+    # The note at a `breath` from 0 to 1 (Horn#breath).
     def blown: (Float breath) -> Note
 
     # The note this many `cents` higher.
     def bent: (Float cents) -> Note
 
-    # The note with each harmonic multiplied by what the block gives for its number.
+    # The note with each harmonic multiplied by what the block gives for its
+    # number, from 1.
     def weighted: () { (Integer number) -> Numeric } -> Note
 
-    # The note with each harmonic multiplied by `factor`.
     def scaled: (Float factor) -> Note
 
-    # The note this many `decibels` louder.
     def louder: (Float decibels) -> Note
 
-    # The note with each harmonic multiplied by its number to the power `octave`. Above
-    # 0, the note is brighter, and below, duller.
+    # The note with each harmonic multiplied by its number to the power
+    # `octave`. Above 0, the note is brighter, and below, duller.
     def tilted: (Float octave) -> Note
   end
 end

@@ -2,16 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a running filter remembers: its last two inputs and outputs, the
-  # newest first.
+  # What a running filter remembers: its last two inputs and outputs, the newest
+  # first, and all 0 at the start.
   class Memory
-    # The memory of a filter that has heard nothing yet: all 0.
     def initialize: () -> void
 
-    # The last two inputs.
     attr_reader inputs: Array[Float]
 
-    # The last two outputs.
     attr_reader outputs: Array[Float]
 
     # When the next input comes, in seconds from the filter's start, at `rate`
@@ -22,7 +19,6 @@ module Foley
     # each. Returns the output.
     def keep: (Float input, Float output) -> Float
 
-    # How many inputs it has heard.
     @count: Integer
   end
 end

@@ -10,10 +10,10 @@ module Foley
     # How long the noise takes to fall to 1/e, in seconds.
     FALL: Float
 
-    # The finger that plucks `sound`, in `take`.
     def initialize: (Object sound, Take take) -> void
 
-    # The noise at `time`; the time of each sample in turn, from 0.
+    # The noise at `time`, in seconds. Ask for each sample's time in turn, from
+    # 0.
     def scrape: (Float time) -> Float
 
     @noise: WhiteNoise

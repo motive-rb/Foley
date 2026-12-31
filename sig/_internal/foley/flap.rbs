@@ -15,15 +15,15 @@ module Foley
     # How much of the sound it takes away when it's shut, from 0 to 1.
     attr_reader depth: Float
 
-    # When it's open again.
+    # When it's open again, in seconds.
     def stop: () -> Float
 
     def over?: (Float time) -> bool
 
-    # How much of the sound it leaves at `time`, from 0 to 1.
+    # How much of the sound it leaves at `time`, from 0 to 1. The time has to be
+    # between #start and #stop.
     def left: (Float time) -> Float
 
-    # How far it has shut by `time`, from 0 to 1.
     private def shut: (Float time) -> Float
 
     private def share: (Float time) -> Float

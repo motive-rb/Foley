@@ -4,28 +4,20 @@
 module Foley
   # The vowels that a Mouth can make.
   module Vowel
-    # The four lowest peaks of each vowel, in hertz: the means of 45 men, to the nearest
-    # hertz, from Hillenbrand, Getty, Clark, and Wheeler, Acoustic characteristics of
-    # American English vowels, Journal of the Acoustical Society of America 97(5), 1995.
-    # They're in `vowdata.ds`, which the authors' data has beside the measurements
-    # (https://github.com/santiagobarreda/hillenbrand_et_al_1995). Its codes are the
-    # names here, but for `iy` (`ee`), `oa` (`oh`), and `uw` (`oo`). It has two more. `ei`,
-    # as in "hayed", is a glide from near `eh` toward `ee`, and `oo`, as in "hood", has no
-    # spelling that nobody would take for `oo` or `uh`.
+    # The four lowest peaks of each vowel, in hertz.
     PEAKS: Hash[Symbol, Array[Float]]
 
-    # Raises ArgumentError, which lists the vowels there are, when `given`, a name or
-    # points of them, has another, and an error for points that Points.timed refuses.
+    # Raises ArgumentError, which lists the vowels there are, when `given`, a
+    # name or points of them, has another, and what Points.timed raises.
     def self.check: (untyped given) -> void
 
     # The points of `given`: itself, or a single point for one name.
     def self.points: (untyped given) -> Hash[Float, untyped]
 
-    # The peaks at `time` of what `given` goes along, in hertz, from the lowest up. They
-    # move from one vowel to the next, as they do when a tongue does.
+    # The peaks of `given`, a name or points of them, at `time`, in hertz, from
+    # the lowest up.
     def self.peaks: (untyped given, Float time) -> Array[Float]
 
-    # The one of them at this `place`, from 0.
     def self.peak: (Points vowels, Float time, Integer place) -> Float
   end
 end

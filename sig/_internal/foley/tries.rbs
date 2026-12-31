@@ -2,45 +2,37 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The tries at bringing a sound to a loudness with its peaks held under a ceiling.
-  # Turning the sound up 1 decibel makes it less than 1 LUFS louder once peaks are held
-  # down.
-  #
-  # Each try finds the gain with an Outline, and then measures what it made. When that's
-  # off, the next try aims as much higher or lower.
+  # The tries at bringing a sound to a loudness with its peaks held under a
+  # ceiling.
   class Tries
     # How many times it tries.
     MOST: Integer
 
-    # How far off the loudness can be, in LUFS: as far as EBU Tech 3341 lets a meter be.
+    # How far off the loudness can be, in LUFS.
     NEAR: Float
 
-    # The tries at bringing what `press` holds, which was at `start`, to `loudness`, both
-    # in LUFS.
+    # The tries at bringing what `press` holds, which was at `start`, to
+    # `loudness`, both in LUFS.
     def initialize: (Press press, Float start, Float loudness) -> void
 
-    # The sound once it's there, from a try that aims at `aim` or from one after it, or nil
-    # when it can't get there.
+    # The sound once it's there, from a try that aims at `aim` or from one after
+    # it, or `nil` when it can't get there.
     def found: (?Float aim) -> (Level | nil)
 
-    # The nearest that the sound came, in LUFS: in the tries, or as loud as it gets.
+    # The nearest that the sound came, in LUFS: in the tries, or as loud as it
+    # gets.
     def nearest: () -> Float
 
-    # As loud as the sound gets, in LUFS.
     private def loudest: () -> Float
 
-    # The try that aims at `aim`, or nil when there are no more.
     private def pressed: (Float aim) -> (Level | nil)
 
-    # What comes of trying once more, after the try that aimed at `aim` came to
-    # `loudness`.
     private def again: (Float aim, Float loudness) -> (Level | nil)
 
     private def search: (Float aim) -> Search
 
     private def met?: (Level level) -> bool
 
-    # How far `loudness` is from what was asked for.
     private def away: (Float loudness) -> Float
 
     @press: Press
@@ -49,7 +41,6 @@ module Foley
 
     @loudness: Float
 
-    # How loud the sound came to be in each try so far, in LUFS.
     @heard: Array[Float]
   end
 end

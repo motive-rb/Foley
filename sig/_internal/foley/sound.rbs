@@ -2,13 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a method that takes a sound takes. The public signatures spell it out,
-  # since RDoc has no page for a type alias, and shows nothing of what it stands
-  # for.
+  # What a method that takes a sound takes. Spell it out in the public
+  # signatures: RDoc has no page for a type alias, and shows nothing of what it
+  # stands for.
   type playable = _Sound | _Instrument | _NoisyInstrument
 
   module Sound
-    # Raises TypeError for the first of `sounds` that Sound.of can't make a sound of.
+    # Raises TypeError for the first of `sounds` that Sound.of can't make a
+    # sound of.
     def self.check: (*untyped sounds) -> void
   end
 end

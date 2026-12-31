@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What takes one of a few names.
+  # Checks what takes one of a few names.
   module Choice
-    # Raises ArgumentError, with `what` takes it and what was given, when
-    # `given` is none of `choices`, of which there are at least two.
+    # Raises ArgumentError, with `what` takes the name, when `given` is none of
+    # `choices`, of which there are at least two.
     def self.check: (String what, untyped given, Array[Symbol] choices) -> void
   end
 end

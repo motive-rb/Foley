@@ -2,33 +2,27 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A number that wanders about 0, slowly and without a pattern: a sum of slow sines.
-  #
-  # Its spectrum is that of 1/f noise, which Ternström and Friberg propose for the pitch
-  # of a voice (STL-QPSR 30(3), 1989, section 4.4). What they tried is white noise
-  # through a resonance, which experts couldn't tell from the pitch of a singer. The
-  # sines don't remember anything, so a time can be asked for in any order. They can't
-  # stray, either: the sum is never above 3.5 times its standard deviation.
+  # A number that wanders about 0, slowly and without a pattern, and never
+  # further than 3.5 times its standard deviation. Ask for its times in any
+  # order.
   class Wander
-    # How many sines there are.
+    # How many sines it adds up.
     COUNT: Integer
 
     # The lowest rate that a sine can have, in turns a second.
     SLOWEST: Float
 
-    # How many times the lowest rate the highest is, which makes that 4 turns a second.
-    # Ternström and Friberg put slow drift at 3 to 5, and flutter above it.
+    # How many times the lowest rate the highest is.
     RANGE: Float
 
     # What a sum of COUNT sines is divided by for a standard deviation of 1.
     ROOT: Float
 
-    # The rate at `place`, from 0 to COUNT. Each place is as many times faster than the
-    # one before it, which makes the spectrum 1/f.
+    # The rate at `place`, from 0, the lowest, to COUNT, in turns a second.
     def self.rate: (Float place) -> Float
 
-    # A wander with a standard deviation of `spread`, from `waves`, which has the rate
-    # of each sine, and where it starts, in turns.
+    # A wander with a standard deviation of `spread`, from `waves`, which has
+    # the rate of each sine, and where it starts, in turns.
     def initialize: (Float spread, Array[[Float, Float]] waves) -> void
 
     # Where it is at `time`, in seconds.

@@ -8,7 +8,6 @@ module Foley
     # How long it is, and which of its samples lands.
     def extent: () -> Extent
 
-    # A voice of that extent, whose level at an index the block gives.
     private def reaching: (Extent extent) { (Integer index) -> Float } -> Voice
   end
 end

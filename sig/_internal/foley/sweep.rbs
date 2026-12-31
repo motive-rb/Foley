@@ -5,7 +5,6 @@ module Foley
   # The gains of a filter that moves, which take the place of a still filter's
   # Gains in a Biquad.
   class Sweep
-    # The gains of `filter` at `rate` samples a second.
     def initialize: (Filter filter, Integer rate) -> void
 
     # The output for `input`, given what the filter remembers, at the time that

@@ -2,40 +2,34 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a player can't help: how the pitch, the loudness, and the brightness of a note
-  # wander, each by itself.
+  # What a player can't help: how the pitch, the loudness, and the brightness of
+  # a note wander, each by itself. Each time is in seconds after the player
+  # starts.
   class Unsteadiness
-    # The standard deviation of the pitch, in cents. Eight singers who held a note as
-    # straight as they could had 10 to 13 (Ternström and Friberg, STL-QPSR 30(3), 1989,
-    # Table I), and 18 brass players a median of about 1.8 Hz, which is 7 cents at 440
-    # Hz (Lee et al., Journal of Movement Disorders, 2026, Figure 1B). Both count
-    # faster flutter, which a Wander leaves out, so this is a little less.
+    # The standard deviation of the pitch, in cents.
     CENTS: Float
 
-    # The standard deviation of the loudness, in decibels: the median of those brass
-    # players (Figure 1A).
+    # The standard deviation of the loudness, in decibels.
     LOUDNESS: Float
 
-    # The standard deviation of the brightness, in decibels for each octave above the
-    # pitch. From Luce and Clark's Figure 4 (1967), a trumpet that's 0.5 decibels louder
-    # gains about 0.4 for each octave, so this is about as much as the loudness.
+    # The standard deviation of the brightness, in decibels for each octave
+    # above the pitch.
     TILT: Float
 
-    # How much brighter or duller than written a note can be from its start to its end,
-    # in decibels for each octave above the pitch. It's what sets the tone of one player
-    # apart from the next one's. This one is judged and not measured.
+    # How much brighter or duller than written a note can be from its start to
+    # its end, in decibels for each octave above the pitch.
     TONE: Float
 
     def initialize: (Chance chance) -> void
 
-    # How far the note is from its pitch, `time` seconds after it starts.
+    # How far the note is from its pitch at `time`.
     def cents: (Float time) -> Float
 
     # How much louder it is than it's written, in decibels.
     def loudness: (Float time) -> Float
 
-    # How much brighter it is than it's written, in decibels for each octave above the
-    # pitch.
+    # How much brighter it is than it's written, in decibels for each octave
+    # above the pitch.
     def tilt: (Float time) -> Float
 
     @tone: Float

@@ -4,11 +4,10 @@
 module Foley
   # The levels of one player's note.
   class Player
-    # The levels of `rendition`, whose harmonics are `held` and whose noise is
-    # `breathing`.
     def initialize: (Rendition rendition, Held held, Breathing breathing) -> void
 
-    # The level at `time`, in seconds; each sample's time in turn, from 0.
+    # The level at `time`, in seconds. Ask for each sample's time in turn, from
+    # 0.
     def next: (Float time) -> Float
 
     @rendition: Rendition

@@ -8,7 +8,7 @@ module Foley
     # What a desk holds before you add to it.
     EMPTY: Hash[Symbol, untyped]
 
-    # When each strip that #only left out strikes, in seconds, by its name:
+    # When each strip that #only left out strikes, in seconds, by its name, for
     # those that a strip still on the desk dips under.
     attr_reader unheard: Hash[Symbol, Array[Float]]
 

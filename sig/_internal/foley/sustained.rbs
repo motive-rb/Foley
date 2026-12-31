@@ -25,16 +25,15 @@ module Foley
     def note: (Float time) -> Note
   end
 
-  # A note that people play: it rises, stays for as long as someone likes, and is
-  # released.
+  # A note that people play: it rises, stays for as long as someone likes, and
+  # is released.
   module Sustained : Object, _Sustainable
     include Instrument
 
-    # Raises ArgumentError for a `human` that isn't a number, 0 or more, and TypeError for
-    # a `shake` that isn't a Shake.
+    # Raises ArgumentError for a `human` that isn't a number, 0 or more, and
+    # TypeError for a `shake` that isn't a Shake.
     def self.check: (untyped human, untyped shake) -> void
 
-    # A Sustaining.
     def sounding: (Take take) -> Sustaining
   end
 end

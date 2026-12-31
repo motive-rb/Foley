@@ -5,14 +5,10 @@ module Foley
   class Horn
     include Sustained
 
-    # A seat for each player.
     def seats: (Chance chance) -> Array[Seat]
 
-    # The note as it's written for `time`, in seconds: its pitch, and the loudness that
-    # the breath leaves each harmonic.
     def note: (Float time) -> Note
 
-    # The breath at `time`, held between 0 and 1.
     private def blown: (Float time) -> Float
   end
 end

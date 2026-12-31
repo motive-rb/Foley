@@ -4,7 +4,7 @@
 module Foley
   class Gains
     # The output for `input`, given what the filter remembers of the samples
-    # before it: `b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2`, in that order.
+    # before it.
     def response: (Integer | Float input, Memory memory) -> Float
 
     private def fed: (Integer | Float input, Array[Integer | Float] inputs) -> Float

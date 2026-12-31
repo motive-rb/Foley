@@ -13,13 +13,10 @@ module Foley
 
     private def mixed: () -> Mix
 
-    # What follows the stop, up to the end.
     private def rest: () -> Array[Float]
 
     private def silence: () -> Mix
 
-    # The desk's strips, by name: in one order for all equal desks, since the
-    # order they add up in shows in the last bit.
     private def strips: () -> Array[[Symbol, Strip]]
 
     private def recorded: (Symbol name, Strip strip) -> Array[Clip]
@@ -30,7 +27,6 @@ module Foley
 
     @size: Integer
 
-    # When each strip dips, in seconds, by the strip's name.
     @strikes: Hash[Symbol, Array[Float]]
   end
 end

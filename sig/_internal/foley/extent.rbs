@@ -5,31 +5,27 @@ module Foley
   # Where a Voice lies in time, in samples: how long it is, and which of its
   # samples lands.
   class Extent < Data
-    # The extent of a voice `size` samples long that lands on its sample `lead`.
     def self.new: (size: Integer, lead: Integer | nil) -> instance
 
-    # The number of samples.
     attr_reader size: Integer
 
     # How many samples come before the one that lands, or `nil` when nobody has
     # said which does.
     attr_reader lead: Integer | nil
 
-    # That of this voice and another that start together. Which sample of the
-    # other lands counts only when nobody has said which of this one does.
+    # That of this voice and another that start together. The other's lead
+    # counts only when this one has none.
     def over: (Extent extent) -> Extent
 
-    # That of this voice after `samples` of silence. The same sample still lands.
+    # That of this voice after `samples` of silence.
     def delayed: (Integer samples) -> Extent
 
-    # That of this voice backward. The same sample still lands.
+    # That of this voice backward.
     def backward: () -> Extent
 
-    # The sample that the voice starts on, so as to land on the sample `landing`.
-    # Without a lead, that's where it starts.
+    # The sample that the voice starts on to land on the sample `landing`.
     def start: (Integer landing) -> Integer
 
-    # What the block gives for the lead, if there is one.
     private def led: () { (Integer lead) -> Integer } -> (Integer | nil)
   end
 end

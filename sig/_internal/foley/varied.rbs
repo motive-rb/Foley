@@ -2,24 +2,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A sound with other noise, which Sound#varied makes.
+  # What Sound#varied makes.
   class Varied < Data
     include Sound
 
-    # `sound` in the variation numbered `variation`.
     def self.new: (playable sound, Integer variation) -> instance
                 | (sound: playable, variation: Integer) -> instance
 
     # Raises TypeError for a `sound` that isn't one.
     def initialize: (sound: playable, variation: Integer) -> void
 
-    # The sound, with the noise it has until it's varied.
     attr_reader sound: playable
 
-    # Which variation it is (Take#varied).
     attr_reader variation: Integer
 
-    # Renders the sound in that variation of `take`.
     def voice: (Take take) -> Voice
   end
 end

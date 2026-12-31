@@ -2,14 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A few hundred samples of a sound, with those on either side that what plays
-  # between them is worked out from.
-  #
-  # Working out one level takes a multiplication for each of Interpolation::SIZE
-  # samples, and there are several levels between two samples, which is too much
-  # for a loop. So a Passage first works all of them out nearly, in Lanes, and then
-  # exactly only those near enough to the peak to be above it. It never passes over
-  # one that's higher, so the peak is the same as if it had worked out every one.
+  # A few hundred samples of a sound, and what plays between them.
   class Passage
     # The passage that `interpolation` makes of `levels`, which has REACH - 1 of
     # them before its samples, and REACH after.
@@ -24,8 +17,8 @@ module Foley
     # The least that `level` can be in Lanes, for any place.
     def least: (Float level) -> Integer
 
-    # What plays at `place`, ignoring sign, worked out from the samples up to the one
-    # at `last`.
+    # What plays at `place`, ignoring sign, worked out from the samples up to
+    # the one at `last`.
     def level: (Place place, Integer last) -> Float
 
     # `peak`, or the highest level that the passage plays between its samples,
@@ -35,17 +28,15 @@ module Foley
     # The samples, without those on either side.
     def samples: () -> Array[Float]
 
-    # The levels at each place, nearly worked out: each in the lane of the last sample
-    # that it's worked out from. A silent passage can't have them.
+    # The levels at each place, nearly worked out: each in the lane of the last
+    # sample that it's worked out from. A silent passage can't have them.
     def rows: () -> Hash[Place, Lanes]
 
     # The most that a level can be that's `near` in Lanes.
     def most: (Float near) -> Float
 
-    # The levels at every place, on both sides of silence.
     private def crests: () -> Array[Crests]
 
-    # `level` as a share of the loudest sample.
     private def share: (Float level) -> Float
 
     private def lanes: () -> Lanes

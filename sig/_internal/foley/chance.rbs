@@ -2,13 +2,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a player leaves to chance: draws that reach further, the more human the player
-  # is. At 0 they're all 0, so what's made with them is exact.
+  # What a player leaves to chance: draws that reach further, the more human the
+  # player is. At a `human` of 0, what's made with them is exact.
+  #
+  # What #place, #lean, #near, and #wander each draw depends on the calls before
+  # them, so a change to the order of the calls changes how every note sounds.
   class Chance
     # Raises ArgumentError for a `human` that isn't a number, 0 or more.
     def self.check: (untyped human) -> void
 
-    # How far the draws reach, where a measured player's is 1.
+    # How far the draws reach, where a good player's is 1.
     attr_reader human: Float
 
     def initialize: (Float human, Random random) -> void
@@ -16,23 +19,20 @@ module Foley
     # An even draw from 0 up to 1, however human the player is.
     def place: () -> Float
 
-    # A number up to `reach` either side of 0, more often near it than far: the sum of
-    # two even draws, whose standard deviation is 0.41 of the reach. Unlike a normal
-    # draw, it's never far out.
+    # A number up to `reach` either side of 0, times the #human, and more often
+    # near 0 than far from it.
     def lean: (Float reach) -> Float
 
-    # A number within a `share` of `number`, either way.
+    # `number`, more or less by up to a `share` of it, times the #human.
     def near: (Float number, Float share) -> Float
 
-    # How much of a sound is left when a `share` of the time is, from 0 to 1. For an exact
-    # player it's as much, and the more human the player, the less, so that a sound
-    # changes quickest at first, as one that dies by itself does.
+    # How much of a sound is left when a `share` of its time is, both from 0 to
+    # 1: as much for an exact player, and less, the more human the player is.
     def curved: (Float share) -> Float
 
-    # A Wander whose standard deviation is `spread`.
+    # A Wander whose standard deviation is `spread`, times the #human.
     def wander: (Float spread) -> Wander
 
-    # A sine for a Wander: its rate, in the `band` that's given, and where it starts.
     private def wave: (Integer band) -> [Float, Float]
 
     @random: Random

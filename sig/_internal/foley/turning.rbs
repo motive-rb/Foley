@@ -4,19 +4,15 @@
 module Foley
   # Where a shake is in its turns.
   class Turning
-    # The standard deviation of how late a turn is, in seconds. It makes the speed vary
-    # by about a tenth. Six violinists had 0.92 of 6.65 turns a second, from one note to
-    # the next as well as within each (Yang, Chew, and Rajab, 2013, Table 3). Because the
-    # time moves, and not the speed, the turns so far don't have to be added up.
+    # The standard deviation of how late a turn is, in seconds.
     UNEVEN: Float
 
     def initialize: (Shake shake, Chance chance) -> void
 
-    # How far it is from the middle, from -1 to 1, `time` seconds after the note starts,
-    # for something that follows it `lag` turns late.
+    # How far it is from the middle, from -1 to 1, `time` seconds after the note
+    # starts, for something that follows it `lag` turns late.
     def wave: (Float time, Float lag) -> Float
 
-    # How many turns it has made.
     private def turns: (Float time) -> Float
 
     @speed: Float

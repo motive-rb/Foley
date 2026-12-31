@@ -6,13 +6,10 @@ module Foley
   class Voiced < Data
     include Sound
 
-    # `sound`, with those methods.
     def self.new: (_Sound sound) -> instance
 
-    # The sound as it was given.
     attr_reader sound: _Sound
 
-    # Renders the sound in `take`.
     def voice: (Take take) -> Voice
   end
 end

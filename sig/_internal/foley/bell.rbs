@@ -5,10 +5,9 @@ module Foley
   class Bell
     include Instrument
 
-    # A Ringing.
     def sounding: (Take take) -> Ringing
 
-    # A Ringer for each partial.
+    # One for each partial.
     def ringers: () -> Array[Ringer]
 
     private def ringer: (Float ratio, Float loudness) -> Ringer

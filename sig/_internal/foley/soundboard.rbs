@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The body that a string is on, as it answers the string.
+  # The body that a string is on, as it answers the string: a _Change that adds
+  # what each resonance gives.
   class Soundboard
     # A board with the resonances of `body`, silent so far, at `rate` samples a
     # second.
     def initialize: (Array[Resonance] body, Integer rate) -> void
 
-    # `level`, the string's next, and what each resonance adds to it.
     def call: (Float level, *untyped) -> Float
 
     @resonances: Array[Biquad]

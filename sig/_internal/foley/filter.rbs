@@ -11,8 +11,8 @@ module Foley
     # Raises TypeError, with its name, for one of `filters` that isn't a Filter.
     def self.check: (**untyped filters) -> void
 
-    # What gives a running filter its response at `rate` samples a second: its
-    # #gains, or, for a filter that moves, its Sweep.
+    # What gives a running filter its response at `rate` samples a second: a
+    # Sweep for a filter that moves.
     def tuning: (Integer rate) -> (Gains | Sweep)
 
     private def settings: () -> Hash[Symbol, Float | _Moving]

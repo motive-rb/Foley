@@ -2,15 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A cutoff steep enough to take away whatever lies past a pitch: 48 decibels for
-  # each octave. It's a Butterworth filter of the eighth order, which is four of
-  # Foley's filters, one after another.
+  # A cutoff steep enough to take away whatever lies past a pitch: 48 decibels
+  # for each octave.
   module Cutoff
-    # The `q` of each of the four.
+    # The `q` of each filter.
     QS: Array[Float]
 
-    # The four filters of `kind`, `:lowpass` or `:highpass`, for a cutoff at
-    # `pitch` hertz.
+    # The four filters of `kind` for a cutoff at `pitch` hertz. A sound has to
+    # go through all of them.
     def self.filters: (:lowpass | :highpass kind, Integer | Float pitch) -> Array[Filter]
   end
 end

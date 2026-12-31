@@ -2,21 +2,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A loudness meter, as ITU-R BS.1770 describes one: it weighs a sound as ears
-  # do, and measures the power of overlapping blocks of it.
+  # A loudness meter, as ITU-R BS.1770 describes one: it measures the power of
+  # overlapping blocks of a sound.
   class Meter
     # How long each block is, in seconds.
     BLOCK: Float
 
-    # How many blocks start in each second. Three quarters of a block is in the
-    # next one too.
+    # How many blocks start in each second.
     PER_SECOND: Integer
 
     # A meter of `clips`, one for each speaker, at `rate` samples a second.
     def self.of: (Array[Clip] clips, Integer rate) -> Meter
 
-    # A meter of sounds with these `energies`, one for each speaker, already weighed,
-    # at `rate` samples a second.
+    # A meter of sounds with these `energies`, one for each speaker, already
+    # weighed (see Weighting), at `rate` samples a second.
     def initialize: (Array[Energy] energies, Integer | Float rate) -> void
 
     # How loud `span` is, in LUFS.
@@ -25,12 +24,11 @@ module Foley
     # The outline of the sounds, in stretches of `step` samples.
     def outline: (Integer step) -> Outline
 
-    # The mean power of each block of `span`, all speakers together. It leaves out
-    # what the last whole block leaves over. A span shorter than a block is one
-    # block, with silence after it.
+    # The mean power of each block of `span`, all speakers together. It leaves
+    # out what the last whole block leaves over. A span shorter than a block is
+    # one block, with silence after it.
     def powers: (Span span) -> Array[Float]
 
-    # The sample that each block starts on.
     private def starts: (Span span) -> Array[Integer]
 
     private def blocks: (Span span) -> Integer
@@ -39,7 +37,6 @@ module Foley
 
     @rate: Integer | Float
 
-    # How far apart the blocks start, in samples.
     @step: Float
 
     @size: Integer

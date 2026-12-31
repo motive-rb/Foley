@@ -3,7 +3,6 @@
 
 module Foley
   class Reverberator
-    # The delays `delays`, each `spread` samples longer.
     def self.lengths: (Array[Integer] delays, Integer spread) -> Array[Integer]
 
     private def combed: (Integer | Float input) -> Float

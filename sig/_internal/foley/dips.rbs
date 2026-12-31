@@ -2,24 +2,21 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A Dip at each strike of a mix. Where two overlap, the lower one counts.
+  # A Dip at each strike of a mix, as one _Change. Where two overlap, the lower
+  # one counts.
   class Dips
-    # `dip` at each of the samples `strikes`, for a clip `size` samples long.
+    # `dip` at each of the samples `strikes`, which can lie outside the clip,
+    # for one `size` samples long.
     def initialize: (Dip dip, Array[Integer] strikes, Integer size) -> void
 
-    # `level`, the one at `index`, dipped.
     def call: (Float level, Integer index) -> Float
 
-    # Brings the strip as near its lowest as each of `nearness`, from the sample
-    # `start` on.
     private def lay: (Array[Float] nearness, Integer start) -> void
 
     private def approach: (Integer index, Float near) -> void
 
-    # How near its lowest the strip is at each sample, from 0 to 1.
     @nearness: Array[Float]
 
-    # How much of its level the strip loses at each sample.
     @loss: Array[Float]
   end
 end

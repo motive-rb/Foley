@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What an Instrument needs from the class that includes it.
+  # What Instrument needs from the class that includes it.
   interface _Sounding
     # How long the sound lasts, in seconds.
     def length: () -> (Integer | Float)
@@ -11,12 +11,10 @@ module Foley
     def sounding: (Take take) -> _Level
   end
 
-  # A sound that lasts the nearest whole number of samples to its `length`, as
-  # most instruments do.
+  # A sound that lasts the nearest whole number of samples to its `length`.
   module Instrument : Object, _Sounding
     include Sound
 
-    # Renders the sound in `take`.
     def voice: (Take take) -> Voice
   end
 end

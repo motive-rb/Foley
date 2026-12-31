@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The check of what a caller gives for a number of something.
+  # Checks what a caller gives for a number of something.
   module Amount
-    # Raises TypeError, with its name and the `unit`, for one of the `given` that
-    # isn't a number.
+    # Raises TypeError, with its name and the `unit`, for one of the `given`
+    # that isn't a number.
     def self.check: (String unit, **untyped given) -> void
   end
 end

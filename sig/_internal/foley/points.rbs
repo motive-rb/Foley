@@ -2,25 +2,27 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Something that goes along points: what it is at each of some times, in seconds. In
-  # between, it moves in a straight line, and it stays where it is before the first
-  # point and after the last.
+  # Something that goes along points: what it is at each of some times, in
+  # seconds. In between, it moves in a straight line, and it stays where it is
+  # before the first point and after the last.
   class Points
-    # Raises an error, with the setting's name, for one of `settings` that isn't a number,
-    # a _Moving, or points of numbers: ArgumentError when it's points, and there are none,
-    # and TypeError for the rest. The `unit` is what the numbers count.
+    # Raises an error, with the setting's name, for one of `settings` that isn't
+    # a number, a _Moving, or points of numbers: ArgumentError when it's points,
+    # and there are none, and TypeError for the rest. The `unit` is what the
+    # numbers count.
     def self.check: (String unit, **untyped settings) -> void
 
     def self.measured: (String unit, Symbol name, Hash[untyped, untyped] points) -> void
 
-    # `points`, once it's known that there are some, each at a time that's a number.
+    # `points`, once it's known that there are some, each at a time that's a
+    # number. Raises what .check does.
     def self.timed: (Symbol name, Hash[untyped, untyped] points) -> Hash[untyped, untyped]
 
     # The points in `given`, if it's a Hash, or else `given`.
     def self.of: (untyped given) -> untyped
 
-    # How much of the way from `start` to `stop` `time` is, from 0 to 1: 0 when the two
-    # are one point.
+    # How much of the way from `start` to `stop` `time` is, from 0 to 1: 0 when
+    # the two are one point.
     def self.share: (Float time, Float start, Float stop) -> Float
 
     def initialize: (Hash[Float, untyped] points) -> void
@@ -28,14 +30,12 @@ module Foley
     # The number at `time`, for points that are numbers.
     def at: (Float time) -> Float
 
-    # The number at `time` that the block makes of a point, such as one peak of a vowel:
-    # what it makes of the point before, moving toward what it makes of the point after.
+    # The number at `time` that the block makes of a point, such as one peak of
+    # a vowel, moving from one point's to the next's.
     def blend: (Float time) { (untyped point) -> Float } -> Float
 
-    # The last point by `time`, or the first of all when there's none yet.
     private def reached: (Float time) -> [Float, untyped]
 
-    # The first point after `time`, or the last of all when there are no more.
     private def coming: (Float time) -> [Float, untyped]
 
     @points: Array[[Float, untyped]]

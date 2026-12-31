@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The highest level that one speaker plays, which can come between two samples.
-  # ITU-R BS.1770 calls it the true peak.
+  # The highest level that one speaker plays, which can come between two
+  # samples.
   class TruePeak
     # How many samples of the sound are worked out at a time.
     PIECE: Integer
@@ -11,31 +11,29 @@ module Foley
     # How many more samples a piece is worked out from than it has.
     MORE: Integer
 
-    # What comes before a sound, as far as what plays at its start depends on it.
+    # What comes before a sound, as far as what plays at its start depends on
+    # it.
     BEFORE: Array[Float]
 
     # What comes after a sound, as far as what plays at its end depends on it.
     AFTER: Array[Float]
 
-    # The first `size` of `levels`, `piece` at a time, each with MORE of those after it.
+    # The first `size` of `levels`, `piece` at a time, each with MORE of those
+    # after it.
     def self.pieces: (Array[Float] levels, Integer size, Integer piece) -> Array[Array[Float]]
 
-    # The peaks of `clip`, at `rate` samples a second.
     def initialize: (Clip clip, Integer rate) -> void
 
-    # The highest level played from the first sample of `span` up to the end of it,
-    # ignoring sign, or 0 when there's nothing in it. It starts from the loudest
-    # sample, and takes the passages that can play highest first, so that most of
-    # the others needn't be worked out.
+    # The highest level played from the first sample of `span` up to the end of
+    # it, ignoring sign, or 0 when there's nothing in it.
     def within: (Span span) -> Float
 
-    # The highest level played in every `step` samples of the sound, up to PIECE of
-    # them, as Highs gives them.
+    # The highest level played in every `step` samples of the sound, up to PIECE
+    # of them (see Highs).
     def highs: (Integer step) -> Array[Float]
 
     private def whole: () -> Span
 
-    # The level of the loudest sample in `span`.
     private def loudest: (Span span) -> Float
 
     private def passages: (Span span, ?Integer piece) -> Array[Passage]

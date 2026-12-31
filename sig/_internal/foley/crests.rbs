@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The levels that a Passage plays at one Place after each of its samples, on one
-  # side of silence, nearly worked out.
+  # The levels that a Passage plays at one Place after each of its samples, on
+  # one side of silence, nearly worked out.
   class Crests
     # The first lane that's worked out from as many samples as there are taps.
     FIRST: Integer
@@ -11,14 +11,12 @@ module Foley
     # Those on both sides of silence.
     def self.both: (Passage passage, Place place, Lanes near) -> Array[Crests]
 
-    # The levels of `passage` at `place`, which are `near`.
     def initialize: (Passage passage, Place place, Lanes near) -> void
 
-    # `peak`, or the highest of the levels, if that's higher. It works out exactly
-    # only those that may be above the peak found so far.
+    # `peak`, or the highest of the levels, worked out exactly, if that's
+    # higher.
     def lift: (Float peak) -> Float
 
-    # The last lane before the lane `before` whose level may be above `peak`.
     private def last: (Float peak, Integer before) -> Integer
 
     @passage: Passage

@@ -2,26 +2,23 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One channel of a mix: its levels, to which sounds' levels add.
+  # One channel of a mix, to which sounds' levels add.
   class Channel
     # Those of `levels` that land on the first sample of a channel or after it,
-    # when they start at the sample `at`.
+    # when they start at the sample `at`, which can be below 0.
     def self.heard: (Array[Float] levels, Integer at) -> Array[Float]
 
-    # A silent channel `size` samples long.
+    # A silent channel, `size` samples long.
     def initialize: (Integer size) -> void
 
-    # The number of samples.
     def size: () -> Integer
 
-    # How many samples there are from `at` to the end, or 0 when `at` is
-    # past it.
+    # How many samples there are from `at` to the end: 0 when `at` is past it.
     def room: (Integer at) -> Integer
 
-    # Adds each of `levels`, times `factor`, from the sample `at` on,
-    # leaving out any that would land before the first sample or past the
-    # last. A factor that rides starts at the first of the levels. Returns the
-    # channel.
+    # Adds `levels`, times `factor`, from the sample `at` on, and leaves out
+    # what lands outside the channel. A Ride starts at the first of the levels.
+    # Returns the channel.
     def add: (Array[Float] levels, Integer at, Float | Ride factor) -> Channel
 
     private def mix: (Array[Float] levels, Integer start, Float factor) -> void

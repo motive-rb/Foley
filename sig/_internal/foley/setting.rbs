@@ -5,7 +5,7 @@ module Foley
   # A setting that may move: a number, or anything that gives one `at` a time.
   module Setting
     # Raises TypeError, with the setting's name, for one of `settings` that's
-    # neither a number nor anything that answers `at`.
+    # neither.
     def self.check: (**untyped settings) -> void
 
     # Whether `setting` is anything but a number.

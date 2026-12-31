@@ -2,12 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The shape of one dip, in samples: a straight line down to its lowest at
-  # the strike, and another back up. When the depth moves, that's its shape at
-  # any one time, and it gets deeper or shallower as it goes.
+  # The shape of one dip, in samples: a straight line down to its lowest at the
+  # strike, and another back up.
   class Dip < Data
-    # A dip by `depth`, that falls over the `fall` samples before a strike
-    # and comes back over the `recovery` samples from it.
+    # A dip by `depth`, that falls over the `fall` samples before a strike and
+    # comes back over the `recovery` samples from it.
     def self.new: (Float | Ride depth, Integer fall, Integer recovery) -> instance
                 | (depth: Float | Ride, fall: Integer, recovery: Integer) -> instance
 
@@ -15,27 +14,24 @@ module Foley
     # mix.
     attr_reader depth: Float | Ride
 
-    # How many samples it falls over.
     attr_reader fall: Integer
 
-    # How many samples it takes to come back.
     attr_reader recovery: Integer
 
-    # `clips`, all one length, dipping at each of the samples `strikes`.
+    # `clips`, at least one and all of one length, dipping at each of the
+    # samples `strikes`.
     def apply: (Array[Clip] clips, Array[Integer] strikes) -> Array[Clip]
 
-    # How far down it is at each sample, from the start of the fall: from 0, not
-    # at all, to 1, by the whole depth.
+    # How near its lowest the dip is at each sample, from the start of the fall,
+    # from 0 to 1.
     def nearness: () -> Array[Float]
 
-    # How much of its level a strip loses at each sample from the first of a mix,
-    # given how far down it is there: `nearness` times the depth.
+    # How much of its level a strip loses at each sample from the first of a
+    # mix, when it's this near its lowest there.
     def loss: (Array[Float] nearness) -> Array[Float]
 
-    # How far down it is at each sample before the strike.
     private def falling: () -> Array[Float]
 
-    # The same, from the strike on.
     private def returning: () -> Array[Float]
   end
 end

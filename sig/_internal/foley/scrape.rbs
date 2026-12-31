@@ -5,16 +5,15 @@ module Foley
   class Scrape
     include Instrument
 
-    # A Scraping.
     def sounding: (Take take) -> Scraping
 
-    # The filter's pitch at `time`.
+    # The filter's pitch at `time`, in seconds.
     def pitch: (Float time) -> Float
 
     # Whether the filter moves at the sample `index`.
     def due?: (Integer index) -> bool
 
-    # The swell at `time`.
+    # How loud the scrape is at `time`, in seconds, from 0 to 1.
     def swell: (Float time) -> Float
 
     private def swept: (Float time) -> Float

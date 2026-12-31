@@ -16,12 +16,13 @@ module Foley
     @parts: MatchData
 
     # The MIDI number of `note`, which is that number already, or its name.
+    # Raises what .parts does.
     def self.midi: (untyped note) -> (Integer | Float)
 
-    # The parts of `name`, or the error that says what it has to be.
+    # The parts of `name`. Raises ArgumentError for a String that isn't a note's
+    # name, and TypeError for what isn't a String.
     def self.parts: (untyped name) -> MatchData
 
-    # The bytes of `name`, if it's text.
     def self.bytes: (untyped name) -> String
 
     def initialize: (untyped name) -> void
@@ -31,7 +32,6 @@ module Foley
 
     private def octave: () -> Integer
 
-    # How far the letter and its sharp or flat are above the C of the octave.
     private def semitones: () -> Integer
 
     private def part: (Symbol key) -> String

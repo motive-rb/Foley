@@ -2,25 +2,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The energy of a clip up to each of its samples: the sum of the squares of its
-  # levels. The energy of any stretch of it is then one subtraction.
+  # The energy of any stretch of a clip: the sum of the squares of its levels.
+  # What lies outside the clip is silent.
   class Energy
-    # The energy of `clip`.
     def initialize: (Clip clip) -> void
 
     # The energy from the sample `first` up to the sample `last`, which isn't
-    # counted. Before the clip's start and after its end there's none.
+    # counted.
     def between: (Integer first, Integer last) -> Float
 
-    # The root mean square of `size` samples from the sample `first`. Those outside the
-    # clip are silent.
+    # The root mean square of `size` samples from the sample `first`.
     def root: (Integer first, Integer size) -> Float
 
-    # The root mean square of every `step` samples. The last can have fewer, and
-    # silence after them.
+    # The root mean square of every `step` samples, with silence after the last
+    # of them.
     def roots: (Integer step) -> Array[Float]
 
-    # The energy of every sample before `index`.
     private def before: (Integer index) -> Float
 
     @totals: Array[Float]

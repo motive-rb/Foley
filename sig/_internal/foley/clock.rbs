@@ -2,12 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The levels of a sound whose level is a function of time.
+  # The levels of an instrument without noise.
   class Clock
-    # The levels of `sound`, rendered in `take`.
     def initialize: (_Instrument sound, Take take) -> void
 
-    # The level at the sample `index`.
     def call: (Integer index) -> (Integer | Float)
 
     @sound: _Instrument
@@ -15,13 +13,12 @@ module Foley
     @take: Take
   end
 
-  # The levels of a sound whose level is a function of time and noise.
+  # The levels of an instrument with noise.
   class NoisyClock
-    # The levels of `sound`, rendered in `take`, with its noise there.
     def initialize: (Object & _NoisyInstrument sound, Take take) -> void
 
-    # The level at the sample `index`; each index in turn, from 0, since
-    # each draws the next noise.
+    # The level at the sample `index`. Ask for each in turn, from 0, since each
+    # draws noise.
     def call: (Integer index) -> (Integer | Float)
 
     @sound: _NoisyInstrument
@@ -34,14 +31,12 @@ module Foley
   module Timed
     include Instrument
 
-    # A Clock.
     def sounding: (Take take) -> Clock
   end
 
   module Noisy
     include Instrument
 
-    # A NoisyClock.
     def sounding: (Take take) -> NoisyClock
   end
 end

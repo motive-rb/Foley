@@ -2,13 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The levels of a Thump, its phase stepped by its frequency at each
-  # sample.
+  # The levels of a Thump.
   class Thumping
-    # The levels of `thump`, rendered in `take`.
     def initialize: (Thump thump, Take take) -> void
 
-    # The level at the sample `index`; each index in turn, from 0.
+    # The level at the sample `index`. Ask for each in turn, from 0.
     def call: (Integer index) -> Float
 
     private def step: (Float time) -> Float

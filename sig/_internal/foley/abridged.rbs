@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A recording holds more levels than anyone can read, so it shows how many it
-  # has in their place, in an error, in a string, and in pp and irb.
+  # Shows a recording by its size and its lead, without its levels, of which a
+  # second has thousands.
   module Abridged : _Recording
-    # What a recording has, to be shown so.
+    # What Abridged needs from the class that includes it.
     interface _Recording
       def class: () -> Class
 
@@ -14,7 +14,7 @@ module Foley
       def lead: () -> (Integer | nil)
     end
 
-    # What pp hands to a value's pretty_print.
+    # What pp gives a value's pretty_print.
     interface _Printer
       def text: (String text) -> void
     end

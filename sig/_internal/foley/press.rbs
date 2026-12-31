@@ -7,19 +7,17 @@ module Foley
     # How many stretches the sound is in for each second.
     PER_SECOND: Float
 
-    # How many samples a stretch can have. In fewer than 8, the gain would move too much
-    # within the samples that a peak is worked out from.
+    # How many samples a stretch can have.
     SIZES: Range[Integer]
 
-    # How far below the ceiling the Limiter holds the peaks, in decibels. The gain
-    # moves a little even within the samples that a peak is worked out from, which can
-    # bring it out higher.
+    # How far below the ceiling the Limiter holds the peaks, in decibels.
     ROOM: Float
 
     # The sound of `level`, with nothing played above `peak` decibels.
     def initialize: (Level level, Float peak) -> void
 
-    # How loud the sound is about to be, in LUFS, turned up by `gain` decibels.
+    # How loud the sound is about to be, in LUFS, turned up by `gain` decibels
+    # (see Outline).
     def loudness: (Float gain) -> Float
 
     # The sound itself, turned up by `gain` decibels.
@@ -30,15 +28,10 @@ module Foley
 
     private def envelope: (Float gain) -> Envelope
 
-    # The gains, which are all `factor`, the same as `gain` decibels, when no peak
-    # would pass the ceiling.
     private def gains: (Float gain, Float factor) -> Array[Float]
 
-    # How many gains there are: one where each stretch starts, and one at the end.
     private def points: () -> Integer
 
-    # The most that the sound can be turned up before a peak passes the ceiling, in
-    # decibels.
     private def room: () -> Float
 
     private def outline: () -> Outline

@@ -3,24 +3,18 @@
 
 module Foley
   # Whole numbers side by side in one big Integer, each in a lane of 32 bits, so
-  # that Ruby multiplies, adds, and compares hundreds of them at once, in C. A
-  # loop over the same numbers takes many times longer, since Ruby spends most of it
-  # on the loop.
+  # that Ruby works on hundreds of them at once.
   #
-  # Multiplying two rows of lanes convolves them, as multiplying two polynomials
-  # does: lane `n` of the product is the sum of every lane of one times the lane of
-  # the other that makes `n` with it.
-  #
-  # Nothing keeps a number inside its lane, so whoever makes a row sees to it that
-  # none reaches 2 ** 30, in the row or in what it's multiplied by.
+  # Nothing keeps a number inside its lane. Whoever makes a row has to see to it
+  # that none reaches 2 ** 30, in the row or in what it's multiplied by.
   class Lanes
     # How many bits are in a lane.
     WIDTH: Integer
 
-    # Half of what a lane has room for: the value of its highest bit.
+    # The value of a lane's highest bit.
     HALF: Integer
 
-    # The most lanes that #last_above can look through: a Passage has 535.
+    # The most lanes that #last_above and #numbers can look through.
     LIMIT: Integer
 
     # A row with a 1 in every lane.
@@ -29,33 +23,30 @@ module Foley
     # A row with the highest bit of every lane set.
     TOPS: Integer
 
-    # A row of `numbers`, the first in lane 0. The 32 bits of a number below 0 are 2 ** 32
-    # too high, and turning its highest bit over and taking HALF away puts that right.
+    # A row of `numbers`, the first in lane 0.
     def self.of: (Array[Integer] numbers) -> Lanes
 
-    # A row with the highest bit of each of its first `size` lanes set.
+    # TOPS for the first `size` lanes alone.
     def self.tops: (Integer size) -> Integer
 
-    # A row whose lanes add up to `sum`, each times 2 ** WIDTH to the power of its
-    # place.
+    # A row whose lanes add up to `sum`, each times 2 ** WIDTH to the power of
+    # its place.
     def initialize: (Integer sum) -> void
 
-    # The two rows convolved.
+    # The two rows convolved: lane `n` is the sum of every lane of one times the
+    # lane of the other that makes `n` with it.
     def *: (Lanes other) -> Lanes
 
     # The row with every number negated.
     def -@: () -> Lanes
 
-    # The last lane before the lane `before` whose number is above `number`, or -1
-    # when there's none. It's where the highest bit is that's still set in what #raised gives.
+    # The last lane before the lane `before` whose number is above `number`, or
+    # -1 when there's none.
     def last_above: (Integer number, Integer before) -> Integer
 
-    # The number in every lane. TOPS makes them all positive, so that none takes 1 from the
-    # lane after it, and is then taken out of each lane by itself.
+    # The number in every lane, LIMIT of them.
     def numbers: () -> Array[Integer]
 
-    # Every lane with as much added as brings a number above `number` to HALF or more,
-    # and no other that far.
     private def raised: (Integer number) -> Integer
 
     attr_reader sum: Integer

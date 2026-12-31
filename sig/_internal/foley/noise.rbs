@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Noise through a running filter, such as a bandpass that leaves the
-  # rustle of paper.
+  # White noise through a running filter.
   class ColoredNoise
     # The white noise of `sound` in `take`, through `filter`, silent so far.
     def self.white: (Object sound, Take take, Filter filter) -> ColoredNoise
@@ -15,8 +14,8 @@ module Foley
     # The next draw, filtered.
     def next: () -> Float
 
-    # Moves the filter to `pitch` hertz, at `rate` samples a second, and
-    # keeps what it remembers.
+    # Moves the filter to `pitch` hertz, at `rate` samples a second
+    # (Biquad#retune).
     def retune: (Float pitch, Integer rate) -> Gains
 
     @noise: WhiteNoise

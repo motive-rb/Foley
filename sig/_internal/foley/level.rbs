@@ -3,7 +3,6 @@
 
 module Foley
   class Level
-    # What Level.of makes, and #above.
     def initialize: (Array[Clip] clips, Integer rate) -> void
 
     attr_reader clips: Array[Clip]
@@ -13,14 +12,12 @@ module Foley
     # How many samples the longest of the clips has.
     def size: () -> Integer
 
-    # The highest level that any of the clips plays in every `step` samples, as
-    # Highs gives them.
+    # The highest level that any of the clips plays in every `step` samples (see
+    # Highs).
     def highs: (Integer step) -> Array[Float]
 
-    # The highest level that any of the clips plays in `span`.
     private def highest: (Span span) -> Float
 
-    # Those of each clip, but for clips that play the same.
     private def peaks: () -> Array[TruePeak]
 
     def meter: () -> Meter

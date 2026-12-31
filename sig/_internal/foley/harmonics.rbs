@@ -2,29 +2,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The harmonics of a string, added up, each a fixed share as loud as the one
-  # before it, and then quieter by where the string is plucked. The pluck sends a
-  # wave along the string each way, and the level is the difference of the two.
+  # The harmonics of a plucked string, added up.
   class Harmonics
-    # The highest share. At 1, the sum in Series divides 0 by 0 once each turn, for
-    # as long as nothing has died away. The loudness of the 300th harmonic is within
-    # 0.03 dB of what it would be at 1.
+    # The highest `bright` that it takes. One above it counts as this.
     BRIGHTEST: Float
 
-    # How many harmonics of `pitch` there are up to `limit`, both in hertz: 0 for a
-    # pitch that isn't above 0.
+    # How many harmonics of `pitch` there are up to `limit`, both in hertz: 0
+    # for a pitch that isn't above 0.
     def self.below: (Float limit, Float pitch) -> Integer
 
-    # How loud `count` harmonics can be together when each is `bright` times as loud
-    # as the one before it, and the first is as loud as 1.
+    # How loud `count` harmonics can be together when each is `bright` times as
+    # loud as the one before it, and the first is as loud as 1.
     def self.loudest: (Integer count, Float bright) -> Float
 
     # The first `count` harmonics of `twang`.
     def initialize: (Twang twang, Integer count) -> void
 
-    # The level, from -1 to 1, once the lowest has gone round `turns` times and has
-    # `left` of its loudness left. The second then has the square of `left`, the
-    # third the cube, and so on.
+    # The level, from -1 to 1, once the lowest has gone round `turns` times and
+    # has `left` of its loudness left.
     def level: (Float turns, Float left) -> Float
 
     private def waves: (Float turns, Float ratio) -> Float

@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A voice's level, changed: what `change` gives for what `level` gives at each
-  # index, and the index.
+  # A voice's levels with a _Change made to each.
   class Changed
     def initialize: (_Level level, _Change change) -> void
 

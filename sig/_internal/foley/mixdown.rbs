@@ -4,30 +4,24 @@
 module Foley
   # Clips mixed at their offsets into one that holds them all.
   class Mixdown
-    # A mix of `clips`, each from the sample at the same index of
-    # `offsets`, rendered in `take`.
+    # A mix of `clips`, each from the sample at the same index of `offsets`.
     def initialize: (Take take, Array[Clip] clips, Array[Integer] offsets) -> void
 
-    # The mix, as one clip.
     def clip: () -> Clip
 
     private def mixed: () -> Channel
 
-    # How long the mix is, and which of its samples lands.
     private def extent: () -> Extent
 
     @layers: Array[Layer]
 
-    # One clip of a Mixdown: its voice, and the sample it starts from.
+    # One clip of a Mixdown: its voice, and the sample that it starts from.
     class Layer < Data
-      # `voice` from the sample `offset` on.
       def self.new: (Voice voice, Integer offset) -> instance
                   | (voice: Voice, offset: Integer) -> instance
 
-      # The clip, being played.
       attr_reader voice: Voice
 
-      # Where its first sample goes, in samples from the start of the mix.
       attr_reader offset: Integer
 
       # Where it ends, and which sample lands, from the start of the mix.

@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Something whose settings can move, each a number or a _Moving.
+  # Something whose settings can move, each a number or a _Moving. The class
+  # that includes this has a private #settings.
   module Movable : Data
     # The same thing as it is at `time`, in seconds, with a number for each
     # setting that moves.
     def at: (Float time) -> self
 
     # The same thing, whose settings Foley can ask for as often as it likes:
-    # each that moves is asked once every 5 milliseconds, and moves smoothly in
-    # between.
+    # each that moves is asked once every 5 milliseconds.
     def smooth: () -> self
 
     # What the block gives for this thing, as a factor for a sound's levels: a
@@ -18,13 +18,12 @@ module Foley
     # samples of `take`.
     def factor: (Take take) { (untyped) -> Float } -> (Float | Ride)
 
-    # Whether any of its numbers moves. A strip's filter isn't one of them.
+    # Whether any of its settings moves. A strip's filter isn't one of them.
     def moves?: () -> bool
 
     # The settings that can move, by name.
     private def settings: () -> Hash[Symbol, Float | _Moving]
 
-    # The same thing, with what the block gives for each of the settings.
     private def changed: () { (Float | _Moving setting) -> (Float | _Moving) } -> untyped
   end
 end

@@ -2,17 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Changes to a clip, one after another, as when a sound goes through several
-  # filters in a row. It's a change itself (see _Change).
+  # Changes to a clip, one after another, as one _Change.
   class Chain
-    # The chain of `filters`, each running at `rate` samples a second and silent so
-    # far.
+    # The chain of `filters`, each running at `rate` samples a second and silent
+    # so far.
     def self.start: (Array[Filter | Weighting] filters, Integer rate) -> Chain
 
-    # The chain of `changes`, in order.
     def initialize: (Array[Biquad] changes) -> void
 
-    # `level`, the one at the sample `index`, after every change.
     def call: (Float level, Integer index) -> Float
 
     @changes: Array[Biquad]

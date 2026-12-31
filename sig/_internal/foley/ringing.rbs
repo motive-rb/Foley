@@ -2,12 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A bell's levels, at each sample.
+  # The levels of a Bell.
   class Ringing
-    # The levels of `bell`, rendered in `take`.
     def initialize: (Bell bell, Take take) -> void
 
-    # The level at the sample `index`.
     def call: (Integer index) -> Float
 
     @ringers: Array[Ringer]

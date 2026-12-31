@@ -2,46 +2,41 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # How much of a sound's power there is at each pitch, in steps of 1 Hz or less.
-  # It adds up what it finds in each stretch of the sound, of a second or two.
+  # How much of a sound's power there is at each pitch, in steps of 1 Hz or
+  # less.
   class Spectrum
-    # The lowest pitch that counts, in hertz: nobody hears one lower.
+    # The lowest pitch that counts, in hertz.
     LOWEST: Float
 
     # How many times higher a note is than the one a semitone below it.
     SEMITONE: Float
 
-    # How many levels are worked through at a time, at `rate` samples a second: as
-    # many as make the steps 1 Hz or less.
+    # How many levels are worked through at a time, at `rate` samples a second.
     def self.size: (Integer rate) -> Integer
 
-    # The power that `fourier` finds at each frequency in all of `frames`, added up.
+    # The power that `fourier` finds at each frequency in all of `frames`, added
+    # up.
     def self.powers: (Array[Array[Float]] frames, Fourier fourier) -> Array[Float]
 
-    # The spectrum of a sound with these `levels`, at `rate` samples a second.
     def initialize: (Array[Float] levels, Integer rate) -> void
 
     # Every pitch that counts.
     def audible: () -> Band
 
-    # The pitches within a semitone of `pitch`.
+    # The pitches within a semitone of `pitch`, in hertz.
     def near: (Float pitch) -> Band
 
-    # The mean pitch of the power near `pitch`, in hertz: the middle of a note that
-    # wavers.
+    # The mean pitch of the power near `pitch`, in hertz.
     def center: (Float pitch) -> Float
 
-    # The first step at `pitch` or above it.
     private def above: (Float pitch) -> Integer
 
-    # The last step at `pitch` or below it.
     private def below: (Float pitch) -> Integer
 
     private def band: (Integer first, Integer last) -> Band
 
     @powers: Array[Float]
 
-    # How far apart the frequencies are, in hertz.
     @step: Float
   end
 end

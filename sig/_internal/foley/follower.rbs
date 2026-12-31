@@ -5,9 +5,9 @@ module Foley
   class Follower
     def self.new: (clip: Clip, over: Integer | Float, rate: Integer, ?silent: Integer | Float, ?full: Integer | Float) -> instance
 
+    # Raises what Rms.check does.
     def initialize: (clip: Clip, over: Integer | Float, rate: Integer, ?silent: Integer | Float, ?full: Integer | Float) -> void
 
-    # The clip it follows.
     attr_reader clip: Clip
 
     # How long a stretch each answer counts, in seconds.

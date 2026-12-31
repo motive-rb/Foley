@@ -5,17 +5,17 @@ module Foley
   class Slide
     include Instrument
 
-    # The swell at `progress`, from 0 to 1 through the slide:
-    # `sin(PI * progress ** 0.6) ** 1.5`.
+    # How loud the slide is at `progress`, both from 0 to 1.
     def self.swell: (Float progress) -> Float
 
-    # A Sliding.
     def sounding: (Take take) -> Sliding
 
-    # The grain's, the band's, and the sheen's filters, running at `rate`.
+    # The grain's, the band's, and the sheen's filters, in that order, running
+    # at `rate`.
     def filters: (Integer rate) -> Array[Biquad]
 
-    # The roughness from `grained`, the grain's filtered noise.
+    # The factor that `grained`, the grain's filtered noise, comes to for the
+    # slide's level.
     def rough: (Float grained) -> Float
 
     # The band's and the sheen's filtered noise, together.

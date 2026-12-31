@@ -2,26 +2,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A sound shaped by a level, which Sound#shaped makes.
+  # What Sound#shaped makes.
   class Shaped < Data
     include Sound
     include Movable
 
-    # `sound` shaped by `level`.
     def self.new: (playable sound, Integer | Float | _Moving level) -> instance
                 | (sound: playable, level: Integer | Float | _Moving) -> instance
 
-    # Raises TypeError for a `sound` that isn't one, or a `level` that's neither a
-    # number nor a _Moving.
+    # Raises TypeError for a `sound` that isn't one, or a `level` that's neither
+    # a number nor a _Moving.
     def initialize: (sound: playable, level: Integer | Float | _Moving) -> void
 
-    # The sound, as loud as it was.
     attr_reader sound: playable
 
-    # The factor its levels are multiplied by.
     attr_reader level: Float | _Moving
 
-    # Renders the sound in `take`, shaped.
     def voice: (Take take) -> Voice
 
     private def settings: () -> Hash[Symbol, Float | _Moving]

@@ -8,24 +8,19 @@ module Foley
     def new: (untyped instrument, Take take) -> _Level
   end
 
-  # An instrument that has nothing of Foley's, as a sound. The clock is given the
-  # instrument, not this, since an instrument's noise goes by its class.
+  # An instrument that has nothing of Foley's, as a sound with its noise.
   class Played < Data
     include Instrument
 
-    # `instrument`, whose levels `clock` asks for.
     def self.new: (_Instrument | _NoisyInstrument instrument, _Clockwork clock) -> instance
 
-    # The instrument.
     attr_reader instrument: _Instrument | _NoisyInstrument
 
-    # What asks it for its levels.
+    # What asks the instrument for its levels.
     attr_reader clock: _Clockwork
 
-    # How long the instrument lasts, in seconds.
     def length: () -> (Integer | Float)
 
-    # The instrument's levels in `take`.
     def sounding: (Take take) -> _Level
   end
 end

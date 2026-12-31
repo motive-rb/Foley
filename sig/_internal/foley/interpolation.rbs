@@ -2,12 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # What a player plays between the samples of a sound, worked out as ITU-R BS.1770
-  # describes: from the samples on either side, by a windowed sinc.
-  #
-  # The standard gives a filter of 12 taps, at 192,000 levels a second, as one that
-  # will do. It reads bright sounds, such as Foley's noise, up to 0.8 decibels low.
-  # This one has twice the taps, at twice the rate.
+  # What a player plays between the samples of a sound, as ITU-R BS.1770
+  # estimates it.
   class Interpolation
     # How many samples it takes from each side.
     REACH: Integer
@@ -18,15 +14,15 @@ module Foley
     # How many levels it works out for each second, at the least.
     RATE: Float
 
-    # How much of each of SIZE samples there is in the level at `place`, from 0, the
-    # REACHth of them, up to 1, the next.
+    # How much of each of SIZE samples there is in the level at `place`, above
+    # 0, the REACHth of them, and below 1, the next.
     def self.taps: (Float place) -> Array[Float]
 
-    # How much of a sample there is in a level that's `distance` samples away.
+    # How much of a sample there is in a level that's `distance` samples away,
+    # which can't be 0.
     def self.tap: (Float distance) -> Float
 
-    # The sine of `angle` over the angle, which isn't 0, since no place that it works
-    # out is at a sample.
+    # The sine of `angle` over the angle, which can't be 0.
     def self.sinc: (Float angle) -> Float
 
     # The places that part the way from one sample to the next into `steps`.

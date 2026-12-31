@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # How loud a clip is: the root mean square of its levels in stretches of one
-  # length, from 0 to 1.
+  # The root mean square of a clip's levels in stretches of one length, from 0
+  # to 1.
   class Rms
     # Raises TypeError for an `over` that isn't a number, and ArgumentError for
     # one that isn't longer than 0, or is infinite.
     def self.check: (Integer | Float over) -> void
 
     # Of `clip`, at `rate` samples a second, in stretches `over` seconds long,
-    # to the nearest sample, and one at least. Raises what Rms.check does.
+    # to the nearest sample, and one at least. Raises what .check does.
     def initialize: (Clip clip, Integer | Float over, Integer rate) -> void
 
     # The root mean square of the stretch with the sample `place` at its middle,
@@ -18,14 +18,10 @@ module Foley
     # the clip doesn't have the sample.
     def at: (Integer | Float place) -> Float
 
-    # Whether the clip is playing at the sample `place`.
     private def has?: (Integer | Float place) -> bool
 
-    # The first sample of the stretch with the sample `middle` at its middle.
     private def first: (Integer | Float middle) -> Integer
 
-    # The clip's energy, added up when first asked for, so that a follower
-    # that nobody asks costs nothing.
     private def energy: () -> Energy
 
     @clip: Clip

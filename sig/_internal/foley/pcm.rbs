@@ -2,13 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Levels as 16-bit PCM samples, little-endian, as a WAVE file holds them.
+  # Levels as 16-bit PCM samples, little-endian, as a WAVE file has them.
   class Pcm
-    # The sample a level of 1 becomes.
+    # The sample that a level of 1 becomes.
     FULL_SCALE: Integer
 
-    # Samples of levels times `gain`, so that a level of `1 / gain`
-    # is full scale.
+    # Samples of levels times `gain`.
     def initialize: (Float gain) -> void
 
     # `levels`, each scaled, cut to full scale, and rounded, as bytes.

@@ -2,11 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A sound that lands by one of its moments, which Sound#landing makes.
+  # What Sound#landing makes.
   class Landing < Data
     include Sound
 
-    # `sound`, whose moment `moment` seconds from its start is the one to place.
     def self.new: (playable sound, Integer | Float moment) -> instance
                 | (sound: playable, moment: Integer | Float) -> instance
 
@@ -14,13 +13,11 @@ module Foley
     # number.
     def initialize: (sound: playable, moment: Integer | Float) -> void
 
-    # The sound.
     attr_reader sound: playable
 
     # When the moment that lands comes, in seconds from the start of the sound.
     attr_reader moment: Float
 
-    # Renders the sound in `take`.
     def voice: (Take take) -> Voice
   end
 end

@@ -2,16 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The levels of a Sustained note, at each sample.
+  # The levels of a Sustained note.
   class Sustaining
-    # The levels of `note`, rendered in `take`.
     def initialize: (Object & Sustained note, Take take) -> void
 
-    # The level at the sample `index`; each index in turn, from 0.
+    # The level at the sample `index`. Ask for each in turn, from 0.
     def call: (Integer index) -> Float
 
-    # Every player of the note. Each draws from a variation of the take, so that no two
-    # draw the same.
     private def players: () -> Array[Player]
 
     private def seats: () -> Array[Seat]
@@ -28,8 +25,6 @@ module Foley
 
     @take: Take
 
-    # The note as it's written, which all its players read from, so that a setting that
-    # moves is asked for each time once.
     @notes: Automation
 
     @unison: Unison

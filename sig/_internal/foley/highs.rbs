@@ -2,14 +2,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The highest levels played in a Passage, one for every few samples, ignoring sign.
-  # Between the samples, each is the most that a nearly worked out one can be, which is
-  # too high by a thousandth of the passage's loudest sample at most.
+  # The highest levels played in a Passage, one for every few samples, ignoring
+  # sign. One can be too high, by a thousandth of the passage's loudest sample
+  # at most, and never too low.
   class Highs
-    # How many samples to work out at a time, so that every `step` of them are together.
+    # How many samples to give a passage, so that every `step` of them are
+    # together.
     def self.piece: (Integer step) -> Integer
 
-    # Those of the loudest of several speakers, in each place.
+    # Those of the loudest of several speakers, in each place. A shorter one is
+    # silent past its end.
     def self.loudest: (Array[Array[Float]] highs) -> Array[Float]
 
     def self.highest: (Array[Array[Float]] highs, Integer place) -> Float
@@ -19,19 +21,14 @@ module Foley
 
     def to_a: () -> Array[Float]
 
-    # The loudest of every `step` samples.
     private def samples: () -> Array[Float]
 
-    # Those at each place between the samples.
     private def between: () -> Array[Array[Float]]
 
-    # Those in `row`, a place's levels nearly worked out.
     private def nearly: (Lanes row) -> Array[Float]
 
-    # The numbers of `row` in whose lanes a level is.
     private def played: (Lanes row) -> Array[Integer]
 
-    # How far from 0 the furthest is in every `step` of `levels`.
     private def stepped: (Array[Integer | Float] levels) -> Array[Float]
 
     @passage: Passage
