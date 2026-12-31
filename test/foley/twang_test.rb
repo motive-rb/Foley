@@ -5,16 +5,12 @@
 
 require "test_helper"
 
-# A plucked string, checked against the sum of its harmonics, and measured as
-# someone who hears it would.
 class TwangTest < Minitest::Test
   TURN = 2 * Math::PI
   RATE = 8000
   STRING = Foley::Twang.new(pitch: 196.0, bright: 0.6, place: 0.2, ring: 0.5, length: 0.02)
   GUITAR = [Foley::Resonance.new(100.0, 0.8, 12.0), Foley::Resonance.new(200.0, 0.5, 15.0)].freeze
 
-  # Each of these makes a tone that a mistake in the sum would show: the brightest
-  # string, a dull one, its ends, and one that never dies away.
   STRINGS = [
     {},
     { bright: 0.0 },
@@ -97,7 +93,6 @@ class TwangTest < Minitest::Test
 
   private def levels(sound, take = @take) = Foley::Clip.record(sound, take).levels
 
-  # The levels of the string alone, without the noise of the pluck.
   private def string(twang) = levels(twang).zip(noise(twang)).map { |level, drawn| level - drawn }
 
   private def noise(twang)
@@ -105,7 +100,6 @@ class TwangTest < Minitest::Test
     Array.new(@take.round(twang.length)) { drawn.next * 0.1 * Math.exp(-it.fdiv(RATE) / 0.004) }
   end
 
-  # The level of the string's harmonics below half the rate, added up.
   private def harmonics(twang, time)
     number = twang.pitch.zero? ? 0 : (RATE / 2 / twang.pitch).floor
     loudnesses = Array.new(number) { twang.bright ** it }
@@ -117,26 +111,23 @@ class TwangTest < Minitest::Test
     Math.sin(Math::PI * harmonic * twang.place) * Math.sin(TURN * harmonic * twang.pitch * time) * fallen
   end
 
-  # How much of the tone at +pitch+ is left after one ring.
   private def fall(twang, pitch) = turning(twang, pitch).then { |early, late| late.abs / early.abs }
 
-  # How far the string's lowest tone is from +pitch+, by how far it gets ahead in
-  # half a second.
+  # Foley.cents is good to about a cent, and the test needs 0.1.
   private def cents(twang, pitch)
     early, late = turning(twang, pitch)
     1200 * Math.log2(1 + ((late / early).arg / (TURN * 0.5 * pitch)))
   end
 
-  # How much of the sound is its lowest tone.
   private def share(twang) = loudness(twang, twang.pitch) / Math.sqrt(string(twang)[400, 800].sum { it * it } / 800)
 
   private def loudness(twang, pitch) = tone(string(twang), pitch, 0.05).abs
 
-  # The tone at +pitch+ near the start, and half a second later.
+  # The two are half a second apart, which has to be STRING's `ring`.
   private def turning(twang, pitch) = string(twang).then { |levels| [0.05, 0.55].map { tone(levels, pitch, it) } }
 
-  # The tone at +pitch+ in the tenth of a second +from+ a time: how loud it is, and
-  # where in its turn a tone of just that pitch would have started.
+  # A Hann window keeps the string's other tones out, since 800 samples don't
+  # always hold whole turns of `pitch`.
   private def tone(levels, pitch, from) = Array.new(800) { swept(levels, pitch, (from * RATE).round + it) * (1 - Math.cos(TURN * it / 800)) }.sum / 400
 
   private def swept(levels, pitch, index) = Complex.polar(levels.fetch(index), -TURN * pitch * index / RATE)

@@ -5,7 +5,6 @@
 
 require "test_helper"
 
-# The instruments' levels, each checked against its formula at a few times.
 class InstrumentsTest < Minitest::Test
   TURN = 2 * Math::PI
 
@@ -110,6 +109,5 @@ class InstrumentsTest < Minitest::Test
     assert_equal [0, 1, 2, 3, 4, 5].map { |index| Math.tanh(0.5 * [index / 2.0, 1].min * [(6 - index) / 3.0, 1].min * 1.2) }, levels
   end
 
-  # The first +size+ draws of white noise that +sound+ makes in @take.
   private def draws(sound, size) = @take.stream(sound).then { |random| Array.new(size) { (random.rand * 2) - 1 } }
 end

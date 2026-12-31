@@ -5,13 +5,11 @@
 
 require "test_helper"
 
-# How far sounds are from the notes they should be, in cents.
 class CentsTest < Minitest::Test
   RATE = 8000
   OVERTONE = Foley::Partial.new(2.0, 0.35)
   BELL = [[1.0, 1.0], [2.0, 0.6], [2.76, 0.45], [5.4, 0.25]].map { Foley::Partial.new(*it) }
 
-  # Instruments, each playing a note of so many hertz.
   NOTES = {
     tone: -> (pitch) { Foley::Tone.new(wave: :triangle, from: pitch, to: pitch, length: 0.5, attack: 0.01) },
     bass: -> (pitch) { Foley::Bass.new(pitch:, overtone: OVERTONE, attack: 0.01, decay: 2.2, release: 0.03, length: 0.45) },
@@ -21,7 +19,6 @@ class CentsTest < Minitest::Test
     loud_overtone: -> (pitch) { Foley::Bass.new(pitch:, overtone: OVERTONE.with(level: 3.0), attack: 0.01, decay: 2.2, release: 0.03, length: 0.45) },
   }.freeze
 
-  # Sounds that nobody could sing: noise, drums, a slide, and a chord.
   UNPITCHED = {
     air: Foley::Air.new(length: 0.5),
     hat: Foley::Hat.new(decay: 70.0, length: 0.06),
@@ -33,7 +30,7 @@ class CentsTest < Minitest::Test
     nothing: Foley::Clip.new([]),
   }.freeze
 
-  # A note whose pitch wavers by 40 cents, five times a second.
+  # At 440 Hz, the pitch swings about 39 cents either way, five times a second.
   Singer = Data.define(:pitch, :length) do
     include Foley::Timed
 

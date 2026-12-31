@@ -5,13 +5,10 @@
 
 require "test_helper"
 
-# Sounds that land on their cue by another moment than their start: scissors
-# whose blades meet at the third sample, the loudest, at 1000 samples a second.
 class LandingTest < Minitest::Test
   SNIP = Foley::Clip.new([0.1, 0.2, 1.0, 0.5]).landing(0.002)
   CLICK = Foley::Clip.new([0.25])
 
-  # What can be made of a snip, and still lands where its blades meet.
   MADE = {
     before_another: SNIP.followed_by(CLICK),
     after_another: CLICK.followed_by(SNIP),
@@ -80,6 +77,5 @@ class LandingTest < Minitest::Test
 
   private def recorded(**) = Foley::Clip.record(SNIP, @take, **)
 
-  # The left of a mix with +sound+ in it.
   private def levels(sound, **) = Foley::Desk.new(seconds: 0.02).play(:effects, sound, **).record(@take).first.levels
 end

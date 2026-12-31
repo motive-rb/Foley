@@ -5,26 +5,22 @@
 
 require "test_helper"
 
-# Instruments that someone else writes, which know nothing of Foley: a length
-# and a level at each time, at 1000 samples a second.
 class InstrumentTest < Minitest::Test
   Trumpet = Data.define(:pitch, :length) do
     def level(time) = Math.sin(time * pitch * 2 * Math::PI) * Math.exp(-3 * time)
   end
 
-  # An instrument with noise, the kind of which is all it has of Foley's.
   Shaker = Data.define(:decay, :length) do
     def level(time, drawn) = drawn * Math.exp(-decay * time)
 
     def source = Foley::Hiss
   end
 
-  # A sound that makes its voice by itself, and has none of Sound's methods.
+  # Foley has to go by the `voice`, although there's a `length` and a `level` too.
   Click = Data.define(:length, :level) do
     def voice(take) = Foley::Voice.new(size: take.round(length), level: -> (_) { 0.5 })
   end
 
-  # An instrument with Sound's methods, and without a voice.
   Horn = Data.define(:length) do
     include Foley::Sound
 

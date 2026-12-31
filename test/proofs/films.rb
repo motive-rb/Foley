@@ -7,15 +7,8 @@ require "digest"
 require "json"
 require "foley"
 
-# The music of three short films, as their score renders it with Foley: a
-# stereo track at 48 kHz, in a take seeded 42, each call a different
-# variation, mastered with a fade and a soft clip, and written 1 dB below full
-# scale. films.json holds each film's length, every instrument call its score
-# made, in order, with the arguments it passed, and the SHA-256 of its WAVE
-# file.
-#
-# The code that chose the notes and their times, the grooves and the chord
-# progressions, stays with the films; films.json has only the calls it made.
+# films.json has the calls that the scores of three films made. The code that
+# chose the notes stays with the films.
 module FilmsProof
   RATE = 48_000
   FILMS = JSON.parse(File.read(File.join(__dir__, "films.json")))
@@ -27,13 +20,10 @@ module FilmsProof
   BELL = [[1.0, 1.0], [2.0, 0.6], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].map { Foley::Partial.new(*it) }
   MASTER = Foley::Master.new(fade_in: 0.3, fade_out: 1.5, drive: 1.2)
 
-  # What each call's gain is multiplied by. The films' synthesizer turned a
-  # sound in the middle down by 3 decibels on each side, and their scores
-  # were mixed with it.
+  # The scores were mixed with a synthesizer that turned a sound in the middle
+  # down by 3 decibels, and Foley doesn't.
   MIDDLE = Math.sqrt(0.5)
 
-  # One film's score, played call by call onto a desk with a strip for each
-  # kind of call.
   class Score
     def initialize(seconds)
       @take = Foley::Take.new(rate: RATE, seed: 42)
@@ -60,8 +50,6 @@ module FilmsProof
 
     def bell(time, note, gain, ring) = add(:bell, Foley::Bell.new(pitch: Foley.hertz(note), partials: BELL, ring:, damping: 1.0, attack: 0.002, length: ring * 2.5), time, gain)
 
-    # A key's click: its pitch and its place drawn from the take, in that
-    # order.
     def key_click(time)
       random = @take.random
       click = Foley::Hit.new(noise: 0.6, pitch: 2600 + (random.rand * 1400), tone: 1.0, decay: 260, length: 0.025)
@@ -75,7 +63,6 @@ module FilmsProof
 
   def self.names = FILMS.keys
 
-  # The SHA-256 of the film's WAVE file.
   def self.digest(name)
     film = FILMS.fetch(name)
     sha(Score.new(film["seconds"]).tap { it.play(film["calls"]) }.wave)

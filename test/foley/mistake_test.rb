@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# What can't be a setting or a sound is an error where it's given, before
-# anything is rendered.
 class MistakeTest < Minitest::Test
   Fader = Foley.const_get(:Fader)
   Backward = Foley.const_get(:Backward)
@@ -25,7 +23,6 @@ class MistakeTest < Minitest::Test
 
   MOUTH = Foley::Mouth.new(pitch: 100.0, vowel: :ah, attack: 0.0, release: 0.0, length: 0.1)
 
-  # Each place that takes a setting, by the setting's name.
   SETTINGS = {
     gain: [-> { DESK.play(:pad, KNOCK, at: 0.0, gain: it) }, -> { DESK.strip(:pad, gain: it) }, -> { Fader.new(gain: it) }],
     pan: [-> { DESK.play(:pad, KNOCK, at: 0.0, pan: it) }, -> { Fader.new(pan: it) }],
@@ -37,7 +34,6 @@ class MistakeTest < Minitest::Test
     level: [-> { KNOCK.shaped(it) }],
   }.freeze
 
-  # Each place that takes a sound.
   SOUNDS = [
     -> { DESK.play(:pad, it, at: 0.0) },
     -> { Foley::Clip.record(it, Foley::Take.new(rate: 1000, seed: 1)) },
@@ -56,7 +52,6 @@ class MistakeTest < Minitest::Test
 
   BAND = Foley::Filter.new(:lowpass, 400.0, 0.7)
 
-  # Each place that needs a filter, by its name there.
   FILTERS = {
     filter: [
       -> { KNOCK.through(it) },
@@ -73,7 +68,6 @@ class MistakeTest < Minitest::Test
     grain: [-> { Foley::Slide.new(band: BAND, sheen: BAND, grain: it, shimmer: 0.1, roughness: 6.0, length: 0.1) }],
   }.freeze
 
-  # Each place that takes a time, by its name there.
   TIMES = {
     at: [-> { DESK.play(:pad, KNOCK, at: it) }],
     delayed: [-> { KNOCK.delayed(it) }, -> { Delayed.new(KNOCK, it) }],

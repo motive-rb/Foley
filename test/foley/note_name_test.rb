@@ -5,7 +5,6 @@
 
 require "test_helper"
 
-# A note's pitch, asked for by its name in scientific pitch notation.
 class NoteNameTest < Minitest::Test
   def test_an_e_flat_is_311_13_hertz = assert_in_delta(311.13, Foley.hertz("Eb4"), 0.005)
 

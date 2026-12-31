@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# A time can be a whole number, as `attack: 1` is, and a sound is the same with
-# it as with the same time written as a Float.
 class WholeNumberTest < Minitest::Test
   def setup = @take = Foley::Take.new(rate: 10, seed: 1)
 

@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# A mix that stops dead 0.7 seconds in, while a steady drone and its echoes
-# still sound, at 1000 samples a second.
 class DeskStopTest < Minitest::Test
   ROOM = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
   DRONE = Foley::Clip.new([0.5] * 1000)

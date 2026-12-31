@@ -6,9 +6,6 @@
 require "test_helper"
 require "dope_sheet"
 
-# DopeSheet's parts, as settings that move. Each part here rises from 0 to 1
-# over a tenth of a second, from 0.1 on. The sound is a steady level of 1, so
-# that each sample is the gain there, at 1000 samples a second.
 class DopeSheetTest < Minitest::Test
   PARTS = {
     tween: DopeSheet::Tween.new(from: 0.0, to: 1.0, start: 0.1, duration: 0.1),

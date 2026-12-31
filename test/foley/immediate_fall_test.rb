@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# A pitch that falls in no time, or never does, is still a pitch, and a level
-# that falls in no time is gone at once.
 class ImmediateFallTest < Minitest::Test
   def setup = @take = Foley::Take.new(rate: 1000, seed: 1)
 

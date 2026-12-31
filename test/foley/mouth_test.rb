@@ -5,14 +5,13 @@
 
 require "test_helper"
 
-# A voice: its vowels, the points that it goes along, its size, and its growl.
 class MouthTest < Minitest::Test
   TURN = 2 * Math::PI
   RATE = 8000
-  # A tenth of a second holds whole turns of every harmonic.
   MOUTH = Foley::Mouth.new(pitch: 100.0, vowel: :ah, attack: 0.0, release: 0.0, length: 0.1, human: 0)
 
-  # The means of Hillenbrand et al. (1995) for men, in hertz.
+  # The mean steady-state formants of the 45 men in Hillenbrand et al. (1995), in
+  # hertz, worked out from the authors' data.
   PEAKS = {
     ah: [756, 1309, 2535, 3684],
     ae: [591, 1930, 2595, 3642],
@@ -35,7 +34,7 @@ class MouthTest < Minitest::Test
     end
   end
 
-  # Klatt's product of resonances (1980), for the second harmonic beside the first.
+  # Klatt's product of resonances (1980).
   def test_each_peak_multiplies_the_others
     let = -> (hertz) { [*PEAKS.fetch(:ah), 4500, 5500, 6500, 7500].inject(1.0) { |share, peak| share * ((peak ** 2) + 2500) / Complex(2500 + (peak ** 2) - (hertz ** 2), 100 * hertz).abs } }
 
@@ -74,8 +73,6 @@ class MouthTest < Minitest::Test
     assert_equal 'vowel takes a number of seconds for each point, not "0"', assert_raises(TypeError) { MOUTH.with(vowel: { "0" => :ah }) }.message
   end
 
-  # The second harmonic of a mouth twice as large, singing an octave lower, is where the
-  # first one's is against its peaks.
   def test_a_mouth_twice_as_large_has_its_peaks_half_as_high = [2, 7, 13].each { assert_in_delta loudness(MOUTH.with(pitch: 200.0), 200.0 * it), loudness(MOUTH.with(size: 2), 100.0 * it), 1e-9 }
 
   def test_a_mouth_has_a_size = [0.0, -1.0, nil].each { |size| assert_equal "size is a number above 0, and not #{size.inspect}", assert_raises(ArgumentError) { MOUTH.with(size:) }.message }
@@ -91,8 +88,6 @@ class MouthTest < Minitest::Test
 
   def test_a_pitch_too_high_for_the_rate_or_of_0_is_silent = [5000.0, 0.0].each { assert_equal [0.0], levels(MOUTH.with(pitch: it)).uniq }
 
-  # 30 hertz above a harmonic, where a smooth voice has nothing, and 70 flaps a second put
-  # what they take from the next one.
   def test_a_voice_gets_rougher_as_far_as_1
     noise = [0.0, 0.5, 1.0].map { between(MOUTH.with(rough: it)) }
 
@@ -142,10 +137,12 @@ class MouthTest < Minitest::Test
 
   private def levels(sound, seed: 1) = Foley::Clip.record(sound, Foley::Take.new(rate: RATE, seed:)).levels
 
-  # How loud the sine at +hertz+ is.
   private def loudness(sound, hertz) = share(levels(sound), hertz)
 
+  # Exact only when `waves` holds whole turns of `hertz`.
   private def share(waves, hertz) = 2 * waves.each_with_index.sum { |level, index| level * Complex.polar(1.0, -TURN * hertz * index / RATE) }.abs / waves.size
 
+  # A growl's 70 flaps a second put a tone 70 hertz below each harmonic, where a
+  # smooth voice has nothing.
   private def between(sound) = levels(sound).then { |waves| [630.0, 730.0, 830.0].sum { share(waves, it) } }
 end

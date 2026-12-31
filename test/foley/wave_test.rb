@@ -42,7 +42,8 @@ class WaveTest < Minitest::Test
     assert_equal [0, 0], unpack(bytes).last
   end
 
-  # A square wave plays about 2 decibels higher than its loudest sample.
+  # A square wave plays about 2 decibels higher than its loudest sample, so this
+  # fails if `peak` is taken for `loudest`.
   def test_scales_the_highest_level_played_to_peak_in_decibels = [0.1, 5.0].each { |gain| assert_in_delta(-1.0, peak_of(Foley::Wave.new([square(gain), square(gain / 2)], rate: 48_000, peak: -1.0)), 0.001) }
 
   def test_turns_every_level_by_one_factor_under_peak

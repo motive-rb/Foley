@@ -10,8 +10,8 @@ class BellTest < Minitest::Test
 
   def test_a_partial_at_a_ratio_of_1_without_damping_falls_to_1_over_e_in_its_ring = assert_in_delta 1 / Math::E, share_left(ratio: 1.0, ring: 0.1, damping: 0.0, after: 0.1)
 
-  # How much of a partial at 1000 Hz is left `after` that many seconds: a whole
-  # number of its turns, so that only the fall sets the two levels apart.
+  # `after` has to be whole turns of the partial, which is at 1000 Hz, so that
+  # both levels are at a crest.
   private def share_left(ratio:, after:, **fall)
     bell = Foley::Bell.new(pitch: 1000 / ratio, partials: [Foley::Partial.new(ratio, 1.0)], attack: 0.0, length: 0.5, **fall)
     levels = Foley::Clip.record(bell, Foley::Take.new(rate: 48_000, seed: 1)).levels

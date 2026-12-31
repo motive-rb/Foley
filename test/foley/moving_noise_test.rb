@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# The instruments that filter noise, each through a filter that moves. A
-# filter that's asked to be where it is anyway leaves the sound as it was.
 class MovingNoiseTest < Minitest::Test
   RATE = 8000
   BAND = Foley::Filter.new(:bandpass, 900.0, 1.4)
@@ -41,10 +39,8 @@ class MovingNoiseTest < Minitest::Test
     end
   end
 
-  # BAND, with settings that could move, and don't.
   private def moving = BAND.with(pitch: Knob.new { 900.0 }, q: Knob.new { 1.4 })
 
-  # The setting +name+ of BAND, doubling every hundredth of a second.
   private def rising(name) = { name => Knob.new { |time| BAND.public_send(name) * (2 ** (100 * time)) } }
 
   private def levels(sound) = sound.voice(@take).levels

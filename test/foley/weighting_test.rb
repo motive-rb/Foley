@@ -5,8 +5,8 @@
 
 require "test_helper"
 
-# The filters that weigh a sound as ears do, against the gains in ITU-R
-# BS.1770-6: Tables 1 and 2 for 48 kHz, and Tables 4 and 5 for 96 kHz.
+# The gains are those of ITU-R BS.1770-6: Tables 1 and 2 for 48 kHz, and Tables
+# 4 and 5 for 96 kHz.
 class WeightingTest < Minitest::Test
   Weighting = Foley.const_get(:Weighting)
 

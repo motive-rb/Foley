@@ -5,18 +5,17 @@
 
 require "test_helper"
 
-# How loud sounds are, by ITU-R BS.1770-6. A meter that EBU Tech 3341 accepts
-# is off by 0.1 at most.
+# EBU Tech 3341 accepts a meter that is off by up to 0.1.
 class LevelTest < Minitest::Test
   RATE = 16_000
   SILENT = -Float::INFINITY
 
-  # By the standard, a sine wave of 997 Hz at full scale, from one speaker.
+  # The tone and its loudness are from ITU-R BS.1770.
   def test_a_tone_at_full_scale_from_one_speaker_is_3_decibels_below_0 = assert_in_delta(-3.01, level(tone(0.0, seconds: 0.5, rate: 48_000), rate: 48_000).loudness, 0.01)
 
   def test_a_tone_is_as_loud_at_any_rate = [16_000, 22_050, 44_100, 48_000, 96_000].each { |rate| assert_in_delta(-23.0, both(tone(-23.0, seconds: 0.5, rate:), rate:).loudness, 0.1, rate) }
 
-  # What the standard's gains for 48 kHz do to each pitch, in decibels.
+  # What the 48 kHz gains of ITU-R BS.1770 do to each pitch, in decibels.
   def test_a_low_note_is_quieter_than_a_high_one_at_the_same_level = { 50.0 => -3.93, 997.0 => 0.69, 3500.0 => 3.91 }.each { |pitch, change| assert_in_delta(-23.7 + change, level(tone(-20.0, pitch:, seconds: 0.5)).loudness, 0.1, pitch) }
 
   def test_a_quiet_stretch_doesnt_make_a_mix_quieter
@@ -77,7 +76,6 @@ class LevelTest < Minitest::Test
     assert_in_delta(-30.0, Foley::Level.of(pad, rate: RATE).loudness, 0.1)
   end
 
-  # How much of a note is left above 200 Hz, in decibels, by its pitch.
   def test_the_notes_below_a_pitch_can_be_left_out = { 100.0 => -48.2, 200.0 => -3.0, 400.0 => 0.0, 3000.0 => 0.0 }.each do |pitch, left|
     level = level(tone(0.0, pitch:))
     whole, above = [level, level.above(200.0)].map { it.loudness(during: 0.5..) }
@@ -108,7 +106,6 @@ class LevelTest < Minitest::Test
 
   private def both(clip, rate: RATE) = Foley::Level.of([clip, clip], rate:)
 
-  # A sine wave whose peak is at +decibels+, where 0 is full scale.
   private def tone(decibels, pitch: 997.0, seconds: 1.0, rate: RATE)
     peak = 10 ** (decibels / 20.0)
     Foley::Clip.new(Array.new((seconds * rate).round) { peak * Math.sin(2 * Math::PI * pitch * it / rate) })

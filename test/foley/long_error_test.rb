@@ -6,12 +6,10 @@
 require "test_helper"
 require "pp"
 
-# An error about a recording shows what it is, and not every level in it.
 class LongErrorTest < Minitest::Test
   CLIP = Foley::Clip.new([0.123456789] * 48_000)
   DESK = Foley::Desk.new(seconds: 1.0)
 
-  # Each gives a recording, or two, where something else goes.
   MISTAKES = [
     -> { DESK.play(:bed, [CLIP, CLIP], at: 0.0) },
     -> { Foley::Clip.record([CLIP, CLIP], Foley::Take.new(rate: 48_000, seed: 1)) },
@@ -20,7 +18,6 @@ class LongErrorTest < Minitest::Test
     -> { DESK.strip(:bed, filter: Foley::Level.of([CLIP], rate: 48_000).tap(&:loudness).tap(&:peak)) },
   ].freeze
 
-  # What has a clip in it, as a console shows it.
   HOLDERS = [
     CLIP,
     CLIP.following(over: 0.1, rate: 48_000),

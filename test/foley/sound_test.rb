@@ -5,7 +5,6 @@
 
 require "test_helper"
 
-# Sounds made of other sounds, at 1000 samples a second.
 class SoundTest < Minitest::Test
   KNOCK = Foley::Clip.new([1.0, 0.5])
   RATTLE = Foley::Clip.new([0.25, 0.25, 0.25])

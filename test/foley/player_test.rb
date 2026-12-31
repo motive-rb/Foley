@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# A held note as someone plays it: how it starts and stops, how it wanders, how it
-# shakes, and how the players of a section differ.
 class PlayerTest < Minitest::Test
   Chance = Foley.const_get(:Chance)
   Scoop = Foley.const_get(:Scoop)
@@ -18,12 +16,10 @@ class PlayerTest < Minitest::Test
 
   TURN = 2 * Math::PI
   RATE = 8000
-  # The first harmonic and the eighth, at 200 and 1600 hertz.
   HORN = Foley::Horn.new(pitch: 200.0, harmonics: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0], breath: 1.0, attack: 0.05, release: 0.1, length: 0.2)
-  # Nothing but the breath, since a wave of 0 hertz stays at 0.
+  # At 0 hertz the harmonics stay silent, which leaves the breath.
   BREATH = HORN.with(pitch: 0.0, attack: 0.0, release: 0.0, length: 0.5)
   SHAKE = Foley::Shake.new(width: 20.0, speed: 5.0, after: 0.5)
-  # Each hundredth of a second for 100 seconds.
   TIMES = Array.new(10_000) { it / 100.0 }
 
   def test_someone_plays_it_and_doesnt_shake_unless_you_say_otherwise = assert_equal [1.0, Foley::Shake.new(width: 0.0)], [HORN.human, HORN.shake]
@@ -186,25 +182,18 @@ class PlayerTest < Minitest::Test
 
   private def centered(levels) = (levels.sum / levels.size).then { |mean| levels.map { it - mean } }
 
-  # How alike two lists are, from -1 to 1.
   private def likeness(one, other) = one.zip(other).sum { |a, b| a * b } / one.size / Math.sqrt(power(one) * power(other))
 
-  # The standard deviation of +sizes+, as a share of their mean.
   private def unevenness(sizes) = Math.sqrt(power(centered(sizes.map(&:to_f)))) / (sizes.sum.fdiv(sizes.size))
 
-  # The parts of +levels+ from each time it rises through 0 to the next.
   private def turns_of(levels) = levels.slice_when { |before, after| before.negative? && !after.negative? }.to_a[1..-2]
 
-  # How loud the eighth harmonic is beside the first, 10 milliseconds from +time+ on.
   private def brightness(sound, time) = average(sound, 1600.0, time) / average(sound, 200.0, time)
 
-  # How loud the eighth harmonic is beside the first in +levels+, for 10 milliseconds.
   private def brightness_of(levels, time) = levels[(time * RATE).round, 80].then { |part| spin(part, 1600.0).abs / spin(part, 200.0).abs }
 
-  # How loud the sine at +hertz+ is, 10 milliseconds from +time+ on, in 8 plays.
   private def average(sound, hertz, time) = (1..8).sum { spin(levels(sound.varied(it))[(time * RATE).round, 80], hertz).abs } / 8
 
-  # How far in its turn the note is after 50 milliseconds, in radians, in 8 plays.
   private def lag(sound) = (1..8).sum { spin(levels(sound.varied(it))[400, 80], 200.0).arg } / 8
 
   private def spin(levels, hertz) = 2 * levels.each_with_index.sum { |level, index| level * Complex.polar(1.0, -TURN * hertz * index / RATE) } / levels.size

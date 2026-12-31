@@ -5,9 +5,8 @@
 
 require "test_helper"
 
-# Which stretches of a mix count toward its loudness, by three of the signals
-# with which EBU Tech 3341 tests a meter. Each is given as the loudness of its
-# blocks, 10 for each second.
+# The stretches that come to -23 are signals 3, 4, and 5 of EBU Tech 3341. Each
+# number is the loudness of a block, of which there are 10 a second.
 class GateTest < Minitest::Test
   Gate = Foley.const_get(:Gate)
 

@@ -32,6 +32,5 @@ class NoiseTest < Minitest::Test
 
   private def levels(sound, take = @take) = sound.voice(take).levels
 
-  # A hat's levels, after +sound+ is rendered in the same take.
   private def after(sound) = levels(sound).then { levels(HAT) }
 end

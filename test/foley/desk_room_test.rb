@@ -5,13 +5,12 @@
 
 require "test_helper"
 
-# A desk whose strips echo in a room. The rate is low enough for the room's
-# first echo, 557 samples on, to come within the mix.
 class DeskRoomTest < Minitest::Test
   Fader = Foley.const_get(:Fader)
   ROOM = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
   THUD = Foley::Clip.new([1.0, 0.5, -0.25])
 
+  # A mix of 557 samples or fewer ends before the room's first echo.
   def setup = @take = Foley::Take.new(rate: 1000, seed: 1)
 
   def test_everything_on_the_desk_echoes_in_its_room = assert_equal mixed(THUD.levels, echoes(THUD)), record(desk.play(:door, THUD, at: 0.0))
@@ -43,12 +42,9 @@ class DeskRoomTest < Minitest::Test
 
   private def record(desk) = desk.record(@take).map(&:levels)
 
-  # +levels+, then silence to the end of the mix.
   private def silence(levels) = levels + Array.new(1000 - levels.size, 0.0)
 
-  # The room's answer to +clip+, left and right, as long as the mix.
   private def echoes(clip) = ROOM.apply(Foley::Clip.new(silence(clip.levels)), @take).map { it.levels.first(1000) }
 
-  # +levels+ in the middle, with +echoes+ on each side.
   private def mixed(levels, echoes) = echoes.map { |side| silence(levels).zip(side).map(&:sum) }
 end

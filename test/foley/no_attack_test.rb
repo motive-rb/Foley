@@ -5,13 +5,10 @@
 
 require "test_helper"
 
-# A sound with an attack of 0 is at its loudest from its first sample, and a mix
-# with a fade of 0 doesn't fade.
 class NoAttackTest < Minitest::Test
   OVERTONE = Foley::Partial.new(2.0, 0.3)
   FILTER = Foley::Filter.new(:lowpass, 1000.0, 0.7)
 
-  # An instrument of each class that has an attack, given the attack.
   INSTRUMENTS = {
     bass: -> (attack) { Foley::Bass.new(pitch: 100.0, overtone: OVERTONE, attack:, decay: 2.0, release: 0.1, length: 0.2) },
     bell: -> (attack) { Foley::Bell.new(pitch: 100.0, partials: [OVERTONE], ring: 1.0, damping: 1.0, attack:, length: 0.2) },
@@ -28,7 +25,7 @@ class NoAttackTest < Minitest::Test
 
   def setup = @take = Foley::Take.new(rate: 8000, seed: 1)
 
-  # An attack shorter than one sample is over by the second.
+  # An attack of 1e-9 is over by the second sample, so only the first can differ.
   INSTRUMENTS.each do |name, instrument|
     define_method(:"test_a_#{name}_can_start_at_once") { assert_equal levels(instrument.(1e-9)).drop(1), levels(instrument.(0.0)).drop(1) }
   end

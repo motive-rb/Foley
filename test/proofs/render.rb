@@ -3,9 +3,8 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Renders one source's sounds, or only those named, and prints the SHA-256
-# of each, by name, as JSON: ruby -I lib test/proofs/render.rb SOURCE
-# [SOUND...] (Proof runs it).
+# Proof runs this. To get the digests to record when a sound changes on purpose:
+# ruby -I lib test/proofs/render.rb SOURCE [SOUND...]
 require "digest"
 require "json"
 require "foley"

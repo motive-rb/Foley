@@ -7,16 +7,7 @@ require "digest"
 require "json"
 require "foley"
 
-# A card table's sounds, as a card game's recipes make them with Foley: paper,
-# felt, and the table for the cards, and struck metal and bells for its
-# payoffs. Each sound has variants, each from its own seed, and each layer of
-# a variant is a different variation, so that no two share their noise. Each
-# variant is faded, normalized to the sound's loudest level, and written twice: dry,
-# in mono, and as a small room's answer to it, in stereo. cards.json holds
-# the SHA-256 of each variant's two WAVE files.
-#
-# The recipes, which layers each sound has and what each draws at random,
-# belong to the game; the instruments are Foley's.
+# The recipes are a card game's, and the instruments are Foley's.
 module CardsProof
   RATE = 44_100
   SOUNDS = JSON.parse(File.read(File.join(__dir__, "cards.json")))
@@ -39,9 +30,9 @@ module CardsProof
   CHIME = [[1.0, 1.0], [2.0, 0.45], [2.76, 0.22], [5.4, 0.08]].map { Foley::Partial.new(*it) }
   ROOM = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
 
-  # One variant's recipe, played in a take seeded as the game seeds it.
   class Recipe
     def initialize(name, variant)
+      # The game's seed for each variant.
       @take = Foley::Take.new(rate: RATE, seed: name.sum + (variant * 101))
       @layers = 0
     end
@@ -52,7 +43,6 @@ module CardsProof
 
     def at(seconds) = @take.round(seconds)
 
-    # Layers, each faded first, from the samples +at+ gives.
     def mix(*layers, at: [0] * layers.size) = Foley::Clip.mix(layers.map { it.faded(0.008, @take) }, @take, at:)
 
     def burst(length:, freq:, q:, tau:, attack: 0.0004, gain: 1.0) = record(Foley::Burst.new(filter: Foley::Filter.new(:bandpass, freq, q), attack:, fall: tau, length:), gain)
@@ -122,7 +112,6 @@ module CardsProof
 
     def clang = metal(base: 523.25, ratios: [[1.0, 1.0], [1.58, 0.7], [2.41, 0.55], [3.73, 0.35], [5.17, 0.2]], length: 1.6, tau: 0.45, attack_gain: 1.0, body: 0.8)
 
-    # The variant's mono samples, faded and normalized, and its room.
     def finish(clip, loudest) = clip.faded(0.008, @take).normalized(loudest).then { [it, ROOM.apply(it, @take)] }
   end
 
@@ -145,7 +134,6 @@ module CardsProof
 
   def self.names = SOUNDS.map { "#{it['name']}/#{it['variant']}" }
 
-  # The SHA-256 of a variant's dry and room WAVE files.
   def self.digest(key)
     name, variant = key.split("/")
     recipe = Recipe.new(name, variant.to_i)

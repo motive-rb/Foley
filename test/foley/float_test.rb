@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# Where Foley takes a number that isn't a count, it takes a whole one too, and
-# every value answers a Float.
 class FloatTest < Minitest::Test
   Fader = Foley.const_get(:Fader)
   Delayed = Foley.const_get(:Delayed)
@@ -15,7 +13,6 @@ class FloatTest < Minitest::Test
   BAND = Foley::Filter.new(:lowpass, 400.0, 0.7)
   PARTIAL = Foley::Partial.new(2.0, 1.0)
 
-  # Each value, made with +n+, which turns a whole number into what it's given.
   VALUES = [
     -> (n) { Foley::Air.new(length: n.(1)) },
     -> (n) { Foley::Bass.new(pitch: n.(2), overtone: PARTIAL, attack: n.(1), decay: n.(1), release: n.(1), length: n.(1)) },

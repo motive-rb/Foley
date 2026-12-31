@@ -5,14 +5,12 @@
 
 require "test_helper"
 
-# Filters whose pitch and q move while a sound plays.
 class MovingFilterTest < Minitest::Test
   Memory = Foley.const_get(:Memory)
 
   Filter = Foley::Filter
   RATE = 8000
 
-  # A tenth of a second of noise.
   NOISE = Foley::Clip.new(Random.new(1).then { |random| Array.new(800) { (random.rand * 2) - 1 } })
 
   def setup = @take = Foley::Take.new(rate: RATE, seed: 1)
@@ -50,7 +48,6 @@ class MovingFilterTest < Minitest::Test
     assert_equal [desk.strips[:hiss].filter.apply(late, @take)] * 2, recorded
   end
 
-  # NOISE through +filter+, its gains worked out anew for each sample.
   private def set_anew(filter)
     memory = Memory.new
     NOISE.levels.each_with_index.map { |level, index| memory.keep(level, filter.at(@take.time(index)).gains(RATE).response(level, memory)) }

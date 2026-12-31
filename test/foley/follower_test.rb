@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# How loud a clip is at each time, at 1000 samples a second. The step is
-# silent for 100 samples and then at full scale for 100.
 class FollowerTest < Minitest::Test
   STEP = Foley::Clip.new(([0.0] * 100) + ([1.0] * 100))
   STEADY = Foley::Clip.new([0.5] * 200)

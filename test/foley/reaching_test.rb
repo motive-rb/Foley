@@ -5,7 +5,6 @@
 
 require "test_helper"
 
-# Bringing a mix to a loudness, with its peaks held under a ceiling.
 class ReachingTest < Minitest::Test
   RATE = 8000
 
@@ -46,7 +45,6 @@ class ReachingTest < Minitest::Test
     assert_operator factors.each_cons(2).map { |from, to| (from - to).abs }.max, :<, (factors.max - factors.min) / 60
   end
 
-  # A gain that followed the wave would change its shape.
   def test_a_low_tone_keeps_its_shape
     tone = Foley::Clip.new(Array.new(RATE) { Math.sin(2 * Math::PI * 40 * it / RATE) * ((it < 4000) ? 1.0 : 0.5) })
     factors = factors(tone, level(tone).reaching(level(tone).loudness - 2.5, peak: -3.0).first)
@@ -54,7 +52,7 @@ class ReachingTest < Minitest::Test
     assert_in_delta 0.0, factors[500...3500].minmax.reduce(:-), 0.001
   end
 
-  # The gain moves within one wave of a bass this low, so the first try is off.
+  # Foley's estimate is off in bass this deep, so this takes a second try.
   def test_deep_bass_gets_as_loud_as_asked
     booms = Foley::Clip.new(Array.new(RATE) { Math.sin(2 * Math::PI * 30 * it / RATE) * (((it % 2700) < 400) ? 1.0 : 0.05) })
 
@@ -70,7 +68,7 @@ class ReachingTest < Minitest::Test
     assert_in_delta(-14.0, level(*reached).loudness, 0.1)
   end
 
-  # Most of this sound is too quiet for the standard to count, until it's turned up.
+  # Some of this is too quiet to count toward the loudness until it's turned up.
   def test_a_sound_near_the_quietest_that_counts_gets_as_loud_as_asked
     quiet = Foley::Clip.new(noise(RATE * 2).each_with_index.map { |level, index| level * ((index < RATE) ? 0.0004 : 0.0009) })
 
@@ -100,7 +98,6 @@ class ReachingTest < Minitest::Test
     assert_match(/\Acan't bring the clips to -2.0 LUFS with nothing played above -1.0 dBTP: the nearest they come is -[3-9]\.\d+ LUFS\z/, error.message)
   end
 
-  # The standard counts nothing below -70 LUFS.
   def test_a_loudness_too_quiet_to_count_is_an_error
     error = assert_raises(ArgumentError) { level(*drums).reaching(-80.0, peak: -1.0) }
 
@@ -121,19 +118,18 @@ class ReachingTest < Minitest::Test
     assert_equal "reaching takes a loudness and a peak that are finite, not -14.0 and Infinity", assert_raises(ArgumentError) { level.reaching(-14.0, peak: Float::INFINITY) }.message
   end
 
-  # To the last bit, for levels that no math library had a part in.
+  # `drums` has to do without Math.sin and the like, whose results can differ in
+  # their last place from one system to another.
   def test_the_result_is_the_same_on_every_system
     levels = level(*drums).reaching(-13.0, peak: -1.0).flat_map(&:levels)
 
     assert_equal "68ff022df61a0b61329ac82f71a689658e3d715d85d35863f8d6f531e8ec9cb4", Digest::SHA256.hexdigest(levels.pack("E*"))
   end
 
-  # Hits on a drum, four in each second, over a quiet noise.
   private def drums = [1.0, 0.5].map { |gain| Foley::Clip.new(noise(RATE * 2).each_with_index.map { |level, index| level * gain * ((index % 2000 < 100) ? 0.5 : 0.05) }) }
 
   private def noise(size, random = Random.new(3)) = Array.new(size) { (random.rand * 2) - 1 }
 
-  # What each level was multiplied by.
   private def factors(before, after) = before.levels.zip(after.levels).reject { |level, _| level.zero? }.map { |level, turned| turned / level }
 
   private def level(*clips) = Foley::Level.of(clips.flatten, rate: RATE)

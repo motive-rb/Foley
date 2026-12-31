@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# Plays whose gain and place move while they sound. The sound is a steady level
-# of 1, so that each sample is the gain there, at 1000 samples a second.
 class MovingPlayTest < Minitest::Test
   Fader = Foley.const_get(:Fader)
   STEADY = Foley::Clip.new([1.0] * 500)
@@ -47,6 +45,5 @@ class MovingPlayTest < Minitest::Test
 
   def test_at_a_time_a_moving_fader_is_one_that_stays_there = assert_equal Fader.new(gain: 0.5, pan: -0.5), Fader.new(gain: Knob.new { it }, pan: Knob.new { it - 1 }).at(0.5)
 
-  # The left and the right of a mix a second long with STEADY in it.
   private def play(at:, **) = Foley::Desk.new(seconds: 1.0).play(:hum, STEADY, at:, **).record(Foley::Take.new(rate: 1000, seed: 1)).map(&:levels)
 end

@@ -5,7 +5,6 @@
 
 require "test_helper"
 
-# Strips that dip under nothing on their desk: a misspelled strip, or none.
 class DeskUnderTest < Minitest::Test
   def test_recording_raises_when_a_strip_dips_under_one_the_desk_doesnt_have
     error = assert_raises(KeyError) { record(misspelled) }
@@ -34,7 +33,6 @@ class DeskUnderTest < Minitest::Test
     assert_empty ramp.asked
   end
 
-  # The desk, with its bass dipping under a strip that isn't on it.
   private def misspelled = desk.strip(:bass, dips: 0.6, under: :kik)
 
   private def desk = Foley::Desk.new(seconds: 0.002).strip(:bass).play(:kick, Foley::Clip.new([1.0]), at: 0.0)

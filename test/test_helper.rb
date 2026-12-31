@@ -3,13 +3,11 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Poka-Yoke Mutation loads this file before the tests, which don't load Minitest
-# themselves: in the gate, tasks/run_tests.rb has loaded it.
+# tasks/run_tests.rb loads Minitest before this file, and Poka-Yoke Mutation
+# doesn't.
 require "minitest"
 require "foley"
 
-# A sound whose level at each sample is its index, and which notes each
-# index it is asked for.
 Ramp = Data.define(:size, :asked) do
   include Foley::Sound
 
@@ -18,8 +16,6 @@ Ramp = Data.define(:size, :asked) do
   def voice(*) = Foley::Voice.new(size:, level: -> (index) { asked << index and index.to_f })
 end
 
-# A setting that gives what its block does at each time, and notes the times it
-# is asked for.
 class Knob
   attr_reader :asked
 

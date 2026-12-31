@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# A desk whose bass dips under its kick. The bass is a steady level of 1, so
-# that each of its samples is the gain there, at 1000 samples a second.
 class DeskDipsTest < Minitest::Test
   BASS = Foley::Clip.new([1.0] * 1000)
   KICK = Foley::Clip.new([0.5, -0.5])
@@ -56,7 +54,6 @@ class DeskDipsTest < Minitest::Test
 
   private def desk = Foley::Desk.new(seconds: 1.0).play(:bass, BASS, at: 0.0)
 
-  # The desk, with its bass dipping by 0.6 under a kick at each of +times+.
   private def struck(*times) = times.reduce(desk.strip(:bass, dips: 0.6, under: :kick)) { |mix, at| mix.play(:kick, KICK, at:) }
 
   private def bass(desk) = desk.only(:bass).record(take).first.levels

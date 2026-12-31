@@ -5,8 +5,6 @@
 
 require "test_helper"
 
-# The instruments that filter noise, and the room, each checked against its
-# formula.
 class TableTest < Minitest::Test
   def setup = @take = Foley::Take.new(rate: 1000, seed: 6)
 
@@ -163,15 +161,12 @@ class TableTest < Minitest::Test
 
   def test_no_clips_mix_into_silence = assert_empty Foley::Clip.mix([], @take).levels
 
-  # The noise that +burst+ draws in @take, through a fresh filter.
   private def filtered(burst, size)
     started = burst.filter.start(1000)
     random = @take.stream(burst)
     Array.new(size) { started.call((random.rand * 2) - 1) }
   end
 
-  # The noise that +swish+ draws in @take, through a fresh filter, retuned
-  # and swelled as the block gives for each sample's progress.
   private def sweep(swish, size)
     started = swish.band.start(1000)
     random = @take.stream(swish)

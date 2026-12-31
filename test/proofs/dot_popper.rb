@@ -7,20 +7,16 @@ require "digest"
 require "json"
 require "foley"
 
-# Dot Popper's sounds, as Dot Popper renders them with Foley. Each sound is a
-# patch: tones placed at a time with a volume, in the middle, so that either
-# side is the whole of it, normalized so that the loudest level is 0.9.
-# dot_popper.json holds each patch's notes, and the SHA-256 of its WAVE file.
-# The file of a patch without noise holds, in 16 bits, the samples that Dot
-# Popper's own synthesizer made of it.
+# These are Dot Popper's patches. The file of each one without noise has the same
+# 16-bit samples as Dot Popper's synthesizer made of it.
 module DotPopperProof
   RATE = 44_100
   PEAK = 0.9
   SOUNDS = JSON.parse(File.read(File.join(__dir__, "dot_popper.json")))
 
-  # A patch's samples. Dot Popper starts each note at the sample playing at
-  # its time, sizes the patch to hold its last note's end, and normalizes
-  # by multiplying by PEAK / loudest.
+  # Dot Popper rounds a start down to a sample and the end up, and multiplies by
+  # PEAK / loudest. Clip#normalized multiplies before it divides, which rounds
+  # differently.
   def self.render(notes)
     take = Foley::Take.new(rate: RATE, seed: 1)
     empty = Foley::Desk.new(seconds: take.time(take.ceil(notes.map { it["start"] + it["length"] }.max)))

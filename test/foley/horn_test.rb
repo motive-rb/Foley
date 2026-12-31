@@ -5,7 +5,6 @@
 
 require "test_helper"
 
-# A held note that's exact: its harmonics, its breath, its pitch, and its players.
 class HornTest < Minitest::Test
   TURN = 2 * Math::PI
   RATE = 8000
@@ -55,9 +54,8 @@ class HornTest < Minitest::Test
 
   def test_a_pitch_below_0_is_the_same_wave_backward = assert_all_close levels(HORN.with(pitch: 3000.0)).map(&:-@), levels(HORN.with(pitch: -3000.0))
 
-  # The second harmonic is under half the rate until the pitch jumps at 0.05
-  # seconds. Foley moves the pitch there from its last answer, at 0.045, so the
-  # harmonic is gone by then.
+  # Foley asks for the pitch every 5 milliseconds, so it starts to rise at 0.045
+  # seconds, which is sample 360, and the harmonic has to be gone by then.
   def test_a_harmonic_that_gets_too_high_fades_before_it_is
     jumping = HORN.with(pitch: Knob.new { (it < 0.0499) ? 1500.0 : 2500.0 })
     second = levels(jumping.with(harmonics: [0.0, 1.0]))
@@ -77,7 +75,8 @@ class HornTest < Minitest::Test
     assert_in_delta 1.0, second[440, 8].map(&:abs).max, 0.01
   end
 
-  # A wave above half the rate would fold back to as far below it.
+  # The last three pitches are where harmonics 11, 12, and 22, which are above
+  # half the rate, would alias to.
   def test_a_sawtooth_has_no_false_notes
     saw = HORN.with(pitch: 370.0, harmonics: SAWTOOTH)
 
@@ -99,7 +98,6 @@ class HornTest < Minitest::Test
     assert_equal 3, [levels(section), levels(section, seed: 2), levels(section.varied(1))].uniq.size
   end
 
-  # A sine for each player, tuned apart enough to tell one from another.
   def test_each_player_has_a_place_within_the_cents_that_no_other_has
     section = HORN.with(pitch: 1000.0, harmonics: [1.0], players: 4, cents: 400.0, length: 0.25)
     clip = Foley::Clip.record(section, take(1))
@@ -122,9 +120,9 @@ class HornTest < Minitest::Test
 
   private def levels(sound, seed: 1) = Foley::Clip.record(sound, take(seed)).levels
 
-  # How loud the sine at +hertz+ is in +levels+, which hold whole turns of it.
   private def loudness(sound, hertz) = share(levels(sound), hertz)
 
+  # Exact only when `levels` holds whole turns of `hertz`.
   private def share(levels, hertz) = 2 * Complex.polar(1.0, -TURN * hertz / RATE).then { |turn| levels.each_with_index.sum { |level, index| level * (turn ** index) } }.abs / levels.size
 
   private def strongest(clip, cents) = cents.step(4).map { share(clip.levels, 1000.0 * (2 ** (it / 1200.0))) }.max

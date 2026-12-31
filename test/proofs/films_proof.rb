@@ -7,7 +7,6 @@ require "test_helper"
 require "proof"
 require_relative "films"
 
-# Each film renders in a Ruby of its own, so that the three run at once.
 class FilmsTest < Minitest::Test
   PROOFS = FilmsProof.names.to_h { [it, Proof.new("films", it)] }
 

@@ -5,9 +5,6 @@
 
 require "test_helper"
 
-# Strips whose settings move through a mix a second long, at 1000 samples a
-# second. What plays on them is a steady level of 1, so that each sample is the
-# gain there.
 class MovingStripTest < Minitest::Test
   ROOM = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
   STEADY = Foley::Clip.new([1.0] * 750)
@@ -57,7 +54,6 @@ class MovingStripTest < Minitest::Test
     assert_equal [still, Foley::Strip.new], [moving.at(0.5), Foley::Strip.new.at(0.5)]
   end
 
-  # Asserts that music on a strip with +settings+ echoes as +sent+ does.
   private def assert_echoes(sent, **settings)
     dry, wet = [nil, ROOM].map { |room| record(music(**settings).with(room:)) }
     heard = Foley::Clip.new(sent.each_with_index.map { |level, index| (index < 250) ? 0.0 : level })
@@ -69,6 +65,5 @@ class MovingStripTest < Minitest::Test
 
   private def music(**) = Foley::Desk.new(seconds: 1.0).strip(:music, **).play(:music, STEADY, at: 0.25)
 
-  # The left and the right of the music on +desk+.
   private def record(desk) = desk.only(:music).record(@take).map(&:levels)
 end
