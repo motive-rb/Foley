@@ -16,6 +16,12 @@ module Foley
 
     private def clock: () -> _Clockwork
 
+    # Why it isn't a sound, and what to give instead.
+    private def refusal: () -> String
+
+    # Whether it's an Array of clips, such as Desk#record returns.
+    private def clips?: () -> bool
+
     # Whether it has all of the public `methods`.
     private def has?: (*Symbol methods) -> bool
 

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Foley::Mouth` sings vowels, for people, animals, and machines: `Foley::Mouth.new(pitch: { 0.0 => 110.0, 0.6 => 165.0 }, vowel: { 0.0 => :ah, 0.8 => :oo }, attack: 0.05, release: 0.2, length: 1.5)`. The pitch and the vowel each go along points, and one vowel glides into the next. A smaller `size` is a smaller animal, and `rough` makes it growl, from 0 to 1. It's as human as a `Foley::Horn`, and takes a `Foley::Shake` too.
 
+### Changed
+
+- An error or a console that shows a `Foley::Clip`, or anything with one in it, is short: it says how many samples the clip has, and leaves out the levels. Give an Array of clips, such as `Foley::Desk#record` returns, where one sound goes, and the error says to play each, or to mix them with `Foley::Clip.mix`.
+
 ## [0.11.0] - 2026-12-30
 
 ### Added

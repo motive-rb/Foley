@@ -35,6 +35,24 @@ module Foley
     # The number of samples.
     def size: () -> Integer
 
+    # How long the clip is and the sample that lands, without its levels, of
+    # which a second holds thousands. An error or a console that shows a value
+    # with a clip in it shows this for the clip:
+    #
+    # ```ruby
+    # Foley::Clip.new([0.0] * 48_000).inspect # => "#<data Foley::Clip 48000 samples, lead=nil>"
+    # ```
+    #
+    # To see the levels, ask for #levels. Two clips of the same length and #lead
+    # look alike here, so compare clips with <tt>==</tt>.
+    def inspect: () -> String
+
+    # The same as #inspect.
+    alias to_s inspect
+
+    # Writes #inspect to `printer`, so that `pp` and irb show no levels either.
+    def pretty_print: (untyped printer) -> void
+
     # Plays back #levels.
     def voice: (*untyped) -> Voice
 

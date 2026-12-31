@@ -6,6 +6,7 @@
 module Foley
   class Clip < Measured.define(:levels, :lead, but: [:lead])
     include Sound
+    include Abridged
 
     def self.record(sound, take, gain: 1.0) = take.render(sound).clip.scaled(gain)
 

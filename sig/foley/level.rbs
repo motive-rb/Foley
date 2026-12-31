@@ -122,5 +122,9 @@ module Foley
     # below half the rate, as a Filter's is. Raises TypeError for a `pitch` that
     # a Filter can't take.
     def above: (Integer | Float pitch) -> Level
+
+    # The clips and the rate, and nothing that measuring has kept, so an error or
+    # a console that shows a level is short.
+    def inspect: () -> String
   end
 end

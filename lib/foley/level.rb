@@ -27,6 +27,8 @@ module Foley
 
     def size = @clips.map(&:size).max.to_i
 
+    def inspect = "#<#{self.class} clips=#{@clips.inspect}, rate=#{@rate.inspect}>"
+
     def highs(step) = Highs.loudest(peaks.map { it.highs(step) })
 
     def meter = @meter ||= Meter.of(@clips, @rate)

@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # A recording holds more levels than anyone can read, so it shows how many it
+  # has in their place, in an error, in a string, and in pp and irb.
+  module Abridged : _Recording
+    # What a recording has, to be shown so.
+    interface _Recording
+      def class: () -> Class
+
+      def size: () -> Integer
+
+      def lead: () -> (Integer | nil)
+    end
+
+    # What pp hands to a value's pretty_print.
+    interface _Printer
+      def text: (String text) -> void
+    end
+
+    def inspect: () -> String
+
+    def to_s: () -> String
+
+    def pretty_print: (_Printer printer) -> void
+  end
+end
