@@ -19,7 +19,7 @@ canonical-root "https://foley.setdef.com/docs/"
 // The site is for the people who use the gem. These serve the people who
 // change it, who read them in the repository.
 exclude "AGENTS.md" "CLAUDE.md" "Gemfile" "*.lock" "Rakefile" "Steepfile"
-exclude "bin" "tasks" "test" "*.toml" "*.gemspec" "sig/manifest.yaml"
+exclude "bin" "docs/contributors" "tasks" "test" "*.toml" "*.gemspec" "sig/manifest.yaml"
 
 // The reference is the public signatures. RDoc makes a page for a private
 // class that it reads in lib/, and RBS keeps the private signatures in
