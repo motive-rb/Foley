@@ -14,7 +14,9 @@ module Foley
     # - `loudest`, where the loudest sample of all the clips lands (Clip#loudest,
     #   which gives it as a factor).
     #
-    #   file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
+    # ```ruby
+    # file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
+    # ```
     #
     # A player rebuilds the sound between the samples, which can be louder than the
     # loudest sample by a few decibels, most of all with bright sounds such as square
