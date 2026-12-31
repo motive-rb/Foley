@@ -9,7 +9,7 @@ module Foley
     # measured ones.
     private def changed: (_Change change) -> Clip
 
-    # What +change+ gives for each level.
+    # What `change` gives for each level.
     private def each_changed: (_Change change) -> Array[Integer | Float]
   end
 end

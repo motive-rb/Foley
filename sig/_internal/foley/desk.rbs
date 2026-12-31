@@ -12,7 +12,7 @@ module Foley
     # those that a strip still on the desk dips under.
     attr_reader unheard: Hash[Symbol, Array[Float]]
 
-    # The plays on the strips +names+, in the order they were added.
+    # The plays on the strips `names`, in the order they were added.
     def on: (*Symbol names) -> Array[Play]
 
     # When the mix falls silent, in seconds: when it stops, or when it ends.

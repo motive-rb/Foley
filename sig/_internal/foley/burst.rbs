@@ -8,7 +8,7 @@ module Foley
     # A FilteredNoise.
     def sounding: (Take take) -> FilteredNoise
 
-    # +level+, the filtered noise at +time+, shaped by the envelope.
+    # `level`, the filtered noise at `time`, shaped by the envelope.
     def shape: (Float level, Float time) -> Float
 
     private def envelope: (Float time) -> Float

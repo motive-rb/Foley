@@ -4,12 +4,12 @@
 module Foley
   # A linear fade to silence over the last samples of a clip.
   class Fade
-    # A fade over the last +samples+ of +size+, or over all of them when
-    # +samples+ is more.
+    # A fade over the last `samples` of `size`, or over all of them when
+    # `samples` is more.
     def initialize: (Integer size, Integer samples) -> void
 
-    # +level+, the one at +index+, faded: in the fade,
-    # <tt>level * (size - index) / samples</tt>, in that order, so that each
+    # `level`, the one at `index`, faded: in the fade,
+    # `level * (size - index) / samples`, in that order, so that each
     # level rounds as the code it came from does.
     def call: (Float level, Integer index) -> Float
 

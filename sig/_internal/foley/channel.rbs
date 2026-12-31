@@ -8,13 +8,13 @@ module Foley
     # when they start at the sample `at`.
     def self.heard: (Array[Float] levels, Integer at) -> Array[Float]
 
-    # A silent channel +size+ samples long.
+    # A silent channel `size` samples long.
     def initialize: (Integer size) -> void
 
     # The number of samples.
     def size: () -> Integer
 
-    # How many samples there are from +at+ to the end, or 0 when +at+ is
+    # How many samples there are from `at` to the end, or 0 when `at` is
     # past it.
     def room: (Integer at) -> Integer
 
