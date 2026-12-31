@@ -4,7 +4,7 @@
 module Foley
   # The loudest of some levels, ignoring sign.
   module Loudest
-    # How far from 0 the level of +levels+ furthest from it is; 0.0 when there
+    # How far from 0 the level of `levels` furthest from it is; 0.0 when there
     # are none.
     def self.of: (Array[Integer | Float] levels) -> Float
   end

@@ -7,19 +7,19 @@ module Foley
   # values given 2 and 2.0 are equal Hash keys, and no whole number divides
   # another.
   module Measured
-    # A Data class of +members+, which are all measures +but+ those named.
+    # A Data class of `members`, which are all measures `but` those named.
     def self.define: (*Symbol members, ?but: Array[Symbol]) -> singleton(Data)
 
     def self.measuring: (singleton(Data) data, Array[Symbol] measures) -> singleton(Data)
 
-    # A +data+ of +members+ that are measured already. Making one the usual way
+    # A `data` of `members` that are measured already. Making one the usual way
     # reads every Array for an Integer, which is slow for the levels of a mix.
     def self.as_is: (untyped data, **untyped members) -> untyped
 
-    # +given+ members with each of the +measures+ among them as #of gives it.
+    # `given` members with each of the `measures` among them as #of gives it.
     def self.convert: (Hash[Symbol, untyped] given, Array[Symbol] measures) -> Hash[Symbol, untyped]
 
-    # +given+ with a Float for each Integer: itself, in an Array, or in the
+    # `given` with a Float for each Integer: itself, in an Array, or in the
     # keys and the values of a Hash. Anything else is left as it is, so that what
     # isn't a number is still refused, and an Array of Floats stays the caller's
     # own.

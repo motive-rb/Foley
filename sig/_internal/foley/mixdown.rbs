@@ -4,8 +4,8 @@
 module Foley
   # Clips mixed at their offsets into one that holds them all.
   class Mixdown
-    # A mix of +clips+, each from the sample at the same index of
-    # +offsets+, rendered in +take+.
+    # A mix of `clips`, each from the sample at the same index of
+    # `offsets`, rendered in `take`.
     def initialize: (Take take, Array[Clip] clips, Array[Integer] offsets) -> void
 
     # The mix, as one clip.
@@ -33,7 +33,7 @@ module Foley
       # Where it ends, and which sample lands, from the start of the mix.
       def extent: () -> Extent
 
-      # Adds the levels to +channel+, and returns the channel.
+      # Adds the levels to `channel`, and returns the channel.
       def on: (Channel channel) -> Channel
     end
   end

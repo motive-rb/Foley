@@ -7,11 +7,11 @@ module Foley
     # The sample a level of 1 becomes.
     FULL_SCALE: Integer
 
-    # Samples of levels times +gain+, so that a level of <tt>1 / gain</tt>
+    # Samples of levels times `gain`, so that a level of `1 / gain`
     # is full scale.
     def initialize: (Float gain) -> void
 
-    # +levels+, each scaled, cut to full scale, and rounded, as bytes.
+    # `levels`, each scaled, cut to full scale, and rounded, as bytes.
     def pack: (Array[Float] levels) -> String
 
     private def sample: (Float level) -> Integer

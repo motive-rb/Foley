@@ -4,11 +4,11 @@
 module Foley
   # A Master applied to a clip of a given size at a given rate.
   class Mastering
-    # +master+ for a clip of +size+ samples at +rate+ samples a second.
+    # `master` for a clip of `size` samples at `rate` samples a second.
     def initialize: (Master master, Integer rate, Integer size) -> void
 
-    # +level+, the one at +index+, mastered:
-    # <tt>tanh(level * fade_in * fade_out * drive)</tt>, multiplied in that
+    # `level`, the one at `index`, mastered:
+    # `tanh(level * fade_in * fade_out * drive)`, multiplied in that
     # order.
     def call: (Float level, Integer index) -> Float
 

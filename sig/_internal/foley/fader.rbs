@@ -10,8 +10,10 @@ module Foley
   # The gain and the pan can each move while the sound plays (see _Moving). A
   # fader that moves has other factors at each time:
   #
-  #   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 2.0)
-  #   Fader.new(pan: crossing).at(1.0).stereo # => [1.0, 1.0]
+  # ```ruby
+  # crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 2.0)
+  # Fader.new(pan: crossing).at(1.0).stereo # => [1.0, 1.0]
+  # ```
   class Fader < Data
     include Movable
 
