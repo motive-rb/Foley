@@ -4,10 +4,10 @@
 module Foley
   # A bell's levels, at each sample.
   class Ringing
-    # The levels of +bell+, rendered in +take+.
+    # The levels of `bell`, rendered in `take`.
     def initialize: (Bell bell, Take take) -> void
 
-    # The level at the sample +index+.
+    # The level at the sample `index`.
     def call: (Integer index) -> Float
 
     @ringers: Array[Ringer]

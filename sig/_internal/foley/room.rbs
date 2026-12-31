@@ -3,7 +3,7 @@
 
 module Foley
   class Room
-    # What each echo keeps of its highs: <tt>1 - damping</tt>.
+    # What each echo keeps of its highs: `1 - damping`.
     def kept: () -> Float
 
     private def padded: (Clip clip, Take take) -> Array[Float]

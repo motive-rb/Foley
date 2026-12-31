@@ -3,7 +3,7 @@
 
 module Foley
   class Play
-    # Renders the sound in +take+ and adds it to +sides+, as much of it as
+    # Renders the sound in `take` and adds it to `sides`, as much of it as
     # fits before their end. Returns the sides.
     def record: (Take take, Sides sides) -> Sides
 

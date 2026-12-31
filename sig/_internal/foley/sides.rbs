@@ -4,7 +4,7 @@
 module Foley
   # The left and the right of a mix being recorded, to which sounds add.
   class Sides
-    # Two silent channels, +size+ samples long.
+    # Two silent channels, `size` samples long.
     def initialize: (Integer size) -> void
 
     # Adds as much of `voice` as fits from the sample `at` on, times the first of
