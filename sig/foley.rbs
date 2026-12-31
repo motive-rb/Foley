@@ -1,210 +1,117 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Sounds made from scratch, in pure Ruby: instruments that turn a
-# description into samples, a Desk that mixes them, and the WAVE files that
-# hold the result. The same description and seed, in a Take, always give
-# the same samples, on every system.
-#
-# A sound's noise depends on its class and the seed, and on nothing else in
-# the mix. Change one sound, move it, or leave it out, and every other sound
-# keeps its noise. A sound played twice is the same twice, and sixteen hats
-# exactly alike sound like a machine, so give each play of a sound that
-# repeats a different variation (Desk#play, or Take#varied for a Clip), and vary
-# one of two sounds of a class that play at once (Sound#varied).
-#
-# You don't need a desk for one sound. A game renders each of its effects to
-# a file, with a few variations of the ones it plays often:
+# Makes and mixes sounds, in pure Ruby. An instrument, such as a Hit or a Horn,
+# describes a sound. Sound's methods make other sounds of it, and a Desk mixes
+# several. Recorded in a Take, they become samples, and a Wave makes a file of
+# those:
 #
 # ```ruby
 # take = Foley::Take.new(rate: 48_000, seed: 42)
 # key = Foley::Hit.new(noise: 0.5, pitch: 900.0, tone: 1.0, decay: 120.0, length: 0.05)
-# files = [0, 1, 2].map do |variation|
-#   clip = Foley::Clip.record(key, take.varied(variation), gain: 0.5)
-#   Foley::Wave.new([clip], rate: 48_000).encoded
-# end
+# clip = Foley::Clip.record(key, take, gain: 0.5)
+# File.binwrite("key.wav", Foley::Wave.new([clip], rate: 48_000).encoded)
 # ```
 #
-# What you make of sounds is a sound too, and it's still a description (see
-# Sound). It can go wherever an instrument can:
+# Foley doesn't play sounds aloud. Give the file, or a Clip's levels, to a
+# program that does.
 #
-# ```ruby
-# clap = burst.over(hit)
-# door = creak.followed_by(thud)
-# desk.play(:claps, clap, at: 1.0).play(:doors, door, at: 2.0)
-# ```
-#
-# A desk starts a sound at the time you give, unless another of its moments is
-# the one to put there, as when scissors slide before their blades meet (see
-# Sound#landing):
-#
-# ```ruby
-# snip = slide.followed_by(blades).landing(0.11)
-# desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
-# ```
-#
-# You can write an instrument too. Anything with a `length` in seconds and a
-# `level` at each time is one, and it can go wherever Foley's can:
-#
-# ```ruby
-# class Trumpet < Data.define(:pitch, :length)
-#   def level(time) = Math.sin(time * pitch * 2 * Math::PI) * Math.exp(-3 * time)
-# end
-#
-# desk.play(:tune, Trumpet.new(pitch: 440.0, length: 0.5), at: 1.0)
-# ```
-#
-# [_Instrument](rdoc-ref:Foley::_Instrument) is all that an instrument has to have,
-# and [_NoisyInstrument](rdoc-ref:Foley::_NoisyInstrument) is that for one with
-# noise.
-#
-# A setting can move while a sound plays. Each of these can be a number, or
-# anything that answers `at(time)` with one, such as a `Tween` from
-# [DopeSheet](https://github.com/motive-rb/DopeSheet):
-#
-# - the `gain` and the `pan` of a play
-# - the `gain`, the `share`, and the `dips` of a strip
-# - the `level` that shapes a sound (Sound#shaped)
-# - the `pitch` and the `q` of a Filter, wherever you use it
-# - the `pitch` and the `breath` of a Horn
-# - the `pitch` of a Mouth
-#
-# A sound can follow how loud another one is, too: Clip#following makes such a
-# setting from a clip (see Follower).
-#
-# So what moves a picture can move its sound, and the two land together. Here a
-# bird's call crosses with the bird, and the music opens up:
-#
-# ```ruby
-# crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
-# opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
-# desk
-#   .play(:birds, call, at: 3.0, pan: crossing)
-#   .strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
-# ```
-#
-# A setting that's neither a number nor a _Moving raises TypeError where you give
-# it, as `gain: "0.8"` does. So does a filter that isn't a Filter, as in
-# `through(nil)`, and a time that isn't a number, as in `at: nil`. A filter of a
-# kind that Foley doesn't have, as in `Filter.new(:lowpas, 900.0, 0.7)`, and a
-# tone of a wave that it doesn't have raise ArgumentError where you make them, and
-# so do a vowel that a Mouth can't make, a Horn without a player, and a `human` below 0.
-#
-# Where Foley takes a number, a time, or a length, give it an Integer or a
-# Float: `at: 2` is `at: 2.0`. What a value answers is a Float, so two made with
-# `2` and `2.0` are equal, and count as one in a Hash. What counts things, such
-# as a rate, a seed, or a place in a clip, is an Integer.
-#
-# The time is the sound's, in seconds from its start, and on a strip, the mix's.
-# Foley asks for the number every 5 milliseconds (see
-# [_Moving](rdoc-ref:Foley::_Moving)).
-#
-# To find out how loud a mix is without listening, or how loud one of its strips
-# is, measure it (see Level):
-#
-# ```ruby
-# Foley::Level.of(desk.record(take), rate: 48_000).loudness # => -16.2 or so
-# ```
-#
-# To find out whether a sound is in tune, ask how far it is from its note:
-#
-# ```ruby
-# Foley.cents(clip, from: 440.0, rate: 48_000) # => -31.2 or so
-# ```
-#
-# Foley makes and mixes sounds; it doesn't decide when they play. You say
-# when each does, in seconds.
+# Give a number as an Integer or a Float. A measure, such as a time, a pitch, or
+# a gain, reads back as a Float, so sounds made with `2` and with `2.0` are
+# equal.
 module Foley
-  # The frequency of `note` in hertz, at 440 Hz for A4. A number is a MIDI note,
-  # of which A4 is 69: `440.0 * 2 ** ((note - 69) / 12.0)`. A String is a
-  # note's name, in scientific pitch notation:
+  # The frequency of `note` in hertz, where A4 is 440 Hz. A number is a MIDI
+  # note, of which A4 is 69. A String is a note's name: a capital letter from A
+  # to G, then `#` for a sharp or `b` for a flat, then the octave, which can be
+  # below 0.
   #
   # ```ruby
-  # Foley.hertz("Eb4") # => 311.13 or so, the same as Foley.hertz(63)
+  # Foley.hertz("Eb4").round(2) # => 311.13
+  # Foley.hertz(63).round(2)    # => 311.13
   # ```
   #
-  # A name is a capital letter from A to G, then `#` or `b` if the
-  # note is sharp or flat, then the octave. C4 is middle C, MIDI note 60. An
-  # octave starts at its C and goes with the letter, so Cb4 is the B below middle
-  # C, and B#3 is middle C. Octaves can be below 0, as in A-1.
+  # C4 is middle C. An octave starts at its C and goes with the letter, so Cb4
+  # is the B below middle C.
   #
   # Raises ArgumentError for any other String, and TypeError for what's neither
   # a number nor a String.
   def self.hertz: (Integer | Float | String note) -> Float
 
-  # How far the sound in `clip`, recorded at `rate` samples a second, is from the
-  # note it should be, `from` hertz: in cents, of which a semitone has 100. Above 0
-  # it's sharp, and below 0 it's flat.
+  # How far the pitch of `clip`, recorded at `rate` samples a second, is from
+  # `from` hertz, in cents, of which a semitone has 100. Above 0 is sharp, and
+  # below 0 is flat. Give a range of seconds as `during` to measure that stretch
+  # alone, such as one note of a tune:
   #
   # ```ruby
-  # note = Foley::Clip.record(pluck, take)
-  # Foley.cents(note, from: 440.0, rate: 48_000) # => -31.2 or so
-  # Foley.cents(tune, from: Foley.hertz(69), rate: 48_000, during: 2.0..2.5)
+  # Foley.cents(tune, from: Foley.hertz("A4"), rate: 48_000, during: 2.0..2.5)
   # ```
   #
-  # A note that's an octave too high is 1200 cents out. A steady one is measured to
-  # about a cent, and a low, short one, such as 41 Hz for a fifth of a second, to
-  # about 5. One that wavers or slides a little answers for the middle of it.
+  # Returns `nil` for a sound without one clear pitch, such as silence, noise,
+  # most drums, a chord, or several notes in turn. For a note that wavers, the
+  # answer is for its mean pitch. It's good to about a cent for a steady note,
+  # and to about 10 for a low, short one, such as 41 Hz for a fifth of a second.
   #
-  # Answers `nil` for a sound without a clear pitch, such as silence, noise, most
-  # drums, a chord, or several notes in turn. A pitch is clear when more than 60% of
-  # the sound's power is within a semitone of one note and its first overtones. To
-  # check one note of a tune, give the time that it sounds as `during`, and to check
-  # one part of a mix, record its strip alone (Desk#only).
-  #
-  # It works through all that you ask about, so ask about a stretch of a long
-  # sound. Raises TypeError for a `from` that isn't a number, or a `during` that
-  # isn't a range of them.
+  # The longer the stretch, the longer it takes. Raises TypeError for a `from`
+  # that isn't a number, or a `during` that isn't a range of them.
   def self.cents: (Clip clip, from: Integer | Float, rate: Integer, ?during: Range[Integer | Float | nil]) -> (Float | nil)
 
-  # A setting that moves: anything that gives a number `at` each time, such as
-  # one of DopeSheet's parts, or an object of yours. Where you give it, Foley
-  # calls its `public_method` to check that it has an `at`, so it can't
-  # be a BasicObject.
+  # A setting that moves while a sound plays: anything whose `at` gives a number
+  # for each time, such as a Follower, or a `Tween` from
+  # [DopeSheet](https://github.com/motive-rb/DopeSheet).
   #
-  # Foley asks for the number every 5 milliseconds, which is 200 times for each
-  # second of the sound, and moves in a straight line from one answer to the
-  # next. So a move sounds smooth, and a jump takes up to 5 milliseconds, which
-  # keeps it from clicking.
+  # ```ruby
+  # crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
+  # desk.play(:birds, call, at: 3.0, pan: crossing)
+  # ```
   #
-  # The first time is 0, the start of the sound, or of the mix for a setting of
-  # a strip, and the last is up to 10 milliseconds past the end. Foley asks for
-  # each time once, and for all of them again whenever it renders the sound, so
-  # if yours is slow to answer, have it keep its answers.
+  # Foley asks for the number every 5 milliseconds, from 0 to at most 10
+  # milliseconds past the end, and moves in a straight line from each to the
+  # next, so a jump takes up to 5 milliseconds. Each time that it renders the
+  # sound, it asks for each moment once.
   interface _Moving
     # The number at `time`, in seconds from the start of the sound, or of the
-    # mix for a setting of a strip.
+    # mix for a setting of a Strip.
     def at: (Float time) -> (Integer | Float)
   end
 
-  # Anything that gives a level for a sample's index when called, such as
-  # a lambda.
+  # What gives a Voice its levels, such as a lambda.
   interface _Level
-    # The level at the sample `index`.
+    # The level at the sample `index`. Foley asks for each index once, in order
+    # from 0.
     def call: (Integer index) -> (Integer | Float)
   end
 
-  # Anything that turns one level into another when called, such as a
-  # running filter or a lambda.
+  # What turns each level of a sound into another, such as a Biquad or a lambda.
   interface _Change
-    # What `level`, the one at the sample `index`, becomes. It's called once for
-    # each level, in order, so it can remember those before.
+    # What `level`, the one at the sample `index`, becomes. Foley calls it once
+    # for each level, in order, so it can remember those before.
     def call: (Float level, Integer index) -> (Integer | Float)
   end
 
-  # Anything that makes its samples by itself: its `voice` returns a Voice, as a
-  # Clip's does. Write one when a level needs more than its time and its noise, as
-  # when each sample goes by the one before it. For anything else, an
+  # A sound that makes its levels one after another. Write one when a level
+  # depends on those before it, as in this plucked string. For anything else, an
   # [_Instrument](rdoc-ref:Foley::_Instrument) is less to write.
   #
-  # A sound with noise draws it from a WhiteNoise or a Hiss made for each voice,
-  # `Foley::WhiteNoise.new(self, take)`, so that nothing else in the mix changes it.
-  # Foley finds its `voice` with `public_method`, so it can't be a BasicObject.
+  # ```ruby
+  # Harp = Data.define(:pitch, :length) do
+  #   include Foley::Sound # For its methods, such as #delayed and #through.
   #
-  # A Desk, a Clip, and the methods of Sound take any such object. To call those
-  # methods on a sound of a class that you write, include Sound in the class.
+  #   def voice(take)
+  #     noise = Foley::WhiteNoise.new(self, take)
+  #     string = Array.new(take.rate.fdiv(pitch).round) { noise.next }
+  #     level = lambda do |_index|
+  #       string << ((string[0] + string[1]) * 0.498)
+  #       string.shift
+  #     end
+  #     Foley::Voice.new(size: take.round(length), level:)
+  #   end
+  # end
+  # ```
+  #
+  # Make its noise in `voice`, from a WhiteNoise or a Hiss, and the same seed
+  # gives the same sound.
   interface _Sound
-    # A voice that renders the sound in `take`.
+    # The sound, rendered in `take`.
     def voice: (Take take) -> Voice
   end
 end
