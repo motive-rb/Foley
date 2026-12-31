@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-31
+
 ### Changed
 
 - The harmonics of a `Foley::Horn` and a `Foley::Mouth` don't all get louder and quieter together: each also moves a little by itself, and the higher ones move more. With a `human` of 0, both are as they were.
@@ -278,7 +280,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.11.2...HEAD
+[0.11.2]: https://github.com/motive-rb/Foley/releases/tag/v0.11.2
 [0.11.1]: https://github.com/motive-rb/Foley/releases/tag/v0.11.1
 [0.11.0]: https://github.com/motive-rb/Foley/releases/tag/v0.11.0
 [0.10.3]: https://github.com/motive-rb/Foley/releases/tag/v0.10.3
