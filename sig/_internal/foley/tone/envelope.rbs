@@ -5,11 +5,11 @@ module Foley
   class Tone
     # How loud a tone is at each sample, from 0 to 1.
     class Envelope
-      # An envelope that rises over +attack+ samples, a Float, and falls to
-      # silence at the end of +size+.
+      # An envelope that rises over `attack` samples, a Float, and falls to
+      # silence at the end of `size`.
       def initialize: (Float attack, Integer size) -> void
 
-      # The level at the sample +index+.
+      # The level at the sample `index`.
       def at: (Integer index) -> Float
 
       private def falling: (Integer index) -> Float

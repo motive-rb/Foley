@@ -8,10 +8,10 @@ module Foley
     # A Thumping.
     def sounding: (Take take) -> Thumping
 
-    # The frequency at +time+, in hertz.
+    # The frequency at `time`, in hertz.
     def frequency: (Float time) -> Float
 
-    # +level+, the sine at +time+, times the fall, then the rise.
+    # `level`, the sine at `time`, times the fall, then the rise.
     def shape: (Float level, Float time) -> Float
 
     private def dropped: (Float time) -> Float
