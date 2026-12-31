@@ -11,7 +11,7 @@ Sound effects, voices, and music, written in Ruby.
 [![Ruby 4.0 or later](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmotive-rb%2FFoley%2Ftrunk%2Ffoley.gemspec&search=required_ruby_version%20%3D%20%22%3E%3D%20%28.*%29%22&replace=%241%2B&label=Ruby&color=CC342D&logo=ruby&logoColor=white)](#compatibility) [![Platforms: Linux, macOS, Windows](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-5B3FA8)](#compatibility) [![Docs](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Ffoley.setdef.com%2Fdocs%2Fllms.txt&search=v%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B&label=docs&color=1d4ed8&logo=readthedocs&logoColor=white)](https://foley.setdef.com/docs/) [![For agents: llms.txt](https://img.shields.io/badge/for%20agents-llms.txt-6d28d9?logo=markdown&logoColor=white)](https://foley.setdef.com/docs/llms.txt)  
 [![Forum: Discussion](https://img.shields.io/badge/forum-discussion-5865F2.svg?logo=discourse)](https://forum.setdef.com/tags/c/motive/22/discussion) [![Forum: Bug Reports](https://img.shields.io/badge/forum-bug_reports-4954d5.svg?logo=discourse)](https://forum.setdef.com/tags/c/motive/22/bug) [![Forum: Announcements](https://img.shields.io/badge/forum-announcements-3b44ac.svg?logo=discourse)](https://forum.setdef.com/tags/c/motive/22/announcement) [![Certified Shovelware](https://justin.searls.co/img/shovelware.svg)](https://justin.searls.co/shovelware/)
 
-Foley is a Ruby gem for the sounds in your game, app, or video. You describe a laser, a bouncing ball, or a bass line in a few lines of Ruby, and Foley turns the description into a WAVE file. When a sound isn't right, change a number and run the program again. If you can write Ruby, you can start, even if you've never worked with sound.
+When your game, app, or video needs a sound, you can search for a recording or learn an audio program. Either way, you end up with a file, and to change the sound, you go back to where it came from. Foley is a gem for [Ruby](https://www.ruby-lang.org/) developers who'd sooner write the sound. Describe a laser, a door, or a bass line in a few lines of Ruby, and you get a sound file. When it isn't right, change a number and run your program again. You can start even if you've never worked with sound.
 
 ## How Foley compares
 
@@ -23,7 +23,7 @@ Foley is a Ruby gem for the sounds in your game, app, or video. You describe a l
 
 ## A first sound
 
-This program makes the sound of a laser. Save it as `laser.rb`:
+This six-line program makes the sound of a laser. With Foley [installed](#installation), save it as `laser.rb`:
 
 <!--
 SPDX-SnippetBegin
@@ -42,7 +42,7 @@ puts "laser.wav: #{take.time(clip.size)} seconds"
 ```
 <!-- SPDX-SnippetEnd -->
 
-Run it with `ruby laser.rb`, and it prints:
+Run `ruby laser.rb`, and it writes `laser.wav` beside your program and prints:
 
 <!--
 SPDX-SnippetBegin
@@ -54,25 +54,23 @@ laser.wav: 0.3 seconds
 ```
 <!-- SPDX-SnippetEnd -->
 
-Open `laser.wav` in a media player. You hear a buzz whose pitch falls from 1,600 hertz to 100. Change `to: 100` to `to: 4000` and run the program again, and it sounds like a power-up.
+Open the file, and you hear a buzz that falls from high to low. To make it a power-up instead, change `to: 100` to `to: 4000` and run the program again.
 
-`Tone` is one of Foley's instruments, and `laser` is a description with five settings. A sound file is a long list of levels, called samples. The `Take` has the number of samples in each second, here 48,000, and a seed for random noise, which this laser doesn't have, and a snare drum or wind does. `Clip.record` works out the samples, and `Wave` puts them in a file.
+The line that starts with `laser =` describes the whole sound. Its `wave` is the kind of tone, and `:square` is the one that buzzes. It starts at the pitch `from` and ends at the pitch `to`, both in hertz, where a larger number is a higher note. It lasts `length` seconds, and takes `attack` seconds to reach its loudest. The lines after it turn the description into a file, and you can leave their settings, `rate` and `seed`, as they are.
 
 ## Compatibility
 
 | | Works with |
 | - | - |
-| Ruby | 4.0 or later |
-| Operating system | Linux, macOS, or Windows |
-| File format | 16-bit WAVE, with one channel or more, at the sample rate that you choose |
+| Your language | [Ruby](https://www.ruby-lang.org/) 4.0 or later |
+| Your computer | [Linux](https://www.kernel.org/), [macOS](https://www.apple.com/os/macos/), or [Windows](https://www.microsoft.com/windows) |
+| Your sound files | WAVE (`.wav`), 16-bit, in mono, in stereo, or with more channels |
 
-Foley doesn't play sounds. A media player, a game library, or a video editor plays its files. It can't read sound files either, but it can [mix the samples that another gem reads](docs/how-to/use-a-recording.md). Its voices sing vowels and growl, and can't say words.
-
-Foley works out each sample in Ruby, so a longer mix takes more time to make, and so does one with more sounds at once. A few drums take less time to make than to play. For a long mix with many held notes, see [how to render faster](docs/how-to/render-faster.md).
+To hear a sound, open its file in a media player, or play it from your game or app: Foley doesn't play sounds. To put a recording in a mix, [read it with another gem](docs/how-to/use-a-recording.md) first, since Foley can't read sound files. Its voices sing vowels and growl, and can't say words. A mix of many long notes can take longer to make than to play, and [How to render faster](docs/how-to/render-faster.md) has ways to shorten the wait.
 
 ## Installation
 
-In a project with a `Gemfile`, run:
+In your project's folder, add Foley to the `Gemfile` with [Bundler](https://bundler.io/):
 
 <!--
 SPDX-SnippetBegin
@@ -84,7 +82,7 @@ bundle add foley
 ```
 <!-- SPDX-SnippetEnd -->
 
-For a script without a `Gemfile`, run:
+For a script that isn't in a project, install the gem by itself:
 
 <!--
 SPDX-SnippetBegin
@@ -96,61 +94,17 @@ gem install foley
 ```
 <!-- SPDX-SnippetEnd -->
 
-Foley doesn't depend on any other gem.
+Either way, Foley is the only gem that you get.
 
 ## Usage
 
-### Build a sound from others
+### Get a sound right
 
-Foley doesn't have a bouncing ball, so this program builds one. A bounce is a thud with a slap over it, and a loop plays 12 of them, closer and closer together, each quieter than the last. Save it as `ball.rb`:
+Start from the nearest of [the recipes for common sound effects](docs/how-to/make-sound-effects.md), such as a coin, a footstep, or thunder. Then change one number at a time, and listen after each change. [How to hear a sound while you work on it](docs/how-to/hear-a-sound.md) has one command that makes the file and plays it.
 
-<!--
-SPDX-SnippetBegin
-SPDX-License-Identifier: MIT-0
-SPDX-SnippetCopyrightText: 2026 setdef
--->
-```ruby
-require "foley"
+### Put sounds together
 
-thud = Foley::Thump.new(pitch: 140, drop: 0.3, glide: 0.02, fall: 0.05, attack: 0.001, length: 0.3)
-slap = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 1200, 0.8), attack: 0.0005, fall: 0.008, length: 0.05)
-bounce = thud.over(slap)
-
-room = Foley::Room.new(feedback: 0.85, damping: 0.4, spread: 23, tail: 0, level: 0.15)
-desk = Foley::Desk.new(seconds: 4, room:)
-time = 0.2
-12.times do |index|
-  desk = desk.play(:ball, bounce, at: time, gain: 0.8**index, variation: index)
-  time += 0.7 * (0.8**index)
-end
-
-take = Foley::Take.new(rate: 48_000, seed: 42)
-File.binwrite("ball.wav", Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1).encoded)
-puts "ball.wav: #{desk.plays.size} bounces"
-```
-<!-- SPDX-SnippetEnd -->
-
-`ruby ball.rb` prints:
-
-<!--
-SPDX-SnippetBegin
-SPDX-License-Identifier: MIT-0
-SPDX-SnippetCopyrightText: 2026 setdef
--->
-```text
-ball.wav: 12 bounces
-```
-<!-- SPDX-SnippetEnd -->
-
-`over` plays two sounds at once. Every sound also has `followed_by`, to put one after another, `through`, to filter it, and `backward`.
-
-A `Desk` is a mix. Each sound plays at a time in seconds, on a strip, which is a group with a name, here `:ball`. You can turn up, filter, or echo everything on a strip together. `play` doesn't change the desk. It returns another desk with the sound on it, so write `desk = desk.play`, as here.
-
-The slap is noise, and each `variation` of a sound has other noise, so no two bounces are quite alike. With a `peak` of -1, Foley turns the whole mix up or down until its highest moment is 1 decibel below the most that a file can hold.
-
-### Build the files for a project
-
-If you make your sound files ahead of time, you can ship only the files, and your program doesn't need Foley, or Ruby, when it runs. In a project with [Rake](https://ruby.github.io/rake/), keep the descriptions in one file, `sounds.rb`:
+To make two lasers answer each other, the first on the left and the second on the right, add these lines to the end of `laser.rb`:
 
 <!--
 SPDX-SnippetBegin
@@ -158,52 +112,39 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-require "foley"
-
-LASER = Foley::Tone.new(wave: :square, from: 1600, to: 100, length: 0.3, attack: 0.002)
+duel = Foley::Desk.new(seconds: 1)
+  .play(:lasers, laser, at: 0, pan: -1)
+  .play(:lasers, laser.with(from: 1200), at: 0.5, pan: 1, gain: 0.7)
+File.binwrite("duel.wav", Foley::Wave.new(duel.record(take), rate: 48_000).encoded)
 ```
 <!-- SPDX-SnippetEnd -->
 
-Then add a task to your `Rakefile` that writes the sound to `assets/laser.wav`:
+Run the program again, and it also writes `duel.wav`. A `Desk` mixes sounds into one file that lasts `seconds`. Each sound starts `at` a time in seconds. Two settings are optional: `pan` is its place, from -1 on the left to 1 on the right, and `gain` is how loud it is, where 1 leaves it as it was. `with` copies a sound and changes the settings that you name, so the second laser starts lower. `:lasers` is a name that you choose for sounds that belong together, so that you can turn them up or down as one.
 
-<!--
-SPDX-SnippetBegin
-SPDX-License-Identifier: MIT-0
-SPDX-SnippetCopyrightText: 2026 setdef
--->
-```ruby
-directory "assets"
+[Make a beat](docs/tutorials/make-a-beat.md) goes on from here, to drums and a bass line in a room.
 
-file "assets/laser.wav" => ["assets", "sounds.rb", "Gemfile.lock"] do |task|
-  require_relative "sounds"
-  clip = Foley::Clip.record(LASER, Foley::Take.new(rate: 48_000, seed: 42))
-  File.binwrite(task.name, Foley::Wave.new([clip], rate: 48_000).encoded)
-end
+### Add the sounds to your project
 
-task sounds: "assets/laser.wav"
-```
-<!-- SPDX-SnippetEnd -->
-
-Run `bundle exec rake sounds` before you start or package your program. Rake writes the file again only after you change `sounds.rb`, or `Gemfile.lock` changes, as it does when you upgrade Foley. [How to use sounds in a game or an app](docs/how-to/use-sounds-in-a-program.md) goes on from here, with several files, loops, and samples handed straight to an audio library.
+Make the files before you package your program, and ship only the files. Then the program runs without Foley, whatever language it's written in. [How to use sounds in a game or an app](docs/how-to/use-sounds-in-a-program.md) has a `Rakefile` for your project's folder. Run [Rake](https://ruby.github.io/rake/) there, and it makes the files again if you've changed a sound.
 
 ### Upgrade
 
-An instrument can sound different in another version of Foley. Bundler keeps your project on the version in `Gemfile.lock` until you run `bundle update foley`. Before you do, read [the changelog](CHANGELOG.md), and afterward, listen to your sounds again. [How to catch a change in a sound](docs/how-to/catch-a-change.md) has a test that fails for each sound that isn't what it was.
+Read [the changelog](CHANGELOG.md), run `bundle update foley`, and listen to your sounds again, since a later version can change how an instrument sounds. If you have many sounds, [a test can tell you which ones changed](docs/how-to/catch-a-change.md).
 
 ## Documentation
 
 - [Tutorials](docs/tutorials/README.md): two lessons for people who are new to audio. In the first you make a beat, and in the second you put sound to a scene.
-- [How-to guides](docs/how-to/README.md): one job each, such as [making common sound effects](docs/how-to/make-sound-effects.md), [hearing a sound while you work on it](docs/how-to/hear-a-sound.md), or [writing an instrument](docs/how-to/write-an-instrument.md).
-- [Reference](docs/reference/README.md): tables of the instruments, the units, and the settings that can move while a sound plays, and a list of Foley's terms beside those of other audio programs.
+- [How-to guides](docs/how-to/README.md): one job each, such as writing a tune, making a voice, or bringing a mix to the loudness that a streaming service asks for.
+- [Reference](docs/reference/README.md): which instrument makes which sound, what each number counts, and what other audio programs call the same things.
 - [API reference](https://foley.setdef.com/docs/latest/Foley.html): every class and method, with its types, its defaults, and the errors that it raises.
-- [Explanation](docs/explanation/README.md): the ideas behind Foley, such as seeds, cues, and loudness.
+- [Explanation](docs/explanation/README.md): what a sound is made of, and the ideas that Foley is built on.
 - [Changelog](CHANGELOG.md): what's different for you in each release.
 
 The guides in this repository match its newest code. For the release that you have, choose its version at [foley.setdef.com/docs](https://foley.setdef.com/docs/).
 
 ## Help and bug reports
 
-Ask questions and report bugs on [the forum](https://forum.setdef.com/c/motive). For a bug, include your versions of Foley and Ruby, your operating system, and a short script that shows the problem. Report a security problem in private, as [the security policy](SECURITY.md) describes.
+Ask questions and report bugs on [the forum](https://forum.setdef.com/c/motive). For a bug, include your versions of Foley and [Ruby](https://www.ruby-lang.org/), your operating system, and a short script that shows the problem. Report a security problem in private, as [the security policy](SECURITY.md) describes.
 
 ## Contributing
 
@@ -211,7 +152,7 @@ Ask questions and report bugs on [the forum](https://forum.setdef.com/c/motive).
 
 ## License
 
-Foley is under the [GNU Affero General Public License](LICENSE), version 3 or later. The license covers Foley, and not the sounds that you make with it, so you can sell a game that has those sounds in it. If you distribute a program with Foley itself inside, such as one that makes its sounds while it runs, section 5 of the license requires you to put that whole program under the same license.
+You can sell the sounds that you make with Foley, or a game that has them in it: Foley's license covers Foley, and not the sounds. That license is the [GNU Affero General Public License](LICENSE), version 3 or later. If you distribute a program with Foley itself inside, such as one that makes its sounds while it runs, you have to put that whole program under the same license.
 
 You can copy the examples on this page and in the documentation without giving credit: they're under [MIT-0](LICENSES/MIT-0.txt). The rest of the text is under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
 
@@ -219,4 +160,4 @@ You can copy the examples on this page and in the documentation without giving c
 
 I use three words for how code and prose comes to exist. Code or prose I wrote, I typed by hand, with nothing generated. Code or prose I wrought, an AI agent generated while I iterated with it, and I reviewed every change before committing it, so I take responsibility for every diff. Code or prose I requested, an agent built with little or no review from me, in the style of a "dark factory."
 
-Foley's code, tests, and documentation, this README included, were requested. In place of review, the project's rules require each change to pass tests that run every line and branch of the code, a type checker, linters, and limits on how complex the code can be. After each push, GitHub Actions also renders whole mixes on Linux, macOS, and Windows, and fails when a sound isn't the one recorded before. [declare-ai.org](https://declare-ai.org/1.0.0/total.html).
+Foley's code, tests, and documentation, this README included, were requested. In place of review, the project's rules require each change to pass tests that run every line and branch of the code, a type checker, linters, and limits on how complex the code can be. After each push, [GitHub Actions](https://docs.github.com/en/actions) also makes whole mixes on [Linux](https://www.kernel.org/), [macOS](https://www.apple.com/os/macos/), and [Windows](https://www.microsoft.com/windows), and fails when a sound isn't the one recorded before. [declare-ai.org](https://declare-ai.org/1.0.0/total.html).
