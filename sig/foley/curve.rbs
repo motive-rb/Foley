@@ -6,7 +6,7 @@ module Foley
   # seconds. Each multiplies and divides in the order its formula gives, so
   # that an instrument built from them rounds as the code it came from.
   module Curve
-    # A full turn, 2 * PI radians.
+    # A full turn, `2 * PI` radians.
     TURN: Float
 
     # A sine wave at `pitch` hertz, or at `multiple` times it, at `time`:
