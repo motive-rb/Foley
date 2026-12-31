@@ -16,26 +16,32 @@
 # You don't need a desk for one sound. A game renders each of its effects to
 # a file, with a few variations of the ones it plays often:
 #
-#   take = Foley::Take.new(rate: 48_000, seed: 42)
-#   key = Foley::Hit.new(noise: 0.5, pitch: 900.0, tone: 1.0, decay: 120.0, length: 0.05)
-#   files = [0, 1, 2].map do |variation|
-#     clip = Foley::Clip.record(key, take.varied(variation), gain: 0.5)
-#     Foley::Wave.new([clip], rate: 48_000).encoded
-#   end
+# ```ruby
+# take = Foley::Take.new(rate: 48_000, seed: 42)
+# key = Foley::Hit.new(noise: 0.5, pitch: 900.0, tone: 1.0, decay: 120.0, length: 0.05)
+# files = [0, 1, 2].map do |variation|
+#   clip = Foley::Clip.record(key, take.varied(variation), gain: 0.5)
+#   Foley::Wave.new([clip], rate: 48_000).encoded
+# end
+# ```
 #
 # What you make of sounds is a sound too, and it's still a description (see
 # Sound). It can go wherever an instrument can:
 #
-#   clap = burst.over(hit)
-#   door = creak.followed_by(thud)
-#   desk.play(:claps, clap, at: 1.0).play(:doors, door, at: 2.0)
+# ```ruby
+# clap = burst.over(hit)
+# door = creak.followed_by(thud)
+# desk.play(:claps, clap, at: 1.0).play(:doors, door, at: 2.0)
+# ```
 #
 # A desk starts a sound at the time you give, unless another of its moments is
 # the one to put there, as when scissors slide before their blades meet (see
 # Sound#landing):
 #
-#   snip = slide.followed_by(blades).landing(0.11)
-#   desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
+# ```ruby
+# snip = slide.followed_by(blades).landing(0.11)
+# desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
+# ```
 #
 # You can write an instrument too. Anything with a `length` in seconds and a
 # `level` at each time is one, and it can go wherever Foley's can:
@@ -69,11 +75,13 @@
 # So what moves a picture can move its sound, and the two land together. Here a
 # bird's call crosses with the bird, and the music opens up:
 #
-#   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
-#   opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
-#   desk
-#     .play(:birds, call, at: 3.0, pan: crossing)
-#     .strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
+# ```ruby
+# crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
+# opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
+# desk
+#   .play(:birds, call, at: 3.0, pan: crossing)
+#   .strip(:music, filter: Foley::Filter.new(:lowpass, opening, 0.7))
+# ```
 #
 # A setting that's neither a number nor a _Moving raises TypeError where you give
 # it, as `gain: "0.8"` does. So does a filter that isn't a Filter, as in
@@ -87,28 +95,35 @@
 # `2` and `2.0` are equal, and count as one in a Hash. What counts things, such
 # as a rate, a seed, or a place in a clip, is an Integer.
 #
-# The time is the sound's, in seconds from its start, and on a strip, the
-# mix's. Foley asks for the number every 5 milliseconds (see _Moving).
+# The time is the sound's, in seconds from its start, and on a strip, the mix's.
+# Foley asks for the number every 5 milliseconds (see
+# [_Moving](rdoc-ref:Foley::_Moving)).
 #
 # To find out how loud a mix is without listening, or how loud one of its strips
 # is, measure it (see Level):
 #
-#   Foley::Level.of(desk.record(take), rate: 48_000).loudness # => -16.2 or so
+# ```ruby
+# Foley::Level.of(desk.record(take), rate: 48_000).loudness # => -16.2 or so
+# ```
 #
 # To find out whether a sound is in tune, ask how far it is from its note:
 #
-#   Foley.cents(clip, from: 440.0, rate: 48_000) # => -31.2 or so
+# ```ruby
+# Foley.cents(clip, from: 440.0, rate: 48_000) # => -31.2 or so
+# ```
 #
 # Foley makes and mixes sounds; it doesn't decide when they play. You say
 # when each does, in seconds.
 module Foley
-  # The frequency of +note+ in hertz, at 440 Hz for A4. A number is a MIDI note,
-  # of which A4 is 69: <tt>440.0 * 2 ** ((note - 69) / 12.0)</tt>. A String is a
+  # The frequency of `note` in hertz, at 440 Hz for A4. A number is a MIDI note,
+  # of which A4 is 69: `440.0 * 2 ** ((note - 69) / 12.0)`. A String is a
   # note's name, in scientific pitch notation:
   #
-  #   Foley.hertz("Eb4") # => 311.13 or so, the same as Foley.hertz(63)
+  # ```ruby
+  # Foley.hertz("Eb4") # => 311.13 or so, the same as Foley.hertz(63)
+  # ```
   #
-  # A name is a capital letter from A to G, then <tt>#</tt> or <tt>b</tt> if the
+  # A name is a capital letter from A to G, then `#` or `b` if the
   # note is sharp or flat, then the octave. C4 is middle C, MIDI note 60. An
   # octave starts at its C and goes with the letter, so Cb4 is the B below middle
   # C, and B#3 is middle C. Octaves can be below 0, as in A-1.
@@ -121,9 +136,11 @@ module Foley
   # note it should be, `from` hertz: in cents, of which a semitone has 100. Above 0
   # it's sharp, and below 0 it's flat.
   #
-  #   note = Foley::Clip.record(pluck, take)
-  #   Foley.cents(note, from: 440.0, rate: 48_000) # => -31.2 or so
-  #   Foley.cents(tune, from: Foley.hertz(69), rate: 48_000, during: 2.0..2.5)
+  # ```ruby
+  # note = Foley::Clip.record(pluck, take)
+  # Foley.cents(note, from: 440.0, rate: 48_000) # => -31.2 or so
+  # Foley.cents(tune, from: Foley.hertz(69), rate: 48_000, during: 2.0..2.5)
+  # ```
   #
   # A note that's an octave too high is 1200 cents out. A steady one is measured to
   # about a cent, and a low, short one, such as 41 Hz for a fifth of a second, to
@@ -142,7 +159,7 @@ module Foley
 
   # A setting that moves: anything that gives a number `at` each time, such as
   # one of DopeSheet's parts, or an object of yours. Where you give it, Foley
-  # calls its <tt>public_method</tt> to check that it has an +at+, so it can't
+  # calls its `public_method` to check that it has an `at`, so it can't
   # be a BasicObject.
   #
   # Foley asks for the number every 5 milliseconds, which is 200 times for each
@@ -163,7 +180,7 @@ module Foley
   # Anything that gives a level for a sample's index when called, such as
   # a lambda.
   interface _Level
-    # The level at the sample +index+.
+    # The level at the sample `index`.
     def call: (Integer index) -> (Integer | Float)
   end
 
@@ -187,7 +204,7 @@ module Foley
   # A Desk, a Clip, and the methods of Sound take any such object. To call those
   # methods on a sound of a class that you write, include Sound in the class.
   interface _Sound
-    # A voice that renders the sound in +take+.
+    # A voice that renders the sound in `take`.
     def voice: (Take take) -> Voice
   end
 end

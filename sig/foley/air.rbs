@@ -6,8 +6,10 @@ module Foley
   # and the hush of a room are made from, once it goes through a filter and is
   # shaped by a level (see Sound):
   #
-  #   rising = DopeSheet::Tween.new(from: 0.0, to: 0.05, duration: 2.0)
-  #   hush = Foley::Air.new(length: 30.0).through(Foley::Filter.new(:lowpass, 400.0, 0.7)).shaped(rising)
+  # ```ruby
+  # rising = DopeSheet::Tween.new(from: 0.0, to: 0.05, duration: 2.0)
+  # hush = Foley::Air.new(length: 30.0).through(Foley::Filter.new(:lowpass, 400.0, 0.7)).shaped(rising)
+  # ```
   #
   # By itself it's as loud as noise gets, with levels all the way from -1 to 1,
   # and it starts and stops at once, which clicks. A level that rises from 0 and

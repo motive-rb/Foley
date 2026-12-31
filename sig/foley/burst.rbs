@@ -3,15 +3,15 @@
 
 module Foley
   # A burst of white noise through a filter, as paper meeting paper: each
-  # draw, filtered, times an envelope that rises over +attack+ seconds and
-  # falls as <tt>e ** (-time / fall)</tt>, the two multiplied first.
+  # draw, filtered, times an envelope that rises over `attack` seconds and
+  # falls as `e ** (-time / fall)`, the two multiplied first.
   class Burst < Data
     include Sound
 
-    # Renders the sound in +take+.
+    # Renders the sound in `take`.
     def voice: (Take take) -> Voice
 
-    # A burst of +length+ seconds.
+    # A burst of `length` seconds.
     def self.new: (filter: Filter, attack: Integer | Float, fall: Integer | Float, length: Integer | Float) -> instance
 
     # Raises TypeError for a `filter` that isn't a Filter.

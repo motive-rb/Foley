@@ -5,7 +5,7 @@ module Foley
   # White noise for one sound: the numbers of Take#stream, spread from -1 up
   # to 1.
   class WhiteNoise
-    # The noise of +sound+ in +take+, from its start.
+    # The noise of `sound` in `take`, from its start.
     def initialize: (Object sound, Take take) -> void
 
     # The next draw, from -1 up to 1.
@@ -15,7 +15,7 @@ module Foley
   # Hiss: white noise with its lows taken out, each draw minus the one
   # before it.
   class Hiss
-    # The hiss of +sound+ in +take+, from its start.
+    # The hiss of `sound` in `take`, from its start.
     def initialize: (Object sound, Take take) -> void
 
     # The next draw minus the one before it (0 before the first).

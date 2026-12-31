@@ -4,10 +4,10 @@
 module Foley
   # One channel of a Room.
   class Reverberator
-    # A channel of +room+ whose delays are +spread+ samples longer.
+    # A channel of `room` whose delays are `spread` samples longer.
     def initialize: (Room room, Integer spread) -> void
 
-    # The answer to +input+, the next level: the combs' echoes summed, a
+    # The answer to `input`, the next level: the combs' echoes summed, a
     # quarter of them, through each allpass in turn.
     def call: (Integer | Float input) -> Float
   end

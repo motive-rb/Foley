@@ -4,10 +4,10 @@
 module Foley
   # A feedback comb filter, damped.
   class Comb
-    # A comb of +size+ samples, with +room+'s feedback and damping.
+    # A comb of `size` samples, with `room`'s feedback and damping.
     def initialize: (Integer size, Room room) -> void
 
-    # The echo for +input+, the next level.
+    # The echo for `input`, the next level.
     def call: (Integer | Float input) -> Float
   end
 end

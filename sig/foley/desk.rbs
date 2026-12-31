@@ -6,41 +6,47 @@ module Foley
   # on a mixing desk, and the room around them. A Desk is a value. Adding to
   # it answers another desk, and nothing is rendered until you #record it.
   #
-  #   kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
-  #   overtone = Foley::Partial.new(2.0, 0.35)
-  #   note = Foley::Bass.new(pitch: Foley.hertz(33), overtone:, attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)
-  #   room = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
-  #   desk = Foley::Desk.new(seconds: 4.0, room:)
-  #     .strip(:bass, gain: 0.8, share: 0.2, dips: 0.6, under: :kick)
-  #     .play(:kick, kick, at: 2.0)
-  #     .play(:bass, note, at: 2.0, gain: 0.7, pan: -0.3)
+  # ```ruby
+  # kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+  # overtone = Foley::Partial.new(2.0, 0.35)
+  # note = Foley::Bass.new(pitch: Foley.hertz(33), overtone:, attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)
+  # room = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
+  # desk = Foley::Desk.new(seconds: 4.0, room:)
+  #   .strip(:bass, gain: 0.8, share: 0.2, dips: 0.6, under: :kick)
+  #   .play(:kick, kick, at: 2.0)
+  #   .play(:bass, note, at: 2.0, gain: 0.7, pan: -0.3)
   #
-  #   take = Foley::Take.new(rate: 48_000, seed: 42)
-  #   file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
+  # take = Foley::Take.new(rate: 48_000, seed: 42)
+  # file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
+  # ```
   #
   # A desk doesn't write music: you say when each thing plays. The same sound
   # played twice is the same twice, and sixteen hats exactly alike sound like
   # a machine, so give each play of a sound that repeats a different
-  # +variation+:
+  # `variation`:
   #
-  #   hat = Foley::Hat.new(decay: 70.0, length: 0.06)
-  #   groove = (0...16).reduce(desk) do |mix, step|
-  #     mix.play(:hats, hat, at: step * 0.125, gain: 0.3, variation: step)
-  #   end
+  # ```ruby
+  # hat = Foley::Hat.new(decay: 70.0, length: 0.06)
+  # groove = (0...16).reduce(desk) do |mix, step|
+  #   mix.play(:hats, hat, at: step * 0.125, gain: 0.3, variation: step)
+  # end
+  # ```
   #
   # You can read a desk's strips and plays, and compare them with another's:
   #
-  #   softer = groove.strip(:bass, gain: 0.4)
-  #   softer.strips[:bass].gain                     # => 0.4
-  #   softer.strips.reject { |name, strip| groove.strips[name] == strip }.keys # => [:bass]
-  #   (groove.plays - desk.plays).size              # => 16
-  #   groove.plays.select { it.at > 1.5 }.map(&:at) # => [2.0, 2.0, 1.625, 1.75, 1.875]
+  # ```ruby
+  # softer = groove.strip(:bass, gain: 0.4)
+  # softer.strips[:bass].gain                     # => 0.4
+  # softer.strips.reject { |name, strip| groove.strips[name] == strip }.keys # => [:bass]
+  # (groove.plays - desk.plays).size              # => 16
+  # groove.plays.select { it.at > 1.5 }.map(&:at) # => [2.0, 2.0, 1.625, 1.75, 1.875]
+  # ```
   class Desk < Data
-    # A desk with nothing on it, for a mix +seconds+ long. With a +room+,
+    # A desk with nothing on it, for a mix `seconds` long. With a `room`,
     # everything on the desk echoes in it, by each strip's share. With a
-    # +stop+, the mix stops dead at that time, echoes included, and is silent
+    # `stop`, the mix stops dead at that time, echoes included, and is silent
     # from there to its end. To stop a desk you already have, or to change its
-    # room or its length, use +with+: <tt>desk.with(stop: 3.5)</tt>.
+    # room or its length, use `with`: `desk.with(stop: 3.5)`.
     def self.new: (seconds: Integer | Float, ?room: Room | nil, ?stop: Integer | Float | nil) -> instance
 
     def initialize: (seconds: Integer | Float, ?room: Room | nil, ?stop: Integer | Float | nil) -> void
@@ -48,10 +54,10 @@ module Foley
     # How long the mix lasts, in seconds: the nearest number of samples.
     attr_reader seconds: Float
 
-    # The room the mix echoes in, or +nil+.
+    # The room the mix echoes in, or `nil`.
     attr_reader room: Room | nil
 
-    # When the mix stops dead, in seconds, or +nil+. Nothing fades, so a loud
+    # When the mix stops dead, in seconds, or `nil`. Nothing fades, so a loud
     # sound cut off there clicks, and nothing that starts later is heard.
     attr_reader stop: Float | nil
 
@@ -64,7 +70,7 @@ module Foley
     # A desk whose strip `name` has the settings you give (those of Strip.new)
     # and keeps the others it had. The strip is new if the desk had none of
     # that name. The gain, the share, and the dips can each move while the mix
-    # plays (see _Moving).
+    # plays (see [_Moving](rdoc-ref:Foley::_Moving)).
     def strip: (Symbol name, ?gain: Integer | Float | _Moving, ?filter: Filter | nil, ?share: Integer | Float | _Moving, ?dips: Integer | Float | _Moving, ?under: Symbol | nil, ?recovery: Integer | Float) -> Desk
 
     # A desk on which `sound` also plays `at` seconds, on the strip `name`,
@@ -74,18 +80,21 @@ module Foley
     # loses what comes before it, and the rest is heard on time. One that runs
     # past the end is cut off there.
     #
-    # The gain and the pan can each move while the sound plays (see _Moving), as
-    # a bird's call does that crosses with the bird:
+    # The gain and the pan can each move while the sound plays (see
+    # [_Moving](rdoc-ref:Foley::_Moving)), as a bird's call does that crosses with
+    # the bird:
     #
-    #   crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
-    #   desk.play(:birds, call, at: 3.0, pan: crossing)
+    # ```ruby
+    # crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
+    # desk.play(:birds, call, at: 3.0, pan: crossing)
+    # ```
     def play: (Symbol name, _Sound | _Instrument | _NoisyInstrument sound, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> Desk
 
-    # A desk with only the strips +names+, and their plays. They sound alone
+    # A desk with only the strips `names`, and their plays. They sound alone
     # as they do in the mix, dips and echoes included, so all the strips
     # recorded apart add up to the whole. To learn whether a change to a mix
-    # changed its bass, compare <tt>before.only(:bass)</tt> with
-    # <tt>after.only(:bass)</tt>. Raises KeyError for a strip the desk doesn't
+    # changed its bass, compare `before.only(:bass)` with
+    # `after.only(:bass)`. Raises KeyError for a strip the desk doesn't
     # have.
     def only: (*Symbol names) -> Desk
 
@@ -99,7 +108,7 @@ module Foley
     def strikes: (Symbol name) -> Array[Float]
 
     # Renders the mix in `take`: the left and the right, as clips. The levels
-    # add up as they are, and may go past 1, which a Wave with +peak+ scales
+    # add up as they are, and may go past 1, which a Wave with `peak` scales
     # down.
     #
     # Raises KeyError, before anything is rendered, when a strip dips under one

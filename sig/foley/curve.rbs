@@ -9,24 +9,24 @@ module Foley
     # A full turn, 2 * PI radians.
     TURN: Float
 
-    # A sine wave at +pitch+ hertz, or at +multiple+ times it, at +time+:
-    # <tt>sin(multiple * TURN * pitch * time)</tt>.
+    # A sine wave at `pitch` hertz, or at `multiple` times it, at `time`:
+    # `sin(multiple * TURN * pitch * time)`.
     def self.sine: (Integer | Float pitch, Integer | Float time, ?Integer | Float multiple) -> Float
 
-    # A linear rise from 0 to 1 over +attack+ seconds, then 1. With an
-    # +attack+ of 0, it's 1 from the start.
+    # A linear rise from 0 to 1 over `attack` seconds, then 1. With an
+    # `attack` of 0, it's 1 from the start.
     def self.rise: (Integer | Float time, Integer | Float attack) -> Float
 
-    # Exponential decay at +rate+ a second: <tt>e ** (-time * rate)</tt>. With a
-    # +rate+ of Float::INFINITY, it's 0 from the start.
+    # Exponential decay at `rate` a second: `e ** (-time * rate)`. With a
+    # `rate` of `Float::INFINITY`, it's 0 from the start.
     def self.decay: (Integer | Float time, Integer | Float rate) -> Float
 
-    # Exponential fall to 1/e in +tau+ seconds: <tt>e ** (-time / tau)</tt>. With
-    # a +tau+ of 0, it's 0 from the start.
+    # Exponential fall to 1/e in `tau` seconds: `e ** (-time / tau)`. With
+    # a `tau` of 0, it's 0 from the start.
     def self.fall: (Integer | Float time, Integer | Float tau) -> Float
 
-    # 1 until +over+ seconds before +length+, then a linear fall to 0 at
-    # +length+.
+    # 1 until `over` seconds before `length`, then a linear fall to 0 at
+    # `length`.
     def self.release: (Integer | Float time, Integer | Float length, Integer | Float over) -> Float
   end
 end

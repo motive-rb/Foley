@@ -17,9 +17,9 @@ module Foley
     # at 0.6, then -0.6.
     SHAPES: Hash[Symbol, ^(Integer | Float) -> Float]
 
-    # A tone of +wave+ (+:sine+, +:triangle+, +:square+, or +:noise+, a
-    # WhiteNoise, which has no pitch), gliding from +from+ to +to+ hertz over
-    # +length+ seconds, and rising over +attack+ seconds.
+    # A tone of `wave` (`:sine`, `:triangle`, `:square`, or `:noise`, a
+    # WhiteNoise, which has no pitch), gliding from `from` to `to` hertz over
+    # `length` seconds, and rising over `attack` seconds.
     def self.new: (wave: :sine | :triangle | :square | :noise, from: Integer | Float, to: Integer | Float, length: Integer | Float, attack: Integer | Float) -> instance
 
     # Raises ArgumentError for another `wave`.
@@ -40,7 +40,7 @@ module Foley
     # How long it takes to rise to its loudest, in seconds.
     attr_reader attack: Float
 
-    # Renders the tone in +take+.
+    # Renders the tone in `take`.
     def voice: (Take take) -> Voice
   end
 end

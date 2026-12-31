@@ -10,7 +10,7 @@ module Foley
   class Pluck < Data
     include Timed
 
-    # A pluck of +length+ seconds.
+    # A pluck of `length` seconds.
     def self.new: (pitch: Integer | Float, overtone: Partial, decay: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency, in hertz.
@@ -28,7 +28,7 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at +time+.
+    # The level at `time`.
     def level: (Integer | Float time) -> Float
   end
 end

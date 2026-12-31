@@ -10,19 +10,24 @@ module Foley
   # A strip that dips makes way for another, as a bass does for a kick, which
   # producers call sidechain compression or ducking:
   #
-  #   Foley::Desk.new(seconds: 4.0).strip(:bass, dips: 0.6, under: :kick, recovery: 0.2)
+  # ```ruby
+  # Foley::Desk.new(seconds: 4.0).strip(:bass, dips: 0.6, under: :kick, recovery: 0.2)
+  # ```
   #
   # The bass has fallen by 0.6 of its level when each play on the strip `:kick`
   # lands, however loud that play is, and is back 0.2 seconds later.
   #
   # The gain, the share, and the dips can each move while the mix plays (see
-  # _Moving), by the time since the mix began, and so can the filter. This music
-  # turns down for a voice from 2 to 5 seconds into the mix:
+  # [_Moving](rdoc-ref:Foley::_Moving)), by the time since the mix began, and so
+  # can the filter. This music turns down for a voice from 2 to 5 seconds into
+  # the mix:
   #
-  #   under_the_voice = DopeSheet::Dial.steady(1.0, ease: :smooth)
-  #     .turn(0.3, at: 2.0, over: 0.4)
-  #     .turn(1.0, at: 5.0, over: 0.8)
-  #   desk.strip(:music, gain: under_the_voice)
+  # ```ruby
+  # under_the_voice = DopeSheet::Dial.steady(1.0, ease: :smooth)
+  #   .turn(0.3, at: 2.0, over: 0.4)
+  #   .turn(1.0, at: 5.0, over: 0.8)
+  # desk.strip(:music, gain: under_the_voice)
+  # ```
   class Strip < Data
     # A strip with these settings.
     def self.new: (?gain: Integer | Float | _Moving, ?filter: Filter | nil, ?share: Integer | Float | _Moving, ?dips: Integer | Float | _Moving, ?under: Symbol | nil, ?recovery: Integer | Float) -> instance

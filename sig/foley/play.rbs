@@ -25,9 +25,9 @@ module Foley
     # another moment of the sound is the one that lands (Sound#landing).
     attr_reader at: Float
 
-    # The factor its levels are multiplied by. 1 leaves it as loud as it was.
-    # It can move while the sound plays (see _Moving), by the time since the
-    # sound began.
+    # The factor its levels are multiplied by. 1 leaves it as loud as it was. It
+    # can move while the sound plays (see [_Moving](rdoc-ref:Foley::_Moving)), by
+    # the time since the sound began.
     attr_reader gain: Float | _Moving
 
     # Its place, from -1 (left) through 0 (the middle) to 1 (right). A sound in

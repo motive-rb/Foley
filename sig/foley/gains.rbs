@@ -4,8 +4,8 @@
 module Foley
   # A biquad's gains: three for its input now and the two before, and two
   # for its own two outputs before. A running filter's output is
-  # <tt>b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2</tt>, where +x+ is the
-  # input, +x1+ and +x2+ the two before it, and +y1+ and +y2+ the two outputs
+  # `b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2`, where `x` is the
+  # input, `x1` and `x2` the two before it, and `y1` and `y2` the two outputs
   # before. You give them to a Biquad.
   class Gains < Data
     # Gains `forward` and `backward`.

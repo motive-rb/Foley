@@ -11,7 +11,7 @@ module Foley
     # for a `sound` that isn't one.
     def self.record: (_Sound | _Instrument | _NoisyInstrument sound, Take take, ?gain: Integer | Float) -> Clip
 
-    # +clips+ mixed into one long enough to hold them all, each from its
+    # `clips` mixed into one long enough to hold them all, each from its
     # sample in `at`, or all from the start. That's where a clip starts,
     # whichever of its moments lands, and the mix then lands by the first of the
     # clips that has such a moment. A clip at a negative sample loses what comes
@@ -61,16 +61,16 @@ module Foley
     # sample. What's played can be louder than it (Level#peak).
     def loudest: () -> Float
 
-    # A copy with each level times +factor+.
+    # A copy with each level times `factor`.
     def scaled: (Integer | Float factor) -> Clip
 
     # A copy scaled by its loudest sample, so that #loudest is `loudest`, a
-    # factor: each level as <tt>level * loudest / self.loudest</tt>. A silent
-    # clip stays as it is. (#scaled by <tt>loudest / self.loudest</tt> rounds
+    # factor: each level as `level * loudest / self.loudest`. A silent
+    # clip stays as it is. (#scaled by `loudest / self.loudest` rounds
     # differently.)
     def normalized: (Integer | Float loudest) -> Clip
 
-    # A copy that fades linearly to silence over its last +seconds+, or
+    # A copy that fades linearly to silence over its last `seconds`, or
     # over all of it when it is shorter, so that nothing still sounding is
     # cut off with a click.
     def faded: (Integer | Float seconds, Take take) -> Clip
@@ -79,19 +79,21 @@ module Foley
     # recorded at `rate` samples a second. Each answer counts a stretch `over`
     # seconds long (see Follower):
     #
-    #   thunder = Foley::Clip.record(rumble, take)
-    #   swell = thunder.following(over: 0.05, rate: 48_000)
-    #   opening = swell.between(300.0, 4_000.0)
-    #   desk.play(:wind, wind.through(Foley::Filter.new(:lowpass, opening, 0.7)), at: 2.0)
+    # ```ruby
+    # thunder = Foley::Clip.record(rumble, take)
+    # swell = thunder.following(over: 0.05, rate: 48_000)
+    # opening = swell.between(300.0, 4_000.0)
+    # desk.play(:wind, wind.through(Foley::Filter.new(:lowpass, opening, 0.7)), at: 2.0)
+    # ```
     #
     # Raises TypeError for an `over` that isn't a number, and ArgumentError for
     # one that isn't longer than 0, or is infinite.
     def following: (over: Integer | Float, rate: Integer) -> Follower
 
-    # A copy mastered by +master+, at the take's rate.
+    # A copy mastered by `master`, at the take's rate.
     def mastered: (Master master, Take take) -> Clip
 
-    # A copy with each level replaced by what +change+ gives for the level
+    # A copy with each level replaced by what `change` gives for the level
     # and its index.
     def map: (_Change change) -> Clip
   end

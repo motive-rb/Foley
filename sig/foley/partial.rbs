@@ -5,7 +5,7 @@ module Foley
   # One partial of a sound: a frequency, as a ratio to the sound's pitch,
   # and how loud it is.
   class Partial < Data
-    # A partial at +ratio+ times the pitch, at +level+.
+    # A partial at `ratio` times the pitch, at `level`.
     def self.new: (Integer | Float ratio, Integer | Float level) -> instance
                 | (ratio: Integer | Float, level: Integer | Float) -> instance
 
@@ -15,8 +15,8 @@ module Foley
     # How loud it is.
     attr_reader level: Float
 
-    # The partial as an overtone of +pitch+ at +time+:
-    # <tt>level * sin(ratio * TURN * pitch * time)</tt>.
+    # The partial as an overtone of `pitch` at `time`:
+    # `level * sin(ratio * TURN * pitch * time)`.
     def overtone: (Integer | Float pitch, Integer | Float time) -> Float
   end
 end

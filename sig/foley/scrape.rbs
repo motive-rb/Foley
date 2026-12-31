@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A blade drawn: noise through a +band+ filter that rises by +span+
-  # hertz over the scrape, moved every +every+ samples, under a swell of
-  # <tt>sin(PI * time / length)</tt>.
+  # A blade drawn: noise through a `band` filter that rises by `span`
+  # hertz over the scrape, moved every `every` samples, under a swell of
+  # `sin(PI * time / length)`.
   class Scrape < Data
     include Sound
 
-    # Renders the sound in +take+.
+    # Renders the sound in `take`.
     def voice: (Take take) -> Voice
 
-    # A scrape of +length+ seconds.
+    # A scrape of `length` seconds.
     def self.new: (band: Filter, span: Integer | Float, every: Integer, length: Integer | Float) -> instance
 
     # Raises TypeError for a `band` that isn't a Filter.

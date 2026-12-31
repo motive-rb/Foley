@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Struck metal: partials at +partials+' ratios to +pitch+, each a pair of
-  # sines +beat+ hertz and its index apart, so that it shimmers, and each
-  # falling to 1/e in +ring+ seconds over <tt>1 + index * spread</tt>, so
-  # that the higher die faster; all under a rise over +attack+ seconds.
+  # Struck metal: partials at `partials`' ratios to `pitch`, each a pair of
+  # sines `beat` hertz and its index apart, so that it shimmers, and each
+  # falling to 1/e in `ring` seconds over `1 + index * spread`, so
+  # that the higher die faster; all under a rise over `attack` seconds.
   class Metal < Data
     include Timed
 
-    # Metal ringing for +length+ seconds.
+    # Metal ringing for `length` seconds.
     def self.new: (pitch: Integer | Float, partials: Array[Partial], ring: Integer | Float, beat: Integer | Float, spread: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency of the ratio 1, in hertz.
@@ -33,7 +33,7 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at +time+.
+    # The level at `time`.
     def level: (Integer | Float time) -> Float
   end
 end

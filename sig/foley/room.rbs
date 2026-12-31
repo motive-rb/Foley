@@ -3,7 +3,7 @@
 
 module Foley
   # A small room's reverb: Freeverb's combs and allpasses, scaled down, in
-  # two channels, the right's delays +spread+ samples longer than the
+  # two channels, the right's delays `spread` samples longer than the
   # left's, for width. It answers a sound with the room alone, which you
   # play beside the dry sound. A Desk with a room does that for a whole mix.
   class Room < Data
@@ -13,8 +13,8 @@ module Foley
     # The allpasses' delays, in samples.
     ALLPASSES: Array[Integer]
 
-    # A room whose combs feed back +feedback+ and damp +damping+, whose
-    # answer runs +tail+ seconds past the sound, at +level+.
+    # A room whose combs feed back `feedback` and damp `damping`, whose
+    # answer runs `tail` seconds past the sound, at `level`.
     def self.new: (feedback: Integer | Float, damping: Integer | Float, spread: Integer, tail: Integer | Float, level: Integer | Float) -> instance
 
     # How much of each comb's echo comes round again.

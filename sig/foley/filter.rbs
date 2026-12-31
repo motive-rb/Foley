@@ -7,12 +7,14 @@ module Foley
   # sets how sharply it turns. The pitch is held between 20 Hz and 100 Hz
   # below half the sample rate.
   #
-  # The pitch and the `q` can each move while a sound plays (see _Moving), by the
-  # time since the sound began. This filter opens over 1.2 seconds, and then
-  # stays open:
+  # The pitch and the `q` can each move while a sound plays (see
+  # [_Moving](rdoc-ref:Foley::_Moving)), by the time since the sound began. This
+  # filter opens over 1.2 seconds, and then stays open:
   #
-  #   opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
-  #   Foley::Filter.new(:lowpass, opening, 0.7)
+  # ```ruby
+  # opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
+  # Foley::Filter.new(:lowpass, opening, 0.7)
+  # ```
   class Filter < Data
     # A filter of `kind` (`:lowpass`, `:highpass`, or `:bandpass`).
     def self.new: (:lowpass | :highpass | :bandpass kind, Integer | Float | _Moving pitch, Integer | Float | _Moving q) -> instance

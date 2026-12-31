@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A pad: a chord of sines, each with a twin detuned by +detune+ times its
-  # frequency at +chorus+ level, under a slow rise over +attack+ seconds
-  # and a fall over the last +release+ seconds.
+  # A pad: a chord of sines, each with a twin detuned by `detune` times its
+  # frequency at `chorus` level, under a slow rise over `attack` seconds
+  # and a fall over the last `release` seconds.
   class Pad < Data
     include Timed
 
-    # A pad of +length+ seconds.
+    # A pad of `length` seconds.
     def self.new: (pitches: Array[Integer | Float], detune: Integer | Float, chorus: Integer | Float, attack: Integer | Float, release: Integer | Float, length: Integer | Float) -> instance
 
     # The frequencies, in hertz.
@@ -29,7 +29,7 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at +time+.
+    # The level at `time`.
     def level: (Integer | Float time) -> Float
   end
 end

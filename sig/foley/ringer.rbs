@@ -8,17 +8,19 @@ module Foley
   # for a bar or a glass whose tones aren't a bell's: make one for each tone, and
   # add up their levels at each time.
   #
-  #   Glass = Data.define(:length) do
-  #     include Foley::Timed
+  # ```ruby
+  # Glass = Data.define(:length) do
+  #   include Foley::Timed
   #
-  #     def level(time) = [[880.0, 0.6], [2430.0, 0.25]].sum { |pitch, loudness| Foley::Ringer.new(Foley::Curve::TURN * pitch, loudness, 1.0, 0.8).at(time) }
-  #   end
+  #   def level(time) = [[880.0, 0.6], [2430.0, 0.25]].sum { |pitch, loudness| Foley::Ringer.new(Foley::Curve::TURN * pitch, loudness, 1.0, 0.8).at(time) }
+  # end
+  # ```
   #
   # When each tone should die in step with its pitch, as a bell's do, use Bell,
   # which makes the ringers for you.
   class Ringer < Data
-    # A partial of +turns+ radians a second, at +loudness+, dying away as
-    # <tt>e ** (-time * damping / ring)</tt>.
+    # A partial of `turns` radians a second, at `loudness`, dying away as
+    # `e ** (-time * damping / ring)`.
     def self.new: (Integer | Float turns, Integer | Float loudness, Integer | Float damping, Integer | Float ring) -> instance
 
     # Radians a second.
@@ -30,11 +32,11 @@ module Foley
     # The partial's share of the bell's damping plus its ratio.
     attr_reader damping: Float
 
-    # How long it rings, in seconds, as its Bell's +ring+: it falls to 1/e in
-    # <tt>ring / damping</tt> seconds.
+    # How long it rings, in seconds, as its Bell's `ring`: it falls to 1/e in
+    # `ring / damping` seconds.
     attr_reader ring: Float
 
-    # The level at +time+.
+    # The level at `time`.
     def at: (Integer | Float time) -> Float
   end
 end

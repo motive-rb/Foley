@@ -24,7 +24,7 @@ module Foley
     attr_reader lead: Integer | nil
 
     # The levels from the first sample on, as many as the voice has, or
-    # +limit+ when that is fewer.
+    # `limit` when that is fewer.
     def levels: (?Integer limit) -> Array[Float]
 
     # All of its levels, recorded, landing on the same sample.

@@ -6,16 +6,20 @@ module Foley
   # can use an instrument: play it on a Desk, record it into a Clip, or make
   # another sound of it.
   #
-  #   burst = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 1500.0, 1.2), attack: 0.001, fall: 0.03, length: 0.2)
-  #   hit = Foley::Hit.new(noise: 0.8, pitch: 190.0, tone: 0.5, decay: 18.0, length: 0.22)
-  #   clap = burst.over(hit)
-  #   desk = Foley::Desk.new(seconds: 4.0).play(:claps, clap, at: 1.0).play(:claps, clap, at: 2.0, variation: 1)
+  # ```ruby
+  # burst = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 1500.0, 1.2), attack: 0.001, fall: 0.03, length: 0.2)
+  # hit = Foley::Hit.new(noise: 0.8, pitch: 190.0, tone: 0.5, decay: 18.0, length: 0.22)
+  # clap = burst.over(hit)
+  # desk = Foley::Desk.new(seconds: 4.0).play(:claps, clap, at: 1.0).play(:claps, clap, at: 2.0, variation: 1)
+  # ```
   #
   # A sound made of others is still a description. Nothing is rendered until you
   # record it, and two made the same way of equal sounds are equal. When you
   # change one of the sounds in it, the others stay as they were:
   #
-  #   longer = burst.with(fall: 0.06).over(hit)
+  # ```ruby
+  # longer = burst.with(fall: 0.06).over(hit)
+  # ```
   #
   # Making a sound of something that isn't one, as `burst.over(nil)` would,
   # raises TypeError, and so does putting it on a desk.
@@ -74,13 +78,16 @@ module Foley
     # end is cut off. Raises TypeError for a `filter` that isn't a Filter.
     def through: (Filter filter) -> Sound
 
-    # This sound with each level multiplied by `level`: a number, or anything
-    # that moves (see _Moving), by the time since this sound began. The hush of a
-    # room can come up slowly, and one sound of a layer can be quieter:
+    # This sound with each level multiplied by `level`: a number, or anything that
+    # moves (see [_Moving](rdoc-ref:Foley::_Moving)), by the time since this sound
+    # began. The hush of a room can come up slowly, and one sound of a layer can be
+    # quieter:
     #
-    #   rising = DopeSheet::Tween.new(from: 0.0, to: 1.0, duration: 2.0)
-    #   hush.shaped(rising)
-    #   burst.over(hit.shaped(0.4))
+    # ```ruby
+    # rising = DopeSheet::Tween.new(from: 0.0, to: 1.0, duration: 2.0)
+    # hush.shaped(rising)
+    # burst.over(hit.shaped(0.4))
+    # ```
     #
     # 1 leaves the sound as loud as it was, and 0 silences it.
     def shaped: (Integer | Float | _Moving level) -> Sound
@@ -91,7 +98,9 @@ module Foley
     # Two sounds of one class have the same noise, so two bursts in a layer add
     # up to one louder burst. Vary one of them, and they sound like two:
     #
-    #   burst.over(burst.varied(1))
+    # ```ruby
+    # burst.over(burst.varied(1))
+    # ```
     #
     # A play with a `variation` varies every sound in the layer, and they still
     # differ from one another.
@@ -102,16 +111,20 @@ module Foley
     # `at` the time you give. Scissors slide for a tenth of a second before their
     # blades meet, and the meeting is what you hear as the snip:
     #
-    #   snip = slide.followed_by(blades).landing(0.11)
-    #   desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
+    # ```ruby
+    # snip = slide.followed_by(blades).landing(0.11)
+    # desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
+    # ```
     #
     # A sound that you make of this one still lands by that moment, and #delayed
     # makes it land that much late. In a layer, the other sound lands with it, by
     # its own moment or by its start, so a boom over a swell sounds as the swell
     # ends:
     #
-    #   swell = crash.backward.landing(4.0) # The crash is 4 seconds long.
-    #   boom.over(swell)
+    # ```ruby
+    # swell = crash.backward.landing(4.0) # The crash is 4 seconds long.
+    # boom.over(swell)
+    # ```
     #
     # When one sound follows another and both have a moment, the first one's is
     # what lands. To choose another, call this on the whole.

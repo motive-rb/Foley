@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A bass note: a sine at +pitch+ and one overtone, under one envelope
-  # that rises over +attack+ seconds, dies away at +decay+ a second, and
-  # falls silent over the last +release+ seconds, multiplied in that order.
+  # A bass note: a sine at `pitch` and one overtone, under one envelope
+  # that rises over `attack` seconds, dies away at `decay` a second, and
+  # falls silent over the last `release` seconds, multiplied in that order.
   class Bass < Data
     include Timed
 
-    # A bass note of +length+ seconds.
+    # A bass note of `length` seconds.
     def self.new: (pitch: Integer | Float, overtone: Partial, attack: Integer | Float, decay: Integer | Float, release: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency, in hertz.
@@ -29,7 +29,7 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at +time+.
+    # The level at `time`.
     def level: (Integer | Float time) -> Float
   end
 end

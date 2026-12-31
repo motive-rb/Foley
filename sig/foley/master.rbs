@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Mastering for a mix: a fade in over +fade_in+ seconds and out over the
-  # last +fade_out+, and a soft clip, <tt>tanh</tt> of each level driven by
-  # +drive+. Clip#mastered applies it.
+  # Mastering for a mix: a fade in over `fade_in` seconds and out over the
+  # last `fade_out`, and a soft clip, `tanh` of each level driven by
+  # `drive`. Clip#mastered applies it.
   class Master < Data
     # A master with these fades and drive. With a fade of 0 seconds, the
     # mix starts or ends at once.

@@ -7,26 +7,28 @@ module Foley
   # should be at the time of each sample, counted from the first.
   #
   # Reach for one when you write an instrument or a change to a clip (see
-  # _Change) that filters as it goes and moves the filter by a rule of its own.
-  # Filter#start makes one, and #retune moves it:
+  # [_Change](rdoc-ref:Foley::_Change)) that filters as it goes and moves the
+  # filter by a rule of its own. Filter#start makes one, and #retune moves it:
   #
-  #   Rustle = Data.define(:length) do
-  #     include Foley::Sound
+  # ```ruby
+  # Rustle = Data.define(:length) do
+  #   include Foley::Sound
   #
-  #     def voice(take)
-  #       noise = Foley::WhiteNoise.new(self, take)
-  #       running = Foley::Filter.new(:bandpass, 2000.0, 1.0).start(take.rate)
-  #       level = lambda do |index|
-  #         running.retune(2000.0 + (1000.0 * Math.sin(take.time(index) * 30.0)), take.rate) if (index % 64).zero?
-  #         running.call(noise.next)
-  #       end
-  #       Foley::Voice.new(size: take.round(length), level:)
+  #   def voice(take)
+  #     noise = Foley::WhiteNoise.new(self, take)
+  #     running = Foley::Filter.new(:bandpass, 2000.0, 1.0).start(take.rate)
+  #     level = lambda do |index|
+  #       running.retune(2000.0 + (1000.0 * Math.sin(take.time(index) * 30.0)), take.rate) if (index % 64).zero?
+  #       running.call(noise.next)
   #     end
+  #     Foley::Voice.new(size: take.round(length), level:)
   #   end
+  # end
+  # ```
   #
   # To put a whole sound or clip through a filter, you don't need one:
   # Sound#through and Filter#apply do it, and a filter whose pitch or `q` moves
-  # (see _Moving) moves there too.
+  # (see [_Moving](rdoc-ref:Foley::_Moving)) moves there too.
   class Biquad
     # A running `filter` at `rate` samples a second. It starts with the filter's
     # gains, unless you give others.
@@ -38,7 +40,7 @@ module Foley
     def retune: (Integer | Float pitch, Integer rate) -> Gains
 
     # Filters `input`, the next level, and gives the output. It ignores anything
-    # else it's given, so it can change a clip (see _Change).
+    # else it's given, so it can change a clip (see [_Change](rdoc-ref:Foley::_Change)).
     def call: (Integer | Float input, *untyped) -> Float
   end
 end

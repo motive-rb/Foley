@@ -4,11 +4,11 @@
 module Foley
   # A hit: white noise and a sine that die away together, as a snare drum,
   # or the click of a key. Its level is
-  # <tt>(noise * draw + tone * sine) * e ** (-time * decay)</tt>.
+  # `(noise * draw + tone * sine) * e ** (-time * decay)`.
   class Hit < Data
     include Noisy
 
-    # A hit of +length+ seconds.
+    # A hit of `length` seconds.
     def self.new: (noise: Integer | Float, pitch: Integer | Float, tone: Integer | Float, decay: Integer | Float, length: Integer | Float) -> instance
 
     # How loud the noise is.
@@ -26,7 +26,7 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at +time+, given +drawn+, the noise there.
+    # The level at `time`, given `drawn`, the noise there.
     def level: (Integer | Float time, Integer | Float drawn) -> Float
 
     # WhiteNoise.
