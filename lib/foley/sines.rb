@@ -19,6 +19,8 @@ module Foley
     def evenly = 1.fdiv(loudnesses.sum)
 
     def at(phase)
+      # One stored cycle, read faster or slower, would add false notes between its
+      # samples, and would have to be made again whenever a loudness moves.
       angle = Curve::TURN * phase
       summed(2 * Math.cos(angle)) * Math.sin(angle)
     end

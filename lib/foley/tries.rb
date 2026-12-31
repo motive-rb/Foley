@@ -6,7 +6,7 @@
 module Foley
   class Tries
     MOST = 4
-    NEAR = 0.1
+    NEAR = 0.1 # As far off as EBU Tech 3341 lets a meter be.
 
     def initialize(press, start, loudness)
       @press = press

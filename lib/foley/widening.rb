@@ -6,7 +6,7 @@
 module Foley
   class Widening
     GROWTH = 0.3
-    UNEVEN = 0.25
+    UNEVEN = 0.25 # Six violinists' width varied by 0.04 in 0.14 semitones (Yang, Chew, and Rajab, Vibrato Performance Style, 2013, Table 3).
 
     def initialize(shake, chance)
       @width = shake.width

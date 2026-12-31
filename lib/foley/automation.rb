@@ -5,7 +5,7 @@
 
 module Foley
   class Automation
-    PER_SECOND = 200
+    PER_SECOND = 200 # At 1000, a jump still clicks, and a setting that's slow to answer holds up the render.
 
     def initialize(&ask)
       @ask = ask

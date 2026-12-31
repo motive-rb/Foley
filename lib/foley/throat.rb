@@ -5,7 +5,7 @@
 
 module Foley
   class Throat
-    LENGTH = 1 / 70.0
+    LENGTH = 1 / 70.0 # A sound is rough when it gets louder and quieter 30 to 150 times a second (https://pmc.ncbi.nlm.nih.gov/articles/PMC7192923/).
     UNEVEN = 0.5
     DEPTH = 0.75
     VARIED = 0.25

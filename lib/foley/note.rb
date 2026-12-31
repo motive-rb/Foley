@@ -5,7 +5,11 @@
 
 module Foley
   class Note < Data.define(:pitch, :loudnesses, :way)
-    def self.audible(notes, rate) = notes.first.heard.below(rate / 2.0 / highest(notes))
+    def self.audible(notes, rate)
+      # The rest of `notes` are next to the first in time, so a harmonic has faded out
+      # before it's too high for the rate.
+      notes.first.heard.below(rate / 2.0 / highest(notes))
+    end
 
     def self.highest(notes) = notes.map(&:height).max #: Float
 

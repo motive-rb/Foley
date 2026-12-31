@@ -5,7 +5,7 @@
 
 module Foley
   class Harmonics
-    BRIGHTEST = 0.99999
+    BRIGHTEST = 0.99999 # At 1, Series divides 0 by 0 where a turn starts.
 
     def self.below(limit, pitch) = pitch.positive? ? (limit / pitch).floor : 0
 
@@ -22,7 +22,11 @@ module Foley
 
     private def waves(turns, ratio) = wave(turns - @half, ratio) - wave(turns + @half, ratio)
 
-    private def wave(turns, ratio) = Series.new(turns, ratio).sum(@count)
+    private def wave(turns, ratio)
+      # Each harmonic is a fixed share of the one before it, so Series adds up hundreds
+      # at the cost of one. Sines takes any list, and adds the harmonics one by one.
+      Series.new(turns, ratio).sum(@count)
+    end
   end
 
   private_constant :Harmonics

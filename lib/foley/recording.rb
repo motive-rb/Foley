@@ -20,7 +20,10 @@ module Foley
 
     private def silence = Mix.new(@desk.room, @take, @size)
 
-    private def strips = @desk.strips.transform_values(&:smooth).sort_by(&:first)
+    private def strips
+      # By name, since a sum of Floats depends on its order, and equal desks have to record the same.
+      @desk.strips.transform_values(&:smooth).sort_by(&:first)
+    end
 
     private def recorded(name, strip) = StripRecording.new(strip, @desk.on(name), @take).clips(@size, @strikes.fetch(name))
   end

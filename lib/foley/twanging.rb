@@ -17,7 +17,12 @@ module Foley
       vibration(time) + @finger.scrape(time)
     end
 
-    private def vibration(time) = @harmonics.level(@twang.turns(time), @twang.left(time))
+    private def vibration(time)
+      # A loop of delayed samples with a filter in it (Karplus-Strong) can't ring for long
+      # at a high pitch. The filter takes too much each time round, and a gain that makes
+      # up for it makes the low end of the loop grow without limit.
+      @harmonics.level(@twang.turns(time), @twang.left(time))
+    end
   end
 
   private_constant :Twanging

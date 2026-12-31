@@ -36,6 +36,7 @@ module Foley
 
     private def side(angle)
       level = gain #: Float
+      # The usual cosine and sine, times the root of 2, are 1.0000000000000002 in the middle.
       level * (Math.cos(angle) + Math.sin(angle))
     end
   end

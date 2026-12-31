@@ -17,7 +17,11 @@ module Foley
       @waves = waves
     end
 
-    def at(time) = @reach * @waves.sum { |rate, phase| Curve.sine(1.0, (rate * time) + phase) } #: Float
+    def at(time)
+      # Filtered noise would depend on the times asked for before, and a random walk
+      # would stray without a limit.
+      @reach * @waves.sum { |rate, phase| Curve.sine(1.0, (rate * time) + phase) } #: Float
+    end
   end
 
   private_constant :Wander

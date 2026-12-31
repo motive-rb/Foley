@@ -13,9 +13,16 @@ module Foley
 
     private def apart(length, chance) = tuned(chance).then { Lateness.new(players, length, chance).apart(it) }
 
-    private def tuned(chance) = places(chance).map { Seat.new(tuning(it), chance.place, 0.0, 0.0) }
+    private def tuned(chance)
+      # Eight players who started at one place in the wave would be 9 decibels louder there.
+      places(chance).map { Seat.new(tuning(it), chance.place, 0.0, 0.0) }
+    end
 
-    private def places(chance) = Array.new(players) { (it + chance.place) / players }
+    private def places(chance)
+      # Drawn freely, two players are often nearly in tune with each other, and evenly
+      # spaced, all of them beat at one speed.
+      Array.new(players) { (it + chance.place) / players }
+    end
 
     private def tuning(place) = Cents.factor(cents * (place - 0.5))
   end

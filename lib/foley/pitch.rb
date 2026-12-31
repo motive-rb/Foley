@@ -15,7 +15,12 @@ module Foley
       @whole = @spectrum.audible
     end
 
-    def cents(from) = clearest.map { Cents.between(from, @spectrum.center(it)) }.first
+    def cents(from)
+      # Looking for the time after which the sound repeats, as YIN does, would fail for a
+      # bell, whose partials aren't whole multiples of the lowest, and would find a pitch
+      # far below the notes of a chord.
+      clearest.map { Cents.between(from, @spectrum.center(it)) }.first
+    end
 
     private def clearest = notes.select { clear?(it) }.max_by(1) { power(it) }
 

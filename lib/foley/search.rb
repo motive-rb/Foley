@@ -14,7 +14,11 @@ module Foley
       @loudness = loudness
     end
 
-    def least(loudness) = MORE.find { loud?(it, loudness) }&.then { gain(nearer(it, loudness)) }
+    def least(loudness)
+      # Halving the whole range could pass over the least. More gain can make a sound
+      # quieter, when a stretch that was too quiet to count begins to.
+      MORE.find { loud?(it, loudness) }&.then { gain(nearer(it, loudness)) }
+    end
 
     def loudest = gain(MORE.max_by { heard(it) }.to_i)
 

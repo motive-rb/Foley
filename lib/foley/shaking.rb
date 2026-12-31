@@ -5,7 +5,7 @@
 
 module Foley
   class Shaking
-    APART = 0.15
+    APART = 0.15 # The mean speeds of six violinists were up to 12.5% from the mean of them all (Yang, Chew, and Rajab, Vibrato Performance Style, 2013, Table 3).
     LAG = 0.1
     DECIBELS = 0.05
 

@@ -15,7 +15,10 @@ module Foley
       @inner = half.zero? ? self : Fourier.new(half / 2)
     end
 
-    def powers(levels) = transform(numbers(levels)).first(@half).map { Fourier.power(it) }
+    def powers(levels)
+      # Foley depends on no gem, and Ruby's standard library has no Fourier transform.
+      transform(numbers(levels)).first(@half).map { Fourier.power(it) }
+    end
 
     def transform(numbers) = @half.zero? ? numbers : halves(numbers).map { @inner.transform(it) }.transpose.flatten
 

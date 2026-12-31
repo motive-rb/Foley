@@ -7,7 +7,7 @@ module Foley
   class Place
     TAP = 1 << 15
     SAMPLE = 1 << 13
-    SPREAD = 2.4
+    SPREAD = 2.4 # TAP * SAMPLE * SPREAD has to stay below 2 ** 30, all that Lanes has room for.
     ERROR = ((SPREAD / SAMPLE) + (Interpolation::SIZE / TAP.to_f)) / 2
 
     def self.least(share) = ((share - ERROR) * TAP * SAMPLE).floor

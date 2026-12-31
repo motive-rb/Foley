@@ -5,7 +5,7 @@
 
 module Foley
   class Unsteadiness
-    CENTS = 6.0
+    CENTS = 6.0 # Eight singers who held a note straight strayed by 9.6 to 12.6 (Ternström and Friberg, STL-QPSR 30(3), 1989, Table I). That counts faster flutter, which a Wander leaves out.
     LOUDNESS = 0.5
     TILT = 0.5
     TONE = 1.5

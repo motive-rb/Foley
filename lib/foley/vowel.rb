@@ -27,7 +27,11 @@ module Foley
       Array.new(4) { peak(vowels, time, it) }
     end
 
-    def self.peak(vowels, time, place) = vowels.blend(time) { PEAKS.fetch(it).fetch(place) }
+    def self.peak(vowels, time, place)
+      # PEAKS has the means of the men in Hillenbrand et al. (https://doi.org/10.1121/1.411872),
+      # from vowdata.ds in https://github.com/santiagobarreda/hillenbrand_et_al_1995.
+      vowels.blend(time) { PEAKS.fetch(it).fetch(place) }
+    end
     private_class_method :peak
   end
 

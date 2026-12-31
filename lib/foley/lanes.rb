@@ -7,7 +7,7 @@ module Foley
   class Lanes
     WIDTH = 32
     HALF = 1 << (WIDTH - 1)
-    LIMIT = 560
+    LIMIT = 560 # Past it, numbers come out wrong without an error. A Passage takes TruePeak::PIECE + (2 * (Interpolation::SIZE - 1)).
     ONES = ((1 << (WIDTH * LIMIT)) - 1) / ((1 << WIDTH) - 1)
     TOPS = ONES * HALF
 

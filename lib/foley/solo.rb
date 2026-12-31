@@ -14,7 +14,11 @@ module Foley
 
     private def strips = @names.to_h { [it, @desk.strips.fetch(it)] }
 
-    private def unheard = missing.to_h { [it, @desk.strikes(it)] }
+    private def unheard
+      # The times and not the plays, so that a strip alone is equal in two mixes in which
+      # only the other strips sound different.
+      missing.to_h { [it, @desk.strikes(it)] }
+    end
 
     private def missing = (sidechains - @names).select { @desk.strip?(it) }
 

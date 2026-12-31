@@ -5,7 +5,7 @@
 
 module Foley
   class Tract
-    PLAIN = [4500.0, 5500.0, 6500.0, 7500.0].map { Peak.new(it) }.freeze
+    PLAIN = [4500.0, 5500.0, 6500.0, 7500.0].map { Peak.new(it) }.freeze # Those of a plain tube 17 cm long, since Vowel::PEAKS stops at the fourth.
     HIGHEST = 7000.0
     MOST = 1000
 
@@ -20,7 +20,11 @@ module Foley
 
     def sung(pitch) = Note.new(pitch, buzz(pitch.abs), self).evened
 
-    def heard(pitch, loudnesses) = loudnesses.map.with_index(1) { |loudness, number| loudness * share(pitch * number * @size) }
+    def heard(pitch, loudnesses)
+      # A filter would need a wave without false notes to start from, and would go on
+      # ringing at the peaks of the vowel before.
+      loudnesses.map.with_index(1) { |loudness, number| loudness * share(pitch * number * @size) }
+    end
 
     private def share(hertz) = @peaks.inject(1.0) { |share, peak| share * peak.share(hertz) }
 

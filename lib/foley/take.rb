@@ -22,7 +22,11 @@ module Foley
 
     def render(sound) = Sound.of(sound).voice(self)
 
-    def stream(sound) = Random.new(derived(sound.class.name))
+    def stream(sound)
+      # By its class and not its settings, or a changed setting would bring other noise,
+      # which would hide what the change does. Renaming a class changes its noise too.
+      Random.new(derived(sound.class.name))
+    end
 
     def time(index) = index.to_f / rate
 
