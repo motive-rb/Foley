@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # Finds what has changed a release's section of CHANGELOG.md after it was
+  # dated, as a commit does when Git puts its new entry under a release that it
+  # is rebased over, without a conflict.
+  #
+  # The text a section keeps is what it said in the newest commit that added or
+  # removed its heading. Tags can't serve for that: releases up to 0.9.2 were
+  # tagged before their sections were dated.
+  class DatedSections
+    # What is wrong with a clone that lacks the history to check by.
+    SHALLOW: String
+
+    # The check of the repository at `root`.
+    def initialize: (String root) -> void
+
+    # One line for each dated section that the working tree's changelog
+    # changes, and for each tagged release that it has no section for. A
+    # repository with no commit has dated nothing. Raises RuntimeError when Git
+    # fails.
+    def problems: () -> Array[String]
+
+    @repository: Repository
+
+    @current: Changelog?
+
+    private def changed: () -> Array[String]
+
+    private def altered: () -> Array[String]
+
+    private def removed: () -> Array[String]
+
+    private def kept?: (String version) -> bool
+
+    private def current: () -> Changelog
+
+    private def as_dated: (String version) -> Changelog
+  end
+end

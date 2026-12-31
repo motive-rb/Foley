@@ -5,6 +5,7 @@
 
 require "rubocop/rake_task"
 require_relative "lib/gate/alibi"
+require_relative "lib/gate/dated_sections"
 require_relative "lib/gate/licenses"
 
 desc "Lint the shell scripts under bin/ and .githooks/"
@@ -58,6 +59,12 @@ end
 desc "Fail when a rule of .config/crosslint/config.kdl, such as a link in the Markdown leading nowhere, is broken"
 task :crosslint do
   sh "crosslint", "check"
+end
+
+desc "Fail when a dated section of CHANGELOG.md is changed or gone"
+task :changelog do
+  problems = Gate::DatedSections.new(File.expand_path("..", __dir__)).problems
+  abort problems.join("\n") unless problems.empty?
 end
 
 # Each file in .config/alibi/ bans one way to switch a check off, and holds an

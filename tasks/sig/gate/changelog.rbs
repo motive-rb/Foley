@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # The text of a changelog, and the sections of its dated releases.
+  class Changelog
+    # The changelog, from the root of the repository.
+    PATH: String
+
+    # The start of the heading of `version`'s dated section.
+    def self.heading: (String version) -> String
+
+    # The changelog that reads `text`.
+    def initialize: (String text) -> void
+
+    # The versions that have a dated section, from the top.
+    def versions: () -> Array[String]
+
+    # The dated section of `version`, with its heading, or `nil`.
+    def section: (String version) -> String?
+
+    # Whether the section of `version` reads as it did in `earlier`, or
+    # `earlier` has none.
+    def keeps?: (Changelog earlier, String version) -> bool
+
+    @text: String
+  end
+end

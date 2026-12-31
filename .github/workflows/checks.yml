@@ -39,9 +39,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
+      # The gate compares each release's section of CHANGELOG.md with the commit
+      # that dated it, so the checkout has the whole history.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref }}
+          fetch-depth: 0
           persist-credentials: false
 
       # bin/setup installs mise.toml's tools and the bundle. The cache holds

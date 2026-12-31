@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # What Git says about the repository at a folder. Each question that Git fails
+  # to answer raises RuntimeError.
+  class Repository
+    # The repository whose working tree is at `root`.
+    def initialize: (String root) -> void
+
+    # Whether it has any commit.
+    def committed?: () -> bool
+
+    # Whether it lacks part of its history.
+    def shallow?: () -> bool
+
+    # The versions that have a `v` tag in the history of the current commit.
+    def released: () -> Array[String]
+
+    # The file at `path`, as the working tree has it.
+    def read: (String path) -> String
+
+    # The file at `path`, as it was in the newest commit that changed how often
+    # it has `text`, or an empty string when no commit did.
+    def last_change: (String path, String text) -> String
+
+    @root: String
+
+    private def git: (*String arguments) -> String
+  end
+end
