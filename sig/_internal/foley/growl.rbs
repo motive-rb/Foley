@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a Throat does to the levels of a voice. Each flap follows the one before it.
+  class Growl
+    def initialize: (Throat throat, Take take) -> void
+
+    # What `level`, the one at the sample `index`, becomes; each sample's in turn.
+    def call: (Float level, Integer index) -> Float
+
+    # How much of the sound is left at `time`, from 0 to 1.
+    private def left: (Float time) -> Float
+
+    @throat: Throat
+
+    @take: Take
+
+    @flap: Flap
+  end
+end

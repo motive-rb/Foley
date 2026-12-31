@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One of the peaks of a Tract: a pitch at which it resonates, so that more gets through.
+  class Peak
+    # Half of how wide a peak is, in hertz, where it's 3 decibels lower. Klatt (1980, page
+    # 980) says that widths vary by a factor of 2 or more from one sound of speech to
+    # another, and that they can be held constant. The ideal tube that he describes there
+    # has peaks 100 Hz wide.
+    HALF_WIDTH: Float
+
+    # How far `hertz` is from 0, but never nearer than half a peak's width.
+    def self.away: (Float hertz) -> Float
+
+    # A peak at `pitch`, in hertz.
+    def initialize: (Float pitch) -> void
+
+    # How much of a sine at `hertz` gets through: all of it near 0, more near the peak,
+    # and less and less above it.
+    def share: (Float hertz) -> Float
+
+    @pitch: Float
+
+    @strength: Float
+  end
+end

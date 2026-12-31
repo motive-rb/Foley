@@ -23,13 +23,15 @@ class MistakeTest < Minitest::Test
 
   HORN = Foley::Horn.new(pitch: 100.0, harmonics: [1.0], breath: 1.0, attack: 0.0, release: 0.0, length: 0.1)
 
+  MOUTH = Foley::Mouth.new(pitch: 100.0, vowel: :ah, attack: 0.0, release: 0.0, length: 0.1)
+
   # Each place that takes a setting, by the setting's name.
   SETTINGS = {
     gain: [-> { DESK.play(:pad, KNOCK, at: 0.0, gain: it) }, -> { DESK.strip(:pad, gain: it) }, -> { Fader.new(gain: it) }],
     pan: [-> { DESK.play(:pad, KNOCK, at: 0.0, pan: it) }, -> { Fader.new(pan: it) }],
     share: [-> { DESK.strip(:pad, share: it) }],
     dips: [-> { DESK.strip(:pad, dips: it) }],
-    pitch: [-> { Foley::Filter.new(:lowpass, it, 0.7) }, -> { HORN.with(pitch: it) }],
+    pitch: [-> { Foley::Filter.new(:lowpass, it, 0.7) }, -> { HORN.with(pitch: it) }, -> { MOUTH.with(pitch: it) }],
     q: [-> { Foley::Filter.new(:lowpass, 400.0, it) }],
     breath: [-> { HORN.with(breath: it) }],
     level: [-> { KNOCK.shaped(it) }],
@@ -84,7 +86,7 @@ class MistakeTest < Minitest::Test
 
   def test_something_that_isnt_a_filter_is_an_error_where_a_sound_gets_it = FILTERS.each { |name, places| places.product([nil, "x"]) { |place, given| assert_refused "#{name} takes a Foley::Filter, not #{given.inspect}", place, given } }
 
-  def test_something_that_isnt_a_shake_is_an_error_where_a_horn_gets_it = [nil, 20.0].each { |given| assert_refused "shake takes a Foley::Shake, not #{given.inspect}", -> { HORN.with(shake: it) }, given }
+  def test_something_that_isnt_a_shake_is_an_error_where_someone_who_shakes_gets_it = [HORN, MOUTH].product([nil, 20.0]) { |player, given| assert_refused "shake takes a Foley::Shake, not #{given.inspect}", -> { player.with(shake: it) }, given }
 
   def test_a_strip_takes_a_filter_or_nil_and_nothing_else
     ["x", false].each { |given| assert_refused "filter takes a Foley::Filter, not #{given.inspect}", -> { DESK.strip(:pad, filter: it) }, given }

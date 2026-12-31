@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # One flap of a loose part of the throat, in the way of the sound.
+  class Flap < Data
+    def self.new: (Float start, Float length, Float depth) -> instance
+
+    # When it starts, in seconds.
+    attr_reader start: Float
+
+    # How long it takes to shut and open again, in seconds.
+    attr_reader length: Float
+
+    # How much of the sound it takes away when it's shut, from 0 to 1.
+    attr_reader depth: Float
+
+    # When it's open again.
+    def stop: () -> Float
+
+    def over?: (Float time) -> bool
+
+    # How much of the sound it leaves at `time`, from 0 to 1.
+    def left: (Float time) -> Float
+
+    # How far it has shut by `time`, from 0 to 1.
+    private def shut: (Float time) -> Float
+
+    private def share: (Float time) -> Float
+  end
+end

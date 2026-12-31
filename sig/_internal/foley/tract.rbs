@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a throat's buzz goes through on its way out: a throat and a mouth, which let
+  # some pitches through more than others.
+  #
+  # The peaks multiply each other, as resonances in a row do. So how loud each peak is
+  # comes from where the others are, and nobody has to say. That is from Klatt, Software
+  # for a cascade/parallel formant synthesizer, Journal of the Acoustical Society of
+  # America 67(3), 1980, pages 979 to 982.
+  class Tract
+    # The peaks above a vowel's four, in hertz. They're those of a plain tube, a tract 17
+    # cm long, whose peaks are 1000 Hz apart. Without them, the vowel would be about 12
+    # decibels quieter at 3000 Hz, and duller for it.
+    PLAIN: Array[Peak]
+
+    # Above this, in hertz, what gets through a tract of size 1 is more than 85 decibels
+    # quieter than a low harmonic, whatever the vowel, so it isn't worked out.
+    HIGHEST: Float
+
+    # The most harmonics that a note has, which only one below 7 Hz would have more of.
+    MOST: Integer
+
+    # Raises ArgumentError for a `size` that isn't a number above 0.
+    def self.check: (untyped size) -> void
+
+    # How many harmonics of `pitch` a tract of size 1 lets through.
+    def self.count: (Float pitch) -> Integer
+
+    # A tract whose lowest peaks are at these `pitches`, in hertz, at a `size` of 1.
+    # One twice the size has them half as high and half as wide.
+    def initialize: (Array[Float] pitches, Float size) -> void
+
+    # A note at `pitch` that comes through the tract with its harmonics' loudnesses
+    # adding up to 1, so that it stays from -1 to 1.
+    def sung: (Float pitch) -> Note
+
+    # How loud each of `loudnesses`, those of the harmonics of `pitch`, is outside.
+    def heard: (Float pitch, Array[Float] loudnesses) -> Array[Float]
+
+    # How much of a sine at `hertz` gets through a tract of size 1.
+    private def share: (Float hertz) -> Float
+
+    # The harmonics of the buzz that a throat makes at `pitch`. Each octave up is 6
+    # decibels quieter: the source falls by 12, and the open air, which carries high tones
+    # better, gives back 6 (Klatt, page 982).
+    private def buzz: (Float pitch) -> Array[Float]
+
+    @peaks: Array[Peak]
+
+    @size: Float
+  end
+end

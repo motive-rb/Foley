@@ -7,6 +7,19 @@ module Foley
     # Harmonics as loud as `loudnesses` says, from the first up.
     def initialize: (Array[Float] loudnesses) -> void
 
+    # How loud each harmonic is, from the first up.
+    attr_reader loudnesses: Array[Float]
+
+    # The harmonics whose number is below `limit`.
+    def below: (Float limit) -> Sines
+
+    # How loud the harmonics are together: the root of the sum of their squares, since
+    # they add up by their power.
+    def strength: () -> Float
+
+    # What to multiply each loudness by so that they add up to 1.
+    def evenly: () -> Float
+
     # The level at `phase`, in turns of the first harmonic.
     def at: (Float phase) -> Float
 

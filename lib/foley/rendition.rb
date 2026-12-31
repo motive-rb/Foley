@@ -15,7 +15,7 @@ module Foley
 
     def since(time) = @stroke.since(time)
 
-    def strength(time) = written(time).strength
+    def strength(time) = written(time).heard.strength
 
     def note(time) = touched(written(time), since(time)).tilted(@stroke.octave(time))
 

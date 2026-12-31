@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  class Mouth
+    include Sustained
+
+    # The seat of one singer.
+    def seats: (Chance chance) -> Array[Seat]
+
+    # The note as it's written for `time`, in seconds: its pitch, through the mouth as it
+    # is then.
+    def note: (Float time) -> Note
+
+    # The pitch, as a setting that moves if it goes along points.
+    private def melody: () -> (Float | _Moving)
+
+    private def tract: (Float time) -> Tract
+
+    private def throat: (Take take) -> Throat
+  end
+end

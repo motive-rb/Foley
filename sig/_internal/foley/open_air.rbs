@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # What a note goes through on its way to whoever hears it.
+  interface _Way
+    # How loud each of `loudnesses`, those of the harmonics of `pitch`, is by then.
+    def heard: (Float pitch, Array[Float] loudnesses) -> Array[Float]
+  end
+
+  # Nothing in the note's way, as for a horn, whose harmonics are those heard.
+  module OpenAir
+    def self.heard: (Float _pitch, Array[Float] loudnesses) -> Array[Float]
+  end
+end

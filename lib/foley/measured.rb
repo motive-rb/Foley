@@ -23,8 +23,10 @@ module Foley
 
     def self.of(given) = (Integer === given) ? given.to_f : all_of(given)
 
-    def self.all_of(given) = (Array === given && given.any?(Integer)) ? given.map { of(it) } : given
-    private_class_method :all_of
+    def self.all_of(given) = (Hash === given) ? given.to_h { |time, value| [of(time), of(value)] } : listed(given)
+
+    def self.listed(given) = (Array === given && given.any?(Integer)) ? given.map { of(it) } : given
+    private_class_method :all_of, :listed
   end
 
   private_constant :Measured

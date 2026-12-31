@@ -20,6 +20,7 @@ class NoAttackTest < Minitest::Test
     crash: -> (attack) { Foley::Crash.new(decay: 2.0, attack:, release: 0.1, length: 0.2) },
     horn: -> (attack) { Foley::Horn.new(pitch: 100.0, harmonics: [1.0, 0.3], breath: 1.0, attack:, release: 0.1, length: 0.2) },
     metal: -> (attack) { Foley::Metal.new(pitch: 100.0, partials: [OVERTONE], ring: 1.0, beat: 2.0, spread: 0.5, attack:, length: 0.2) },
+    mouth: -> (attack) { Foley::Mouth.new(pitch: 100.0, vowel: :ah, attack:, release: 0.1, length: 0.2) },
     pad: -> (attack) { Foley::Pad.new(pitches: [100.0], detune: 1.01, chorus: 0.3, attack:, release: 0.1, length: 0.2) },
     pluck: -> (attack) { Foley::Pluck.new(pitch: 100.0, overtone: OVERTONE, decay: 2.0, attack:, length: 0.2) },
     thump: -> (attack) { Foley::Thump.new(pitch: 100.0, drop: 0.5, glide: 0.1, fall: 0.2, attack:, length: 0.2) },

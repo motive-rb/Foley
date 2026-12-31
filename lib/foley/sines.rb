@@ -5,7 +5,18 @@
 
 module Foley
   class Sines
-    def initialize(loudnesses) = @highest_first = loudnesses.reverse
+    attr_reader :loudnesses
+
+    def initialize(loudnesses)
+      @loudnesses = loudnesses
+      @highest_first = loudnesses.reverse
+    end
+
+    def below(limit) = Sines.new(loudnesses.select.with_index(1) { |_, number| number < limit })
+
+    def strength = Math.sqrt(loudnesses.sum { it * it })
+
+    def evenly = 1.fdiv(loudnesses.sum)
 
     def at(phase)
       angle = Curve::TURN * phase

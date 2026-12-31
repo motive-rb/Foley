@@ -3,7 +3,7 @@
 
 module Foley
   # How a player shakes a note: how wide, how fast, and how soon. A musician calls it
-  # vibrato. Give it to a Horn as its `shake`:
+  # vibrato. Give it to a Horn or a Mouth as its `shake`:
   #
   # ```ruby
   # horn.with(shake: Foley::Shake.new)
@@ -13,7 +13,7 @@ module Foley
   # The pitch goes up and down, and the shake takes 0.3 seconds from its start to get
   # as wide as it's going to.
   #
-  # With a Horn's `human` above 0, no two turns are alike. The speed and the width
+  # With a `human` above 0, no two turns are alike. The speed and the width
   # vary as the note goes on, and each play of the note with another variation, and
   # each player of a section, has a slightly different speed, width, and start. The
   # note gets louder and brighter as the pitch goes up, and quieter and duller as it

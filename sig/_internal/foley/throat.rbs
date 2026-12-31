@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # The part of a voice that makes it rough, one Flap after another.
+  class Throat
+    # How long a flap is, in seconds, which makes 70 in a second. People hear a sound that
+    # gets louder and quieter 30 to 150 times a second as rough, as a scream does
+    # (Hechavarría et al., Scientific Reports 10, 2020,
+    # https://pmc.ncbi.nlm.nih.gov/articles/PMC7192923/). Where in that range a growl is,
+    # and the other numbers here, are judged and not measured.
+    LENGTH: Float
+
+    # How much longer or shorter than that a flap can be, in octaves.
+    UNEVEN: Float
+
+    # How much of the sound a flap of the roughest voice takes away, on average.
+    DEPTH: Float
+
+    # How much more or less than that one can take away.
+    VARIED: Float
+
+    # A throat as `rough` as this, from 0 to 1, whose flaps are as uneven as `chance` makes
+    # them.
+    def initialize: (Float rough, Chance chance) -> void
+
+    # A flap that starts at `start`, in seconds.
+    def flap: (Float start) -> Flap
+
+    private def length: () -> Float
+
+    private def depth: () -> Float
+
+    @rough: Float
+
+    @chance: Chance
+  end
+end
