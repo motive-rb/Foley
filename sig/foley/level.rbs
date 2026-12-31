@@ -81,8 +81,10 @@ module Foley
     # dBTP: the two numbers that a service asks for. Turning a mix up brings its peaks
     # up with it, so Foley turns the mix down around each one that would pass `peak`:
     #
-    #   clips = Foley::Level.of(desk.record(take), rate: 48_000).reaching(-14.0, peak: -1.0)
-    #   file = Foley::Wave.new(clips, rate: 48_000).encoded
+    # ```ruby
+    # clips = Foley::Level.of(desk.record(take), rate: 48_000).reaching(-14.0, peak: -1.0)
+    # file = Foley::Wave.new(clips, rate: 48_000).encoded
+    # ```
     #
     # What comes back is as long as what you gave, lands at the same moments, and
     # measures within 0.1 LUFS of `loudness`, and at `peak` or less. Write it without
@@ -96,7 +98,44 @@ module Foley
     #
     # The more that peaks are in the way, the less is left of the difference between
     # loud and quiet: a drum stands out less, and what's quiet comes up. If a mix sounds
-    # flat, ask for less, or turn down the strip that peaks.
+    # flat, ask for less, or turn down the strip that peaks. Very low, bright notes,
+    # such as a Twang at 41 Hz with a high `bright`, can waver when they're pushed
+    # hard, since the gain moves within one wave of a note so low.
+    #
+    # ## A scene that's mostly quiet
+    #
+    # Don't bring a mix that's mostly quiet, with a few loud moments, to -14 LUFS.
+    # Stretches far quieter than the rest don't count in #loudness, so the loudness of
+    # such a mix is that of its loud moments, whose peaks are already near the ceiling.
+    # To make it louder, Foley turns those moments down around their peaks and turns
+    # everything up, so the quiet comes up by far more than the mix does. A quiet room
+    # with three knocks on a door shows it. To find out what was lost without listening,
+    # measure a stretch before and after, such as one where a single strip plays:
+    #
+    # ```ruby
+    # take = Foley::Take.new(rate: 48_000, seed: 42)
+    # room = Foley::Air.new(length: 10.0).through(Foley::Filter.new(:lowpass, 400.0, 0.7)).shaped(0.02)
+    # knock = Foley::Hit.new(noise: 0.45, pitch: 180.0, tone: 0.45, decay: 45.0, length: 0.2)
+    # desk = Foley::Desk.new(seconds: 10.0).play(:room, room, at: 0.0)
+    #   .play(:door, knock, at: 6.0)
+    #   .play(:door, knock, at: 6.25, variation: 1)
+    #   .play(:door, knock, at: 6.5, variation: 2)
+    #
+    # before = Foley::Level.of(desk.record(take), rate: 48_000)
+    # after = Foley::Level.of(before.reaching(-14.0, peak: -1.0), rate: 48_000)
+    #
+    # [before.loudness.round(1), after.loudness.round(1)]                             # => [-17.9, -14.0]
+    # [before.loudness(during: ..5.0).round(1), after.loudness(during: ..5.0).round(1)] # => [-54.6, -41.1]
+    # ```
+    #
+    # The mix got 3.9 LUFS louder, and the room, alone for its first 5 seconds, 13.5
+    # LUFS louder, so the knocks stand about 10 LUFS less above it than they did. To keep
+    # the scene as it is, write it with a Wave's `peak:`, which changes how loud the
+    # whole is and nothing else.
+    #
+    # What `level.above(200.0).reaching(...)` returns is without the notes below 200 Hz,
+    # since #above takes them away. Use #above to measure, and #reaching on the level
+    # that has all of the notes.
     #
     # Raises ArgumentError when the clips can't get there, and says how near they come.
     # That's so for silence, which is anything whose #loudness is `-Float::INFINITY`,
@@ -113,14 +152,18 @@ module Foley
     # a small speaker takes them. A phone's can't play a bass line at all, so a mix
     # that depends on one is much quieter there:
     #
-    #   level.above(200.0).loudness
-    #   level.above(200.0).loudness(during: 12.0..14.5)
+    # ```ruby
+    # level.above(200.0).loudness
+    # level.above(200.0).loudness(during: 12.0..14.5)
+    # ```
     #
-    # Ask it all that you can ask the whole. A note an octave below the pitch is 48
-    # decibels quieter, one at the pitch is 3 decibels quieter, and one an octave
-    # above it is as loud as it was. The pitch is held between 20 Hz and 100 Hz
-    # below half the rate, as a Filter's is. Raises TypeError for a `pitch` that
-    # a Filter can't take.
+    # Ask it all that you can ask the whole. It's for measuring: what
+    # `level.above(200.0).reaching(...)` returns is without the notes below 200 Hz.
+    #
+    # A note an octave below the pitch is 48 decibels quieter, one at the pitch is 3
+    # decibels quieter, and one an octave above it is as loud as it was. The pitch is
+    # held between 20 Hz and 100 Hz below half the rate, as a Filter's is. Raises
+    # TypeError for a `pitch` that a Filter can't take.
     def above: (Integer | Float pitch) -> Level
 
     # The clips and the rate, and nothing that measuring has kept, so an error or

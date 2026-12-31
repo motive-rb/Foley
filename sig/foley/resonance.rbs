@@ -31,7 +31,9 @@ module Foley
     # How sharp it is, as the `q` of a Filter that's a bandpass is. The sharper it
     # is, the fewer notes it makes louder, and the longer it rings by itself: it
     # falls to 1/e in `q / (3.14 * pitch)` seconds, which is 0.04 seconds for a `q`
-    # of 12 at 100 Hz. It has to be above 0.
+    # of 12 at 100 Hz. It has to be above 0, and Foley doesn't check that it is. At 0,
+    # every level of the string is NaN, which isn't a number, so Wave#encoded raises
+    # ArgumentError. Below 0, the levels grow without limit.
     attr_reader q: Float
   end
 end

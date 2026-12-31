@@ -54,7 +54,11 @@ module Foley
     # outside the range does what the nearer end of it does.
     #
     # The string's level stays from -1 to 1 however bright it is, so a brighter one
-    # isn't louder at its peak, and its lowest tone is quieter.
+    # isn't louder at its peak, and its lowest tone is quieter. The noise of the pluck
+    # is added to the string, so a dull string plucked near its middle, such as one
+    # with a `bright` of 0 and a `place` of 0.5, can go a little past full scale, to
+    # about 1.09. Write such a file with a Wave's `peak:`, or turn the play down with
+    # its `gain`.
     attr_reader bright: Float
 
     # How far along the string it's plucked, from 0 at one end to 1 at the other.
@@ -78,8 +82,10 @@ module Foley
     attr_reader body: Array[Resonance]
 
     # How long it lasts, in seconds, to the nearest sample. A string that still rings
-    # then is cut off, which can click. After 5 times its `ring`, it's 43 dB quieter
-    # than it was. To stop it sooner, record it and call Clip#faded.
+    # then is cut off, which can click. After 5 times its `ring`, the string is at
+    # least 43 dB quieter than it was, and its higher tones are gone sooner. A
+    # Resonance with a large `q` can ring on after it. To stop the sound sooner, record
+    # it and call Clip#faded.
     attr_reader length: Float
   end
 end
