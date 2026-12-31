@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-31
+
+### Changed
+
+- From this release on, a breaking change raises the major version.
+
 ## [0.11.2] - 2026-12-31
 
 ### Changed
@@ -280,7 +286,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/motive-rb/Foley/releases/tag/v1.0.0
 [0.11.2]: https://github.com/motive-rb/Foley/releases/tag/v0.11.2
 [0.11.1]: https://github.com/motive-rb/Foley/releases/tag/v0.11.1
 [0.11.0]: https://github.com/motive-rb/Foley/releases/tag/v0.11.0
