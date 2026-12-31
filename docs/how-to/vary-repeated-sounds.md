@@ -64,7 +64,7 @@ How far to move a setting depends on what repeats. For something that people hea
 
 ## Give a melody a player
 
-A `Horn` and a `Mouth` are played by somebody unless you say otherwise. Each note starts a little flat, finds its pitch, and wanders. The variation chooses how, so give each note another:
+A `Horn` and a `Mouth` are played by somebody unless you say otherwise. Each note starts a little flat, finds its pitch, and wanders. How it wanders depends on the variation, so give each note another:
 
 <!--
 SPDX-SnippetBegin
@@ -87,7 +87,7 @@ end
 
 ## Vary the parts of one sound
 
-Two sounds of the same class have the same noise, so a layer of two bursts is one burst, twice as loud. Call `varied` on one of them:
+Two sounds of the same class have the same noise, so a layer of two equal bursts is one burst, twice as loud. Call `varied` on one of them:
 
 <!--
 SPDX-SnippetBegin
@@ -104,4 +104,4 @@ burst.over(burst.varied(1))
 ```
 <!-- SPDX-SnippetEnd -->
 
-Do this whatever their settings are. A low burst and a high one still have the same noise under their filters.
+Do this when their settings differ, too. A low burst and a high one still have the same noise under their filters, so they rise and fall as one.

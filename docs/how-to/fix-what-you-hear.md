@@ -31,7 +31,7 @@ The sound was cut off while it was still going.
 
 ## A click at the start of a sound
 
-The sound starts at full level. An `attack` of 0.002 seconds takes the click away and still sounds immediate. [`Air`](https://foley.setdef.com/docs/Foley/Air.html) has no `attack`, so [shape it with a level that rises](change-a-sound-while-it-plays.md#fade-a-sound-in-or-out) from 0.
+The sound starts at full level. If its instrument has an `attack`, one of 0.002 seconds takes the click away and still sounds immediate. [`Air`](https://foley.setdef.com/docs/Foley/Air.html), a `Twang`, a `Hat`, and some others don't have one, so [shape them with a level that rises](change-a-sound-while-it-plays.md#fade-a-sound-in-or-out) from 0. A drum or a key that clicks as it starts is as it should be.
 
 A click before a sound that has a `landing` can be the start of the mix. What came before 0 was cut off, so the sound started in its middle. Play it later.
 
@@ -45,7 +45,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 desk = Foley::Desk.new(seconds: 0.5).play(:kick, kick, at: 0.0, gain: 3.0)
 Foley::Level.of(desk.record(take), rate: 48_000).peak.round(1) # => 9.4
 ```
@@ -59,8 +59,8 @@ Foley::Level.of(desk.record(take), rate: 48_000).peak.round(1) # => 9.4
 
 - **You didn't keep the desk.** `play` and `strip` [return another desk](../explanation/descriptions-and-takes.md#a-sound-is-a-value). Look at `desk.plays.size`, and write `desk = desk.play(…)`.
 - **You're on small speakers.** They can't play a kick at 48 hertz. Listen on headphones.
-- **The sound is outside the mix.** A play that lands after `seconds` isn't heard.
-- **The pitch is too high.** A `Horn` or a [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) at half the sample rate or above is silent.
+- **The sound is outside the mix.** A sound that starts after the desk's `seconds` isn't heard.
+- **The pitch is too high.** A `Horn` or a [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) whose pitch is above half the sample rate has nothing left but a little breath, and with a `human` of 0 it's silent.
 - **Something multiplies by 0,** such as a `breath`, a `gain`, or a setting that moves and hasn't started to.
 
 ## The wrong pitch or the wrong speed
@@ -84,10 +84,10 @@ Most of Foley's errors say what they need. These don't:
 
 | Message | Cause |
 | - | - |
-| `comparison of Float with -32767 failed` | A level isn't a number. A [`Filter`](https://foley.setdef.com/docs/Foley/Filter.html) or a [`Resonance`](https://foley.setdef.com/docs/Foley/Resonance.html) has a `q` of 0, or an instrument of yours divides by 0. |
+| `comparison of Float with NaN failed`, or `comparison of Float with -32767 failed` | A level isn't a number. A [`Filter`](https://foley.setdef.com/docs/Foley/Filter.html) or a [`Resonance`](https://foley.setdef.com/docs/Foley/Resonance.html) has a `q` of 0, or an instrument of yours divides by 0. |
 | `element size differs (… should be …)` | The clips that you gave to `Wave` have different lengths. Mix them on a desk, which makes both sides equally long. |
 | `wrong number of arguments (given 0, expected 1)`, from [`Clip#map`](https://foley.setdef.com/docs/Foley/Clip.html#method-i-map) | You gave [`Wave.new`](https://foley.setdef.com/docs/Foley/Wave.html) or [`Level.of`](https://foley.setdef.com/docs/Foley/Level.html#method-c-of) a clip. They take an Array, so write `[clip]`. |
-| `undefined method 'length'` | You asked a sound made of others for its `length`. Only instruments have one. |
+| `undefined method 'length'` | You asked a sound made of others for its `length`. Only instruments have one. To find out how long such a sound is, record it, and ask `take.time(clip.size)`. |
 | `can't modify frozen` … | You tried to add to `desk.plays` or `desk.strips`. Use `desk.play` and `desk.strip`. |
 
 An error about `gain`, `pan`, or `pitch` that shows a `Proc` means that you gave a lambda. A setting that moves needs [an object with an `at` method](../reference/settings-that-move.md).

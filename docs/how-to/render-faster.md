@@ -58,14 +58,14 @@ KEPT = {}
 def render(desk, take)
   parts = desk.strips.keys.map do |name|
     part = desk.only(name)
-    KEPT[[part, take.rate]] ||= part.record(take)
+    KEPT[[part, take]] ||= part.record(take)
   end
   parts.transpose.map { |sides| Foley::Clip.mix(sides, take) }
 end
 ```
 <!-- SPDX-SnippetEnd -->
 
-Change one part of the desk, call `render` again with the same take, and only that part is rendered. This works because equal desks are equal keys, so any [class of yours](write-an-instrument.md) that's in a desk has to be a `Data` or a `Struct`, or have an `eql?` and a `hash`.
+Change one part of the desk, call `render` again, and only that part is rendered. Pass the same `Take` object each time, since another one renders everything anew. This works because equal desks are equal keys, so any [class of yours](write-an-instrument.md) that's in a desk has to be a `Data` or a `Struct`, or have an `eql?` and a `hash`.
 
 ## Render the strips side by side
 
@@ -86,7 +86,7 @@ end
 ```
 <!-- SPDX-SnippetEnd -->
 
-It helps as far as your strips take equally long. One slow strip still takes as long as it does.
+The more evenly the work is spread over your strips, the more time you save. You always wait for the slowest one.
 
 ## Spend less on each sound
 
@@ -100,7 +100,7 @@ This is about how long a second of each takes, next to a second of a [`Kick`](ht
 | [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) with 4 harmonics, [`Metal`](https://foley.setdef.com/docs/Foley/Metal.html) with 3 partials | 5 |
 | [`Swish`](https://foley.setdef.com/docs/Foley/Swish.html) | 7 |
 | `Horn` with 40 harmonics | 12 |
-| [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) | 14 to 20, and more the lower it sings |
+| [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) | 10 to 20, and the most for a low voice |
 | `Horn` with 5 players | 20 |
 
 A filter adds 0.6, and one that moves 1.5. A room adds 4 for each second of the mix, however much is in it.

@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 Every class in these tables is in the module `Foley`. Each makes a sound of one channel, with a `length` in seconds, and has the methods of [`Sound`](https://foley.setdef.com/docs/Foley/Sound.html).
 
 - **Varies** says whether another `variation` or `seed` gives a different sound. An exact instrument is always the same.
-- **Loudest** is about how far from 0 its levels can get with a play's `gain` at 1. A file cuts off what's past 1.
+- **Loudest** is about how far from 0 its levels can get with a play's `gain` at 1. Foley cuts off what's past 1 when it writes a file.
 
 ## Drums and hits
 

@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 In this tutorial we'll make the sound for a scene of eight seconds. It's a windy night. Somebody knocks three times, comes in, and shuts the door behind them. The door creaks, and slams at exactly 5 seconds. The wind is outside now, and they sigh.
 
-Nothing in Foley is called a door. We'll build one out of simpler sounds, make some of them move, and land them on their cues. It takes about 60 lines.
+Nothing in Foley is called a door. We'll build one out of simpler sounds, make some of them move, and land them on their cues. It takes about 50 lines.
 
 This tutorial builds on [Make a beat](make-a-beat.md). If you get stuck, ask on [the forum](https://forum.setdef.com/c/motive). You need to have used a `Desk`, a `Take`, and a `Wave`, and to remember that a desk never changes, so you keep the one that `play` gives you.
 
@@ -203,7 +203,7 @@ desk = desk.play(:door, door, at: 5.0, gain: 0.3)
 ```
 <!-- SPDX-SnippetEnd -->
 
-Run it. The door creaks and slams, but look at the player's clock when it does. The slam comes at 5.9 seconds, almost a second late.
+Run it. The door creaks and slams, but the slam is late. The creak starts at 5 seconds and takes 0.9, so the door shuts at 5.9.
 
 ## Land the slam on its cue
 

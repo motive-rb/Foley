@@ -21,13 +21,50 @@ require "digest"
 require "foley"
 
 take = Foley::Take.new(rate: 48_000, seed: 42)
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 file = Foley::Wave.new([Foley::Clip.record(kick, take)], rate: 48_000).encoded
-Digest::SHA256.hexdigest(file)[0, 16] # => "3a62f346595489f4"
+Digest::SHA256.hexdigest(file)[0, 16] # => "391797847c1f08f1"
 ```
 <!-- SPDX-SnippetEnd -->
 
-In a project, make that a test. This one uses [Minitest](https://github.com/minitest/minitest). It needs a `sounds.json` beside it, with the digest that you expect for each name:
+In a project, make that a test. List your sounds in one place, with a method that gives the digest of each:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```ruby
+# sounds.rb
+require "digest"
+require "foley"
+
+SOUNDS = {
+  "kick" => Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5),
+  "hat" => Foley::Hat.new(decay: 70.0, length: 0.06),
+}.freeze
+
+# The digest of each sound's file, by its name.
+def digests = SOUNDS.transform_values do |sound|
+  clip = Foley::Clip.record(sound, Foley::Take.new(rate: 48_000, seed: 42))
+  Digest::SHA256.hexdigest(Foley::Wave.new([clip], rate: 48_000).encoded)
+end
+```
+<!-- SPDX-SnippetEnd -->
+
+Listen to the sounds. When they're right, write their digests to a file, and commit it:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```sh
+ruby -rjson -r./sounds -e 'File.write("test/sounds.json", JSON.pretty_generate(digests))'
+```
+<!-- SPDX-SnippetEnd -->
+
+Then compare the two. This test uses [Minitest](https://github.com/minitest/minitest), and a sound that you add fails until you've written its digest too:
 
 <!--
 SPDX-SnippetBegin
@@ -36,31 +73,21 @@ SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
 # test/sounds_test.rb
-require "digest"
-require "foley"
 require "json"
 require "minitest/autorun"
+require_relative "../sounds"
 
 class SoundsTest < Minitest::Test
   EXPECTED = JSON.parse(File.read(File.join(__dir__, "sounds.json")))
-  SOUNDS = {
-    "kick" => Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35),
-    "hat" => Foley::Hat.new(decay: 70.0, length: 0.06),
-  }.freeze
 
-  SOUNDS.each do |name, sound|
-    define_method("test_#{name}_sounds_as_it_did") do
-      clip = Foley::Clip.record(sound, Foley::Take.new(rate: 48_000, seed: 42))
-      file = Foley::Wave.new([clip], rate: 48_000).encoded
-
-      assert_equal EXPECTED.fetch(name), Digest::SHA256.hexdigest(file)
-    end
+  digests.each do |name, digest|
+    define_method("test_#{name}_sounds_as_it_did") { assert_equal EXPECTED.fetch(name, "no digest yet"), digest }
   end
 end
 ```
 <!-- SPDX-SnippetEnd -->
 
-When you change a sound on purpose, listen to it, and then put its new digest in `sounds.json`.
+When you change a sound on purpose, listen to it, and then write the digests again.
 
 > [!WARNING]
 > Compare files, and not the `levels` of clips. Those are Floats, whose last digit can differ between two systems. Rounded to the 16 bits of a file, they're the same.

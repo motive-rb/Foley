@@ -49,10 +49,15 @@ PLAYER = case RUBY_PLATFORM
          else ["aplay", "-q", "hear.wav"]
          end
 
-# Renders `sound`, or a whole desk, and plays it.
-def hear(sound, seed: 42)
-  take = Foley::Take.new(rate: 48_000, seed:)
-  clips = sound.is_a?(Foley::Desk) ? sound.record(take) : [Foley::Clip.record(sound, take)]
+TAKE = Foley::Take.new(rate: 48_000, seed: 42)
+
+# Plays a sound, a whole desk, or clips that you've recorded.
+def hear(what)
+  clips = case what
+          when Foley::Desk then what.record(TAKE)
+          when Array then what
+          else [Foley::Clip.record(what, TAKE)]
+          end
   File.binwrite("hear.wav", Foley::Wave.new(clips, rate: 48_000, peak: -3.0).encoded)
   system(*PLAYER)
 end
@@ -68,7 +73,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
 # In irb
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 hear kick
 hear kick.with(decay: 5.0)
 hear kick.with(decay: 5.0, sweep: 200.0)
@@ -93,7 +98,7 @@ hear desk.with(seconds: 4.0)
 ```
 <!-- SPDX-SnippetEnd -->
 
-To hear a stretch from the middle, render up to its end, and keep the last part:
+To hear a stretch from the middle, add this to `hear.rb`. It renders up to the end of the stretch, and keeps the last part, so `hear stretch(desk, 12.0, 16.0)` plays 4 seconds:
 
 <!--
 SPDX-SnippetBegin
@@ -102,8 +107,8 @@ SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
 # The clips of `desk` from `from` seconds to `to`.
-def stretch(desk, from, to, take)
-  desk.with(seconds: to).record(take).map { Foley::Clip.new(it.levels.drop(take.round(from))) }
+def stretch(desk, from, to)
+  desk.with(seconds: to).record(TAKE).map { Foley::Clip.new(it.levels.drop(TAKE.round(from))) }
 end
 ```
 <!-- SPDX-SnippetEnd -->

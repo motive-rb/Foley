@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 This guide has a recipe for each of the effects that people ask for most. Start from the nearest one, and change its numbers until it's yours.
 
-Every recipe uses this setup, which writes a sound to a file in one channel:
+Every recipe needs this setup, and nothing from the other recipes. It writes a sound to a file in one channel, and has two settings that move:
 
 <!--
 SPDX-SnippetBegin
@@ -25,6 +25,16 @@ def write(name, sound)
 end
 
 def filter(kind, pitch, q = 0.7) = Foley::Filter.new(kind, pitch, q)
+
+# A pitch that climbs, or falls, from one number to another.
+Climb = Data.define(:from, :to, :seconds) do
+  def at(time) = from + ((to - from) * (time / seconds).clamp(0.0, 1.0))
+end
+
+# A level that rises over the first second, and falls over the last.
+Edges = Data.define(:length) do
+  def at(time) = [time, length - time].min.clamp(0.0, 1.0)
+end
 ```
 <!-- SPDX-SnippetEnd -->
 
@@ -69,7 +79,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-buzz = beep("A2", 0.14)
+buzz = Foley::Tone.new(wave: :square, from: 110.0, to: 110.0, length: 0.14, attack: 0.002)
 write("mistake", buzz.followed_by(buzz.delayed(0.04)))
 ```
 <!-- SPDX-SnippetEnd -->
@@ -126,10 +136,6 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-Climb = Data.define(:from, :to, :seconds) do
-  def at(time) = from + ((to - from) * (time / seconds).clamp(0.0, 1.0))
-end
-
 hinge = Foley::Horn.new(pitch: Climb.new(from: 35.0, to: 80.0, seconds: 0.9), harmonics: [0.05] * 40, breath: 1.0, attack: 0.1, release: 0.05, length: 0.9)
 write("creak", hinge.through(filter(:bandpass, 900.0, 3.0)))
 ```
@@ -241,7 +247,7 @@ Gusts = Data.define(:low, :high) do
   def at(time) = low + ((high - low) * (Math.sin(time * 2.1) + Math.sin(time * 3.7) + 2) / 4)
 end
 
-write("wind", Foley::Air.new(length: 6.0).through(filter(:bandpass, Gusts.new(low: 250.0, high: 700.0), 2.0)))
+write("wind", Foley::Air.new(length: 6.0).through(filter(:bandpass, Gusts.new(low: 250.0, high: 700.0), 2.0)).shaped(Edges.new(6.0)))
 ```
 <!-- SPDX-SnippetEnd -->
 
@@ -253,14 +259,14 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-rain = Foley::Air.new(length: 6.0).through(filter(:highpass, 900.0)).through(filter(:lowpass, 7000.0)).shaped(0.12)
+rain = Foley::Air.new(length: 6.0).through(filter(:highpass, 900.0)).through(filter(:lowpass, 7000.0)).shaped(Edges.new(6.0))
 drop = Foley::Tone.new(wave: :sine, from: 700.0, to: 1500.0, length: 0.05, attack: 0.002)
 
-desk = Foley::Desk.new(seconds: 6.0).play(:rain, rain, at: 0.0)
-random = TAKE.random
-40.times do
-  pitch = random.rand(500.0..1100.0)
-  desk = desk.play(:drops, drop.with(from: pitch, to: pitch * 2), at: random.rand(0.0..5.9), gain: random.rand(0.02..0.1), pan: random.rand(-0.8..0.8))
+desk = Foley::Desk.new(seconds: 6.0).play(:rain, rain, at: 0.0, gain: 0.12)
+(1..40).each do |index|
+  chance = TAKE.varied(index).random
+  pitch = chance.rand(500.0..1100.0)
+  desk = desk.play(:drops, drop.with(from: pitch, to: pitch * 2), at: chance.rand(0.5..5.5), gain: chance.rand(0.02..0.1), pan: chance.rand(-0.8..0.8))
 end
 File.binwrite("rain.wav", Foley::Wave.new(desk.record(TAKE), rate: TAKE.rate, peak: -12.0).encoded)
 ```
@@ -278,7 +284,7 @@ Roll = Data.define do
   def at(time) = [time / 0.05, 1.0].min * Math.exp(-0.8 * time) * (0.65 + (0.35 * Math.sin(time * 9.0) * Math.sin(time * 4.3)))
 end
 
-write("thunder", Foley::Air.new(length: 5.0).through(filter(:lowpass, 140.0)).shaped(Roll.new))
+write("thunder", Foley::Air.new(length: 7.0).through(filter(:lowpass, 140.0)).shaped(Roll.new))
 ```
 <!-- SPDX-SnippetEnd -->
 
@@ -290,12 +296,13 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-rush = Foley::Air.new(length: 5.0).through(filter(:lowpass, 300.0)).shaped(0.3)
+rush = Foley::Air.new(length: 5.0).through(filter(:lowpass, 300.0)).shaped(Edges.new(5.0))
 crackle = Foley::Burst.new(filter: filter(:highpass, 2500.0), attack: 0.0003, fall: 0.003, length: 0.02)
 
-fire = Foley::Desk.new(seconds: 5.0).play(:rush, rush, at: 0.0)
-90.times do |index|
-  fire = fire.play(:crackles, crackle, at: random.rand(0.0..4.9), gain: random.rand(0.1..0.8), pan: random.rand(-0.4..0.4), variation: index)
+fire = Foley::Desk.new(seconds: 5.0).play(:rush, rush, at: 0.0, gain: 0.3)
+(1..90).each do |index|
+  chance = TAKE.varied(index).random
+  fire = fire.play(:crackles, crackle, at: chance.rand(0.3..4.7), gain: chance.rand(0.1..0.8), pan: chance.rand(-0.4..0.4), variation: index)
 end
 File.binwrite("fire.wav", Foley::Wave.new(fire.record(TAKE), rate: TAKE.rate, peak: -6.0).encoded)
 ```

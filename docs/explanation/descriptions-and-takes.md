@@ -35,7 +35,7 @@ flowchart LR
 ```
 <!-- SPDX-SnippetEnd -->
 
-On the left of `record`, there are only descriptions, which take hardly any time to make. On the right, there are samples, and that's where the work is. A program that seems slow is slow at that one arrow, which is where [to look for speed](../how-to/render-faster.md).
+On the left of `record`, there are only descriptions, which take hardly any time to make. On the right, there are samples, and that's where the work is. A program that seems slow is slow there, at recording or at measuring, which is where [to look for speed](../how-to/render-faster.md).
 
 Keeping the two apart means that a description can be rendered in more than one way: at a low rate while you're trying things, and at a high one when you're done, or with ten seeds, to choose the best rain.
 
@@ -57,6 +57,6 @@ The price is that Foley isn't an instrument that you can jam on. You change a nu
 
 Ruby isn't what most people would choose for this. A synthesizer in C renders the same sound in far less time.
 
-But a description in Ruby can use all of Ruby. A melody is an Array, a drum pattern is a loop, and an instrument is a class with one method. If Foley's instruments were in C, then yours, in Ruby, would be the slow ones, and you couldn't open one of Foley's to see how it's done. Here they're all the same kind of thing. Foley also installs anywhere that Ruby runs, with nothing to compile.
+But a description in Ruby can use all of Ruby. A melody is an Array, a drum pattern is a loop, and an instrument is a class with a `length` and a `level`. If Foley's instruments were in C, then yours, in Ruby, would be the slow ones, and you couldn't open one of Foley's to see how it's done. Here they're all the same kind of thing. Foley also installs anywhere that Ruby runs, with nothing to compile.
 
 Whether that's a good trade depends on you. For a minute of music, rendered now and then, you wait about a minute. For an hour of an orchestra, it's the wrong tool.

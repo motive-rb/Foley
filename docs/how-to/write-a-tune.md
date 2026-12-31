@@ -53,7 +53,7 @@ Three things in there are easy to miss:
 - **The desk is longer than the tune,** by the 2.5 seconds that the last note rings for. A sound that's still going when the desk ends is cut off.
 - **The notes overlap.** A plucked string rings on while the next one starts, as on a guitar.
 
-An instrument that holds its note, such as a [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html), a [`Bass`](https://foley.setdef.com/docs/Foley/Bass.html), or a [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html), stops when its `length` says. Give each note the length of its beats:
+An instrument that holds its note, such as a [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html), a [`Bass`](https://foley.setdef.com/docs/Foley/Bass.html), or a [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html), stops at the end of its `length`. Give each note the length of its beats:
 
 <!--
 SPDX-SnippetBegin
@@ -131,5 +131,5 @@ Foley.cents(melody, from: Foley.hertz("E4"), rate: 48_000, during: 0.0..BEAT).ab
 Above 0 is sharp, and below 0 is flat. When the answer surprises you:
 
 - **`nil`** means that there isn't one clear pitch. That's normal for a drum, a chord, noise, or a stretch with two notes in it, so choose a `during` with one note alone.
-- **A few cents flat below 60 hertz** can be the measurement. A steady note at 41 hertz that's in tune reads as about 4 cents flat.
+- **A few cents flat below 60 hertz** can be the measurement. A low E at 41.2 hertz that's in tune can read as 4 cents flat.
 - **About 1,200 cents sharp** means that the sound's lowest tone is much quieter than those above it. `Foley.cents` then measures the octave above. The note itself is where you put it.

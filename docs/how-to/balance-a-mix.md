@@ -17,7 +17,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 ```ruby
 require "foley"
 
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 hat = Foley::Hat.new(decay: 70.0, length: 0.06)
 bass = Foley::Bass.new(pitch: Foley.hertz("E2"), overtone: Foley::Partial.new(2, 0.35), attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)
 string = Foley::Twang.new(pitch: 440.0, bright: 0.7, place: 0.2, ring: 0.5, length: 1.0)
@@ -144,7 +144,7 @@ tune   -19.5 LUFS   -19.5 on a small speaker
 ```
 <!-- SPDX-SnippetEnd -->
 
-The last column leaves out what's below 200 hertz, as a phone's speaker does. The kick and the bass all but vanish there. If your listeners have phones, give a low part some higher tones: a louder `overtone` on the bass, or a [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html) with the kick.
+The last column leaves out what's below 200 hertz, as a phone's speaker does. The kick and the bass all but vanish there. If your listeners have phones, give a low part some higher tones: an `overtone` at 4 times the pitch of the bass instead of 2, or a [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html) with the kick.
 
 ## Check it in one channel
 

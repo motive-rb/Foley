@@ -134,3 +134,27 @@ File.binwrite("wind.wav", Foley::Wave.new([loop], rate: 44_100, peak: -6.0).enco
 <!-- SPDX-SnippetEnd -->
 
 That gives 4 seconds that can go round for as long as you like. Listeners notice a gust that comes back, so make a loop that has one at least 20 seconds long.
+
+Music needs something else, because its last notes ring on over the start of the next round. Play it twice on one desk, and keep the second time through, which starts with what's left of the first:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```ruby
+round = 2.0
+string = Foley::Twang.new(pitch: 220.0, bright: 0.7, place: 0.2, ring: 0.3, length: 1.5)
+twice = Foley::Desk.new(seconds: 2 * round)
+[0.0, round].each do |start|
+  %w[A3 C4 E4 D4].each_with_index do |note, index|
+    twice = twice.play(:tune, string.with(pitch: Foley.hertz(note)), at: start + (index * 0.5), gain: 0.5, variation: index)
+  end
+end
+
+tune = twice.record(take).map { Foley::Clip.new(it.levels.last(take.round(round))) }
+File.binwrite("tune.wav", Foley::Wave.new(tune, rate: 44_100, peak: -1.0).encoded)
+```
+<!-- SPDX-SnippetEnd -->
+
+Give a note the same `variation` both times, as here, and the join can't be heard.

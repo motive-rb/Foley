@@ -59,7 +59,7 @@ wind = hush.shaped(fade)
 ```
 <!-- SPDX-SnippetEnd -->
 
-To fade a recording's end, call `faded` on the clip. To fade a whole mix, use a [`Master`](https://foley.setdef.com/docs/Foley/Master.html):
+To fade out a clip, call `faded` on it. A mix is two clips, a left and a right, so fade both:
 
 <!--
 SPDX-SnippetBegin
@@ -68,7 +68,34 @@ SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
 take = Foley::Take.new(rate: 48_000, seed: 42)
-ending = Foley::Clip.record(hush, take).faded(2.0, take)
+mix = Foley::Desk.new(seconds: 6.0).play(:wind, hush, at: 0.0, gain: 0.5)
+clips = mix.record(take).map { it.faded(2.0, take) }
+```
+<!-- SPDX-SnippetEnd -->
+
+To fade a mix in as well, shape each clip, and record it again:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```ruby
+clips = mix.record(take).map { Foley::Clip.record(it.shaped(fade), take) }
+```
+<!-- SPDX-SnippetEnd -->
+
+A [`Master`](https://foley.setdef.com/docs/Foley/Master.html) has a `fade_in` and a `fade_out` too, but it's more than a fade. It bends every level so that none passes full scale, so even with a `drive` of 1, a level of 0.9 comes out as 0.72.
+
+To stop a mix dead, echoes and all, give the desk a `stop`:
+
+<!--
+SPDX-SnippetBegin
+SPDX-License-Identifier: MIT-0
+SPDX-SnippetCopyrightText: 2026 setdef
+-->
+```ruby
+cut = mix.with(stop: 3.5)
 ```
 <!-- SPDX-SnippetEnd -->
 
@@ -123,7 +150,7 @@ The other instruments' pitches are numbers. For a beep that glides, use a [`Tone
 
 ## Move a whole strip
 
-A strip's `gain`, `filter`, `share`, and `dips` move by the time of the mix, not of any sound on it. This turns the music down for good at 4 seconds:
+A strip's `gain`, `filter`, `share`, and `dips` move by the time of the mix, not of any sound on it. This turns the wind down for good at 4 seconds:
 
 <!--
 SPDX-SnippetBegin
@@ -131,7 +158,9 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```ruby
-desk = desk.strip(:music, gain: DopeSheet::Tween.new(from: 1.0, to: 0.3, start: 4.0, duration: 0.5))
+desk = desk
+  .play(:wind, wind, at: 0.0, gain: 0.5)
+  .strip(:wind, gain: DopeSheet::Tween.new(from: 1.0, to: 0.3, start: 4.0, duration: 0.5))
 ```
 <!-- SPDX-SnippetEnd -->
 

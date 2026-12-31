@@ -33,7 +33,7 @@ Leave time at the end of the desk. Echoes that are still sounding when `seconds`
 
 ## Choose the size
 
-The `feedback` sets how long echoes last. This table has the time that they take to fall silent, which is to fall by 60 decibels, at 48,000 samples a second with a `damping` of 0.45:
+How long echoes last depends on the `feedback`. This table has the time that they take to fall silent, which is to fall by 60 decibels, at 48,000 samples a second with a `damping` of 0.45:
 
 | `feedback` | Seconds | Like |
 | - | - | - |

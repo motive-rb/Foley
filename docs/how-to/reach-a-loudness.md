@@ -29,7 +29,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 ```ruby
 require "foley"
 
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 string = Foley::Twang.new(pitch: 220.0, bright: 0.8, place: 0.2, ring: 0.6, length: 1.0)
 desk = Foley::Desk.new(seconds: 4.0).strip(:kick, gain: 0.5).strip(:tune, gain: 0.5)
 8.times do |beat|
@@ -91,7 +91,7 @@ To get louder without passing the peak, Foley turns the mix down for a moment ar
 
 `ArgumentError: can't bring the clips to … LUFS` means that the peaks leave too little room. The message ends with the nearest loudness that the clips can get to. You have two choices:
 
-- **Ask for less,** such as the number in the message.
+- **Ask for less.** Start a tenth or two below the number in the message.
 - **Tame the peaks yourself.** Find the strip that has them, by measuring each with `desk.only`, and turn it down, or make its attack softer.
 
 `silence can't be brought to a loudness` means that nothing in the clips is louder than -70 LUFS. Look for the cause under [silence](fix-what-you-hear.md#silence).

@@ -20,7 +20,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 require "foley"
 
 take = Foley::Take.new(rate: 48_000, seed: 42)
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 clip = Foley::Clip.record(kick, take)
 
 crush = ->(level, _index) { (level * 16).round / 16.0 }
@@ -43,7 +43,7 @@ driven = clip.map(overdrive)
 
 ## Remember earlier levels
 
-Many effects need what came before. Write a class, and keep it there. This tremor follows the time, and the smoothing follows the last level:
+Many effects need what came before. Write a class, and keep it there. This one smooths a sound, by moving only a share of the way from the last level to each new one:
 
 <!--
 SPDX-SnippetBegin

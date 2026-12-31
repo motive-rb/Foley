@@ -19,7 +19,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 ```ruby
 require "foley"
 
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 hat = Foley::Hat.new(decay: 70.0, length: 0.06)
 pad = Foley::Pad.new(pitches: %w[A2 E3 A3].map { Foley.hertz(it) }, detune: 1.003, chorus: 0.3, attack: 0.3, release: 0.5, length: 2.0)
 desk = Foley::Desk.new(seconds: 2.5, room: Foley::Room.new(feedback: 0.8, damping: 0.45, spread: 23, tail: 0.0, level: 0.2))

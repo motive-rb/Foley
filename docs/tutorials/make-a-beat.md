@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Make a beat
 
-In this tutorial we'll write a Ruby program that makes four and a half seconds of music: a kick drum, a snare, hi-hats, and a bass line, playing in a small room. It ends up about 40 lines long, and every sound in it comes from numbers that you can change.
+In this tutorial we'll write a Ruby program that makes four and a half seconds of music: a kick drum, a snare, hi-hats, and a bass line, playing in a small room. It ends up about 30 lines long, and every sound in it comes from numbers that you can change.
 
 If you get stuck, ask on [the forum](https://forum.setdef.com/c/motive). You need Ruby 4.0 or later, and headphones if you have them. A laptop's speakers can hardly play notes as low as a kick drum's.
 
@@ -37,7 +37,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 ```ruby
 require "foley"
 
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 
 take = Foley::Take.new(rate: 48_000, seed: 42)
 clip = Foley::Clip.record(kick, take)
@@ -66,7 +66,7 @@ SPDX-License-Identifier: MIT-0
 SPDX-SnippetCopyrightText: 2026 setdef
 -->
 ```text
-#<data Foley::Clip 16800 samples, lead=nil>
+#<data Foley::Clip 24000 samples, lead=nil>
 ```
 <!-- SPDX-SnippetEnd -->
 
@@ -74,10 +74,10 @@ There's a new file in the folder, `beat.wav`. Play it. On macOS, run `afplay bea
 
 Let's look at what each line did.
 
-- **`Kick.new` described a drum.** Its pitch falls to 48 hertz, from 110 above that, and it's over in 0.35 seconds. Nothing had made a sound yet.
+- **`Kick.new` described a drum.** Its pitch falls to 48 hertz, from 110 above that, and it's over in half a second. Nothing had made a sound yet.
 - **`Take.new` said how to render.** The rate is how many samples there are in each second. We'll come to the seed.
-- **`Clip.record` rendered the drum.** The clip holds 16,800 samples, which is 0.35 seconds at 48,000 a second.
-- **`Wave.new(…).encoded` turned the samples into a file.** The `peak` says how loud the loudest moment is, and -1.0 is almost as loud as a file can be.
+- **`Clip.record` rendered the drum.** The clip holds 24,000 samples, which is half a second at 48,000 a second.
+- **`Wave.new(…).encoded` turned the samples into a file.** With a `peak` of -1.0, the loudest moment is almost as loud as a file can be.
 
 ## Change one number
 
@@ -85,7 +85,7 @@ What do you think happens if the pitch falls from much higher up? In `beat.rb`, 
 
 The drum has become a zap, like a toy ray gun. The low end is the same, and so is the length. Only the fall is different, because it's all that you changed.
 
-Try another number if you like. `decay: 3.0` makes the drum boom, and `pitch: 90.0` makes it smaller. When you're done, put the numbers back as they were.
+Try another number if you like. With `snap: 8.0`, the pitch takes longer to fall, and with `pitch: 90.0`, the drum is smaller. When you're done, put the numbers back as they were.
 
 ## Put the drum on a desk
 
@@ -100,7 +100,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 # Wrong: the file is silent.
 require "foley"
 
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 
 desk = Foley::Desk.new(seconds: 4.5)
 8.times do |beat|
@@ -213,7 +213,7 @@ Listen to the hats alone for a moment. A real hi-hat never makes the same sound 
 
 ## Make each hat different
 
-A hat is noise, and the seed in our `take` chose that noise. To give each play other noise, give it another `variation`, which is any whole number. Change the lines in the loop that play the snare and the hats:
+A hat is noise, and which noise it is depends on the seed in our `take`. To give each play other noise, give it another `variation`, which is any whole number. Change the lines in the loop that play the snare and the hats:
 
 <!--
 SPDX-SnippetBegin
@@ -336,7 +336,7 @@ SPDX-SnippetCopyrightText: 2026 setdef
 ```ruby
 require "foley"
 
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 snare = Foley::Hit.new(noise: 0.8, pitch: 190.0, tone: 0.5, decay: 18.0, length: 0.22)
 hat = Foley::Hat.new(decay: 70.0, length: 0.06)
 bass = Foley::Bass.new(pitch: Foley.hertz("E2"), overtone: Foley::Partial.new(2, 0.35), attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)

@@ -35,7 +35,7 @@ Repeated noise isn't the only thing that gives a machine away. Hold one note on 
 
 The person's note is a mess, if you look closely. It starts a little flat, slides up, goes past, and settles. Its loudness drifts. The high harmonics arrive late, because it takes a moment for a column of air to get going, and at the end they're the first to go. There's breath in it. No single one of these is something that you'd notice, but you notice when none of them is there.
 
-Foley's [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) and [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) do all of that unless you turn it off, and `human` says how much. At 1, it's a good player. At 0, the note is exact, and that's sometimes what you want: an organ, an alarm, a robot. The size of each effect comes from what people have measured in players, such as a pitch that wanders by about 6 cents.
+Foley's [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) and [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) do all of that unless you turn it off, as much of it as their `human` is. At 1, it's a good player. At 0, the note is exact, and that's sometimes what you want: an organ, an alarm, a robot. The size of each effect comes from what people have measured in players, such as a pitch that wanders by about 6 cents.
 
 A [`Shake`](https://foley.setdef.com/docs/Foley/Shake.html) is the one part of this that a player does on purpose. Even there, no two turns are alike when somebody `human` does it.
 
@@ -49,4 +49,4 @@ The same seed doesn't always mean the same sound.
 
 - **Another rate is another sound.** At 44,100 samples a second, the same random numbers are spread over a different stretch of time, so noise from the same seed isn't the same noise.
 - **The name of a class matters.** If you write an instrument with noise and rename it, its noise changes.
-- **A new version of Foley can sound different.** Instruments get better, and a better one isn't the same. The seed settles the chance, and the version settles the rest. If a sound has to stay as it is, keep the file, or keep the version, and [let a test watch it](../how-to/catch-a-change.md).
+- **A new version of Foley can sound different.** Instruments get better, and a better one isn't the same. The seed gives the same random numbers, and the instrument can use them differently. If a sound has to stay as it is, keep the file, or keep the version, and [let a test watch it](../how-to/catch-a-change.md).

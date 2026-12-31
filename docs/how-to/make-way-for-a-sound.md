@@ -25,7 +25,7 @@ require "foley"
 
 take = Foley::Take.new(rate: 48_000, seed: 42)
 music = Foley::Pad.new(pitches: %w[A2 E3 A3 C#4].map { Foley.hertz(it) }, detune: 1.003, chorus: 0.3, attack: 0.5, release: 1.0, length: 6.0)
-kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.5)
 ```
 <!-- SPDX-SnippetEnd -->
 

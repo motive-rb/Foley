@@ -9,7 +9,7 @@ Give any number as an Integer or a Float. What measures something reads back as 
 
 ## Time
 
-Every time and length is in seconds, but for these, which are in samples: [`Clip#size`](https://foley.setdef.com/docs/Foley/Clip.html#method-i-size), [`Clip#lead`](https://foley.setdef.com/docs/Foley/Clip.html#attribute-i-lead), the `at:` of [`Clip.mix`](https://foley.setdef.com/docs/Foley/Clip.html#method-c-mix), [`Voice`](https://foley.setdef.com/docs/Foley/Voice.html)'s numbers, [`Room#spread`](https://foley.setdef.com/docs/Foley/Room.html#attribute-i-spread), and [`Scrape#every`](https://foley.setdef.com/docs/Foley/Scrape.html#attribute-i-every).
+Every time and length is in seconds, but for these, which are in samples: [`Clip#size`](https://foley.setdef.com/docs/Foley/Clip.html#method-i-size), [`Clip#lead`](https://foley.setdef.com/docs/Foley/Clip.html#attribute-i-lead), the `at:` of [`Clip.mix`](https://foley.setdef.com/docs/Foley/Clip.html#method-c-mix), [`Voice`](https://foley.setdef.com/docs/Foley/Voice.html)'s numbers, [`Room#spread`](https://foley.setdef.com/docs/Foley/Room.html#attribute-i-spread), [`Scrape#every`](https://foley.setdef.com/docs/Foley/Scrape.html#attribute-i-every), and what you give a `Delay`, a `Comb`, an `Allpass`, or a `Reverberator`.
 
 A [`Take`](https://foley.setdef.com/docs/Foley/Take.html) converts between the two:
 
@@ -67,7 +67,7 @@ A [`Partial`](https://foley.setdef.com/docs/Foley/Partial.html)'s ratio and a [`
 
 ## Level
 
-A level is a number from -1 to 1, where 1 is full scale, the loudest that a file can hold. What multiplies a level is a factor: `gain`, `share`, `shaped`, `scaled`, and the `level` of a `Room`, a `Partial`, or a [`Resonance`](https://foley.setdef.com/docs/Foley/Resonance.html). At 1, it leaves a level as it was.
+A level is a number from -1 to 1, where 1 is full scale, the loudest that a file can hold. What multiplies a level is a factor: `gain`, `share`, `shaped`, `scaled`, and the `level` of a `Room` or a `Partial`. At 1, it leaves a level as it was. The `level` of a [`Resonance`](https://foley.setdef.com/docs/Foley/Resonance.html) is what it adds: at 1, a tone at its pitch is twice as loud.
 
 Two things count decibels: a [`Wave`](https://foley.setdef.com/docs/Foley/Wave.html)'s `peak:` and `loudest:`, and a [`Level`](https://foley.setdef.com/docs/Foley/Level.html). There, 0 is full scale, and everything quieter is below 0.
 

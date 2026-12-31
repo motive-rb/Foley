@@ -19,7 +19,7 @@ Most things are some of each. The skin of a drum repeats for a moment, and the s
 
 In a string or a pipe, the partials are whole multiples of the pitch, so they blend into one note, and are called harmonics. In a bell, a plate, or a bar of metal, they aren't. The chime on [the front page of these docs](../README.md) has partials at 1, 2.76, and 5.4 times its pitch, which are those of a metal bar that's free at both ends. Your ear can't fold those into one note, and it hears metal.
 
-**How does it start?** The first hundredth of a second says more than the rest. Take the start off a recording of a piano, and people are no longer sure that it's a piano. A hard thing hitting a hard thing starts at once, with a click of high noise. A soft thing starts softly. A bow or a breath takes a tenth of a second to get a note going.
+**How does it start?** You can tell more from the first hundredth of a second than from all that follows. Take the start off a recording of a piano, and people are no longer sure that it's a piano. A hard thing hitting a hard thing starts at once, with a click of high noise. A soft thing starts softly. A bow or a breath takes a tenth of a second to get a note going.
 
 **How does it end?** If something was struck or plucked, it loses energy from the start, and it fades by the same share in each moment. That's an exponential fall, and it's what `ring`, `fall`, and `decay` all describe. If someone goes on putting energy in, with a bow, with breath, or with a motor, the sound lasts until they stop.
 
@@ -37,7 +37,7 @@ You heard three things in that coin, and each is somewhere in the numbers.
 
 So there's more than one way to describe a sound. Foley has five, and which one fits depends on the thing. (The [table of instruments](../reference/instruments.md) goes by the results instead.)
 
-- **Tones that you add up.** Say which partials there are, and how each fades. That suits whatever rings: [`Bell`](https://foley.setdef.com/docs/Foley/Bell.html), [`Metal`](https://foley.setdef.com/docs/Foley/Metal.html), and [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html). You control everything, and have to say everything.
+- **Tones that you add up.** Say which tones there are, how loud each one is, and how soon they fade. That suits whatever rings: [`Bell`](https://foley.setdef.com/docs/Foley/Bell.html) and [`Metal`](https://foley.setdef.com/docs/Foley/Metal.html). You control everything, and have to say everything.
 - **Noise that you shape.** Start with every pitch at once, take away what doesn't belong, and give what's left a rise and a fall. That suits whatever hisses, rubs, or bursts: [`Air`](https://foley.setdef.com/docs/Foley/Air.html), [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html), [`Slide`](https://foley.setdef.com/docs/Foley/Slide.html), [`Swish`](https://foley.setdef.com/docs/Foley/Swish.html). A few numbers get you a long way, because nobody hears the details of noise.
 - **Something that acts by itself.** Describe a string, a player, or a throat, and let the tones follow. [`Twang`](https://foley.setdef.com/docs/Foley/Twang.html), `Horn`, and [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) work this way. You get what's hard to write by hand, such as the way that each tone of a string fades in a time of its own.
 - **Sounds put together.** A door that shuts is a creak, and then a slam, and a slam is a thud and a crack. Most sounds in the world are several, and most of the work is in finding out which.

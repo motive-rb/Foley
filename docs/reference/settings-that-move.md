@@ -39,7 +39,7 @@ The filter inside a `Burst`, a `Puff`, a `Slide`, a [`Swish`](https://foley.setd
 
 ## What's checked
 
-An object without an `at` method raises `TypeError` where you give it. What `at` returns isn't checked, so a `nil` raises `NoMethodError` when you record.
+An object without an `at` method raises `TypeError` where you give it. What `at` returns is only used when you record, and a wrong one raises an error then, which can be about something else. A `nil` raises `NoMethodError`.
 
 ## Objects that work
 

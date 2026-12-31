@@ -21,7 +21,7 @@ Foley uses everyday words where it can. This page has what each one means, and w
 | `gain` | What a sound is multiplied by | Volume, fader |
 | [`Hiss`](https://foley.setdef.com/docs/Foley/Hiss.html) | White noise with less of its lows | High-passed noise |
 | `human` | How far a player strays from exact | Humanize |
-| Instrument | A description of a sound, with a `length` and a `level` at each time | Synth, voice, patch |
+| Instrument | A description of one sound, such as a `Kick`, or of a class that you write | Synth, voice, patch |
 | `landing` | [The moment of a sound that comes at its cue](../explanation/time-and-cues.md#landing) | Sync point, hit point |
 | [`Level`](https://foley.setdef.com/docs/Foley/Level.html) | A measurement of loudness and peaks | Loudness meter |
 | [`Master`](https://foley.setdef.com/docs/Foley/Master.html) | A fade in, a fade out, and a soft clip | Mastering chain |
@@ -61,4 +61,4 @@ Foley uses everyday words where it can. This page has what each one means, and w
 
 ## What Foley doesn't have
 
-Compressors, equalizers with several bands, delays with a tempo, MIDI files, soundfonts, plugins such as VST, real-time playback, and speech. Some are short to [write as an effect](../how-to/write-an-effect.md).
+Compressors that work by a threshold, equalizers with several bands, delays with a tempo, MIDI files, soundfonts, plugins such as VST, real-time playback, and speech. Some are short to [write as an effect](../how-to/write-an-effect.md).
