@@ -3,13 +3,12 @@
 
 module Foley
   class Tone
-    # The step a tone's phase takes at each sample as its frequency glides.
+    # How a tone's phase moves as its frequency glides.
     class Glide
       # The glide of `tone` over `size` samples at `rate` samples a second.
       def initialize: (Tone tone, Integer rate, Integer size) -> void
 
-      # The share of a cycle the phase moves at the sample `index`: the
-      # frequency there over the rate.
+      # The share of a cycle that the phase moves at the sample `index`.
       def step: (Integer index) -> Float
 
       @from: Float

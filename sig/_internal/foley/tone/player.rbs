@@ -3,13 +3,11 @@
 
 module Foley
   class Tone
-    # A tone's level at each sample: its source's next level times the
-    # envelope there.
+    # The levels of a Tone.
     class Player
-      # A player of `source`, shaped by `envelope`.
       def initialize: (Oscillator | WhiteNoise source, Envelope envelope) -> void
 
-      # The level at the sample `index`; each index in turn, from 0.
+      # The level at the sample `index`. Ask for each in turn, from 0.
       def call: (Integer index) -> Float
 
       @source: Oscillator | WhiteNoise

@@ -9,7 +9,6 @@ module Foley
       # silence at the end of `size`.
       def initialize: (Float attack, Integer size) -> void
 
-      # The level at the sample `index`.
       def at: (Integer index) -> Float
 
       private def falling: (Integer index) -> Float
