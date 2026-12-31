@@ -47,7 +47,7 @@ On GitHub, these pages describe the code beside them, which can be ahead of the 
 
 ## Help
 
-Ask a question on [the forum](https://forum.setdef.com/c/motive). If something in these pages is wrong or missing, or Foley doesn't do what they say, [open an issue](https://github.com/motive-rb/Foley/issues). Report a security problem [in private](../SECURITY.md).
+Ask a question on [the forum](https://forum.setdef.com/c/motive). If something in these pages is wrong or missing, or Foley doesn't do what they say, report it there too. Report a security problem [in private](../SECURITY.md).
 
 ## License
 
