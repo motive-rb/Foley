@@ -91,11 +91,11 @@ run = [
 ]
 
 [tasks.mutation.tools."github:setdef/PokaYokeMutation"]
-version = "0.2.8"
+version = "0.4.1"
 rename_exe = "pym.gem"
 platforms.macos-arm64.asset_pattern = "pym-*-arm64-darwin.gem"
-platforms.linux-x64.asset_pattern = "pym-*-x86_64-linux.gem"
-platforms.linux-arm64.asset_pattern = "pym-*-aarch64-linux.gem"
+platforms.linux-x64.asset_pattern = "pym-*-x86_64-linux-gnu.gem"
+platforms.linux-arm64.asset_pattern = "pym-*-aarch64-linux-gnu.gem"
 platforms.windows-x64.asset_pattern = "pym-*-x64-mingw-ucrt.gem"
 platforms.windows-arm64.asset_pattern = "pym-*-aarch64-mingw-ucrt.gem"
 

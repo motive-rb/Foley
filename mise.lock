@@ -223,73 +223,73 @@ url_api = "https://api.github.com/repos/setdef/Cutter/releases/assets/962737005"
 provenance = "github-attestations"
 
 [[tools."github:setdef/PokaYokeMutation"]]
-version = "0.2.8"
+version = "0.4.1"
 backend = "github:setdef/PokaYokeMutation"
-specifiers = ["0.2.8"]
+specifiers = ["0.4.1"]
 
 [tools."github:setdef/PokaYokeMutation".options]
-asset_pattern = "pym-*-aarch64-linux.gem"
+asset_pattern = "pym-*-aarch64-linux-gnu.gem"
 
 [tools."github:setdef/PokaYokeMutation"."platforms.linux-arm64"]
-checksum = "sha256:e46817945f5fc19c081e5a53dd5e6654b5310b2da1a5065595a9e415207af032"
-url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.8/pym-0.2.8-aarch64-linux.gem"
-url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/919846667"
+checksum = "sha256:e0c759c9c5a923ed3704ae49758568417e27599ebf3f8ebfd212e6fe30437c6b"
+url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.4.1/pym-0.4.1-aarch64-linux-gnu.gem"
+url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/963967397"
 provenance = "github-attestations"
 
 [[tools."github:setdef/PokaYokeMutation"]]
-version = "0.2.8"
+version = "0.4.1"
 backend = "github:setdef/PokaYokeMutation"
-specifiers = ["0.2.8"]
+specifiers = ["0.4.1"]
 
 [tools."github:setdef/PokaYokeMutation".options]
-asset_pattern = "pym-*-x86_64-linux.gem"
+asset_pattern = "pym-*-x86_64-linux-gnu.gem"
 
 [tools."github:setdef/PokaYokeMutation"."platforms.linux-x64"]
-checksum = "sha256:6f6ae9042db3b6346f9db35e9e6566e3820be1e1709d56ce8ad7f4bfce7fe07b"
-url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.8/pym-0.2.8-x86_64-linux.gem"
-url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/919847476"
+checksum = "sha256:222ae8a1dc7cb31d89b7bdd78d171a148f6bc6601805fc18bc179b7f02a120d5"
+url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.4.1/pym-0.4.1-x86_64-linux-gnu.gem"
+url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/963969810"
 provenance = "github-attestations"
 
 [[tools."github:setdef/PokaYokeMutation"]]
-version = "0.2.8"
+version = "0.4.1"
 backend = "github:setdef/PokaYokeMutation"
-specifiers = ["0.2.8"]
+specifiers = ["0.4.1"]
 
 [tools."github:setdef/PokaYokeMutation".options]
 asset_pattern = "pym-*-arm64-darwin.gem"
 
 [tools."github:setdef/PokaYokeMutation"."platforms.macos-arm64"]
-checksum = "sha256:f77b11416e8dd37062872dab58153897ac997f401c1a0eafaeade8e03b003760"
-url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.8/pym-0.2.8-arm64-darwin.gem"
-url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/919847131"
+checksum = "sha256:8fcd31e46c4c01d07b8f35c69d103e3bcfeceb3ecad65e5b89c18115a6b0f27a"
+url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.4.1/pym-0.4.1-arm64-darwin.gem"
+url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/963968437"
 provenance = "github-attestations"
 
 [[tools."github:setdef/PokaYokeMutation"]]
-version = "0.2.8"
+version = "0.4.1"
 backend = "github:setdef/PokaYokeMutation"
-specifiers = ["0.2.8"]
+specifiers = ["0.4.1"]
 
 [tools."github:setdef/PokaYokeMutation".options]
 asset_pattern = "pym-*-aarch64-mingw-ucrt.gem"
 
 [tools."github:setdef/PokaYokeMutation"."platforms.windows-arm64"]
-checksum = "sha256:41a420b669fbf6acbdf6bc3d7840d19e0f8cd467df6c2071cc4c5203843ff33a"
-url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.8/pym-0.2.8-aarch64-mingw-ucrt.gem"
-url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/919846793"
+checksum = "sha256:50d84972e1c5ed0785a19f1902d0e7bd7857535c4b35d78d69eb530dc2e48eaa"
+url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.4.1/pym-0.4.1-aarch64-mingw-ucrt.gem"
+url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/963968233"
 provenance = "github-attestations"
 
 [[tools."github:setdef/PokaYokeMutation"]]
-version = "0.2.8"
+version = "0.4.1"
 backend = "github:setdef/PokaYokeMutation"
-specifiers = ["0.2.8"]
+specifiers = ["0.4.1"]
 
 [tools."github:setdef/PokaYokeMutation".options]
 asset_pattern = "pym-*-x64-mingw-ucrt.gem"
 
 [tools."github:setdef/PokaYokeMutation"."platforms.windows-x64"]
-checksum = "sha256:7acbbc4b60f2333544822b3762a0b6c2eb1ba47b23403625814c5a80c8e2c334"
-url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.2.8/pym-0.2.8-x64-mingw-ucrt.gem"
-url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/919847323"
+checksum = "sha256:1675f2811d16ae98d556f050f4ecd3a24ba416a7cfef50b0a12af5831059714d"
+url = "https://github.com/setdef/PokaYokeMutation/releases/download/v0.4.1/pym-0.4.1-x64-mingw-ucrt.gem"
+url_api = "https://api.github.com/repos/setdef/PokaYokeMutation/releases/assets/963968641"
 provenance = "github-attestations"
 
 [[tools."github:setdef/RDoculous"]]
