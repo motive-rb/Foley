@@ -11,6 +11,6 @@ Gem::Specification.new do |spec|
   spec.homepage = "https://github.com/motive-rb/Foley"
   spec.license = "AGPL-3.0-or-later"
   spec.required_ruby_version = ">= 4.0"
-  spec.files = Dir["lib/**/*.rb", "sig/**/*.{rbs,yaml}", "README.md", "CHANGELOG.md", "LICENSE"]
+  spec.files = Dir["lib/**/*.rb", "sig/**/*.{rbs,yaml}", "CHANGELOG.md", "LICENSE"]
   spec.metadata["rubygems_mfa_required"] = "true"
 end

@@ -16,6 +16,17 @@ root "latest"
 // is to show the second.
 canonical-root "https://foley.setdef.com/docs/"
 
+// The project's root has no README, so each version opens with the map of its
+// docs. A version from before docs/ opens as it did.
+main-page "docs/README.md"
+
+// What a reader comes for, in the order that a newcomer needs it.
+section "Tutorials" path="docs/tutorials/**"
+section "How-to guides" path="docs/how-to/**"
+section "Reference" path="docs/reference/**"
+section "Explanation" path="docs/explanation/**"
+section "The project"
+
 // The site is for the people who use the gem. These serve the people who
 // change it, who read them in the repository.
 exclude "AGENTS.md" "CLAUDE.md" "Gemfile" "*.lock" "Rakefile" "Steepfile"
