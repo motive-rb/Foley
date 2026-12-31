@@ -2,17 +2,44 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A bell, or a chime: partials at a bell's inharmonic ratios to +pitch+,
-  # summed, the higher dying faster, under a rise over +attack+ seconds.
-  # Each partial dies away as <tt>e ** (-time * (damping + ratio) /
-  # ring)</tt>, so +damping+ makes every partial die faster.
+  # A bell, or a chime: a sine at each of `partials`' ratios to `pitch`, added up,
+  # under a rise over `attack` seconds. Each partial dies away as
+  # `e ** (-time * (damping + ratio) / ring)`, so the higher its ratio, the sooner
+  # it's gone, and `damping` makes every one of them die faster.
+  #
+  # That rule fits a bell or a chime, whose tones die in step with their pitches.
+  # It doesn't fit what gives each tone a time of its own, such as a marimba's bar,
+  # whose high tones are gone almost at once while the low one goes on, or a coin
+  # that you drop.
+  #
+  # ## A time for each tone
+  #
+  # Make a Bell for each tone, with a `damping` of 0, and play them over one another.
+  # This bar has three, and the lowest goes on for far longer than the other two:
+  #
+  # ```ruby
+  # # Each tone: its ratio to the pitch, how loud it is, and the seconds in which it falls to 1/e.
+  # tones = [[1.0, 0.5, 0.8], [3.9, 0.3, 0.1], [9.2, 0.15, 0.05]]
+  #
+  # bells = tones.map do |ratio, level, seconds|
+  #   Foley::Bell.new(pitch: 220.0, partials: [Foley::Partial.new(ratio, level)], ring: seconds * ratio, damping: 0.0, attack: 0.002, length: 2.0)
+  # end
+  # bar = bells.reduce(:over)
+  # desk = Foley::Desk.new(seconds: 2.0).play(:marimba, bar, at: 0.0)
+  # ```
+  #
+  # With a `damping` of 0, a partial falls to 1/e in `ring / ratio` seconds, so a
+  # `ring` of the seconds times the ratio gives it the seconds that you want.
+  #
+  # For a tone that falls in some other way than a bell's, such as one that holds and
+  # then drops, write how its level moves over time, and give that to Sound#shaped.
   class Bell < Data
     include Sound
 
     # Renders the sound in +take+.
     def voice: (Take take) -> Voice
 
-    # A bell of +length+ seconds.
+    # A bell of `length` seconds.
     def self.new: (pitch: Integer | Float, partials: Array[Partial], ring: Integer | Float, damping: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
     # The frequency, in hertz.
@@ -22,7 +49,7 @@ module Foley
     attr_reader partials: Array[Partial]
 
     # How long the partials ring, in seconds: the larger, the longer. A partial
-    # falls to 1/e in <tt>ring / (damping + ratio)</tt> seconds.
+    # falls to 1/e in `ring / (damping + ratio)` seconds.
     attr_reader ring: Float
 
     # How much faster than its ratio alone each partial dies away.
