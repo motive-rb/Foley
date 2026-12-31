@@ -13,7 +13,7 @@ These are the classes and modules by what they're for.
 
 | To | Use |
 | - | - |
-| Make a sound | One of the instruments |
+| Make a sound | One of the [instruments](instruments.md) |
 | Make a sound out of others | [`Sound`](https://foley.setdef.com/docs/Foley/Sound.html), whose methods every instrument and clip has |
 | Shape a sound | [`Filter`](https://foley.setdef.com/docs/Foley/Filter.html), [`Shake`](https://foley.setdef.com/docs/Foley/Shake.html), [`Follower`](https://foley.setdef.com/docs/Foley/Follower.html) |
 | Render | [`Take`](https://foley.setdef.com/docs/Foley/Take.html), [`Clip`](https://foley.setdef.com/docs/Foley/Clip.html) |
@@ -25,8 +25,8 @@ These are the classes and modules by what they're for.
 
 ## Tables
 
-- Instruments: which one makes which sound, and how loud each can get.
-- Settings that move: which settings can change while a sound plays, and by which clock.
-- Units: what each number counts, and how to convert it.
-- WAVE files: what's in a file that Foley writes.
-- Terms: Foley's words, and the words that other audio programs use for the same things.
+- [Instruments](instruments.md): which one makes which sound, and how loud each can get.
+- [Settings that move](settings-that-move.md): which settings can change while a sound plays, and by which clock.
+- [Units](units.md): what each number counts, and how to convert it.
+- [WAVE files](wave-files.md): what's in a file that Foley writes.
+- [Terms](terms.md): Foley's words, and the words that other audio programs use for the same things.
