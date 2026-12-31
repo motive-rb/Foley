@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-31
+
 ### Added
 
 - `Foley::Mouth` sings vowels, for people, animals, and machines: `Foley::Mouth.new(pitch: { 0.0 => 110.0, 0.6 => 165.0 }, vowel: { 0.0 => :ah, 0.8 => :oo }, attack: 0.05, release: 0.2, length: 1.5)`. The pitch and the vowel each go along points, and one vowel glides into the next. A smaller `size` is a smaller animal, and `rough` makes it growl, from 0 to 1. It's as human as a `Foley::Horn`, and takes a `Foley::Shake` too.
@@ -272,7 +274,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Foley::Room`: a stereo reverb.
 - `Foley::Master` and `Foley::Clip#mastered`: a fade in, a fade out, and a soft clip for a finished mix.
 
-[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Foley/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/motive-rb/Foley/releases/tag/v0.11.1
 [0.11.0]: https://github.com/motive-rb/Foley/releases/tag/v0.11.0
 [0.10.3]: https://github.com/motive-rb/Foley/releases/tag/v0.10.3
 [0.10.2]: https://github.com/motive-rb/Foley/releases/tag/v0.10.2
