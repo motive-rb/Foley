@@ -2,176 +2,86 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # How loud a sound is: for a mix, a stretch of one, or one of its strips. If you
-  # can't listen, or you mix for a video or a service that asks for a loudness,
-  # measure what you've recorded:
+  # How loud recorded clips are, measured as broadcasters and streaming services
+  # do, by [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en):
   #
   # ```ruby
-  # clips = desk.record(take)
-  # level = Foley::Level.of(clips, rate: 48_000)
-  # level.loudness                      # => -16.2 or so, in LUFS
-  # level.loudness(during: 12.0..14.5)  # that stretch alone
-  # level.peak                          # => -5.7 or so, in dBTP
-  # level.above(200.0).loudness         # what's left on a small speaker
-  #
-  # bass = Foley::Level.of(desk.only(:bass).record(take), rate: 48_000)
-  # level.loudness - bass.loudness      # how far the bass is below the mix
+  # level = Foley::Level.of(desk.record(take), rate: 48_000)
+  # level.loudness                     # In LUFS, such as -16.2.
+  # level.loudness(during: 12.0..14.5) # That stretch alone.
+  # level.peak                         # In dBTP, such as -5.7.
+  # level.above(200.0).loudness        # What's left on a small speaker.
   # ```
   #
-  # Foley measures loudness as broadcasters do, by
-  # [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en), so you can compare
-  # it with what other programs say, and with what a service asks for. The unit is
-  # the LUFS, which the standard calls the LKFS. A sound that's 1 decibel louder
-  # is 1 LUFS louder, and 0 is about as loud as a file can be.
-  #
-  # To write a file at a loudness that a service asks for, bring the clips to it,
-  # and hold their peaks down (#reaching):
-  #
-  # ```ruby
-  # clips = level.reaching(-14.0, peak: -1.0)
-  # file = Foley::Wave.new(clips, rate: 48_000).encoded
-  # ```
-  #
-  # A Level is of the clips that you give, and not of the file that you write. A
-  # Wave with `peak:` or `loudest:` turns the whole mix up or down, and its loudness
-  # with it.
+  # It measures the clips, and not the file that you write. A Wave with `peak:`
+  # or `loudest:` turns the whole mix up or down, and its loudness with it.
   class Level
     # The level of `clips`, recorded at `rate` samples a second: a left and a
-    # right, as Desk#record gives them, or one clip for a sound from one speaker.
+    # right, as Desk#record returns, or one clip for one speaker.
     #
-    # Most players send a file with one channel to both speakers, which makes it 3
-    # LUFS louder than one speaker is. To measure what they play, give the clip
-    # twice: `Foley::Level.of([clip, clip], rate: 48_000)`.
+    # Most players send a file with one channel to both speakers, which is 3
+    # LUFS louder. To measure that, give the clip twice:
+    # `Foley::Level.of([clip, clip], rate: 48_000)`.
     def self.of: (Array[Clip] clips, rate: Integer) -> Level
 
     # How loud the clips are, in LUFS, or how loud they are `during` a range of
-    # seconds, such as `2.0..4.5`, `2.0..`, or `..4.5`. Silence is
-    # `-Float::INFINITY`, and so is a stretch in which nothing plays, or a sound
-    # that never gets above -70 LUFS.
+    # seconds, such as `2.0..4.5` or `2.0..`. A sound that's 1 decibel louder is
+    # 1 LUFS louder, and 0 is about as loud as a file can be. Silence, and what
+    # never gets above -70 LUFS, is `-Float::INFINITY`.
     #
-    # It isn't a plain average. As the standard says, a low note counts for less
-    # than a high one at the same level, as it does to the ear, and stretches that
-    # are silent, or more than 10 LUFS quieter than the rest, don't count at all.
+    # It isn't a plain average. A low note counts for less than a high one at
+    # the same level, and stretches more than 10 LUFS quieter than the rest
+    # don't count. What's shorter than 0.4 seconds is measured as if silence
+    # followed it.
     #
-    # The standard measures blocks of 400 milliseconds. Foley measures a shorter
-    # sound as if silence followed it, so a click of 50 milliseconds is quieter
-    # than a tone at the same level that goes on.
-    #
-    # The first call filters every sample, so it takes longer than the ones after
-    # it. Raises TypeError when `during` isn't a range of numbers.
+    # The first call takes the longest. Raises TypeError for a `during` that
+    # isn't a range of numbers.
     def loudness: (?during: Range[Integer | Float | nil]) -> Float
 
-    # The highest level that's played, in dBTP: decibels, where 0 is full scale,
-    # the most that a file can hold. Or the highest `during` a range of seconds, as
-    # #loudness takes one. Silence is `-Float::INFINITY`.
+    # The highest level that's played, in dBTP, or the highest `during` a range
+    # of seconds. 0 is full scale, and silence is `-Float::INFINITY`.
     #
-    # A player rebuilds the sound between the samples, which can be louder than any
-    # of them, most of all with bright sounds such as square waves and noise. When
-    # the peak is above 0, a player can distort the sound, even though no sample is
-    # past full scale.
+    # A player rebuilds the sound between the samples, which can be louder than
+    # any of them. When the peak is above 0, a player can distort the sound,
+    # even though no sample is past full scale. Programs differ by a few tenths
+    # of a decibel.
     #
-    # The standard gives a way to estimate it, and any other that's as good will do,
-    # so programs differ by a few tenths of a decibel. Raises TypeError when
-    # `during` isn't a range of numbers.
-    #
-    # It takes about as long as #loudness, and far less than recording a mix does:
-    # on Ruby 4.1 without YJIT, a minute of film music with drums, bass, and pads
-    # takes 1 second to measure, and 16 to record. A sound that's as loud
-    # throughout, such as a steady tone, takes the longest: about 11 seconds for a
-    # minute of stereo. It does the work again at each call, so keep the answer.
+    # It measures again at each call, so keep the answer. Raises TypeError for a
+    # `during` that isn't a range of numbers.
     def peak: (?during: Range[Integer | Float | nil]) -> Float
 
-    # The clips brought to `loudness`, in LUFS, with nothing played above `peak`, in
-    # dBTP: the two numbers that a service asks for. Turning a mix up brings its peaks
-    # up with it, so Foley turns the mix down around each one that would pass `peak`:
+    # The clips brought to `loudness`, in LUFS, with nothing played above
+    # `peak`, in dBTP: the two numbers that a service asks for.
     #
     # ```ruby
     # clips = Foley::Level.of(desk.record(take), rate: 48_000).reaching(-14.0, peak: -1.0)
     # file = Foley::Wave.new(clips, rate: 48_000).encoded
     # ```
     #
-    # What comes back is as long as what you gave, lands at the same moments, and
-    # measures within 0.1 LUFS of `loudness`, and at `peak` or less. Write it without
-    # `peak:` or `loudest:`, which would turn it up or down again.
+    # They come back as long as they were, within 0.1 LUFS of `loudness`. Write
+    # them without a Wave's `peak:` or `loudest:`, which would turn them up or
+    # down again.
     #
-    # When no peak would pass `peak`, Foley multiplies every level by one factor, as it
-    # does to bring a loud mix down. Otherwise, it multiplies by that factor wherever no
-    # peak is near, and less for about 15 milliseconds before a peak and after it. The
-    # gain moves smoothly, without a click, and it's the same for every clip, so nothing
-    # moves to one side.
+    # Around each peak that would pass `peak`, Foley turns every clip down
+    # alike. The more of those there are, the less is left of the difference
+    # between loud and quiet. In a mix that's mostly quiet, such as a room with
+    # a few knocks on its door, the quiet comes up by far more than `loudness`
+    # does. To keep such a scene as it is, write it with a Wave's `peak:`
+    # instead.
     #
-    # The more that peaks are in the way, the less is left of the difference between
-    # loud and quiet: a drum stands out less, and what's quiet comes up. If a mix sounds
-    # flat, ask for less, or turn down the strip that peaks. Very low, bright notes,
-    # such as a Twang at 41 Hz with a high `bright`, can waver when they're pushed
-    # hard, since the gain moves within one wave of a note so low.
-    #
-    # ## A scene that's mostly quiet
-    #
-    # Don't bring a mix that's mostly quiet, with a few loud moments, to -14 LUFS.
-    # Stretches far quieter than the rest don't count in #loudness, so the loudness of
-    # such a mix is that of its loud moments, whose peaks are already near the ceiling.
-    # To make it louder, Foley turns those moments down around their peaks and turns
-    # everything up, so the quiet comes up by far more than the mix does. A quiet room
-    # with three knocks on a door shows it. To find out what was lost without listening,
-    # measure a stretch before and after, such as one where a single strip plays:
-    #
-    # ```ruby
-    # take = Foley::Take.new(rate: 48_000, seed: 42)
-    # room = Foley::Air.new(length: 10.0).through(Foley::Filter.new(:lowpass, 400.0, 0.7)).shaped(0.02)
-    # knock = Foley::Hit.new(noise: 0.45, pitch: 180.0, tone: 0.45, decay: 45.0, length: 0.2)
-    # desk = Foley::Desk.new(seconds: 10.0).play(:room, room, at: 0.0)
-    #   .play(:door, knock, at: 6.0)
-    #   .play(:door, knock, at: 6.25, variation: 1)
-    #   .play(:door, knock, at: 6.5, variation: 2)
-    #
-    # before = Foley::Level.of(desk.record(take), rate: 48_000)
-    # after = Foley::Level.of(before.reaching(-14.0, peak: -1.0), rate: 48_000)
-    #
-    # [before.loudness.round(1), after.loudness.round(1)]                             # => [-17.9, -14.0]
-    # [before.loudness(during: ..5.0).round(1), after.loudness(during: ..5.0).round(1)] # => [-54.6, -41.1]
-    # ```
-    #
-    # The mix got 3.9 LUFS louder, and the room, alone for its first 5 seconds, 13.5
-    # LUFS louder, so the knocks stand about 10 LUFS less above it than they did. To keep
-    # the scene as it is, write it with a Wave's `peak:`, which changes how loud the
-    # whole is and nothing else.
-    #
-    # What `level.above(200.0).reaching(...)` returns is without the notes below 200 Hz,
-    # since #above takes them away. Use #above to measure, and #reaching on the level
-    # that has all of the notes.
-    #
-    # Raises ArgumentError when the clips can't get there, and says how near they come.
-    # That's so for silence, which is anything whose #loudness is `-Float::INFINITY`,
-    # and for a mix whose peaks leave no more room. Raises it too for a number that
-    # isn't finite, and TypeError for what isn't a number.
-    #
-    # The same clips and numbers give the same result on every system.
-    #
-    # It measures the loudness and the peak, turns the clips up, and measures again. On
-    # Ruby 4.1 without YJIT, a minute of film music in stereo takes 20 to 30 seconds.
+    # Raises ArgumentError when the clips can't get there, as silence can't, or
+    # when a number isn't finite, and TypeError for what isn't a number. It can
+    # take longer than recording the mix did.
     def reaching: (Integer | Float loudness, peak: Integer | Float) -> Array[Clip]
 
-    # The level of what's left when the notes below `pitch` hertz are taken away, as
-    # a small speaker takes them. A phone's can't play a bass line at all, so a mix
-    # that depends on one is much quieter there:
+    # The level without the notes below `pitch` hertz, which a small speaker
+    # can't play. It's for measuring: #reaching on it returns clips without
+    # those notes too.
     #
-    # ```ruby
-    # level.above(200.0).loudness
-    # level.above(200.0).loudness(during: 12.0..14.5)
-    # ```
-    #
-    # Ask it all that you can ask the whole. It's for measuring: what
-    # `level.above(200.0).reaching(...)` returns is without the notes below 200 Hz.
-    #
-    # A note an octave below the pitch is 48 decibels quieter, one at the pitch is 3
-    # decibels quieter, and one an octave above it is as loud as it was. The pitch is
-    # held between 20 Hz and 100 Hz below half the rate, as a Filter's is. Raises
-    # TypeError for a `pitch` that a Filter can't take.
+    # Raises TypeError for a `pitch` that a Filter can't take.
     def above: (Integer | Float pitch) -> Level
 
-    # The clips and the rate, and nothing that measuring has kept, so an error or
-    # a console that shows a level is short.
+    # The rate and the length of each clip, without the levels.
     def inspect: () -> String
   end
 end

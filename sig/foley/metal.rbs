@@ -2,29 +2,29 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Struck metal: partials at `partials`' ratios to `pitch`, each a pair of
-  # sines `beat` hertz and its index apart, so that it shimmers, and each
-  # falling to 1/e in `ring` seconds over `1 + index * spread`, so
-  # that the higher die faster; all under a rise over `attack` seconds.
+  # Struck metal: partials that shimmer, as two sines a few hertz apart do, and
+  # die sooner the later they come in the list.
   class Metal < Data
     include Timed
 
     # Metal ringing for `length` seconds.
     def self.new: (pitch: Integer | Float, partials: Array[Partial], ring: Integer | Float, beat: Integer | Float, spread: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
-    # The frequency of the ratio 1, in hertz.
+    # The frequency of a ratio of 1, in hertz.
     attr_reader pitch: Float
 
-    # The partials.
+    # The partials. The first rings longest.
     attr_reader partials: Array[Partial]
 
-    # How long the lowest partial rings, to 1/e, in seconds.
+    # How long the first partial takes to fall to 1/e, in seconds.
     attr_reader ring: Float
 
-    # How far apart each pair is, in hertz, before its index is added.
+    # How far apart the first partial's two sines are, in hertz. Each partial's
+    # are 1 Hz further apart than those of the one before it.
     attr_reader beat: Float
 
-    # How much faster each higher partial dies.
+    # How much sooner each later partial dies: the partial at `index` falls to
+    # 1/e in `ring / (1 + index * spread)` seconds.
     attr_reader spread: Float
 
     # How long it takes to rise, in seconds.
@@ -33,7 +33,7 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at `time`.
+    # The level at `time`, in seconds.
     def level: (Integer | Float time) -> Float
   end
 end

@@ -2,38 +2,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One pitch at which a body rings by itself, such as the air in a guitar or its
-  # top. A list of them describes the body of a Twang:
-  #
-  # ```ruby
-  # guitar = [
-  #   Foley::Resonance.new(102.0, 0.6, 12.0), # The air inside.
-  #   Foley::Resonance.new(193.0, 0.5, 15.0), # The top.
-  #   Foley::Resonance.new(376.0, 0.3, 20.0),
-  # ]
-  # ```
-  #
-  # Its pitch is a number of hertz, and stays where it is when the string plays
-  # another note. A Partial's is a ratio to the note's, and moves with it.
+  # One pitch at which a body rings by itself, such as the air in a guitar or
+  # its top. A list of them is the body of a Twang.
   class Resonance < Data
     # A resonance at `pitch` hertz.
     def self.new: (Integer | Float pitch, Integer | Float level, Integer | Float q) -> instance
                 | (pitch: Integer | Float, level: Integer | Float, q: Integer | Float) -> instance
 
-    # The frequency, in hertz. Like a Filter's, it's held between 20 Hz and 100 Hz
-    # below half the sample rate.
+    # The frequency, in hertz, whatever note the string plays. It's held where a
+    # Filter's is.
     attr_reader pitch: Float
 
-    # How much it adds. A steady tone at its pitch comes out `1 + level` times as
-    # loud: twice as loud at 1, and as it was at 0.
+    # How much it adds: a steady tone at its pitch comes out `1 + level` times
+    # as loud.
     attr_reader level: Float
 
-    # How sharp it is, as the `q` of a Filter that's a bandpass is. The sharper it
-    # is, the fewer notes it makes louder, and the longer it rings by itself: it
-    # falls to 1/e in `q / (3.14 * pitch)` seconds, which is 0.04 seconds for a `q`
-    # of 12 at 100 Hz. It has to be above 0, and Foley doesn't check that it is. At 0,
-    # every level of the string is `NaN`, which isn't a number, so Wave#encoded raises
-    # ArgumentError. Below 0, the levels grow without limit.
+    # How sharp it is. The sharper, the fewer notes it makes louder, and the
+    # longer it rings: it falls to 1/e in `q / (3.14 * pitch)` seconds. Keep it
+    # above 0, as a Filter's.
     attr_reader q: Float
   end
 end

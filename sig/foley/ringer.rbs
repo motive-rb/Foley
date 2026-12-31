@@ -2,41 +2,36 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One tone that rings and dies away by itself, as each of a bell's does.
-  #
-  # Reach for it when you write an instrument of your own out of such tones, as
-  # for a bar or a glass whose tones aren't a bell's: make one for each tone, and
-  # add up their levels at each time.
+  # One tone that rings and dies away, to make an instrument of. Add up the
+  # levels of several, as for a glass:
   #
   # ```ruby
-  # Glass = Data.define(:length) do
-  #   include Foley::Timed
+  # class Glass < Data.define(:length)
+  #   TONES = [[880.0, 0.6, 0.8], [2430.0, 0.25, 0.3]].map do |pitch, loudness, ring|
+  #     Foley::Ringer.new(Foley::Curve::TURN * pitch, loudness, 1.0, ring)
+  #   end
   #
-  #   def level(time) = [[880.0, 0.6], [2430.0, 0.25]].sum { |pitch, loudness| Foley::Ringer.new(Foley::Curve::TURN * pitch, loudness, 1.0, 0.8).at(time) }
+  #   def level(time) = TONES.sum { it.at(time) }
   # end
   # ```
-  #
-  # When each tone should die in step with its pitch, as a bell's do, use Bell,
-  # which makes the ringers for you.
   class Ringer < Data
-    # A partial of `turns` radians a second, at `loudness`, dying away as
-    # `e ** (-time * damping / ring)`.
+    # A tone of `turns` radians a second, at `loudness`.
     def self.new: (Integer | Float turns, Integer | Float loudness, Integer | Float damping, Integer | Float ring) -> instance
 
-    # Radians a second.
+    # Its frequency, in radians a second: Curve::TURN times the hertz.
     attr_reader turns: Float
 
-    # How loud it is.
+    # How loud it starts.
     attr_reader loudness: Float
 
-    # The partial's share of the bell's damping plus its ratio.
+    # How many times sooner than its `ring` it dies away.
     attr_reader damping: Float
 
-    # How long it rings, in seconds, as its Bell's `ring`: it falls to 1/e in
+    # How long it rings, in seconds, above 0: it falls to 1/e in
     # `ring / damping` seconds.
     attr_reader ring: Float
 
-    # The level at `time`.
+    # The level at `time`, in seconds.
     def at: (Integer | Float time) -> Float
   end
 end

@@ -2,45 +2,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A running filter: it remembers its last two inputs and outputs, and gives
-  # each output by its gains (see Gains). A filter that moves is wherever it
-  # should be at the time of each sample, counted from the first.
+  # A running filter, for a [_Sound](rdoc-ref:Foley::_Sound) that you write that
+  # filters as it goes. Filter#start makes one. It remembers what it has
+  # filtered, so use one for each sound.
   #
-  # Reach for one when you write an instrument or a change to a clip (see
-  # [_Change](rdoc-ref:Foley::_Change)) that filters as it goes and moves the
-  # filter by a rule of its own. Filter#start makes one, and #retune moves it:
-  #
-  # ```ruby
-  # Rustle = Data.define(:length) do
-  #   include Foley::Sound
-  #
-  #   def voice(take)
-  #     noise = Foley::WhiteNoise.new(self, take)
-  #     running = Foley::Filter.new(:bandpass, 2000.0, 1.0).start(take.rate)
-  #     level = lambda do |index|
-  #       running.retune(2000.0 + (1000.0 * Math.sin(take.time(index) * 30.0)), take.rate) if (index % 64).zero?
-  #       running.call(noise.next)
-  #     end
-  #     Foley::Voice.new(size: take.round(length), level:)
-  #   end
-  # end
-  # ```
-  #
-  # To put a whole sound or clip through a filter, you don't need one:
-  # Sound#through and Filter#apply do it, and a filter whose pitch or `q` moves
-  # (see [_Moving](rdoc-ref:Foley::_Moving)) moves there too.
+  # To put a whole sound through a filter, moving or not, use Sound#through.
   class Biquad
     # A running `filter` at `rate` samples a second. It starts with the filter's
     # gains, unless you give others.
     def initialize: (Filter filter, Integer rate, ?Gains gains) -> void
 
-    # Moves the filter to `pitch` hertz, at `rate` samples a second, and
-    # keeps what it remembers. Its `q`, if that moves, is what it is at the time
-    # of the next sample. The filter stays there until you move it again.
+    # Moves the filter to `pitch` hertz, at `rate` samples a second, from the
+    # next sample on. It stays there until you move it again.
     def retune: (Integer | Float pitch, Integer rate) -> Gains
 
-    # Filters `input`, the next level, and gives the output. It ignores anything
-    # else it's given, so it can change a clip (see [_Change](rdoc-ref:Foley::_Change)).
+    # The output for `input`, the next level. It ignores anything else that it's
+    # given, so it can be a [_Change](rdoc-ref:Foley::_Change).
     def call: (Integer | Float input, *untyped) -> Float
   end
 end

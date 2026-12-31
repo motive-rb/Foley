@@ -2,42 +2,40 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One sound's place in a mix: the strip it's on, what sounds, and when.
-  # Desk#play puts one on a desk. Two plays are equal when all they hold is
-  # equal, as two instruments with the same settings are.
+  # One sound on a Desk: what plays, on which strip, and when. Desk#play puts
+  # one there.
   class Play < Data
     # A play of `sound` on the strip `strip`, landing `at` seconds.
     def self.new: (strip: Symbol, sound: _Sound | _Instrument | _NoisyInstrument, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> instance
                 | (strip: Symbol, sound: _Sound | _Instrument | _NoisyInstrument, **untyped) -> instance
 
     # Raises TypeError for a `sound` that isn't one, a `gain` or a `pan` that's
-    # neither a number nor a _Moving, or an `at` that isn't a number.
+    # neither a number nor a [_Moving](rdoc-ref:Foley::_Moving), or an `at` that
+    # isn't a number.
     def initialize: (?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer, **untyped placement) -> void
 
     # The name of its strip.
     attr_reader strip: Symbol
 
-    # What sounds, as it was given. Sound.of gives a sound with a `voice`, whichever
-    # of the three it is.
+    # What plays, as it was given.
     attr_reader sound: _Sound | _Instrument | _NoisyInstrument
 
-    # When it lands, in seconds from the start of the mix. It starts then, unless
-    # another moment of the sound is the one that lands (Sound#landing).
+    # When it lands, in seconds from the start of the mix. It starts then,
+    # unless another moment of the sound is the one that lands (Sound#landing).
     attr_reader at: Float
 
-    # The factor its levels are multiplied by. 1 leaves it as loud as it was. It
-    # can move while the sound plays (see [_Moving](rdoc-ref:Foley::_Moving)), by
-    # the time since the sound began.
+    # What its levels are multiplied by: 1 by default, which leaves it as loud
+    # as it was. A gain that moves goes by the time since the sound began.
     attr_reader gain: Float | _Moving
 
-    # Its place, from -1 (left) through 0 (the middle) to 1 (right). A sound in
-    # the middle goes to each side as loud as it is. Panned, it keeps the same
-    # power wherever it is, so all the way to one side it's 3 decibels louder
-    # there. It can move as the gain can.
+    # Its place, from -1, the left, through 0, the middle and the default, to 1,
+    # the right. In the middle, each side is as loud as the sound. Panned, the
+    # sound keeps its power, so all the way to one side it's 3 decibels louder
+    # there. A pan that moves goes by the same time as the gain.
     attr_reader pan: Float | _Moving
 
-    # Which of the sound's variations it is (Take#varied). 0, unless told, is
-    # the sound as Clip.record records it. It changes only noise.
+    # Which variation of the sound it is (Take#varied): 0 by default, the sound
+    # as Clip.record records it.
     attr_reader variation: Integer
   end
 end

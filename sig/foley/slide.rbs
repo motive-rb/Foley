@@ -2,11 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Cards sliding on cloth: noise through a `band` filter, with a little
-  # `sheen` through a second, made rough by a third, `grain`, that sways
-  # slowly; all under a swell that rises and falls over the slide. Each
-  # sample draws the grain's noise, then the band's, then the sheen's:
-  # `(band + sheen * shimmer) * swell * (1 + grain * roughness)`.
+  # Cards sliding on cloth: filtered noise that swells and dies away, with a
+  # sheen over it and a grain that makes it rough.
   class Slide < Data
     include Sound
 
@@ -26,13 +23,14 @@ module Foley
     # The filter of the sheen.
     attr_reader sheen: Filter
 
-    # The filter of the noise that makes it rough.
+    # The filter of the noise that makes it rough. The lower its pitch, the
+    # slower the roughness.
     attr_reader grain: Filter
 
-    # How loud the sheen is.
+    # How loud the sheen is, where 1 is as loud as its filter leaves it.
     attr_reader shimmer: Float
 
-    # How much the grain roughens it.
+    # How much the grain roughens the slide. At 0, it's smooth.
     attr_reader roughness: Float
 
     # How long it lasts, in seconds.

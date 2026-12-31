@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A hit: white noise and a sine that die away together, as a snare drum,
-  # or the click of a key. Its level is
-  # `(noise * draw + tone * sine) * e ** (-time * decay)`.
+  # A hit: white noise and a sine that die away together, as in a snare drum or
+  # the click of a key.
   class Hit < Data
     include Noisy
 
@@ -20,13 +19,13 @@ module Foley
     # How loud the sine is.
     attr_reader tone: Float
 
-    # How fast the hit dies away, a second.
+    # How fast the hit dies away: it falls to 1/e in `1 / decay` seconds.
     attr_reader decay: Float
 
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at `time`, given `drawn`, the noise there.
+    # The level at `time`, in seconds, given `drawn`, the noise there.
     def level: (Integer | Float time, Integer | Float drawn) -> Float
 
     # WhiteNoise.

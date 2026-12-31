@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A feedback comb filter, damped.
+  # A running filter that repeats a sound, duller and quieter each time.
   class Comb
-    # A comb of `size` samples, with `room`'s feedback and damping.
+    # A comb that repeats every `size` samples, with `room`'s feedback and
+    # damping.
     def initialize: (Integer size, Room room) -> void
 
     # The echo for `input`, the next level.

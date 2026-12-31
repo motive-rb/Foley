@@ -2,37 +2,29 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A WAVE file of 16-bit PCM samples, in as many channels as it has clips.
+  # A WAVE file of 16-bit PCM samples, with a channel for each clip.
   class Wave
-    # A file of `clips` at `rate` samples a second, their levels interleaved. A
-    # level of 1 is full scale, and Foley cuts a louder one there. To have Foley turn
-    # the whole mix up or down first, give one of these, in decibels, where 0 is full
-    # scale:
+    # A file of `clips`, which are all of one length, at `rate` samples a
+    # second. A level of 1 is full scale, and Foley cuts a louder one off there.
+    # To turn the whole mix up or down first, by one factor, give one of these,
+    # in decibels, where 0 is full scale:
     #
-    # - `peak`, where the highest level that's played lands, as Level#peak measures
-    #   it. It's the one to use for a file that someone will hear.
-    # - `loudest`, where the loudest sample of all the clips lands (Clip#loudest,
-    #   which gives it as a factor).
+    # - `peak`, where the highest level that's played lands (Level#peak). Use it
+    #   for a file that someone will hear.
+    # - `loudest`, where the loudest sample lands (Clip#loudest). What's played
+    #   between the samples can be louder, so a player can still distort the
+    #   file.
     #
     # ```ruby
     # file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
     # ```
     #
-    # A player rebuilds the sound between the samples, which can be louder than the
-    # loudest sample by a few decibels, most of all with bright sounds such as square
-    # waves and noise. So a player can distort a file written with `loudest: -1.0`,
-    # and not one written with `peak: -1.0`.
-    #
-    # Foley multiplies every level by one factor, however far past full scale the
-    # mix starts, so nothing in it changes but how loud it is. With a number above
-    # 0, Foley cuts what lands past full scale. A silent file stays silent.
-    #
-    # Measuring the peak takes as long as Level#peak does, each time that you ask for
-    # the file. Raises ArgumentError when you give both, and TypeError for a `peak`
-    # that isn't a number.
+    # A silent file stays silent. Raises ArgumentError when you give both, and
+    # TypeError for a `peak` that isn't a number.
     def initialize: (Array[Clip] clips, rate: Integer, ?loudest: Integer | Float | nil, ?peak: Integer | Float | nil) -> void
 
-    # The file's contents, as binary.
+    # The file's contents, as binary. With a `peak`, each call takes as long as
+    # Level#peak.
     def encoded: () -> String
   end
 end

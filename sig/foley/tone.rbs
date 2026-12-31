@@ -2,36 +2,29 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A tone: a waveform gliding from one frequency to another, rising over
-  # an attack and then dying away along a curve that lands softly at zero,
-  # so that nothing clicks.
-  #
-  # The glide is exponential, so the pitch moves by the same interval in
-  # each moment. The envelope rises linearly over the attack, then falls as
-  # the square of the share of the tone still to come.
+  # A beep: a waveform that glides from one frequency to another, rises, and
+  # then dies away to silence. The pitch moves by the same interval in each
+  # moment.
   class Tone < Data
     include Sound
 
-    # The shape of each waveform but noise, as a level from its phase, from
-    # 0 up to 1: a sine; a triangle from -1 through 1 and back; and a square
-    # at 0.6, then -0.6.
+    # The level of each waveform but noise at its phase, which goes from 0 up to
+    # 1 in each cycle.
     SHAPES: Hash[Symbol, ^(Integer | Float) -> Float]
 
-    # A tone of `wave` (`:sine`, `:triangle`, `:square`, or `:noise`, a
-    # WhiteNoise, which has no pitch), gliding from `from` to `to` hertz over
-    # `length` seconds, and rising over `attack` seconds.
+    # A tone of `wave` that lasts `length` seconds.
     def self.new: (wave: :sine | :triangle | :square | :noise, from: Integer | Float, to: Integer | Float, length: Integer | Float, attack: Integer | Float) -> instance
 
     # Raises ArgumentError for another `wave`.
     def initialize: (wave: :sine | :triangle | :square | :noise, from: Integer | Float, to: Integer | Float, length: Integer | Float, attack: Integer | Float) -> void
 
-    # The waveform.
+    # The waveform. `:noise` is a WhiteNoise, which has no pitch.
     attr_reader wave: :sine | :triangle | :square | :noise
 
-    # The frequency at the start, in hertz.
+    # The frequency at the start, in hertz, above 0.
     attr_reader from: Float
 
-    # The frequency at the end, in hertz.
+    # The frequency at the end, in hertz, above 0.
     attr_reader to: Float
 
     # How long it lasts, in seconds: as many whole samples as fit.

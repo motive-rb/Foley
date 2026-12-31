@@ -2,107 +2,28 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A voice that sings vowels, or growls them: a person's, an animal's, or a machine's.
+  # A voice that sings vowels, or growls them: a person's, an animal's, or a
+  # machine's. It can't make consonants or words.
   #
   # ```ruby
   # sigh = Foley::Mouth.new(pitch: { 0.0 => 165.0, 0.9 => 110.0 }, vowel: { 0.2 => :ah, 0.8 => :oo }, attack: 0.05, release: 0.3, length: 1.5)
-  # desk.play(:voices, sigh, at: 1.0, gain: 0.5)
+  # bear = Foley::Mouth.new(pitch: 58.0, vowel: :aw, size: 1.7, rough: 0.85, attack: 0.25, release: 0.6, length: 2.4)
+  # desk.play(:voices, sigh, at: 1.0, gain: 0.5).play(:voices, bear, at: 3.0, gain: 0.5)
   # ```
   #
-  # The throat makes a buzz at the pitch, with every harmonic in it. The mouth lets some
-  # pitches through more than others, and where those peaks are makes the vowel. The
-  # peaks stay where they are when the pitch moves.
+  # The pitch and the vowel can each go along points: a Hash of times, in
+  # seconds since the voice began, and what the voice is then. In between, it
+  # moves in a straight line. Before the first point and after the last, it
+  # stays where it is. To hold a vowel and then move on, give it twice:
+  # `{ 0.0 => :ee, 0.5 => :ee, 0.6 => :ah }`.
   #
-  # It makes vowels, and not consonants or words.
+  # Unless `human` is 0, the seed and the variation choose how the voice strays,
+  # so give each play another variation. A human voice can go past full scale,
+  # so turn it down with the `gain` of its play. An exact one stays from -1 to
+  # 1.
   #
-  # ## The vowels
-  #
-  # | Vowel | As in | Its peaks, in hertz |
-  # | - | - | - |
-  # | `:ah` | hod | 756, 1309, 2535, 3684 |
-  # | `:ae` | had | 591, 1930, 2595, 3642 |
-  # | `:aw` | hawed | 656, 1023, 2521, 3520 |
-  # | `:ee` | heed | 343, 2323, 3001, 3658 |
-  # | `:eh` | head | 588, 1803, 2604, 3699 |
-  # | `:er` | heard | 475, 1379, 1711, 3335 |
-  # | `:ih` | hid | 429, 2034, 2687, 3628 |
-  # | `:oh` | boat | 498, 910, 2459, 3384 |
-  # | `:oo` | who'd | 380, 992, 2355, 3378 |
-  # | `:uh` | hud | 621, 1181, 2548, 3564 |
-  #
-  # The numbers are the means of 45 men, in Hillenbrand, Getty, Clark, and Wheeler's
-  # [Acoustic characteristics of American English vowels](https://doi.org/10.1121/1.411872),
-  # from the table in [the authors' data](https://github.com/santiagobarreda/hillenbrand_et_al_1995).
-  # How the peaks work together, and how wide they are, come from Klatt's
-  # [Software for a cascade/parallel formant synthesizer](https://doi.org/10.1121/1.383940).
-  # The study has no peaks above the fourth, so Foley adds those of a plain tube as long
-  # as a man's throat and mouth, at 4500, 5500, 6500, and 7500 Hz.
-  #
-  # ## Points
-  #
-  # The pitch and the vowel can each go along points, a Hash of times and what the voice
-  # is then. A time is in seconds since the voice began, and the points can be in any
-  # order. Between two of them, the pitch moves in a straight line, and so does each peak
-  # from one vowel to the next. Before the first point and after the last, both stay
-  # where they are.
-  #
-  # To hold a vowel or a note and then move on, give it twice:
-  #
-  # ```ruby
-  # sigh.with(vowel: { 0.0 => :ee, 0.5 => :ee, 0.6 => :ah })
-  # ```
-  #
-  # The pitch can also be a number, or a setting that moves (see
-  # [_Moving](rdoc-ref:Foley::_Moving)), and the vowel can be a single name.
-  #
-  # ## Animals
-  #
-  # The `size` is how large the mouth is beside those men's. The peaks of one half as
-  # large are twice as high. The women in the study had peaks about 1.16 times as high
-  # as the men's, which is a `size` of 0.86, and the children 1.25 times, which is 0.8.
-  # The size leaves the pitch alone, so give a cat a high one, and a bear a low one:
-  #
-  # ```ruby
-  # cat = Foley::Mouth.new(pitch: { 0.0 => 520.0, 0.25 => 760.0, 0.8 => 480.0 }, vowel: { 0.05 => :ee, 0.3 => :ae, 0.75 => :oo }, size: 0.45, attack: 0.08, release: 0.25, length: 0.95)
-  # bear = Foley::Mouth.new(pitch: { 0.0 => 58.0, 0.6 => 82.0, 2.0 => 45.0 }, vowel: { 0.0 => :oo, 0.6 => :aw }, size: 1.7, rough: 0.85, attack: 0.25, release: 0.6, length: 2.4)
-  # ```
-  #
-  # ## A growl
-  #
-  # Something loose in the throat flaps in the way of the sound, about 70 times a second,
-  # and `rough` is how much of the sound it takes away: none at 0, which is smooth, and
-  # about three quarters at 1. No two flaps are alike. A rough voice is quieter than a
-  # smooth one, by about 3 decibels at 1. People hear a sound as rough when it gets louder
-  # and quieter
-  # [30 to 150 times a second](https://pmc.ncbi.nlm.nih.gov/articles/PMC7192923/). The
-  # numbers here are judged to suit that, and nobody measured them.
-  #
-  # ## A person, or a machine
-  #
-  # A Mouth is as human as a Horn is, in the same ways: the start and the end, the
-  # wander of the pitch, the loudness, the brightness, and each harmonic, and the
-  # breath. Horn says what `human` changes. At 0, the voice is a machine's, and its flaps
-  # are all alike. To shake the voice, give it a Shake:
-  #
-  # ```ruby
-  # sigh.with(shake: Foley::Shake.new(width: 35.0, speed: 5.5, after: 0.35))
-  # robot = sigh.with(human: 0, pitch: 110.0)
-  # ```
-  #
-  # Give each play of a voice a different variation, or they all stray alike.
-  #
-  # ## What to know
-  #
-  # At a `human` of 0, the voice's level stays from -1 to 1, whatever it sings. A human
-  # one strays past that, up to about 1.3, so turn it down with the `gain` of its play.
-  # The ten vowels are within about 3 decibels of each other.
-  #
-  # Foley leaves out each harmonic that's at half the sample rate or above, as it does for
-  # a Horn. A voice whose pitch is that high is silent, and so is one with a pitch of 0.
-  #
-  # The lower the pitch and the smaller the mouth, the more harmonics there are to hear,
-  # and the longer Foley takes: a second of `:ah` at 110 Hz takes about 4 times as long as
-  # a second of a Horn with 4 harmonics, and one at 55 Hz about 7 times.
+  # The lower the pitch and the smaller the mouth, the longer the voice takes to
+  # render.
   class Mouth < Data
     include Sound
 
@@ -112,43 +33,49 @@ module Foley
     # A voice that sounds for `length` seconds.
     def self.new: (pitch: Integer | Float | _Moving | Hash[Integer | Float, Integer | Float], vowel: Symbol | Hash[Integer | Float, Symbol], attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?size: Integer | Float, ?rough: Integer | Float, ?human: Integer | Float, ?shake: Shake) -> instance
 
-    # Raises ArgumentError for a vowel that Foley doesn't have, and lists those there are.
-    # It also raises that for points without a point, a `size` that isn't a number above
-    # 0, and a `human` that isn't a number, 0 or more. Raises TypeError for a `pitch`
-    # that's neither a number, a _Moving, nor points of numbers, a point whose time isn't
-    # a number, and a `shake` that isn't a Shake.
+    # Raises ArgumentError for a vowel that Foley doesn't have, a Hash without a
+    # point, a `size` that isn't a number above 0, or a `human` that isn't a
+    # number, 0 or more. Raises TypeError for a `pitch` that's neither a number,
+    # a [_Moving](rdoc-ref:Foley::_Moving), nor points of numbers, a point whose
+    # time isn't a number, or a `shake` that isn't a Shake.
     def initialize: (pitch: Integer | Float | _Moving | Hash[Integer | Float, Integer | Float], vowel: Symbol | Hash[Integer | Float, Symbol], attack: Integer | Float, release: Integer | Float, length: Integer | Float, ?size: Integer | Float, ?rough: Integer | Float, ?human: Integer | Float, ?shake: Shake) -> void
 
-    # The frequency of the voice, in hertz: a number, a setting that moves, or the pitch
-    # at each point.
+    # The frequency of the voice, in hertz: a number, a setting that moves, or
+    # points. At 0, or at half the sample rate or above, the voice is silent.
     attr_reader pitch: Float | _Moving | Hash[Float, Float]
 
-    # The name of the vowel, or that of the vowel at each point.
+    # The vowel, or points of them: `:ah` as in hod, `:ae` as in had, `:aw` as
+    # in hawed, `:ee` as in heed, `:eh` as in head, `:er` as in heard, `:ih` as
+    # in hid, `:oh` as in boat, `:oo` as in who'd, or `:uh` as in hud.
     attr_reader vowel: Symbol | Hash[Float, Symbol]
 
-    # How large the mouth is, where 1, unless you give it, is a man's.
+    # How large the mouth is: 1, the default, is a man's, about 0.86 a woman's,
+    # and 0.8 a child's. A smaller mouth sounds higher, and the pitch stays as
+    # it is.
     attr_reader size: Float
 
-    # How rough the voice is, from 0, unless you give it, to 1. A number outside the range
-    # does what the nearer end of it does.
+    # How rough the voice is, from 0, smooth, the default, to 1, a growl, which
+    # is about 3 decibels quieter. A number outside the range counts as the
+    # nearer end.
     attr_reader rough: Float
 
-    # How long it takes to rise, in seconds. At 0, it starts at its loudest, though the
-    # higher harmonics of a `human` voice still come in after the first.
+    # How long the voice takes to rise, in seconds. At 0, it starts at its
+    # loudest, though the higher harmonics of a `human` voice still come in
+    # after the first.
     attr_reader attack: Float
 
-    # How long it takes to fall silent at the end, in seconds. At 0, it stops at once.
+    # How long the voice takes to fall silent at its end, in seconds. At 0, it
+    # stops at once.
     attr_reader release: Float
 
-    # How long it lasts, in seconds.
+    # How long the voice lasts, in seconds, its release included.
     attr_reader length: Float
 
-    # How far it is from exact, where 0 is a machine, and 1, unless you give it, is a
-    # person.
+    # How far the voice is from exact: 0 is a machine, and 1, the default, is a
+    # person. It strays as a Horn does (Horn#human).
     attr_reader human: Float
 
-    # How it shakes. Unless you give one, it doesn't, and this is a Shake with a `width`
-    # of 0.
+    # How the voice shakes. By default, it doesn't.
     attr_reader shake: Shake
   end
 end

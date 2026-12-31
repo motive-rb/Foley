@@ -3,8 +3,7 @@
 
 module Foley
   # The methods of Sound, for an instrument that you write (see
-  # [_Instrument](rdoc-ref:Foley::_Instrument)). Foley plays the instrument without
-  # them. Include this in its class to call them on the instrument itself:
+  # [_Instrument](rdoc-ref:Foley::_Instrument)). Include it in the class:
   #
   # ```ruby
   # class Trumpet < Data.define(:pitch, :length)
@@ -24,7 +23,7 @@ module Foley
 
   # The methods of Sound, for an instrument with noise that you write (see
   # [_NoisyInstrument](rdoc-ref:Foley::_NoisyInstrument)). Include it in the
-  # class, as you would Timed for an instrument without noise.
+  # class, as you would Timed.
   module Noisy : Object, _NoisyInstrument
     include Sound
 

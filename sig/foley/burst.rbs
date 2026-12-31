@@ -2,9 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A burst of white noise through a filter, as paper meeting paper: each
-  # draw, filtered, times an envelope that rises over `attack` seconds and
-  # falls as `e ** (-time / fall)`, the two multiplied first.
+  # A burst of white noise through a filter, as when paper meets paper.
   class Burst < Data
     include Sound
 
@@ -17,7 +15,7 @@ module Foley
     # Raises TypeError for a `filter` that isn't a Filter.
     def initialize: (filter: Filter, attack: Integer | Float, fall: Integer | Float, length: Integer | Float) -> void
 
-    # The filter the noise goes through.
+    # The filter that the noise goes through.
     attr_reader filter: Filter
 
     # How long it takes to rise, in seconds.
@@ -30,8 +28,8 @@ module Foley
     attr_reader length: Float
   end
 
-  # A puff of air: a Burst whose filtered noise is multiplied by its fall,
-  # then by its rise.
+  # A puff of air: a Burst whose noise differs from that of any Burst, so the
+  # two can play at once.
   class Puff < Burst
   end
 end

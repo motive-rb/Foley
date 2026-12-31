@@ -2,63 +2,38 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A mix, as a description: which sounds play, when, and on which strip, as
-  # on a mixing desk, and the room around them. A Desk is a value. Adding to
-  # it answers another desk, and nothing is rendered until you #record it.
+  # A mix: which sounds play, when, and on which strip, as on a mixing desk, and
+  # the room around them. A Desk is a value, so #strip and #play answer another
+  # desk and leave this one as it was. Nothing is rendered until you #record it.
   #
   # ```ruby
   # kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
-  # overtone = Foley::Partial.new(2.0, 0.35)
-  # note = Foley::Bass.new(pitch: Foley.hertz(33), overtone:, attack: 0.01, decay: 2.2, release: 0.03, length: 0.45)
+  # hat = Foley::Hat.new(decay: 70.0, length: 0.06)
   # room = Foley::Room.new(feedback: 0.72, damping: 0.45, spread: 23, tail: 0.25, level: 0.16)
-  # desk = Foley::Desk.new(seconds: 4.0, room:)
-  #   .strip(:bass, gain: 0.8, share: 0.2, dips: 0.6, under: :kick)
-  #   .play(:kick, kick, at: 2.0)
-  #   .play(:bass, note, at: 2.0, gain: 0.7, pan: -0.3)
+  # desk = Foley::Desk.new(seconds: 2.0, room:)
+  #   .strip(:hats, gain: 0.3, share: 0.2)
+  #   .play(:kick, kick, at: 0.0)
+  #   .play(:hats, hat, at: 0.5)
+  #   .play(:hats, hat, at: 0.75, variation: 1)
   #
   # take = Foley::Take.new(rate: 48_000, seed: 42)
-  # file = Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded
-  # ```
-  #
-  # A desk doesn't write music: you say when each thing plays. The same sound
-  # played twice is the same twice, and sixteen hats exactly alike sound like
-  # a machine, so give each play of a sound that repeats a different
-  # `variation`:
-  #
-  # ```ruby
-  # hat = Foley::Hat.new(decay: 70.0, length: 0.06)
-  # groove = (0...16).reduce(desk) do |mix, step|
-  #   mix.play(:hats, hat, at: step * 0.125, gain: 0.3, variation: step)
-  # end
-  # ```
-  #
-  # You can read a desk's strips and plays, and compare them with another's:
-  #
-  # ```ruby
-  # softer = groove.strip(:bass, gain: 0.4)
-  # softer.strips[:bass].gain                     # => 0.4
-  # softer.strips.reject { |name, strip| groove.strips[name] == strip }.keys # => [:bass]
-  # (groove.plays - desk.plays).size              # => 16
-  # groove.plays.select { it.at > 1.5 }.map(&:at) # => [2.0, 2.0, 1.625, 1.75, 1.875]
+  # File.binwrite("beat.wav", Foley::Wave.new(desk.record(take), rate: 48_000, peak: -1.0).encoded)
   # ```
   class Desk < Data
-    # A desk with nothing on it, for a mix `seconds` long. With a `room`,
-    # everything on the desk echoes in it, by each strip's share. With a
-    # `stop`, the mix stops dead at that time, echoes included, and is silent
-    # from there to its end. To stop a desk you already have, or to change its
-    # room or its length, use `with`: `desk.with(stop: 3.5)`.
+    # A desk with nothing on it. To change its length, its room, or its stop
+    # later, use `with`: `desk.with(stop: 3.5)`.
     def self.new: (seconds: Integer | Float, ?room: Room | nil, ?stop: Integer | Float | nil) -> instance
 
     def initialize: (seconds: Integer | Float, ?room: Room | nil, ?stop: Integer | Float | nil) -> void
 
-    # How long the mix lasts, in seconds: the nearest number of samples.
+    # How long the mix lasts, in seconds, to the nearest sample.
     attr_reader seconds: Float
 
-    # The room the mix echoes in, or `nil`.
+    # The room that each strip echoes in, by its Strip#share, or `nil`.
     attr_reader room: Room | nil
 
-    # When the mix stops dead, in seconds, or `nil`. Nothing fades, so a loud
-    # sound cut off there clicks, and nothing that starts later is heard.
+    # When the mix stops dead, echoes included, in seconds, or `nil`. It's
+    # silent from there to its end. A sound cut off there can click.
     attr_reader stop: Float | nil
 
     # Each Strip, by its name.
@@ -67,53 +42,43 @@ module Foley
     # Every Play, in the order it was added.
     attr_reader plays: Array[Play]
 
-    # A desk whose strip `name` has the settings you give (those of Strip.new)
-    # and keeps the others it had. The strip is new if the desk had none of
-    # that name. The gain, the share, and the dips can each move while the mix
-    # plays (see [_Moving](rdoc-ref:Foley::_Moving)).
+    # A desk whose strip `name` has these settings, which are those of Strip,
+    # and keeps its others. The desk gets the strip if it had none of that name.
     def strip: (Symbol name, ?gain: Integer | Float | _Moving, ?filter: Filter | nil, ?share: Integer | Float | _Moving, ?dips: Integer | Float | _Moving, ?under: Symbol | nil, ?recovery: Integer | Float) -> Desk
 
-    # A desk on which `sound` also plays `at` seconds, on the strip `name`,
-    # which is new if the desk had none of that name. The other settings are
-    # those of Play. A sound starts `at` that time, unless you've said which of
-    # its moments lands there (Sound#landing). One that begins before the mix does
-    # loses what comes before it, and the rest is heard on time. One that runs
-    # past the end is cut off there.
+    # A desk on which `sound` also plays, landing `at` seconds, on the strip
+    # `name`. The other settings are those of Play. The desk gets the strip if
+    # it had none of that name.
     #
-    # The gain and the pan can each move while the sound plays (see
-    # [_Moving](rdoc-ref:Foley::_Moving)), as a bird's call does that crosses with
-    # the bird:
+    # A sound played twice is the same twice, which sounds like a machine when
+    # it's a hat or a footstep. Give each play of it another `variation`.
     #
-    # ```ruby
-    # crossing = DopeSheet::Tween.new(from: -1.0, to: 1.0, duration: 1.5)
-    # desk.play(:birds, call, at: 3.0, pan: crossing)
-    # ```
+    # What comes before the mix begins or after it ends is cut off, and the rest
+    # is heard on time.
     def play: (Symbol name, _Sound | _Instrument | _NoisyInstrument sound, at: Integer | Float, ?gain: Integer | Float | _Moving, ?pan: Integer | Float | _Moving, ?variation: Integer) -> Desk
 
-    # A desk with only the strips `names`, and their plays. They sound alone
-    # as they do in the mix, dips and echoes included, so all the strips
-    # recorded apart add up to the whole. To learn whether a change to a mix
-    # changed its bass, compare `before.only(:bass)` with
-    # `after.only(:bass)`. Raises KeyError for a strip the desk doesn't
-    # have.
+    # A desk with only the strips `names` and their plays. They sound as they do
+    # in the whole mix, dips and echoes included, so all the strips recorded
+    # apart add up to the whole.
+    #
+    # Raises KeyError for a strip that the desk doesn't have.
     def only: (*Symbol names) -> Desk
 
     # Whether the desk has the strip `name`, or #only left it out and a strip
     # still on the desk dips under it.
     def strip?: (Symbol name) -> bool
 
-    # When the strip `name` strikes: the time that each play on it lands, in
-    # seconds, in order, even once #only has left it out from under a strip that
-    # dips.
+    # When each play on the strip `name` lands, in seconds, in order. A desk
+    # from #only still answers for a strip that it left out when one of the
+    # others dips under it.
     def strikes: (Symbol name) -> Array[Float]
 
-    # Renders the mix in `take`: the left and the right, as clips. The levels
-    # add up as they are, and may go past 1, which a Wave with `peak` scales
-    # down.
+    # The mix, rendered in `take`: the left and the right. Their levels can go
+    # past 1, and a Wave with a `peak` turns them down.
     #
-    # Raises KeyError, before anything is rendered, when a strip dips under one
-    # that the desk doesn't have, as when `:kick` is spelled `:kik`. Raises
-    # ArgumentError when a strip has `dips` and not `under`.
+    # Before it renders anything, it raises KeyError when a strip dips under one
+    # that the desk doesn't have, and ArgumentError when a strip has `dips` and
+    # not `under`.
     def record: (Take take) -> Array[Clip]
   end
 end

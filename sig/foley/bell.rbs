@@ -2,20 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A bell, or a chime: a sine at each of `partials`' ratios to `pitch`, added up,
-  # under a rise over `attack` seconds. Each partial dies away as
-  # `e ** (-time * (damping + ratio) / ring)`, so the higher its ratio, the sooner
-  # it's gone, and `damping` makes every one of them die faster.
+  # A bell, or a chime: sines at ratios to one pitch, of which the higher die
+  # sooner.
   #
-  # That rule fits a bell or a chime, whose tones die in step with their pitches.
-  # It doesn't fit what gives each tone a time of its own, such as a marimba's bar,
-  # whose high tones are gone almost at once while the low one goes on, or a coin
-  # that you drop.
-  #
-  # ## A time for each tone
-  #
-  # Make a Bell for each tone, with a `damping` of 0, and play them over one another.
-  # This bar has three, and the lowest goes on for far longer than the other two:
+  # Its tones die in step with their pitches. In a marimba's bar, a glass, or a
+  # coin, each tone dies in a time of its own. For one of those, layer a Bell
+  # for each tone, with a `damping` of 0:
   #
   # ```ruby
   # # Each tone: its ratio to the pitch, how loud it is, and the seconds in which it falls to 1/e.
@@ -27,12 +19,6 @@ module Foley
   # bar = bells.reduce(:over)
   # desk = Foley::Desk.new(seconds: 2.0).play(:marimba, bar, at: 0.0)
   # ```
-  #
-  # With a `damping` of 0, a partial falls to 1/e in `ring / ratio` seconds, so a
-  # `ring` of the seconds times the ratio gives it the seconds that you want.
-  #
-  # For a tone that falls in some other way than a bell's, such as one that holds and
-  # then drops, write how its level moves over time, and give that to Sound#shaped.
   class Bell < Data
     include Sound
 
@@ -42,23 +28,24 @@ module Foley
     # A bell of `length` seconds.
     def self.new: (pitch: Integer | Float, partials: Array[Partial], ring: Integer | Float, damping: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
-    # The frequency, in hertz.
+    # The frequency of a ratio of 1, in hertz.
     attr_reader pitch: Float
 
-    # The partials.
+    # The tones, whose levels add up.
     attr_reader partials: Array[Partial]
 
-    # How long the partials ring, in seconds: the larger, the longer. A partial
-    # falls to 1/e in `ring / (damping + ratio)` seconds.
+    # How long the bell rings, in seconds, above 0: each partial falls to 1/e in
+    # `ring / (damping + ratio)` seconds.
     attr_reader ring: Float
 
-    # How much faster than its ratio alone each partial dies away.
+    # What's added to each partial's ratio to make it die sooner. At 0, a
+    # partial's ratio alone says how soon it dies.
     attr_reader damping: Float
 
     # How long it takes to rise, in seconds.
     attr_reader attack: Float
 
-    # How long it lasts, in seconds: the nearest number of samples.
+    # How long it lasts, in seconds, to the nearest sample.
     attr_reader length: Float
   end
 end

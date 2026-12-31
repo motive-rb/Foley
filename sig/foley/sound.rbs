@@ -2,136 +2,93 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Ways to make a sound of other sounds. You can use what you make wherever you
-  # can use an instrument: play it on a Desk, record it into a Clip, or make
-  # another sound of it.
+  # Makes a sound of other sounds. Each method answers another sound, which can
+  # go wherever an instrument can:
   #
   # ```ruby
-  # burst = Foley::Burst.new(filter: Foley::Filter.new(:bandpass, 1500.0, 1.2), attack: 0.001, fall: 0.03, length: 0.2)
-  # hit = Foley::Hit.new(noise: 0.8, pitch: 190.0, tone: 0.5, decay: 18.0, length: 0.22)
   # clap = burst.over(hit)
-  # desk = Foley::Desk.new(seconds: 4.0).play(:claps, clap, at: 1.0).play(:claps, clap, at: 2.0, variation: 1)
+  # door = creak.followed_by(thud)
+  # desk.play(:claps, clap, at: 1.0).play(:doors, door, at: 2.0)
   # ```
   #
-  # A sound made of others is still a description. Nothing is rendered until you
-  # record it, and two made the same way of equal sounds are equal. When you
-  # change one of the sounds in it, the others stay as they were:
+  # Every instrument of Foley's and every Clip has these methods. For an
+  # instrument that you write, see Sound.of, Timed, and Noisy. In a class with a
+  # `voice` (see [_Sound](rdoc-ref:Foley::_Sound)), include this module.
   #
-  # ```ruby
-  # longer = burst.with(fall: 0.06).over(hit)
-  # ```
-  #
-  # Making a sound of something that isn't one, as `burst.over(nil)` would,
-  # raises TypeError, and so does putting it on a desk.
-  #
-  # Every instrument of Foley's and every Clip has these methods. An instrument
-  # that you write gets them from Sound.of, or from Timed or Noisy when you include
-  # one in its class. In a class with a `voice` (see
-  # [_Sound](rdoc-ref:Foley::_Sound)), include this module.
+  # Nothing is rendered until you record the sound. Sounds made the same way of
+  # equal sounds are equal.
   module Sound : Object, _Sound
-    # `sound`, as a sound with all of these methods. It's for an instrument that you
-    # write, whose class doesn't have to include anything (see
+    # `sound`, with all of these methods, for an instrument that you write (see
     # [_Instrument](rdoc-ref:Foley::_Instrument)):
     #
     # ```ruby
     # trumpet = Foley::Sound.of(Trumpet.new(pitch: 440.0, length: 0.5))
-    # desk.play(:tune, trumpet.shaped(0.5).over(hit), at: 1.0)
+    # desk.play(:tune, trumpet.shaped(0.5).delayed(0.25), at: 1.0)
     # ```
     #
-    # It sounds as `sound` does. Those of two equal instruments are equal. One that
-    # has the methods already comes back as it is. Raises TypeError for what isn't a
-    # sound.
+    # Returns `sound` itself when it has them already. Raises TypeError for what
+    # isn't a sound.
     def self.of: (_Sound | _Instrument | _NoisyInstrument sound) -> Sound
 
-    # This sound and `sound` at once, as a clap is a burst over a hit. Their
-    # levels add up, as those of two plays at the same time on a desk do.
+    # This sound and `sound` at once, their levels added up. Both start
+    # together, unless one of them has a moment that lands (#landing). Then they
+    # land together, and the other waits.
     #
-    # Both start together, unless one of them lands by a later moment (#landing).
-    # Then they land together, and the other waits. To have one of them later,
-    # delay it: `burst.over(hit.delayed(0.01))`.
+    # Raises TypeError for what isn't a sound.
     def over: (_Sound | _Instrument | _NoisyInstrument sound) -> Sound
 
-    # This sound, and then `sound`, as a door creaks and then thuds:
-    # `creak.followed_by(thud)`. The second starts on the sample after the last of
-    # the first.
+    # This sound, and then `sound`, which starts on the sample after this one's
+    # last. Raises TypeError for what isn't a sound.
     def followed_by: (_Sound | _Instrument | _NoisyInstrument sound) -> Sound
 
-    # This sound after `seconds` of silence, to the nearest sample. It lasts that
-    # much longer, and lands that much later, whichever of its moments does.
+    # This sound after `seconds` of silence, to the nearest sample. It lands
+    # that much later too.
+    #
     # Raises ArgumentError for less than 0: to start one sound of a layer before
-    # the others, delay the others. Raises TypeError for anything but a number.
+    # the others, delay the others. Raises TypeError for what isn't a number.
     def delayed: (Integer | Float seconds) -> Sound
 
-    # This sound played from its end to its start, as a cymbal swells into a
-    # downbeat: `crash.backward`. Whatever moves in it, such as a filter, moves
-    # backward with it.
-    #
-    # The end comes first, so Foley renders all of the sound even when a desk
-    # cuts most of it off.
+    # This sound from its end to its start, with whatever moves in it. Foley
+    # renders all of the sound, even when a desk cuts most of it off.
     def backward: () -> Sound
 
-    # This sound through `filter`, as music comes through a wall:
-    # `music.through(Foley::Filter.new(:lowpass, 400.0, 0.7))`. A filter that
-    # moves goes by the time since this sound began.
+    # This sound through `filter`. It's as long as it was, so what would still
+    # ring in the filter is cut off. A filter that moves goes by the time since
+    # this sound began.
     #
-    # It lasts as long as it did. What the filter would go on to give past the
-    # end is cut off. Raises TypeError for a `filter` that isn't a Filter.
+    # Raises TypeError for what isn't a Filter.
     def through: (Filter filter) -> Sound
 
-    # This sound with each level multiplied by `level`: a number, or anything that
-    # moves (see [_Moving](rdoc-ref:Foley::_Moving)), by the time since this sound
-    # began. The hush of a room can come up slowly, and one sound of a layer can be
-    # quieter:
+    # This sound with each level multiplied by `level`: 1 leaves it as loud as
+    # it was, and 0 silences it. A level that moves goes by the time since this
+    # sound began.
     #
-    # ```ruby
-    # rising = DopeSheet::Tween.new(from: 0.0, to: 1.0, duration: 2.0)
-    # hush.shaped(rising)
-    # burst.over(hit.shaped(0.4))
-    # ```
-    #
-    # 1 leaves the sound as loud as it was, and 0 silences it.
+    # Raises TypeError for a `level` that's neither a number nor a
+    # [_Moving](rdoc-ref:Foley::_Moving).
     def shaped: (Integer | Float | _Moving level) -> Sound
 
-    # This sound with other noise: the same noise each time for the same number.
-    # 0 leaves it as it was.
+    # This sound with other noise, the same for each number. 0 leaves it as it
+    # was.
     #
-    # Two sounds of one class have the same noise, so two bursts in a layer add
-    # up to one louder burst. Vary one of them, and they sound like two:
-    #
-    # ```ruby
-    # burst.over(burst.varied(1))
-    # ```
-    #
-    # A play with a `variation` varies every sound in the layer, and they still
-    # differ from one another.
+    # Two sounds of one class have the same noise, so `burst.over(burst)` is one
+    # louder burst, and `burst.over(burst.varied(1))` is two.
     def varied: (Integer variation) -> Sound
 
-    # This sound, with the moment `moment` seconds from its start as the one to
-    # place. A desk starts the sound that much early, so that the moment lands
-    # `at` the time you give. Scissors slide for a tenth of a second before their
-    # blades meet, and the meeting is what you hear as the snip:
+    # This sound, placed by the moment `moment` seconds from its start. A desk
+    # starts the sound that much early, so that the moment comes `at` the time
+    # you give:
     #
     # ```ruby
-    # snip = slide.followed_by(blades).landing(0.11)
+    # snip = slide.followed_by(blades).landing(slide.length)
     # desk.play(:effects, snip, at: 3.5) # The blades meet at 3.5.
     # ```
     #
-    # A sound that you make of this one still lands by that moment, and #delayed
-    # makes it land that much late. In a layer, the other sound lands with it, by
-    # its own moment or by its start, so a boom over a swell sounds as the swell
-    # ends:
+    # A sound that you make of this one lands by the same moment. When one sound
+    # follows another and both have a moment, the first one's lands. To choose
+    # another, call this on the whole.
     #
-    # ```ruby
-    # swell = crash.backward.landing(4.0) # The crash is 4 seconds long.
-    # boom.over(swell)
-    # ```
-    #
-    # When one sound follows another and both have a moment, the first one's is
-    # what lands. To choose another, call this on the whole.
-    #
-    # Below 0, the sound starts that long after `at`. A gain or a pan that moves
-    # goes by the time since the sound began, wherever it lands. Raises TypeError
-    # for a `moment` that isn't a number.
+    # Below 0, the sound starts that long after `at`. Raises TypeError for what
+    # isn't a number.
     def landing: (Integer | Float moment) -> Sound
   end
 end

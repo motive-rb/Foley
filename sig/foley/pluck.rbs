@@ -2,24 +2,21 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A soft pluck: a sine at `pitch` and one overtone, which fall together at `decay`
-  # a second, under a rise over `attack` seconds.
-  #
-  # It isn't a string, whose many tones die one after another. For a guitar or a
-  # harp, use Twang.
+  # A soft pluck: a sine and one overtone, which die away together. For a guitar
+  # or a harp, whose tones die one after another, use Twang.
   class Pluck < Data
     include Timed
 
     # A pluck of `length` seconds.
     def self.new: (pitch: Integer | Float, overtone: Partial, decay: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
-    # The frequency, in hertz.
+    # The sine's frequency, in hertz.
     attr_reader pitch: Float
 
-    # The overtone over the sine.
+    # The tone over the sine.
     attr_reader overtone: Partial
 
-    # How fast it dies away, a second.
+    # How fast it dies away: it falls to 1/e in `1 / decay` seconds.
     attr_reader decay: Float
 
     # How long it takes to rise, in seconds.
@@ -28,7 +25,7 @@ module Foley
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at `time`.
+    # The level at `time`, in seconds.
     def level: (Integer | Float time) -> Float
   end
 end

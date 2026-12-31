@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A delay line: what was written a fixed number of samples ago.
+  # A delay line, to make echoes of. For each sample, #read it and then #write
+  # to it.
   class Delay
-    # A silent delay of `size` samples.
+    # A delay of `size` samples, 1 or more, silent so far.
     def initialize: (Integer size) -> void
 
     # What was written `size` samples ago.

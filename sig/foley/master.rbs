@@ -2,21 +2,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Mastering for a mix: a fade in over `fade_in` seconds and out over the
-  # last `fade_out`, and a soft clip, `tanh` of each level driven by
-  # `drive`. Clip#mastered applies it.
+  # How to finish a mix: a fade in, a fade out, and a soft clip, which bends
+  # loud levels so that none passes full scale. Clip#mastered applies it.
   class Master < Data
-    # A master with these fades and drive. With a fade of 0 seconds, the
-    # mix starts or ends at once.
+    # A master with these fades and this drive.
     def self.new: (fade_in: Integer | Float, fade_out: Integer | Float, drive: Integer | Float) -> instance
 
-    # How long the fade in takes, in seconds.
+    # How long the fade in takes, in seconds. At 0, the mix starts at once.
     attr_reader fade_in: Float
 
-    # How long the fade out takes, in seconds.
+    # How long the fade out takes, in seconds. At 0, the mix ends at once.
     attr_reader fade_out: Float
 
-    # The factor each level is driven by before the soft clip.
+    # What each level is multiplied by before the soft clip, which is `tanh`.
+    # The higher, the louder and the more distorted.
     attr_reader drive: Float
   end
 end

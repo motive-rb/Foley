@@ -2,10 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A thump, as something set down on a padded table: a sine whose
-  # frequency falls from `pitch` by `drop` of it, the fall gliding in as
-  # `1 - e ** (-time / glide)`, multiplied by its fall, then by its
-  # rise over `attack` seconds.
+  # A thump, as when something is set down on a padded table: a sine whose pitch
+  # falls while it dies away.
   class Thump < Data
     include Sound
 
@@ -15,14 +13,14 @@ module Foley
     # A thump of `length` seconds.
     def self.new: (pitch: Integer | Float, drop: Integer | Float, glide: Integer | Float, fall: Integer | Float, attack: Integer | Float, length: Integer | Float) -> instance
 
-    # The frequency it starts at, in hertz.
+    # The frequency that it starts at, in hertz.
     attr_reader pitch: Float
 
     # How much of `pitch` it falls by, from 0 to 1.
     attr_reader drop: Float
 
-    # How long the pitch takes to fall by 1 - 1/e of the drop, in seconds. With
-    # a `glide` of 0 it has fallen all of the drop from the start.
+    # How long the pitch takes to fall about 63% of the way, in seconds. At 0,
+    # it has fallen all the way from the start.
     attr_reader glide: Float
 
     # How long the thump takes to fall to 1/e, in seconds.

@@ -2,51 +2,52 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A biquad filter, as Robert Bristow-Johnson's Audio EQ Cookbook gives it:
-  # a lowpass, a highpass, or a bandpass at `pitch` hertz, with a `q` that
-  # sets how sharply it turns. The pitch is held between 20 Hz and 100 Hz
-  # below half the sample rate.
+  # A lowpass, a highpass, or a bandpass: a biquad, as Robert Bristow-Johnson's
+  # Audio EQ Cookbook gives it. Sound#through puts a sound through one, and
+  # Desk#strip a whole strip.
   #
-  # The pitch and the `q` can each move while a sound plays (see
-  # [_Moving](rdoc-ref:Foley::_Moving)), by the time since the sound began. This
-  # filter opens over 1.2 seconds, and then stays open:
+  # The pitch and the `q` can each move. This filter opens over 1.2 seconds:
   #
   # ```ruby
   # opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2)
-  # Foley::Filter.new(:lowpass, opening, 0.7)
+  # music.through(Foley::Filter.new(:lowpass, opening, 0.7))
   # ```
   class Filter < Data
-    # A filter of `kind` (`:lowpass`, `:highpass`, or `:bandpass`).
+    # A filter of `kind` at `pitch` hertz.
     def self.new: (:lowpass | :highpass | :bandpass kind, Integer | Float | _Moving pitch, Integer | Float | _Moving q) -> instance
                 | (kind: :lowpass | :highpass | :bandpass, pitch: Integer | Float | _Moving, q: Integer | Float | _Moving) -> instance
 
-    # Raises ArgumentError for another `kind`, and TypeError for a `pitch` or a
-    # `q` that's neither a number nor a _Moving.
+    # Raises ArgumentError for a `kind` that isn't `:lowpass`, `:highpass`, or
+    # `:bandpass`, and TypeError for a `pitch` or a `q` that's neither a number
+    # nor a [_Moving](rdoc-ref:Foley::_Moving).
     def initialize: (kind: :lowpass | :highpass | :bandpass, pitch: Integer | Float | _Moving, q: Integer | Float | _Moving) -> void
 
-    # `:lowpass`, `:highpass`, or `:bandpass`.
+    # What it lets through: what's below the pitch, above it, or around it.
     attr_reader kind: :lowpass | :highpass | :bandpass
 
-    # Where it turns, or the middle of a bandpass, in hertz.
+    # Where it turns, or the middle of a bandpass, in hertz. Foley holds it
+    # between 20 Hz and 100 Hz below half the sample rate.
     attr_reader pitch: Float | _Moving
 
-    # How sharply it turns: 0.707 is flat; more is sharper.
+    # How sharply it turns: 0.707 is flat, and more is sharper. Keep it above 0.
+    # Foley doesn't check that: at 0 every level comes out as `NaN`, and below 0
+    # the levels grow without limit.
     attr_reader q: Float | _Moving
 
-    # A running filter at `rate` samples a second, silent so far. It counts its
-    # time from the first sample it filters.
+    # A running filter at `rate` samples a second, silent so far. A pitch or a
+    # `q` that moves goes by the time since its first sample.
     def start: (Integer rate) -> Biquad
 
-    # `clip` through the filter, at the take's rate, as long as it was. What
-    # the filter would go on to give past the clip's end is cut off.
+    # `clip` through the filter, at the take's rate. It's as long as it was, so
+    # what would still ring is cut off.
     def apply: (Clip clip, Take take) -> Clip
 
-    # The filter's gains at `rate` samples a second. A filter that moves has
-    # other gains at each time: `filter.at(0.5).gains(48_000)`.
+    # The filter's gains at `rate` samples a second. For a filter that moves,
+    # give a time first: `filter.at(0.5).gains(48_000)`.
     def gains: (Integer rate) -> Gains
 
-    # The filter as it is at `time`, in seconds, with a number for each setting
-    # that moves.
+    # The filter at `time`, in seconds, with a number for each setting that
+    # moves.
     def at: (Integer | Float time) -> self
   end
 end

@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # An allpass filter, which smears a sound in time.
+  # A running filter that smears a sound in time.
   class Allpass
-    # An allpass of `size` samples.
+    # An allpass with a delay of `size` samples.
     def initialize: (Integer size) -> void
 
     # The output for `input`, the next level.

@@ -2,39 +2,40 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A small room's reverb: Freeverb's combs and allpasses, scaled down, in
-  # two channels, the right's delays `spread` samples longer than the
-  # left's, for width. It answers a sound with the room alone, which you
-  # play beside the dry sound. A Desk with a room does that for a whole mix.
+  # A small room's reverb. It answers a sound with the echoes alone, to play
+  # beside the sound itself. A Desk with a room does that for a whole mix.
+  #
+  # Its delays are in samples, so the same room sounds smaller at a higher
+  # sample rate.
   class Room < Data
-    # The combs' delays, in samples.
+    # How far apart the echoes of each comb are on the left, in samples.
     COMBS: Array[Integer]
 
-    # The allpasses' delays, in samples.
+    # How long the delay of each allpass is on the left, in samples.
     ALLPASSES: Array[Integer]
 
-    # A room whose combs feed back `feedback` and damp `damping`, whose
-    # answer runs `tail` seconds past the sound, at `level`.
+    # A room with these settings.
     def self.new: (feedback: Integer | Float, damping: Integer | Float, spread: Integer, tail: Integer | Float, level: Integer | Float) -> instance
 
-    # How much of each comb's echo comes round again.
+    # How much of each echo comes round again, from 0 to less than 1. At 1 the
+    # echoes never die away, and above it they grow.
     attr_reader feedback: Float
 
-    # How much of the highs each echo loses, from 0 to 1.
+    # How much of its highs each echo loses, from 0 to 1.
     attr_reader damping: Float
 
-    # How many samples longer the right's delays are.
+    # How many samples longer the right's delays are, which makes the room sound
+    # wide.
     attr_reader spread: Integer
 
-    # How long the answer runs past the sound, in seconds.
+    # How long the echoes go on past the end of the sound, in seconds.
     attr_reader tail: Float
 
-    # How loud the answer is.
+    # What the echoes are multiplied by.
     attr_reader level: Float
 
-    # The room's answer to `clip`, left and right, rendered in `take`. When a
-    # sound that lands by one of its moments (Sound#landing) is what echoes, its
-    # echoes land with it.
+    # The echoes of `clip`, left and right, at the take's rate. They land where
+    # the clip does.
     def apply: (Clip clip, Take take) -> Array[Clip]
   end
 end

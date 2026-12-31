@@ -2,13 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One channel of a Room.
+  # One channel of a Room, running.
   class Reverberator
     # A channel of `room` whose delays are `spread` samples longer.
     def initialize: (Room room, Integer spread) -> void
 
-    # The answer to `input`, the next level: the combs' echoes summed, a
-    # quarter of them, through each allpass in turn.
+    # The echoes for `input`, the next level, before the room's `level`.
     def call: (Integer | Float input) -> Float
   end
 end

@@ -2,34 +2,33 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A pad: a chord of sines, each with a twin detuned by `detune` times its
-  # frequency at `chorus` level, under a slow rise over `attack` seconds
-  # and a fall over the last `release` seconds.
+  # A pad: a chord of sines, each with a twin a little out of tune beside it.
+  # Their levels add up, so turn a chord down with the `gain` of its play.
   class Pad < Data
     include Timed
 
     # A pad of `length` seconds.
     def self.new: (pitches: Array[Integer | Float], detune: Integer | Float, chorus: Integer | Float, attack: Integer | Float, release: Integer | Float, length: Integer | Float) -> instance
 
-    # The frequencies, in hertz.
+    # The frequencies of the chord's notes, in hertz.
     attr_reader pitches: Array[Float]
 
-    # The ratio of each twin's frequency to its pitch's.
+    # The ratio of each twin's frequency to its note's, such as 1.005.
     attr_reader detune: Float
 
-    # How loud each twin is.
+    # How loud each twin is, where 1 is as loud as its note.
     attr_reader chorus: Float
 
-    # How long it takes to rise, in seconds.
+    # How long the pad takes to rise, in seconds.
     attr_reader attack: Float
 
-    # How long it takes to fall silent at the end, in seconds.
+    # How long it takes to fall silent at its end, in seconds.
     attr_reader release: Float
 
     # How long it lasts, in seconds.
     attr_reader length: Float
 
-    # The level at `time`.
+    # The level at `time`, in seconds.
     def level: (Integer | Float time) -> Float
   end
 end

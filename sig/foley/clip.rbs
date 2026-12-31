@@ -2,20 +2,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Samples, recorded: a sound that plays back the levels it holds, and
-  # makes copies of itself louder, quieter, or faded out.
+  # Recorded samples: a sound that plays back the levels in it.
+  #
+  # A clip doesn't keep its sample rate. Play it in a take at the rate that it
+  # was recorded at, or its pitch and its length change.
   class Clip < Data
     include Sound
 
-    # Renders `sound` whole in `take`, each level times `gain`. Raises TypeError
-    # for a `sound` that isn't one.
+    # `sound`, rendered whole in `take`, each level times `gain`, which is 1 by
+    # default. Raises TypeError for what isn't a sound.
     def self.record: (_Sound | _Instrument | _NoisyInstrument sound, Take take, ?gain: Integer | Float) -> Clip
 
-    # `clips` mixed into one long enough to hold them all, each from its
-    # sample in `at`, or all from the start. That's where a clip starts,
-    # whichever of its moments lands, and the mix then lands by the first of the
-    # clips that has such a moment. A clip at a negative sample loses what comes
-    # before the mix begins.
+    # `clips` mixed into one long enough for them all, each from its sample in
+    # `at`, or all from the start. What comes before sample 0 is cut off. The
+    # mix lands by the first of the clips that has a #lead.
     def self.mix: (Array[Clip] clips, Take take, ?at: Array[Integer]) -> Clip
 
     # A clip of `levels`, which lands on its sample `lead`, or on its first.
@@ -27,74 +27,57 @@ module Foley
     # The samples, each a level, by convention from -1 to 1.
     attr_reader levels: Array[Float]
 
-    # How many samples come before the one that lands, or `nil` when nobody has
-    # said which does. A clip has the moment of the sound it records
-    # (Sound#landing), and so does each copy you make of it.
+    # How many samples come before the one that lands (Sound#landing), or `nil`
+    # when nobody has said which does. A recording keeps its sound's, and a copy
+    # its clip's.
     attr_reader lead: Integer | nil
 
     # The number of samples.
     def size: () -> Integer
 
-    # How long the clip is and the sample that lands, without its levels, of
-    # which a second holds thousands. An error or a console that shows a value
-    # with a clip in it shows this for the clip:
-    #
-    # ```ruby
-    # Foley::Clip.new([0.0] * 48_000).inspect # => "#<data Foley::Clip 48000 samples, lead=nil>"
-    # ```
-    #
-    # To see the levels, ask for #levels. Two clips of the same length and #lead
-    # look alike here, so compare clips with `==`.
+    # How many samples there are, and the #lead, without the levels. Two
+    # different clips can look alike here, so compare them with `==`.
     def inspect: () -> String
 
     # The same as #inspect.
     alias to_s inspect
 
-    # Writes #inspect to `printer`, so that `pp` and irb show no levels either.
+    # Writes #inspect to `printer`, for `pp` and irb.
     def pretty_print: (untyped printer) -> void
 
     # Plays back #levels.
     def voice: (*untyped) -> Voice
 
-    # The level of its loudest sample, ignoring sign, where 1 is full scale; 0.0
-    # for a clip with no samples. A Wave with `loudest:` scales by the same
-    # sample. What's played can be louder than it (Level#peak).
+    # The level of the loudest sample, ignoring sign, or 0.0 without a sample.
+    # What's played can be louder (Level#peak).
     def loudest: () -> Float
 
     # A copy with each level times `factor`.
     def scaled: (Integer | Float factor) -> Clip
 
-    # A copy scaled by its loudest sample, so that #loudest is `loudest`, a
-    # factor: each level as `level * loudest / self.loudest`. A silent
-    # clip stays as it is. (#scaled by `loudest / self.loudest` rounds
-    # differently.)
+    # A copy whose #loudest is `loudest`, where 1 is full scale. A silent clip
+    # stays as it is.
     def normalized: (Integer | Float loudest) -> Clip
 
-    # A copy that fades linearly to silence over its last `seconds`, or
-    # over all of it when it is shorter, so that nothing still sounding is
-    # cut off with a click.
+    # A copy that fades to silence over its last `seconds`, or over all of it
+    # when it's shorter, so that what still sounds there isn't cut off with a
+    # click.
     def faded: (Integer | Float seconds, Take take) -> Clip
 
-    # How loud the clip is while it plays, as a setting that moves, for a clip
-    # recorded at `rate` samples a second. Each answer counts a stretch `over`
-    # seconds long (see Follower):
-    #
-    # ```ruby
-    # thunder = Foley::Clip.record(rumble, take)
-    # swell = thunder.following(over: 0.05, rate: 48_000)
-    # opening = swell.between(300.0, 4_000.0)
-    # desk.play(:wind, wind.through(Foley::Filter.new(:lowpass, opening, 0.7)), at: 2.0)
-    # ```
+    # How loud the clip, recorded at `rate` samples a second, is at each time,
+    # as a setting that moves (see Follower). Each answer counts a stretch
+    # `over` seconds long: a short one, such as 0.01, follows every crackle, and
+    # a long one, such as 0.5, the swell.
     #
     # Raises TypeError for an `over` that isn't a number, and ArgumentError for
-    # one that isn't longer than 0, or is infinite.
+    # one that isn't above 0, or is infinite.
     def following: (over: Integer | Float, rate: Integer) -> Follower
 
     # A copy mastered by `master`, at the take's rate.
     def mastered: (Master master, Take take) -> Clip
 
-    # A copy with each level replaced by what `change` gives for the level
-    # and its index.
+    # A copy with each level replaced by what `change` gives for it and its
+    # index.
     def map: (_Change change) -> Clip
   end
 end

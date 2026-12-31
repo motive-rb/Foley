@@ -2,10 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A card thrown through the air: noise through a `band` filter swept up
-  # from its pitch by `span` hertz times the progress to the power
-  # `curve`, under a swell of `sin(PI * progress) ** 2`. The filter
-  # moves at every sample.
+  # A card thrown through the air: noise that swells and dies away, through a
+  # filter that rises.
   class Swish < Data
     include Sound
 
@@ -18,13 +16,14 @@ module Foley
     # Raises TypeError for a `band` that isn't a Filter.
     def initialize: (band: Filter, span: Integer | Float, curve: Integer | Float, length: Integer | Float) -> void
 
-    # The filter, at the pitch it starts from.
+    # The filter, at the pitch that it starts from.
     attr_reader band: Filter
 
     # How far the filter rises, in hertz.
     attr_reader span: Float
 
-    # The power of the progress the rise follows.
+    # How the filter rises: at 1, in a straight line, and above 1, slowly at
+    # first and then faster.
     attr_reader curve: Float
 
     # How long it lasts, in seconds.

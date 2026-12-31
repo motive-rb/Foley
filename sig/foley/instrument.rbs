@@ -2,64 +2,38 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # An instrument: anything with a `length` in seconds and a `level` at each time.
-  # To write one, give a class those two methods. It doesn't have to include
-  # anything of Foley's:
+  # An instrument: anything with a `length` in seconds and a `level` at each
+  # time. A class of yours needs only those two methods to go wherever Foley
+  # takes a sound:
   #
   # ```ruby
   # class Trumpet < Data.define(:pitch, :length)
   #   def level(time) = Math.sin(time * pitch * 2 * Math::PI) * Math.exp(-3 * time)
   # end
   #
-  # note = Trumpet.new(pitch: 440.0, length: 0.5)
-  # desk = Foley::Desk.new(seconds: 2.0).play(:tune, note, at: 1.0)
-  # take = Foley::Take.new(rate: 48_000, seed: 42)
-  # File.binwrite("tune.wav", Foley::Wave.new(desk.record(take), rate: 48_000).encoded)
+  # desk.play(:tune, Trumpet.new(pitch: 440.0, length: 0.5), at: 1.0)
   # ```
   #
-  # Every method that takes a sound takes an instrument: Desk#play, Clip.record,
-  # Sound#over, and Sound#followed_by. To change the instrument's sound, or to
-  # start from it when you make another, call Sound.of, which gives a sound with
-  # all the methods of Sound:
+  # To call the methods of Sound on it, use Sound.of, or include Timed in the
+  # class.
   #
-  # ```ruby
-  # muffled = Foley::Sound.of(note).through(Foley::Filter.new(:lowpass, 900.0, 0.7))
-  # ```
-  #
-  # If you do that often, include Timed in the class, and call those methods on
-  # the instrument itself.
-  #
-  # For a type checker, declare the two methods in the signature of your class. It
-  # then accepts the class where a sound goes:
-  #
-  # ```rbs
-  # class Trumpet < Data
-  #   def self.new: (pitch: Float, length: Float) -> instance
-  #   attr_reader pitch: Float
-  #   attr_reader length: Float
-  #   def level: (Float time) -> Float
-  # end
-  # ```
-  #
-  # Foley goes by the names of an object's methods. It plays one that has a `voice`
-  # as a [_Sound](rdoc-ref:Foley::_Sound), and one that has a `source` as a
-  # [_NoisyInstrument](rdoc-ref:Foley::_NoisyInstrument), so don't use either name
-  # for anything else, such as the voice of a choir.
+  # Foley plays an object with a `voice` as a [_Sound](rdoc-ref:Foley::_Sound),
+  # and one with a `source` as a
+  # [_NoisyInstrument](rdoc-ref:Foley::_NoisyInstrument), so don't use either
+  # name for anything else.
   interface _Instrument
     # How long the instrument sounds, in seconds, to the nearest sample. At 0,
     # it's silent.
     def length: () -> (Integer | Float)
 
     # The level at `time`, in seconds from the start of the sound, by convention
-    # from -1 to 1. Foley calls it for each sample in turn, which is 48,000 times
-    # for each second at that rate, so a slow one makes a slow mix. The first
-    # `time` is 0.0.
+    # from -1 to 1. Foley calls it for each sample in turn, so a slow one makes
+    # a slow mix.
     def level: (Float time) -> (Integer | Float)
   end
 
-  # An instrument with noise, as a drum or a shaker has: an
-  # [_Instrument](rdoc-ref:Foley::_Instrument) that also has a `source`, the kind of
-  # noise, and whose `level` is given that noise at each time.
+  # An instrument with noise, as a drum or a shaker has. Foley makes noise of
+  # the kind that `source` returns, and gives it to `level`:
   #
   # ```ruby
   # class Shaker < Data.define(:decay, :length)
@@ -67,31 +41,26 @@ module Foley
   #
   #   def source = Foley::Hiss
   # end
-  #
-  # shake = Shaker.new(decay: 40.0, length: 0.1)
-  # desk.play(:shakers, shake, at: 1.0).play(:shakers, shake, at: 1.5, variation: 1)
   # ```
   #
-  # Let the noise come only from `drawn`, and the instrument sounds the same each
-  # time for the same seed, as Foley's do. A play's `variation` gives it other
-  # noise, and so does Sound#varied, on Sound.of the instrument.
+  # Let the noise come only from `drawn`, and the instrument sounds the same
+  # each time for the same seed. The noise goes by the name of the class, and
+  # classes without a name all have the same noise, so assign each class to a
+  # constant.
   #
-  # The noise goes by the seed and the name of the instrument's class. Two classes
-  # without a name have the same noise, so assign each class to a constant.
-  #
-  # To call the methods of Sound on the instrument itself, include Noisy in the
+  # To call the methods of Sound on it, use Sound.of, or include Noisy in the
   # class.
   interface _NoisyInstrument
     # How long the instrument sounds, in seconds, to the nearest sample. At 0,
     # it's silent.
     def length: () -> (Integer | Float)
 
-    # The level at `time`, in seconds from the start of the sound, given `drawn`,
-    # the noise there. White noise is from -1 to 1, and hiss from -2 to 2. Foley
-    # calls it for each sample in turn, as it does for one without noise.
+    # The level at `time`, in seconds from the start of the sound, given
+    # `drawn`, the noise there: from -1 to 1 for WhiteNoise, and from -2 to 2
+    # for Hiss. Foley calls it for each sample in turn.
     def level: (Float time, Float drawn) -> (Integer | Float)
 
-    # The kind of noise: WhiteNoise or Hiss.
+    # The kind of noise.
     def source: () -> (singleton(WhiteNoise) | singleton(Hiss))
   end
 end

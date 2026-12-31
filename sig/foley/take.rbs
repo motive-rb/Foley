@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # One rendering: a sample rate, and a seed for the noise of every sound
-  # rendered in it. Two takes with the same rate and seed render a sound to
-  # the same samples, whatever else either renders. The samples of a Wave are
-  # the same on every system; the levels of a Clip can differ in their last
-  # place, since each system's math library rounds a few results differently.
+  # One rendering: a sample rate, and a seed for the noise of every sound in it.
+  # Two takes with the same rate and seed render a sound to the same samples,
+  # whatever else either renders. The samples of a Wave are the same on every
+  # system. The levels of a Clip can differ in their last place from one system
+  # to another.
   class Take
     # A take at `rate` samples a second, whose noise comes from `seed`.
     def initialize: (rate: Integer, seed: Integer) -> void
@@ -15,33 +15,29 @@ module Foley
     attr_reader rate: Integer
 
     # Random numbers for your choices, such as a pitch for each of a crowd of
-    # sounds: those of `Random.new(seed)`. Foley's sounds draw their
-    # noise from #stream instead, so rendering one uses up none of these.
+    # sounds: those of `Random.new(seed)`. Rendering a sound uses up none of
+    # them.
     attr_reader random: Random
 
-    # A take at the same rate, in which every sound has other noise: the same
-    # noise each time for the same `variation`. Variation 0 is this take.
+    # A take at the same rate in which every sound has other noise, the same for
+    # each `variation`. Variation 0 is this take.
     def varied: (Integer variation) -> Take
 
-    # A stream of random numbers for `sound`, from its start. Sounds of one
-    # class draw the same numbers whatever their settings, so a changed
-    # setting is all that changes in a sound. When you layer two sounds of one
-    # class, give each a different variation (Sound#varied). Otherwise, the more
-    # alike they are, the more they add up to one louder sound.
+    # Random numbers for `sound`, from their start. Sounds of one class get the
+    # same ones, whatever their settings, so changing a setting changes nothing
+    # else in a sound.
     def stream: (Object sound) -> Random
 
     # The time of the sample at `index`, in seconds.
     def time: (Integer index) -> Float
 
-    # The sample nearest `seconds`, or the number of samples nearest to
-    # that long.
+    # The number of samples nearest to `seconds`.
     def round: (Integer | Float seconds) -> Integer
 
-    # The sample playing at `seconds`, or the number of whole samples that
-    # fit in that long.
+    # The number of whole samples that fit in `seconds`.
     def floor: (Integer | Float seconds) -> Integer
 
-    # The number of samples it takes to hold `seconds`.
+    # The number of samples that it takes to cover `seconds`.
     def ceil: (Integer | Float seconds) -> Integer
   end
 end

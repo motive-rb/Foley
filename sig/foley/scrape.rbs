@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A blade drawn: noise through a `band` filter that rises by `span`
-  # hertz over the scrape, moved every `every` samples, under a swell of
-  # `sin(PI * time / length)`.
+  # A blade drawn: noise that swells and dies away, through a filter that rises
+  # in a straight line.
   class Scrape < Data
     include Sound
 
@@ -17,7 +16,7 @@ module Foley
     # Raises TypeError for a `band` that isn't a Filter.
     def initialize: (band: Filter, span: Integer | Float, every: Integer, length: Integer | Float) -> void
 
-    # The filter, at the pitch it starts from.
+    # The filter, at the pitch that it starts from.
     attr_reader band: Filter
 
     # How far the filter rises, in hertz.

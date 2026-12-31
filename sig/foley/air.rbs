@@ -2,18 +2,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # Moving air: steady white noise, for as long as you ask. It's what wind, rain,
-  # and the hush of a room are made from, once it goes through a filter and is
-  # shaped by a level (see Sound):
+  # Steady white noise. Wind, rain, and the hush of a room are made from it,
+  # through a filter:
   #
   # ```ruby
-  # rising = DopeSheet::Tween.new(from: 0.0, to: 0.05, duration: 2.0)
-  # hush = Foley::Air.new(length: 30.0).through(Foley::Filter.new(:lowpass, 400.0, 0.7)).shaped(rising)
+  # hush = Foley::Air.new(length: 30.0).through(Foley::Filter.new(:lowpass, 400.0, 0.7)).shaped(0.05)
   # ```
   #
-  # By itself it's as loud as noise gets, with levels all the way from -1 to 1,
-  # and it starts and stops at once, which clicks. A level that rises from 0 and
-  # falls back to it cures both.
+  # It starts and stops at once, which clicks. A level that rises from 0 and
+  # falls back to it cures that (Sound#shaped).
   class Air < Data
     include Noisy
 

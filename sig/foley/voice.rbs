@@ -2,13 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # A sound being rendered: how many samples long it is, and its level at
-  # each. A caller asks for each level once, in order from 0, since a voice
-  # may draw from its take or keep state, such as a filter's, from one
-  # sample to the next. A voice made of others asks each of them that way.
+  # A sound being rendered. Ask it for each level once, in order from 0, since
+  # it may draw noise or run a filter as it goes.
   class Voice < Data
-    # A voice `size` samples long, whose level at an index `level` gives, and
-    # which lands on its sample `lead`, or on its first.
+    # A voice `size` samples long, whose levels `level` gives, and which lands
+    # on its sample `lead`, or on its first.
     def self.new: (size: Integer, level: _Level, ?lead: Integer | nil) -> instance
 
     def initialize: (size: Integer, level: _Level, ?lead: Integer | nil) -> void
@@ -16,21 +14,20 @@ module Foley
     # The number of samples.
     attr_reader size: Integer
 
-    # Gives the level at an index.
+    # What gives the level at each index.
     attr_reader level: _Level
 
-    # How many samples come before the one that lands, or `nil` when nobody has
-    # said which does (Sound#landing).
+    # How many samples come before the one that lands (Sound#landing), or `nil`
+    # when nobody has said which does.
     attr_reader lead: Integer | nil
 
-    # The levels from the first sample on, as many as the voice has, or
-    # `limit` when that is fewer.
+    # The levels from the first sample on: all of them, or the first `limit`.
     def levels: (?Integer limit) -> Array[Float]
 
-    # All of its levels, recorded, landing on the same sample.
+    # All of its levels, as a clip that lands on the same sample.
     def clip: () -> Clip
 
-    # The level at `index`, or 0 before the voice begins and after it's over.
+    # The level at `index`, or 0.0 before the voice begins and after it's over.
     def at: (Integer index) -> Float
 
     # This voice and `voice` from one start, as long as the longer one.
@@ -39,11 +36,12 @@ module Foley
     # This voice after `samples` of silence. The same sample of it lands.
     def delayed: (Integer samples) -> Voice
 
-    # This voice from its last level to its first. It renders all of them at once.
+    # This voice from its last level to its first. It renders all of them at
+    # once.
     def backward: () -> Voice
 
-    # This voice with each level replaced by what `change` gives for the level
-    # and its index.
+    # This voice with each level replaced by what `change` gives for it and its
+    # index.
     def map: (_Change change) -> Voice
 
     # This voice with each level times `factor`.

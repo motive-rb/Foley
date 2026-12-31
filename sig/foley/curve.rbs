@@ -2,30 +2,27 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # The shapes the instruments are built from, each a function of a time in
-  # seconds. Each multiplies and divides in the order its formula gives, so
-  # that an instrument built from them rounds as the code it came from.
+  # Shapes to make an instrument of, each a function of a time in seconds.
   module Curve
-    # A full turn, `2 * PI` radians.
+    # A full turn, in radians.
     TURN: Float
 
-    # A sine wave at `pitch` hertz, or at `multiple` times it, at `time`:
-    # `sin(multiple * TURN * pitch * time)`.
+    # A sine wave at `pitch` hertz, or at `multiple` times that.
     def self.sine: (Integer | Float pitch, Integer | Float time, ?Integer | Float multiple) -> Float
 
-    # A linear rise from 0 to 1 over `attack` seconds, then 1. With an
+    # A straight line from 0 to 1 over `attack` seconds, then 1. With an
     # `attack` of 0, it's 1 from the start.
     def self.rise: (Integer | Float time, Integer | Float attack) -> Float
 
-    # Exponential decay at `rate` a second: `e ** (-time * rate)`. With a
-    # `rate` of `Float::INFINITY`, it's 0 from the start.
+    # An exponential fall from 1, to 1/e in `1 / rate` seconds. With a `rate` of
+    # `Float::INFINITY`, it's 0 from the start.
     def self.decay: (Integer | Float time, Integer | Float rate) -> Float
 
-    # Exponential fall to 1/e in `tau` seconds: `e ** (-time / tau)`. With
-    # a `tau` of 0, it's 0 from the start.
+    # An exponential fall from 1, to 1/e in `tau` seconds. With a `tau` of 0,
+    # it's 0 from the start.
     def self.fall: (Integer | Float time, Integer | Float tau) -> Float
 
-    # 1 until `over` seconds before `length`, then a linear fall to 0 at
+    # 1 until `over` seconds before `length`, then a straight line to 0 at
     # `length`.
     def self.release: (Integer | Float time, Integer | Float length, Integer | Float over) -> Float
   end

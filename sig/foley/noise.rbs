@@ -2,23 +2,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Foley
-  # White noise for one sound: the numbers of Take#stream, spread from -1 up
-  # to 1.
+  # White noise for one sound. It goes by the take and the sound's class, so
+  # nothing else in the mix changes it (Take#stream).
   class WhiteNoise
     # The noise of `sound` in `take`, from its start.
     def initialize: (Object sound, Take take) -> void
 
-    # The next draw, from -1 up to 1.
+    # The next level, from -1 to 1.
     def next: () -> Float
   end
 
-  # Hiss: white noise with its lows taken out, each draw minus the one
-  # before it.
+  # White noise with its lows taken out, for one sound, as WhiteNoise is.
   class Hiss
     # The hiss of `sound` in `take`, from its start.
     def initialize: (Object sound, Take take) -> void
 
-    # The next draw minus the one before it (0 before the first).
+    # The next level, from -2 to 2.
     def next: () -> Float
   end
 end
