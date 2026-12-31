@@ -23,7 +23,7 @@ module Foley
       Player.new(rendition, seat.held(rendition, take.rate), breathing(rendition, take))
     end
 
-    private def rendition(seat, chance) = Rendition.new(@notes, Stroke.new(@note, seat, chance), Touch.of(@note.shake, chance))
+    private def rendition(seat, chance) = Rendition.new(@notes, Stroke.new(@note, seat, chance), Touch.new(@note.shake, chance))
 
     private def breathing(rendition, take) = Breathing.new(ColoredNoise.white(@note, take, Breathing::BAND), rendition, @note.human)
 

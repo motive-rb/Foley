@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The harmonics of a `Foley::Horn` and a `Foley::Mouth` don't all get louder and quieter together: each also moves a little by itself, and the higher ones move more. With a `human` of 0, both are as they were.
+
 ## [0.11.1] - 2026-12-31
 
 ### Added

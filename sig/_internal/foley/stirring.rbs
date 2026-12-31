@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Foley
+  # How each harmonic of a note gets louder and quieter by itself, besides what they all
+  # do together. Without it, a note sounds like one wave turned up and down: people told
+  # seven instruments from copies like that 91 times in 100 (Beauchamp, Perceptually
+  # Correlated Parameters of Musical Instrument Tones, 2010, section 2.1).
+  #
+  # The sizes come from recordings, since no study was found that gives them in decibels.
+  # They are of the University of Iowa's samples, played at mezzo-forte: 77 notes from
+  # around the middle of the horn, trumpet, trombone, clarinet, flute, cello, and violin,
+  # checked on December 30, 2026. Taking away a slow curve from the level of each harmonic,
+  # in decibels, and then what they share, a loudness and a tilt, left these standard
+  # deviations:
+  #
+  # | Harmonic | 1st | 4th | 8th | 16th |
+  # | - | - | - | - | - |
+  # | Horn | 0.42 | 0.36 | 0.70 | |
+  # | Trumpet | 0.42 | 0.16 | 0.24 | 0.38 |
+  # | Trombone | 0.27 | 0.14 | 0.17 | 0.22 |
+  # | Clarinet | 0.21 | | 0.60 | |
+  # | Flute | 0.67 | 2.01 | 4.33 | |
+  # | Cello | 0.42 | 0.77 | 0.97 | |
+  # | Violin | 1.68 | 1.36 | 1.57 | 3.94 |
+  #
+  # Neighbors moved partly together in the brass, and not at all in the flute and the
+  # strings. Half of the movement was slower than about 1.4 turns a second, whatever the
+  # number of the harmonic, which is close to a Wander's pace. So each has a Wander, all of
+  # one pace, that reaches further the higher the harmonic is.
+  #
+  # A voice has it too, though no voice was measured. Its harmonics move in the throat,
+  # before the mouth, so the peaks that make a vowel stay where they are.
+  class Stirring
+    # The standard deviation of the first harmonic, in decibels. The rest grow with the
+    # root of their number: 0.5 for the fourth, and 0.71 for the eighth. That's near the
+    # median of the seven instruments, 0.56 and 0.70, so it's livelier than brass, and
+    # calmer than a violin.
+    DECIBELS: Float
+
+    # The highest harmonic that was measured. Those above it move as far as it does.
+    HIGHEST: Integer
+
+    # The standard deviation of the harmonic `number`, in decibels.
+    def self.spread: (Integer number) -> Float
+
+    def initialize: (Chance chance) -> void
+
+    # The `note`, with each harmonic as loud as it is `time` seconds after the player
+    # starts.
+    def on: (Note note, Float time) -> Note
+
+    # How loud the harmonic `number` is for its part, as a share of what it would be,
+    # `time` seconds after the player starts.
+    def share: (Integer number, Float time) -> Float
+
+    # The wander of the harmonic `number`, drawn when it's first asked for. Whoever asks
+    # goes up from the first, so the draws come in the same order whatever the time.
+    private def wander: (Integer number) -> Wander
+
+    @chance: Chance
+
+    @wanders: Array[Wander]
+  end
+end

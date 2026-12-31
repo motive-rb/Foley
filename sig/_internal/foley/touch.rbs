@@ -9,24 +9,30 @@ module Foley
     OCTAVE: Float
 
     # The touch of someone who shakes the note this way and leaves this much to `chance`.
-    def self.of: (Shake shake, Chance chance) -> Touch
+    def initialize: (Shake shake, Chance chance) -> void
 
-    def initialize: (Scoop scoop, Unsteadiness unsteadiness, Shaking shaking) -> void
+    # The `note` as it's written for `time`, with this touch.
+    def on: (Note note, Float time) -> Note
+
+    # The `note` with the loudness and the brightness that it has at `time`.
+    private def colored: (Note note, Float time) -> Note
 
     # How far the note is from its pitch.
-    def cents: (Float time) -> Float
+    private def cents: (Float time) -> Float
 
     # How much louder it is than written, in decibels.
-    def loudness: (Float time) -> Float
+    private def loudness: (Float time) -> Float
 
     # How much brighter it is than written, as the power of its number that a harmonic's
     # loudness is multiplied by.
-    def octave: (Float time) -> Float
+    private def octave: (Float time) -> Float
 
     @scoop: Scoop
 
     @unsteadiness: Unsteadiness
 
     @shaking: Shaking
+
+    @stirring: Stirring
   end
 end

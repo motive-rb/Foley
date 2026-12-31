@@ -17,11 +17,9 @@ module Foley
 
     def strength(time) = written(time).heard.strength
 
-    def note(time) = touched(written(time), since(time)).tilted(@stroke.octave(time))
+    def note(time) = @touch.on(written(time), since(time)).tilted(@stroke.octave(time))
 
     private def written(time) = @notes.nearest_to(time)
-
-    private def touched(note, since) = note.bent(@touch.cents(since)).louder(@touch.loudness(since)).tilted(@touch.octave(since))
   end
 
   private_constant :Rendition

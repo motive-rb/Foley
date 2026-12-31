@@ -12,6 +12,7 @@ class PlayerTest < Minitest::Test
   Scoop = Foley.const_get(:Scoop)
   Section = Foley.const_get(:Section)
   Shaking = Foley.const_get(:Shaking)
+  Stirring = Foley.const_get(:Stirring)
   Unsteadiness = Foley.const_get(:Unsteadiness)
   Wander = Foley.const_get(:Wander)
 
@@ -91,6 +92,22 @@ class PlayerTest < Minitest::Test
 
     [6.0, 0.5, 0.5].zip(wanders) { |spread, wander| assert_in_delta spread, Math.sqrt(power(wander)), 0.1 * spread }
     wanders.combination(2) { |one, other| assert_in_delta 0.0, likeness(one, other), 0.2 }
+  end
+
+  def test_each_harmonic_moves_by_itself_and_the_higher_ones_further
+    stirring = Stirring.new(chance(10))
+    moves = [1, 4, 16].map { |number| TIMES.map { 20 * Math.log10(stirring.share(number, it)) } }
+
+    [0.25, 0.5, 1.0].zip(moves) { |spread, move| assert_in_delta spread, Math.sqrt(power(move)), 0.1 * spread }
+    moves.combination(2) { |one, other| assert_in_delta 0.0, likeness(one, other), 0.2 }
+  end
+
+  def test_no_harmonic_moves_further_than_the_highest_that_anyone_measured = assert_equal [Stirring.spread(24)], [25, 1000].map { Stirring.spread(it) }.uniq
+
+  def test_the_balance_of_a_human_notes_harmonics_moves_and_an_exact_ones_doesnt
+    human, exact = [1, 0].map { |human| [0.06, 0.08, 0.09].map { |time| brightness_of(levels(HORN.with(human:, attack: 0.0)), time) }.uniq { it.round(6) } }
+
+    assert_equal [3, 1], [human.size, exact.size]
   end
 
   def test_an_exact_player_leaves_nothing_to_chance
@@ -180,6 +197,9 @@ class PlayerTest < Minitest::Test
 
   # How loud the eighth harmonic is beside the first, 10 milliseconds from +time+ on.
   private def brightness(sound, time) = average(sound, 1600.0, time) / average(sound, 200.0, time)
+
+  # How loud the eighth harmonic is beside the first in +levels+, for 10 milliseconds.
+  private def brightness_of(levels, time) = levels[(time * RATE).round, 80].then { |part| spin(part, 1600.0).abs / spin(part, 200.0).abs }
 
   # How loud the sine at +hertz+ is, 10 milliseconds from +time+ on, in 8 plays.
   private def average(sound, hertz, time) = (1..8).sum { spin(levels(sound.varied(it))[(time * RATE).round, 80], hertz).abs } / 8

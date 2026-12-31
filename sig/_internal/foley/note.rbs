@@ -40,6 +40,9 @@ module Foley
     # The note this many `cents` higher.
     def bent: (Float cents) -> Note
 
+    # The note with each harmonic multiplied by what the block gives for its number.
+    def weighted: () { (Integer number) -> Numeric } -> Note
+
     # The note with each harmonic multiplied by `factor`.
     def scaled: (Float factor) -> Note
 

@@ -21,8 +21,6 @@ module Foley
 
     private def written: (Float time) -> Note
 
-    private def touched: (Note note, Float since) -> Note
-
     @notes: Automation
 
     @stroke: Stroke

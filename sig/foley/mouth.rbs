@@ -80,9 +80,9 @@ module Foley
   # ## A person, or a machine
   #
   # A Mouth is as human as a Horn is, in the same ways: the start and the end, the
-  # wander of the pitch, the loudness, and the brightness, and the breath. Horn says what
-  # `human` changes. At 0, the voice is a machine's, and its flaps are all alike. To
-  # shake the voice, give it a Shake:
+  # wander of the pitch, the loudness, the brightness, and each harmonic, and the
+  # breath. Horn says what `human` changes. At 0, the voice is a machine's, and its flaps
+  # are all alike. To shake the voice, give it a Shake:
   #
   # ```ruby
   # sigh.with(shake: Foley::Shake.new(width: 35.0, speed: 5.5, after: 0.35))

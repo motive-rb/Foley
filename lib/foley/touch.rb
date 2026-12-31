@@ -7,19 +7,22 @@ module Foley
   class Touch
     OCTAVE = Decibels.of(2.0)
 
-    def self.of(shake, chance) = new(Scoop.drawn(chance), Unsteadiness.new(chance), Shaking.of(shake, chance))
-
-    def initialize(scoop, unsteadiness, shaking)
-      @scoop = scoop
-      @unsteadiness = unsteadiness
-      @shaking = shaking
+    def initialize(shake, chance)
+      @scoop = Scoop.drawn(chance)
+      @unsteadiness = Unsteadiness.new(chance)
+      @shaking = Shaking.of(shake, chance)
+      @stirring = Stirring.new(chance)
     end
 
-    def cents(time) = [@scoop, @unsteadiness, @shaking].sum { it.cents(time) }
+    def on(note, time) = colored(@stirring.on(note.bent(cents(time)), time), time)
 
-    def loudness(time) = @unsteadiness.loudness(time) + @shaking.push(time)
+    private def colored(note, time) = note.louder(loudness(time)).tilted(octave(time))
 
-    def octave(time) = (@unsteadiness.tilt(time) + @shaking.push(time)) / OCTAVE
+    private def cents(time) = [@scoop, @unsteadiness, @shaking].sum { it.cents(time) }
+
+    private def loudness(time) = @unsteadiness.loudness(time) + @shaking.push(time)
+
+    private def octave(time) = (@unsteadiness.tilt(time) + @shaking.push(time)) / OCTAVE
   end
 
   private_constant :Touch

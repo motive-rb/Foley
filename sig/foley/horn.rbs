@@ -56,6 +56,7 @@ module Foley
   # | The end | Every harmonic falls in a straight line over the `release`. | The higher a harmonic is, the sooner it dies, so the note gets duller. |
   # | The pitch | It's the one you give. | It starts about 5 to 35 cents flat, gets there within 0.08 seconds, and then strays by about 6 cents. A semitone has 100. |
   # | The loudness and the brightness | They're what the breath makes them. | Each strays by itself: the loudness by about half a decibel, and the brightness by about as much for each octave above the pitch. |
+  # | The harmonics | They keep their balance. | Each also gets louder and quieter by itself, the first by about a quarter of a decibel and the sixteenth by about 1. |
   # | Breath, or the bow | There's none. | There's a little noise, loudest at the start. |
   #
   # The seed and the variation choose how a note strays, so the same take gives the
@@ -74,8 +75,10 @@ module Foley
   # [Physical Correlates of Brass-Instrument Tones](https://doi.org/10.1121/1.1910710),
   # and how far it strays from
   # [18 brass players](https://pmc.ncbi.nlm.nih.gov/articles/PMC13175724/) and
-  # [eight singers](https://www.speech.kth.se/qpsr/1989/1989_30_3_001-014.pdf). The
-  # noise goes by no measurement.
+  # [eight singers](https://www.speech.kth.se/qpsr/1989/1989_30_3_001-014.pdf). How
+  # far each harmonic moves by itself was measured for Foley, in the
+  # [University of Iowa's recordings](https://theremin.music.uiowa.edu/MIS.html) of
+  # brass, woodwinds, and strings. The noise goes by no measurement.
   #
   # ## A shake and a lean
   #

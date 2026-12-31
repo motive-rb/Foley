@@ -21,11 +21,13 @@ module Foley
 
     def bent(cents) = with(pitch: pitch * Cents.factor(cents))
 
-    def scaled(factor) = with(loudnesses: loudnesses.map { it * factor })
+    def weighted = with(loudnesses: loudnesses.map.with_index(1) { |loudness, number| loudness * yield(number) })
+
+    def scaled(factor) = weighted { factor }
 
     def louder(decibels) = scaled(Decibels.factor(decibels))
 
-    def tilted(octave) = with(loudnesses: loudnesses.map.with_index(1) { |loudness, number| loudness * (number ** octave) })
+    def tilted(octave) = weighted { it ** octave }
   end
 
   private_constant :Note
