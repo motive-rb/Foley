@@ -19,7 +19,7 @@ What you get for it is this. You can hold two versions of a mix at once and ask 
 
 ## A take is a performance
 
-To get samples, you need two facts that the description doesn't have: how many samples there are in a second, and what the chance in it comes out as. Those two, a rate and a seed, are a `Take`.
+To get samples, you need two facts that the description doesn't have: how many samples there are in a second, and what the chance in it comes out as. Those two, a rate and [a seed](seeds-and-variations.md), are a [`Take`](https://foley.setdef.com/docs/Foley/Take.html).
 
 ```mermaid
 flowchart LR
@@ -29,13 +29,13 @@ flowchart LR
     C -->|encoded| W[Bytes of a WAVE file]
 ```
 
-On the left of `record`, there are only descriptions, and nothing takes any time. On the right, there are samples, and that's where the work is. A program that seems slow is slow at that one arrow.
+On the left of `record`, there are only descriptions, which take hardly any time to make. On the right, there are samples, and that's where the work is. A program that seems slow is slow at that one arrow, which is where [to look for speed](../how-to/render-faster.md).
 
 Keeping the two apart means that a description can be rendered in more than one way: at a low rate while you're trying things, and at a high one when you're done, or with ten seeds, to choose the best rain.
 
 ## A voice is what's in between
 
-While a sound is rendered, something has to remember where it is: how far a string has swung, or what went through the filter last. A description can't, since the same kick may be playing in five places. So Foley makes a voice from it, which remembers, and which is thrown away at the end. You only meet a `Voice` when you write a sound that needs one.
+While a sound is rendered, something has to remember where it is: how far a string has swung, or what went through the filter last. A description can't, since the same kick may be playing in five places. So Foley makes a voice from it, which remembers, and which is thrown away at the end. You only meet a [`Voice`](https://foley.setdef.com/docs/Foley/Voice.html) when you [write a sound that needs one](../how-to/write-an-instrument.md#remember-what-came-before).
 
 How long a voice lasts is settled before it starts. This is why every sound in Foley has an end, the wind included, and why a filtered sound stops when the sound does, though a filter might ring on a little.
 
@@ -51,6 +51,6 @@ The price is that Foley isn't an instrument that you can jam on. You change a nu
 
 Ruby isn't what most people would choose for this. A synthesizer in C renders the same sound in far less time.
 
-But a description in Ruby can use all of Ruby. A melody is an Array, a drum pattern is a loop, and an instrument is a class with one method. If Foley's instruments were in C, then yours, in Ruby, would be the slow ones, and you couldn't open one of Foley's to see how it's done. Here they're all the same kind of thing. It also installs anywhere that Ruby runs, with nothing to compile.
+But a description in Ruby can use all of Ruby. A melody is an Array, a drum pattern is a loop, and an instrument is a class with one method. If Foley's instruments were in C, then yours, in Ruby, would be the slow ones, and you couldn't open one of Foley's to see how it's done. Here they're all the same kind of thing. Foley also installs anywhere that Ruby runs, with nothing to compile.
 
-Whether that's a good trade depends on you. For a minute of music, rendered now and then, it's a matter of seconds. For an hour of an orchestra, it's the wrong tool.
+Whether that's a good trade depends on you. For a minute of music, rendered now and then, you wait about a minute. For an hour of an orchestra, it's the wrong tool.

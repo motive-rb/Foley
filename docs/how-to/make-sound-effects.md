@@ -22,7 +22,7 @@ end
 def filter(kind, pitch, q = 0.7) = Foley::Filter.new(kind, pitch, q)
 ```
 
-The `peak` brings each file to the same height, however loud the recipe is by itself. On a desk, set the `gain` of each play by ear.
+The `peak` brings each file to the same height, however loud the recipe is by itself. On a desk, [set the `gain`](balance-a-mix.md#set-the-gains) of each play by ear.
 
 ## Buttons, coins, and lasers
 
@@ -222,7 +222,7 @@ write("heartbeat", pair.over(pair.delayed(1.0)))
 
 ## Make a recipe yours
 
-Change one number at a time, and listen after each.
+Change one number at a time, and [listen after each](hear-a-sound.md). [What a sound is made of](../explanation/what-a-sound-is-made-of.md) has the reasons behind this table.
 
 | To make it | Change |
 | - | - |
@@ -232,6 +232,6 @@ Change one number at a time, and listen after each.
 | Softer, or behind a wall | Put it `through` a `:lowpass` filter, at 300 to 1,000 hertz |
 | Ring for longer | Lower a `decay`, or raise a `ring` or a `fall`. Raise the `length` too, to about 5 times the `ring` or the `fall`, or the sound ends with a click |
 | Rounder, with less noise | Turn the noise down, with `noise` or `shaped` |
-| Different each time | Give each play another `variation` |
+| Different each time | [Give each play another `variation`](vary-repeated-sounds.md) |
 
-When one sound isn't enough, add what's missing with `over`, or put what comes next after it with `followed_by`. Two sounds of the same class, such as two `Burst`s, have the same noise, so call `varied(1)` on one of them.
+When one sound isn't enough, add what's missing with `over`, or put what comes next after it with `followed_by`. Two sounds of the same class, such as two [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html)s, have the same noise, so [call `varied(1)`](vary-repeated-sounds.md#vary-the-parts-of-one-sound) on one of them.

@@ -7,11 +7,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 In this tutorial we'll write a Ruby program that makes four and a half seconds of music: a kick drum, a snare, hi-hats, and a bass line, playing in a small room. It ends up about 40 lines long, and every sound in it comes from numbers that you can change.
 
-You need Ruby 4.0 or later, and headphones if you have them. A laptop's speakers can hardly play notes as low as a kick drum's.
+If you get stuck, ask on [the forum](https://forum.setdef.com/c/motive). You need Ruby 4.0 or later, and headphones if you have them. A laptop's speakers can hardly play notes as low as a kick drum's.
 
 ## Install Foley
 
-Install the gem, and make a folder to work in:
+Install the gem, and make a folder to work in. If anything goes wrong, [the guide to installing Foley](../how-to/install-foley.md) has the usual causes:
 
 ```sh
 gem install foley
@@ -92,7 +92,7 @@ Run it, and look at what it prints:
 
 The file is four and a half seconds of silence. We told the desk to play eight kicks, and it has none.
 
-This surprises almost everyone once. A desk never changes. `play` gives you *another* desk, with one more sound on it, and we threw each of those away. So keep it: write `desk =` in front.
+This surprises almost everyone once. [A desk never changes](../explanation/descriptions-and-takes.md#a-sound-is-a-value). `play` gives you *another* desk, with one more sound on it, and we threw each of those away. So keep it: write `desk =` in front.
 
 ```ruby
 8.times do |beat|
@@ -155,7 +155,7 @@ A hat is noise, and the seed in our `take` chose that noise. To give each play o
   desk = desk.play(:hats, hat, at: time + 0.25, variation: (beat * 2) + 1)
 ```
 
-Listen again. The change is small, and the hats now sound struck, one by one. Run the program as often as you like: they differ from each other, but the file is the same every time, because the seed and the variations are.
+Listen again. The change is small, and the hats now sound struck, one by one. Run the program as often as you like: they differ from each other, but the file is the same every time, because the seed and the variations are. [Why that works](../explanation/seeds-and-variations.md) is a story for later.
 
 ## Add a bass line
 
@@ -253,4 +253,4 @@ File.binwrite("beat.wav", Foley::Wave.new(clips, rate: 48_000, peak: -1.0).encod
 
 You've made four instruments out of numbers, played them in time, and mixed them in a room, in stereo. Change a note, a gain, or a drum, and run it again. It's yours.
 
-You should now be comfortable describing a sound, changing one with `with`, and putting sounds on a desk. Next, in "Score a scene", we'll build sounds out of other sounds, and time them to a story.
+You should now be comfortable describing a sound, changing one with `with`, and putting sounds on a desk. Next, in [Score a scene](score-a-scene.md), we'll build sounds out of other sounds, and time them to a story.

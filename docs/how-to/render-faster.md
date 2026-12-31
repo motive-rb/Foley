@@ -27,7 +27,7 @@ The files are the same with it and without it.
 
 - **Hear one part.** `desk.only(:horns).record(take)` leaves out the rest.
 - **Hear the start.** `desk.with(seconds: 4.0)` renders nothing past 4 seconds.
-- **Use a lower rate for drafts.** A `Take` with a `rate` of 24,000 takes half as long. It loses everything above 12,000 hertz, a room sounds twice as large, and noise comes out different, so use the real rate before you judge a sound.
+- **Use a lower rate for drafts.** A [`Take`](https://foley.setdef.com/docs/Foley/Take.html) with a `rate` of 24,000 takes half as long. It loses everything above 12,000 hertz, a room sounds twice as large, and noise comes out different, so use the real rate before you judge a sound.
 
 ## Keep what hasn't changed
 
@@ -47,7 +47,7 @@ def render(desk, take)
 end
 ```
 
-Change one part of the desk, call `render` again with the same take, and only that part is rendered. This works because equal desks are equal keys, so any class of yours that's in a desk has to be a `Data` or a `Struct`, or have an `eql?` and a `hash`.
+Change one part of the desk, call `render` again with the same take, and only that part is rendered. This works because equal desks are equal keys, so any [class of yours](write-an-instrument.md) that's in a desk has to be a `Data` or a `Struct`, or have an `eql?` and a `hash`.
 
 ## Render the strips side by side
 
@@ -66,23 +66,23 @@ It helps as far as your strips take equally long. One slow strip still takes as 
 
 ## Spend less on each sound
 
-This is about how long a second of each takes, next to a second of a `Kick`:
+This is about how long a second of each takes, next to a second of a [`Kick`](https://foley.setdef.com/docs/Foley/Kick.html):
 
 | Sound | Times a `Kick` |
 | - | - |
-| `Hat`, `Air`, `Hit`, `Crash`, `Tone`, `Pluck`, `Thump`, `Bass` | 0.5 to 1 |
-| `Burst`, `Bell`, `Scrape`, `Pad` | 1 to 1.5 |
-| `Twang`, `Slide` | 3 |
-| `Horn` with 4 harmonics, `Metal` with 3 partials | 5 |
-| `Swish` | 7 |
+| [`Hat`](https://foley.setdef.com/docs/Foley/Hat.html), [`Air`](https://foley.setdef.com/docs/Foley/Air.html), [`Hit`](https://foley.setdef.com/docs/Foley/Hit.html), [`Crash`](https://foley.setdef.com/docs/Foley/Crash.html), [`Tone`](https://foley.setdef.com/docs/Foley/Tone.html), [`Pluck`](https://foley.setdef.com/docs/Foley/Pluck.html), [`Thump`](https://foley.setdef.com/docs/Foley/Thump.html), [`Bass`](https://foley.setdef.com/docs/Foley/Bass.html) | 0.5 to 1 |
+| [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html), [`Bell`](https://foley.setdef.com/docs/Foley/Bell.html), [`Scrape`](https://foley.setdef.com/docs/Foley/Scrape.html), [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html) | 1 to 1.5 |
+| [`Twang`](https://foley.setdef.com/docs/Foley/Twang.html), [`Slide`](https://foley.setdef.com/docs/Foley/Slide.html) | 3 |
+| [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) with 4 harmonics, [`Metal`](https://foley.setdef.com/docs/Foley/Metal.html) with 3 partials | 5 |
+| [`Swish`](https://foley.setdef.com/docs/Foley/Swish.html) | 7 |
 | `Horn` with 40 harmonics | 12 |
-| `Mouth` | 14 to 20, and more the lower it sings |
+| [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) | 14 to 20, and more the lower it sings |
 | `Horn` with 5 players | 20 |
 
 A filter adds 0.6, and one that moves 1.5. A room adds 4 for each second of the mix, however much is in it.
 
 - **Give a `Horn` fewer harmonics,** or fewer `players`. Three sound nearly as full as five.
-- **Reuse a slow sound.** Record it to a clip once, and play the clip as often as you like. Every play is then exactly alike.
+- **Reuse a slow sound.** Record it to a clip once, and play the clip as often as you like. Every play is then exactly alike, so [vary something else](vary-repeated-sounds.md#move-the-settings-a-little).
 
   ```ruby
   take = Foley::Take.new(rate: 48_000, seed: 42)
@@ -91,4 +91,4 @@ A filter adds 0.6, and one that moves 1.5. A room adds 4 for each second of the 
   desk = Foley::Desk.new(seconds: 4.0)
   4.times { |bar| desk = desk.play(:horns, chord, at: bar * 1.0, gain: 0.2) }
   ```
-- **Measure once.** `Level#loudness` and `Level#peak` go through the whole mix. Keep the answer, and leave measuring out of drafts.
+- **Measure once.** [`Level#loudness`](https://foley.setdef.com/docs/Foley/Level.html#method-i-loudness) and [`Level#peak`](https://foley.setdef.com/docs/Foley/Level.html#method-i-peak) go through the whole mix. Keep the answer, and leave measuring out of drafts.

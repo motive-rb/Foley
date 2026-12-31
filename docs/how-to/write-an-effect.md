@@ -83,16 +83,16 @@ knocks = Echo.new(sound: kick, seconds: 0.2, repeat: 0.5, tail: 1.5)
 desk = Foley::Desk.new(seconds: 3.0).play(:kick, knocks, at: 0.5)
 ```
 
-- **`Foley::Delay`** remembers as many samples as you say. For each sample, read it, and then write to it.
+- **[`Foley::Delay`](https://foley.setdef.com/docs/Foley/Delay.html)** remembers as many samples as you say. For each sample, read it, and then write to it.
 - **`voice.at(index)`** is 0.0 once the sound is over, so the echo can go on asking.
-- **`lead`** passes on which moment lands, in case the sound inside has one.
+- **`lead`** passes on [which moment lands](land-on-a-cue.md), in case the sound inside has one.
 - **`repeat`** is how much of each echo comes back. At 1 or more, it never dies away.
 
-Now it's a description too. You can play it, filter it, or put another `Echo` around it.
+Now it's [a description](../explanation/descriptions-and-takes.md) too. You can play it, filter it, or put another `Echo` around it.
 
 ## Use a filter of another shape
 
-`Filter` has a lowpass, a highpass, and a bandpass. For others, such as a notch or a shelf, look up the filter's gains, and give them to a running filter. The [Audio EQ Cookbook](https://www.w3.org/TR/audio-eq-cookbook/) has the formulas.
+[`Filter`](https://foley.setdef.com/docs/Foley/Filter.html) has a lowpass, a highpass, and a bandpass. For others, such as a notch or a shelf, look up the filter's gains, and give them to a running filter. The [Audio EQ Cookbook](https://www.w3.org/TR/audio-eq-cookbook/) has the formulas.
 
 This notch takes out one pitch, such as the hum of a power line in a recording:
 

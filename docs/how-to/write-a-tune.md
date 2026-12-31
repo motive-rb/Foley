@@ -18,11 +18,11 @@ BEAT = 60.0 / 96 # 96 beats a minute, in seconds.
 MELODY = [["E4", 1], ["G4", 1], ["A4", 1.5], ["G4", 0.5], ["E4", 1], [nil, 1], ["D4", 2]]
 ```
 
-A name is a capital letter, then `#` for a sharp or `b` for a flat, then the octave, as in `"F#3"` or `"Bb4"`. Middle C is `"C4"`. `Foley.hertz` turns a name into a frequency, which is what an instrument's `pitch` takes.
+A name is a capital letter, then `#` for a sharp or `b` for a flat, then the octave, as in `"F#3"` or `"Bb4"`. Middle C is `"C4"`. [`Foley.hertz`](https://foley.setdef.com/docs/Foley.html#method-c-hertz) turns a name into a frequency, which is what an instrument's `pitch` takes.
 
 ## Play them one after another
 
-Describe the instrument once, and use `with` for each note. Keep the time as you go:
+Choose one from [the instruments](../reference/instruments.md), describe it once, and use `with` for each note. Keep the time as you go:
 
 ```ruby
 string = Foley::Twang.new(pitch: 440.0, bright: 0.7, place: 0.2, ring: 0.8, length: 2.5)
@@ -37,11 +37,11 @@ end
 
 Three things in there are easy to miss:
 
-- **The `variation`** gives each note a different pluck. Without it, they all start with the same noise.
+- **The `variation`** gives each note [a different pluck](vary-repeated-sounds.md). Without it, they all start with the same noise.
 - **The desk is longer than the tune,** by the 2.5 seconds that the last note rings for. A sound that's still going when the desk ends is cut off.
 - **The notes overlap.** A plucked string rings on while the next one starts, as on a guitar.
 
-An instrument that holds its note, such as a `Horn`, a `Bass`, or a `Pad`, stops when its `length` says. Give each note the length of its beats:
+An instrument that holds its note, such as a [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html), a [`Bass`](https://foley.setdef.com/docs/Foley/Bass.html), or a [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html), stops when its `length` says. Give each note the length of its beats:
 
 ```ruby
 horn = Foley::Horn.new(pitch: 220.0, harmonics: [0.5, 0.4, 0.25, 0.15], breath: 0.7, attack: 0.05, release: 0.1, length: 1.0)
@@ -51,7 +51,7 @@ horn.with(pitch: Foley.hertz(note), length: beats * BEAT)
 
 ## Add a bass and chords
 
-Give each part a strip, so that you can balance them later. A `Pad` plays a whole chord, and its notes add up, so its gain is low:
+Give each part a strip, so that you can [balance them later](balance-a-mix.md). A `Pad` plays a whole chord, and its notes add up, so its gain is low:
 
 ```ruby
 CHORDS = [%w[E3 G3 B3], %w[D3 F#3 A3]]
@@ -83,7 +83,7 @@ Use a number below 0 to go down.
 
 ## Check the tuning
 
-A note can come out wrong in a sound that you built yourself. `Foley.cents` measures how far a recording is from the pitch that you meant. There are 100 cents in a semitone, and few listeners notice less than 5.
+A note can come out wrong in [a sound that you built yourself](write-an-instrument.md). [`Foley.cents`](https://foley.setdef.com/docs/Foley.html#method-c-cents) measures how far a recording is from the pitch that you meant. There are 100 cents in a semitone, and few listeners notice less than 5.
 
 Record the melody alone, and measure one note of it, here the first:
 

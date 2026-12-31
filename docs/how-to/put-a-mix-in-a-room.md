@@ -75,7 +75,7 @@ Give a small share, or none, to these:
 
 ## Leave a room
 
-A `share` can move, so a sound can walk away. This one needs [DopeSheet](https://github.com/motive-rb/DopeSheet), or a class of yours with an `at` method:
+A `share` [can move](change-a-sound-while-it-plays.md#move-a-whole-strip), so a sound can walk away. This one needs [DopeSheet](https://github.com/motive-rb/DopeSheet), or a class of yours with an `at` method:
 
 ```ruby
 require "dope_sheet"

@@ -11,7 +11,7 @@ Noise is chance: white noise is one random number after another. A player is cha
 
 A computer's random numbers aren't random. They come from a formula that starts from a number, the seed, and goes on in a way that looks like chance. Start from the same seed, and you get the same numbers.
 
-So a `Take` with a seed of 42 has a certain rain in it. The rain sounds as random as any other. But it's *that* rain, tomorrow as well, and on another computer. If you like it, you have it. If you don't, try 43.
+So a [`Take`](https://foley.setdef.com/docs/Foley/Take.html) with a seed of 42 has a certain rain in it. The rain sounds as random as any other. But it's *that* rain, tomorrow as well, and on another computer. If you like it, you have it. If you don't, try 43.
 
 For someone who composes in code, this is worth a lot. When you change the bass and render again, the rain stays as it was, so if the mix sounds better, that was the bass.
 
@@ -27,7 +27,7 @@ There's a cost, and you'll meet it. Two hats are the same noise. Two bursts on t
 
 So you say which one you mean. A `variation` is a number that you give to a play: this is hat 7. It has other noise than hat 6, and it will still be hat 7 when there's another hat in front of it.
 
-Drum machines had the same trouble in the 1980s. They played one recording of a snare, over and over, and a fast roll sounded like a machine gun. Samplers now store several recordings of each drum, and take them in turn, which is called round robin. A variation does the same job, with as many recordings as there are numbers.
+Drum machines had the same trouble in the 1980s. They played one recording of a snare, over and over, and a fast roll sounded like a machine gun. Samplers now store several recordings of each drum, and take them in turn, which is called round robin. A variation does the same job, with as many recordings as there are numbers. [How to vary repeated sounds](../how-to/vary-repeated-sounds.md) has the practice.
 
 ## What a player adds
 
@@ -35,9 +35,9 @@ Repeated noise isn't the only thing that gives a machine away. Hold one note on 
 
 The person's note is a mess, if you look closely. It starts a little flat, slides up, goes past, and settles. Its loudness drifts. The high harmonics arrive late, because it takes a moment for a column of air to get going, and at the end they're the first to go. There's breath in it. No single one of these is something that you'd notice, but you notice when none of them is there.
 
-Foley's `Horn` and `Mouth` do all of that unless you turn it off, and `human` says how much. At 1, it's a good player. At 0, the note is exact, and that's sometimes what you want: an organ, an alarm, a robot. The size of each effect comes from what people have measured in players, such as a pitch that wanders by about 6 cents.
+Foley's [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) and [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) do all of that unless you turn it off, and `human` says how much. At 1, it's a good player. At 0, the note is exact, and that's sometimes what you want: an organ, an alarm, a robot. The size of each effect comes from what people have measured in players, such as a pitch that wanders by about 6 cents.
 
-A `Shake` is the one part of this that a player does on purpose. Even there, no two turns are alike when somebody `human` does it.
+A [`Shake`](https://foley.setdef.com/docs/Foley/Shake.html) is the one part of this that a player does on purpose. Even there, no two turns are alike when somebody `human` does it.
 
 A section is more of the same. Five violins don't sound like one violin, five times as loud. Each is slightly out of tune with the others, starts at a slightly different moment, and wanders by itself, and the blur is the sound of a section. That's what `players` does, and why turning a `gain` up can't.
 
@@ -49,4 +49,4 @@ The same seed doesn't always mean the same sound.
 
 - **Another rate is another sound.** At 44,100 samples a second, the same random numbers are spread over a different stretch of time, so noise from the same seed isn't the same noise.
 - **The name of a class matters.** If you write an instrument with noise and rename it, its noise changes.
-- **A new version of Foley can sound different.** Instruments get better, and a better one isn't the same. The seed settles the chance, and the version settles the rest. If a sound has to stay as it is, keep the file, or keep the version.
+- **A new version of Foley can sound different.** Instruments get better, and a better one isn't the same. The seed settles the chance, and the version settles the rest. If a sound has to stay as it is, keep the file, or keep the version, and [let a test watch it](../how-to/catch-a-change.md).

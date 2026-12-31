@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to hear a sound while you work on it
 
-Foley writes files, and doesn't play them. This guide shows you how to get from a change to your ears with one command.
+Foley writes files, and [doesn't play them](../explanation/descriptions-and-takes.md#why-foley-doesnt-play-aloud). This guide shows you how to get from a change to your ears with one command.
 
 ## Play a file
 
@@ -21,7 +21,7 @@ So this renders and plays, on macOS:
 ruby --yjit beat.rb && afplay beat.wav
 ```
 
-Most editors can run a command each time that you save. Give yours this one.
+Most editors can run a command each time that you save. Give yours this one. If the wait gets long, see [how to render faster](render-faster.md).
 
 ## Play from irb
 

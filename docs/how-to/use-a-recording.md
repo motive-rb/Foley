@@ -11,7 +11,7 @@ Before you publish a recording that somebody else made, check that its license l
 
 ## Read the file
 
-Install the gem with `gem install wavefile`. Then read the file as numbers from -1 to 1, in one channel, and make a `Clip` of them:
+Install the gem with `gem install wavefile`. Then read the file as numbers from -1 to 1, in one channel, and make a [`Clip`](https://foley.setdef.com/docs/Foley/Clip.html) of them:
 
 ```ruby
 require "foley"
@@ -55,7 +55,7 @@ def cut(clip, from, to, take) = Foley::Clip.new(clip.levels[take.round(from)...t
 slam = cut(door, 0.5, 1.2, take)
 ```
 
-A clip has the methods of every other sound, so you can filter it, turn it around, or lay something over it. If what matters isn't its start, say what does with `landing`:
+A clip has the methods of every other sound, so you can filter it, turn it around, or lay something over it. If what matters isn't its start, [say what does with `landing`](land-on-a-cue.md#say-which-moment-lands):
 
 ```ruby
 low = Foley::Thump.new(pitch: 60.0, drop: 0.4, glide: 0.05, fall: 0.1, attack: 0.002, length: 0.5)
@@ -66,7 +66,7 @@ desk = Foley::Desk.new(seconds: 3.0).play(:door, heavy, at: 1.0, gain: 0.5)
 
 ## Keep a recording in stereo
 
-A `Clip` has one channel. Read a stereo file as two clips, and play one all the way to each side. A sound panned to one side is 3 decibels louder there, so turn both down by as much:
+A `Clip` has one channel. Read a stereo file as two clips, and play one all the way to each side. A sound panned to one side is [3 decibels louder there](../reference/units.md#place), so turn both down by as much:
 
 ```ruby
 pairs, = read("street.wav", :stereo)

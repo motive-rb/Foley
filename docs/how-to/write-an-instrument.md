@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to write an instrument
 
-When none of Foley's instruments is the one that you need, write a class. It goes wherever theirs do. This guide shows you which of three kinds to write, and how.
+When none of [Foley's instruments](../reference/instruments.md) is the one that you need, write a class. It goes wherever theirs do. This guide shows you which of three kinds to write, and how.
 
 | Write | When the level at a moment depends on |
 | - | - |
@@ -13,7 +13,7 @@ When none of Foley's instruments is the one that you need, write a class. It goe
 | [An instrument with noise](#add-noise) | The time, and noise, as for a drum or a shaker |
 | [A sound with a voice](#remember-what-came-before) | The levels before it, as for a string or a filter |
 
-Before you start, try to get there with the methods that sounds have, such as `over`, `through`, and `shaped`. They cover most of what people want, and they're less to write.
+Before you start, try to get there with the methods that sounds have, such as `over`, `through`, and `shaped`. They cover most of what people want, and they're less to write. The [recipes](make-sound-effects.md) show how far they go.
 
 ## Write an instrument
 
@@ -37,7 +37,7 @@ clip = Foley::Clip.record(whistle, take)
 File.binwrite("whistle.wav", Foley::Wave.new([clip], rate: 48_000, peak: -3.0).encoded)
 ```
 
-- **`Foley::Curve`** has the shapes that most instruments are made of: `sine`, `rise`, `decay`, `fall`, and `release`. Here, the tone rises over 30 milliseconds and falls silent over its last 80. A sound that starts or stops at once clicks.
+- **[`Foley::Curve`](https://foley.setdef.com/docs/Foley/Curve.html)** has the shapes that most instruments are made of: `sine`, `rise`, `decay`, `fall`, and `release`. Here, the tone rises over 30 milliseconds and falls silent over its last 80. A sound that starts or stops at once clicks.
 - **`include Foley::Timed`** adds the methods of a sound, such as `delayed` and `through`. A desk and a clip can play your class without it.
 
 The class can now do all that Foley's can:
@@ -48,7 +48,7 @@ desk = Foley::Desk.new(seconds: 2.0)
   .play(:whistles, whistle.with(pitch: 1600.0).delayed(0.1), at: 0.6)
 ```
 
-For tones that ring and die away, add up `Foley::Ringer`s, one for each tone:
+For tones that ring and die away, add up [`Foley::Ringer`](https://foley.setdef.com/docs/Foley/Ringer.html)s, one for each tone:
 
 ```ruby
 class Glass < Data.define(:length)
@@ -64,7 +64,7 @@ end
 
 ## Add noise
 
-Add a `source`, which returns the kind of noise: `Foley::WhiteNoise`, or `Foley::Hiss`, which has less of the lows. Foley then calls `level` with the time and the noise there:
+Add a `source`, which returns the kind of noise: [`Foley::WhiteNoise`](https://foley.setdef.com/docs/Foley/WhiteNoise.html), or [`Foley::Hiss`](https://foley.setdef.com/docs/Foley/Hiss.html), which has less of the lows. Foley then calls `level` with the time and the noise there:
 
 ```ruby
 class Shaker < Data.define(:decay, :length)
@@ -81,11 +81,11 @@ shaker = Shaker.new(decay: 40.0, length: 0.15)
 > [!WARNING]
 > Take your noise from `drawn`, and never from Ruby's `rand`. With `rand`, the sound is another one each time that you render, and neither the seed nor a variation has any effect on it.
 
-The noise goes by the name of the class. So give each class a name by assigning it to a constant, or all of your unnamed classes get the same noise.
+The noise [goes by the name of the class](../explanation/seeds-and-variations.md#a-stream-for-each-class). So give each class a name by assigning it to a constant, or all of your unnamed classes get the same noise.
 
 ## Remember what came before
 
-Some sounds feed on themselves. In a plucked string, each level is made of two from one swing earlier. For those, write a `voice`, which takes the take and returns a `Foley::Voice`: how many samples there are, and what gives each one.
+Some sounds feed on themselves. In a plucked string, each level is made of two from one swing earlier. For those, write a `voice`, which takes the take and returns a [`Foley::Voice`](https://foley.setdef.com/docs/Foley/Voice.html): how many samples there are, and what gives each one.
 
 ```ruby
 Harp = Data.define(:pitch, :length) do

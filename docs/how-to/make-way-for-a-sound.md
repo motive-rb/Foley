@@ -55,7 +55,7 @@ desk = Foley::Desk.new(seconds: 6.0)
   .play(:voice, voice, at: 2.0, gain: 0.5)
 ```
 
-- **`delayed(2.0)`** is there because a strip's settings go by the time of the mix. The voice plays 2 seconds in, so the recording that the music follows has to have it there too.
+- **`delayed(2.0)`** is there because [a strip's settings go by the time of the mix](../explanation/time-and-cues.md#two-clocks). The voice plays 2 seconds in, so the recording that the music follows has to have it there too.
 - **`over`** is how long a stretch each answer counts. At 0.3 seconds, the music follows phrases, and not each wobble.
 - **`between(0.15, 0.03)`** is the music's gain when the voice is silent, and when it's at full scale.
 - **`scaled(3.0)`** makes the followed copy louder, so that the music gets most of the way down. Nobody hears the copy.
@@ -83,4 +83,4 @@ Start the turn before the other sound does. Music that's already down when the f
 
 - **`KeyError` when you record** means that the desk doesn't have the strip that you named with `under`. Check its spelling.
 - **`ArgumentError` when you record** means that a strip has `dips` and no `under`.
-- **The dip is in the wrong place** when a sound on the other strip has a `landing`. The strip is at its lowest when that sound lands, which can be later than when it starts.
+- **The dip is in the wrong place** when a sound on the other strip [has a `landing`](land-on-a-cue.md#say-which-moment-lands). The strip is at its lowest when that sound lands, which can be later than when it starts.

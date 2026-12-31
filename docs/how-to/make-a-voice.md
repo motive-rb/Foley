@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to make a voice
 
-This guide shows you how to make a person, a creature, or a robot that sings, sighs, or growls. `Mouth` makes vowels. It can't make consonants, so it can't say words.
+This guide shows you how to make a person, a creature, or a robot that sings, sighs, or growls. [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html) makes vowels. It can't make consonants, so it can't say words.
 
 ## Sing a note
 
@@ -70,7 +70,7 @@ monster = bear.over(bear.with(pitch: 38.0, size: 2.2).varied(1))
 
 ## Make a choir
 
-A `Mouth` is one singer. Put several on a desk, each with another variation, a slightly different size, and a different place:
+A `Mouth` is one singer. Put several on a desk, each with [another variation](vary-repeated-sounds.md), a slightly different size, and a different place:
 
 ```ruby
 desk = Foley::Desk.new(seconds: 4.0)
@@ -82,7 +82,7 @@ end
 
 ## Make a robot
 
-With a `human` of 0, the pitch and the loudness are exact, and that alone sounds like a machine. Move the pitch in steps instead of glides, and it's a robot:
+With a `human` of 0, [the pitch and the loudness are exact](../explanation/seeds-and-variations.md#what-a-player-adds), and that alone sounds like a machine. Move the pitch in steps instead of glides, and it's a robot:
 
 ```ruby
 robot = Foley::Mouth.new(pitch: { 0.0 => 110.0, 0.3 => 110.0, 0.301 => 147.0, 0.6 => 147.0, 0.601 => 98.0 }, vowel: { 0.0 => :eh, 0.3 => :oh, 0.6 => :ee }, attack: 0.005, release: 0.02, length: 0.9, human: 0)
@@ -90,6 +90,6 @@ robot = Foley::Mouth.new(pitch: { 0.0 => 110.0, 0.3 => 110.0, 0.301 => 147.0, 0.
 
 ## If it's too loud, or too slow
 
-A human voice can go past full scale, so give each play a `gain` of about 0.5, or write the file with a `peak`.
+A human voice can go past full scale, so give each play a `gain` of about 0.5, or write the file with [a `peak`](reach-a-loudness.md#if-you-only-need-it-loud-enough).
 
 Low voices take longest to render, and small mouths longer than large ones, since both have more harmonics to work out. Work on a voice with a `length` of a second, and make it as long as it should be at the end.

@@ -17,7 +17,7 @@ Editors who cut sound to picture deal with this by eye: they slide the clip unti
 
 ## Landing
 
-In Foley, you can say which moment of a sound matters. `landing(0.1)` means that a tenth of a second in is the point. From then on, the desk's `at` is about that moment, and the sound starts however much earlier it has to.
+In Foley, you can [say which moment of a sound matters](../how-to/land-on-a-cue.md). `landing(0.1)` means that a tenth of a second in is the point. From then on, the desk's `at` is about that moment, and the sound starts however much earlier it has to.
 
 What makes this useful is that the sound keeps its moment. Filter the scissors, lay a click over them, record them to a clip, and it's still the snip that lands. The knowledge is in the sound, where someone who knows about scissors put it, and not in the score, where someone else would have to remember it.
 
@@ -27,7 +27,7 @@ Musicians will recognize this. A bow takes time to get a string going, so a good
 
 ## Two clocks
 
-A setting that moves has a number for each time, so it matters where time 0 is. There are two answers, and Foley uses each where it makes sense.
+A setting that moves has a number for each time, so it matters where time 0 is. There are two answers, and Foley uses each where it makes sense. The reference has [a table of which setting goes by which](../reference/settings-that-move.md).
 
 **A sound's clock starts when the sound does.** A gong that swells and fades does so in its own time, whether it's struck at 2 seconds or at 40. So whatever is part of one sound goes by this clock: its pitch, a filter around it, and the gain and the pan of its play.
 
@@ -35,7 +35,7 @@ A setting that moves has a number for each time, so it matters where time 0 is. 
 
 If you mix them up, nothing fails. A fade that you meant for 12 seconds into the mix, given to a play, waits for that sound to be 12 seconds old, and most sounds never are. When something that moves seems to do nothing, ask which clock it's on.
 
-They meet in one place. When a strip follows the loudness of another sound, as music does under a voice, the strip is on the mix's clock, and a recording of the voice is on the voice's. That's why the recording has to be delayed to where the voice plays.
+They meet in one place. When a strip follows the loudness of another sound, as music does [under a voice](../how-to/make-way-for-a-sound.md#follow-a-voice), the strip is on the mix's clock, and a recording of the voice is on the voice's. That's why the recording has to be delayed to where the voice plays.
 
 ## How fine time is
 

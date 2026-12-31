@@ -9,7 +9,7 @@ Services and broadcasters ask for sound at a certain loudness, so that nobody ha
 
 ## Find the target
 
-A target has two numbers: a loudness in LUFS, and a ceiling for the peaks in dBTP. Use those of whoever plays your file. These are three that publish theirs:
+A target has two numbers: [a loudness in LUFS, and a ceiling for the peaks in dBTP](../explanation/loudness-and-peaks.md). Use those of whoever plays your file. These are three that publish theirs:
 
 | For | Loudness | Peak |
 | - | - | - |
@@ -70,17 +70,17 @@ To get louder without passing the peak, Foley turns the mix down for a moment ar
 - **Ask for less,** such as the number in the message.
 - **Tame the peaks yourself.** Find the strip that has them, by measuring each with `desk.only`, and turn it down, or make its attack softer.
 
-`silence can't be brought to a loudness` means that nothing in the clips is louder than -70 LUFS. Check that you kept the desk that `play` returned.
+`silence can't be brought to a loudness` means that nothing in the clips is louder than -70 LUFS. Look for the cause under [silence](fix-what-you-hear.md#silence).
 
 ## If quiet scenes come up too much
 
-In a scene that's mostly quiet, with a few loud moments, `reaching` raises the quiet by more than you'd expect. In a hush with three knocks on a door, brought from -21 to -14 LUFS, the hush came up by 8 decibels while the knocks were held down.
+In a scene that's mostly quiet, with a few loud moments, `reaching` [raises the quiet by more than you'd expect](../explanation/loudness-and-peaks.md#turning-up-and-pressing-down). In a hush with three knocks on a door, brought from -21 to -14 LUFS, the hush came up by 8 decibels while the knocks were held down.
 
 To keep the distance between quiet and loud, turn the whole mix up by one amount, and take whatever loudness that gives.
 
 ## If you only need it loud enough
 
-Give `Wave` a `peak`. It turns the whole mix up or down by one factor, so that its highest moment is there:
+Give [`Wave`](https://foley.setdef.com/docs/Foley/Wave.html) a `peak`. It turns the whole mix up or down by one factor, so that its highest moment is there:
 
 ```ruby
 File.binwrite("mix.wav", Foley::Wave.new(clips, rate: 48_000, peak: -1.0).encoded)

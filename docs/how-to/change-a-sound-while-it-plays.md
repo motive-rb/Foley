@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 This guide shows you how to fade a sound in or out, move it from left to right, open a filter, and bend a pitch.
 
-In Foley, a setting that can move takes a number, or an object with an `at` method. Foley asks it for the number at each time. So the job is always the same: make an object that has a number for each time, and give it to the setting.
+In Foley, a setting that can move takes a number, or an object with an `at` method. Foley asks it for the number at each time. So the job is always the same: make an object that has a number for each time, and give it to the setting. The reference lists [every setting that can move](../reference/settings-that-move.md).
 
 ## Make something that moves
 
@@ -41,7 +41,7 @@ fade = DopeSheet::Fade.new(start: 0.0, finish: 6.0, fade_in: 1.0, fade_out: 2.0)
 wind = hush.shaped(fade)
 ```
 
-To fade a recording's end, call `faded` on the clip. To fade a whole mix, use a `Master`:
+To fade a recording's end, call `faded` on the clip. To fade a whole mix, use a [`Master`](https://foley.setdef.com/docs/Foley/Master.html):
 
 ```ruby
 take = Foley::Take.new(rate: 48_000, seed: 42)
@@ -60,7 +60,7 @@ desk = Foley::Desk.new(seconds: 8.0).play(:cars, engine, at: 3.0, pan: crossing)
 
 ## Open or close a filter
 
-Both the `pitch` and the `q` of a `Filter` can move. People hear pitch in steps that multiply, so ease the sweep in, or most of it seems to happen at the start:
+Both the `pitch` and the `q` of a [`Filter`](https://foley.setdef.com/docs/Foley/Filter.html) can move. People hear pitch in steps that multiply, so ease the sweep in, or most of it seems to happen at the start:
 
 ```ruby
 opening = DopeSheet::Tween.new(from: 300.0, to: 4200.0, duration: 1.2, ease: :in_quad)
@@ -69,7 +69,7 @@ swept = hush.through(Foley::Filter.new(:lowpass, opening, 2.0))
 
 ## Bend a pitch
 
-A `Horn` takes a `pitch` that moves, and so does a `Mouth`. A `Horn`'s `breath` can move too, which makes a note swell and get brighter:
+A [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html) takes a `pitch` that moves, and so does a [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html). A `Horn`'s `breath` can move too, which makes a note swell and get brighter:
 
 ```ruby
 bend = DopeSheet::Tween.new(from: 220.0, to: 330.0, start: 0.5, duration: 0.3, ease: :smooth)
@@ -77,7 +77,7 @@ swell = Pulse.new(middle: 0.6, reach: 0.3, per_second: 0.5)
 horn = Foley::Horn.new(pitch: bend, harmonics: [0.5, 0.4, 0.25, 0.15], breath: swell, attack: 0.05, release: 0.2, length: 2.0)
 ```
 
-The other instruments' pitches are numbers. For a beep that glides, use a `Tone`, which has a `from` and a `to`.
+The other instruments' pitches are numbers. For a beep that glides, use a [`Tone`](https://foley.setdef.com/docs/Foley/Tone.html), which has a `from` and a `to`.
 
 ## Move a whole strip
 
@@ -87,11 +87,11 @@ A strip's `gain`, `filter`, `share`, and `dips` move by the time of the mix, not
 desk = desk.strip(:music, gain: DopeSheet::Tween.new(from: 1.0, to: 0.3, start: 4.0, duration: 0.5))
 ```
 
-The two clocks are easy to confuse. In a play or a sound, time 0 is when the sound starts. In a strip, it's when the mix does.
+[The two clocks](../explanation/time-and-cues.md#two-clocks) are easy to confuse. In a play or a sound, time 0 is when the sound starts. In a strip, it's when the mix does.
 
 ## Let one sound move another
 
-`Clip#following` makes a setting out of how loud a clip is. Here, thunder opens the filter on the wind:
+[`Clip#following`](https://foley.setdef.com/docs/Foley/Clip.html#method-i-following) makes a setting out of how loud a clip is. The same can [turn music down under a voice](make-way-for-a-sound.md#follow-a-voice). Here, thunder opens the filter on the wind:
 
 ```ruby
 thunder = Foley::Air.new(length: 3.0).through(Foley::Filter.new(:lowpass, 120.0, 0.7)).shaped(DopeSheet::Fade.new(start: 0.0, finish: 3.0, fade_in: 0.05, fade_out: 2.9))
@@ -103,4 +103,4 @@ stirred = hush.through(Foley::Filter.new(:lowpass, loudness.between(300.0, 3000.
 
 ## If it isn't smooth
 
-Foley asks for a number 200 times a second, and moves in a straight line from each to the next. A jump takes 5 milliseconds, which keeps it from clicking. Something that swings more than about 50 times a second is lost between two questions. For that, write an instrument, whose level can change at each sample.
+Foley asks for a number 200 times a second, and moves in a straight line from each to the next. A jump takes 5 milliseconds, which keeps it from clicking. Something that swings more than about 50 times a second is lost between two questions. For that, [write an instrument](write-an-instrument.md), whose level can change at each sample.

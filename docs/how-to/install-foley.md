@@ -35,6 +35,8 @@ ruby -rfoley -e 'puts Foley.hertz("A4")'
 440.0
 ```
 
+Now you can [make a beat](../tutorials/make-a-beat.md).
+
 If Ruby says `cannot load such file -- foley`, the gem went to another Ruby than the one that you ran. Compare `gem env home` with `ruby -e 'puts Gem.dir'`. In a project, start your programs with `bundle exec`.
 
 ## With a type checker
@@ -50,7 +52,7 @@ target :app do
 end
 ```
 
-Steep then refuses a filter of a kind that doesn't exist, or a class that lacks what an instrument needs, before you run anything.
+Steep then refuses a filter of a kind that doesn't exist, or a class that lacks [what an instrument needs](write-an-instrument.md), before you run anything.
 
 ## Before a release
 

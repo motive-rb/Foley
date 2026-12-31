@@ -46,7 +46,7 @@ desk = desk
   .strip(:hats, gain: 0.1)
 ```
 
-A gain multiplies, so 0.5 is half the level, which is 6 decibels quieter. To think in decibels, convert them:
+A gain multiplies, so 0.5 is half the level, which is [6 decibels](../reference/units.md#level) quieter. To think in decibels, convert them:
 
 ```ruby
 def decibels(number) = 10**(number / 20.0)
@@ -70,6 +70,8 @@ rhythm = desk.only(:kick, :hats)
 File.binwrite("rhythm.wav", Foley::Wave.new(rhythm.record(take), rate: 48_000).encoded)
 ```
 
+To hand such files to somebody else, see [how to write a file for each strip](write-a-file-for-each-strip.md).
+
 Leave out the `peak` here. With it, each file is turned up to the same height, and you can't compare them.
 
 ## Place the parts
@@ -84,7 +86,7 @@ A pan keeps the power of a sound, so moving it doesn't change how loud it seems.
 
 ## Measure the parts
 
-Ears get tired, and every pair of headphones makes some pitches louder than others, so check with numbers. This prints how loud each strip is, in LUFS, where 1 less is 1 decibel quieter:
+Ears get tired, and every pair of headphones makes some pitches louder than others, so check with numbers. This prints how loud each strip is, in [LUFS](../explanation/loudness-and-peaks.md#loudness), where 1 less is 1 decibel quieter:
 
 ```ruby
 desk.strips.each_key do |name|
@@ -100,7 +102,7 @@ bass   -20.3 LUFS   -42.2 on a small speaker
 tune   -19.5 LUFS   -19.5 on a small speaker
 ```
 
-The last column leaves out what's below 200 hertz, as a phone's speaker does. The kick and the bass all but vanish there. If your listeners have phones, give a low part some higher tones: a louder `overtone` on the bass, or a `Burst` with the kick.
+The last column leaves out what's below 200 hertz, as a phone's speaker does. The kick and the bass all but vanish there. If your listeners have phones, give a low part some higher tones: a louder `overtone` on the bass, or a [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html) with the kick.
 
 ## Check it in one channel
 
@@ -112,4 +114,4 @@ mono = Foley::Clip.mix(clips, take).scaled(0.5)
 File.binwrite("mono.wav", Foley::Wave.new([mono], rate: 48_000).encoded)
 ```
 
-If something disappears, its two sides cancel each other out. That can't happen with a pan. It can in a recording, or in echoes, so move that part to the middle or give it a smaller `share` of the room.
+If something disappears, its two sides cancel each other out. That can't happen with a pan. It can in a recording, or in echoes, so move that part to the middle or give it a smaller [`share` of the room](put-a-mix-in-a-room.md#set-how-much-there-is).

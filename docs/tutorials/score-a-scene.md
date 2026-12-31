@@ -9,7 +9,7 @@ In this tutorial we'll make the sound for a scene of eight seconds. It's a windy
 
 Nothing in Foley is called a door. We'll build one out of simpler sounds, make some of them move, and land them on their cues. It takes about 60 lines.
 
-This tutorial builds on "Make a beat". You need to have used a `Desk`, a `Take`, and a `Wave`, and to remember that a desk never changes, so you keep the one that `play` gives you.
+This tutorial builds on [Make a beat](make-a-beat.md). If you get stuck, ask on [the forum](https://forum.setdef.com/c/motive). You need to have used a `Desk`, a `Take`, and a `Wave`, and to remember that a desk never changes, so you keep the one that `play` gives you.
 
 ## Start with noise
 
@@ -167,7 +167,7 @@ desk = desk.strip(
 
 Run it. At the slam, the night goes quiet.
 
-Notice the two clocks. The creak's `Ramp` started at 0, when the creak did. The strip's starts at 5, because a strip has been there since the scene began.
+Notice [the two clocks](../explanation/time-and-cues.md#two-clocks). The creak's `Ramp` started at 0, when the creak did. The strip's starts at 5, because a strip has been there since the scene began.
 
 ## Let them sigh
 
@@ -213,7 +213,7 @@ It prints:
 loudness -24.6 LUFS, peak -6.2 dBTP
 ```
 
-LUFS counts how loud it sounds as a whole, and dBTP how high its highest moment is. For both, 0 is about as high as a file can go. Nothing in our scene gets within 6 decibels of the top, so there's room to turn the whole scene up by one amount, until its highest moment is at -1. Change the last line:
+LUFS counts how loud it sounds as a whole, and dBTP how high its highest moment is. ([There's more to both](../explanation/loudness-and-peaks.md), when you want it.) For both, 0 is about as high as a file can go. Nothing in our scene gets within 6 decibels of the top, so there's room to turn the whole scene up by one amount, until its highest moment is at -1. Change the last line:
 
 ```ruby
 File.binwrite("scene.wav", Foley::Wave.new(clips, rate: 48_000, peak: -1.0).encoded)
@@ -272,4 +272,4 @@ File.binwrite("scene.wav", Foley::Wave.new(clips, rate: 48_000, peak: -1.0).enco
 
 Listen to it with your eyes shut. There's a night, a door, and a person, and it's all noise, a few low notes, and some numbers that move.
 
-You should now be comfortable building a sound out of others, moving a setting, and landing a sound on a cue. From here, go to the how-to guides, which start from a job that you have, such as writing a tune, or making a sound effect from a recipe.
+You should now be comfortable building a sound out of others, moving a setting, and landing a sound on a cue. From here, go to the [how-to guides](../how-to/README.md), which start from a job that you have, such as [writing a tune](../how-to/write-a-tune.md), or [making a sound effect](../how-to/make-sound-effects.md) from a recipe.

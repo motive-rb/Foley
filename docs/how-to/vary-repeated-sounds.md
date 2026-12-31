@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # How to vary repeated sounds
 
-Play one footstep ten times, and nobody hears somebody walking. This guide shows you how to make repeated sounds differ, and still get the same file each time that you render.
+Play one footstep ten times, and nobody hears somebody walking. This guide shows you how to make repeated sounds differ, and still get [the same file each time](../explanation/seeds-and-variations.md) that you render.
 
 ## Give each play a variation
 
@@ -23,9 +23,9 @@ desk = Foley::Desk.new(seconds: 2.5)
 end
 ```
 
-That's all it takes for a `Hat`, `Hit`, `Crash`, `Burst`, `Puff`, `Slide`, `Swish`, `Scrape`, `Air`, `Twang`, `Horn`, or `Mouth`, and for any sound made of them.
+That's all it takes for a [`Hat`](https://foley.setdef.com/docs/Foley/Hat.html), [`Hit`](https://foley.setdef.com/docs/Foley/Hit.html), [`Crash`](https://foley.setdef.com/docs/Foley/Crash.html), [`Burst`](https://foley.setdef.com/docs/Foley/Burst.html), [`Puff`](https://foley.setdef.com/docs/Foley/Puff.html), [`Slide`](https://foley.setdef.com/docs/Foley/Slide.html), [`Swish`](https://foley.setdef.com/docs/Foley/Swish.html), [`Scrape`](https://foley.setdef.com/docs/Foley/Scrape.html), [`Air`](https://foley.setdef.com/docs/Foley/Air.html), [`Twang`](https://foley.setdef.com/docs/Foley/Twang.html), [`Horn`](https://foley.setdef.com/docs/Foley/Horn.html), or [`Mouth`](https://foley.setdef.com/docs/Foley/Mouth.html), and for any sound made of them.
 
-It does nothing for a `Kick`, `Thump`, `Bass`, `Pluck`, `Pad`, `Bell`, or `Metal`, or for a `Tone` that isn't `:noise`. It does nothing for a `Mouth` with a `human` of 0 either, or for such a `Horn` with one player. There's nothing left to chance in those. Move their settings instead.
+It does nothing for a [`Kick`](https://foley.setdef.com/docs/Foley/Kick.html), [`Thump`](https://foley.setdef.com/docs/Foley/Thump.html), [`Bass`](https://foley.setdef.com/docs/Foley/Bass.html), [`Pluck`](https://foley.setdef.com/docs/Foley/Pluck.html), [`Pad`](https://foley.setdef.com/docs/Foley/Pad.html), [`Bell`](https://foley.setdef.com/docs/Foley/Bell.html), or [`Metal`](https://foley.setdef.com/docs/Foley/Metal.html), or for a [`Tone`](https://foley.setdef.com/docs/Foley/Tone.html) that isn't `:noise`. It does nothing for a `Mouth` with a `human` of 0 either, or for such a `Horn` with one player. There's nothing left to chance in those. Move their settings instead.
 
 ## Move the settings a little
 

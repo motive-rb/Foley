@@ -9,7 +9,7 @@ This guide shows you how to make a sound come at the same moment as something th
 
 ## Work out the time of the cue
 
-`Desk#play` takes a time in seconds from the start of the mix. If your cue is a frame of a video, divide by the frame rate. In an editor that counts frames from 0, frame 84 of a video with 24 frames a second starts at 3.5 seconds:
+[`Desk#play`](https://foley.setdef.com/docs/Foley/Desk.html#method-i-play) takes a time in seconds from the start of the mix. If your cue is a frame of a video, divide by the frame rate. In an editor that counts frames from 0, frame 84 of a video with 24 frames a second starts at 3.5 seconds:
 
 ```ruby
 require "foley"
@@ -40,7 +40,7 @@ whoosh = Foley::Swish.new(band: Foley::Filter.new(:bandpass, 700.0, 1.4), span: 
 desk = desk.play(:effects, whoosh.landing(whoosh.length / 2), at: frame(48))
 ```
 
-Foley starts the sound early enough for that moment to come at the cue.
+Foley starts the sound early enough for that moment to come at the cue. Any [setting that moves](../reference/settings-that-move.md) still goes by the time since the sound started, and not since the cue.
 
 For a sound made of two, the moment is often where the second one starts:
 
@@ -88,4 +88,4 @@ take.time(loudest).round(2) # => 5.0
 
 If it's late on screen all the same, look for a delay outside Foley. Wireless headphones add one of 0.1 to 0.3 seconds.
 
-A cue that's very near the start of the mix can lose what leads up to it: whatever comes before 0 is cut off, and the rest lands on time.
+A cue that's very near the start of the mix can lose what leads up to it: [whatever comes before 0 is cut off](../explanation/time-and-cues.md#the-edges-of-a-mix), and the rest lands on time.

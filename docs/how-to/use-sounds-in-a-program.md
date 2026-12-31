@@ -57,7 +57,7 @@ end
 
 Run `rake sounds` before you start or package the program.
 
-- **Make a few of whatever repeats.** Write three to five variations of a step or a hit, and have the program choose one at random each time.
+- **Make a few of whatever repeats.** Write three to five [variations](vary-repeated-sounds.md) of a step or a hit, and have the program choose one at random each time.
 - **Write one channel for a sound with a place in the world.** Most game libraries place only such sounds, and play a stereo file as it is.
 - **Match the rate of your audio library.** 44,100 and 48,000 are the usual ones. Any other is converted while it plays.
 
@@ -80,7 +80,7 @@ stereo = Foley::Desk.new(seconds: 1.0).play(:coin, Sounds.coin, at: 0.0, pan: -0
 interleaved = stereo.map(&:levels).transpose.flatten.pack("e*")
 ```
 
-A library that reads sound files can often read one from memory: give it what `Sounds.file` returns. Levels past 1 aren't cut off here, as they are in a file, so check `clip.loudest` first.
+A library that reads sound files can often read one from memory: give it what `Sounds.file` returns, which is [a whole WAVE file](../reference/wave-files.md). Levels past 1 aren't cut off here, as they are in a file, so check `clip.loudest` first.
 
 ## Make a sound that loops
 

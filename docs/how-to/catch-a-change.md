@@ -9,7 +9,7 @@ You change one instrument, and want to be sure that the others are as they were.
 
 ## Compare the files
 
-The same description, rate, and seed give the same file, byte for byte, on every system. So keep a digest of each file, and compare:
+The same description, rate, and seed give [the same file](../reference/wave-files.md#what-stays-the-same), byte for byte, on every system. So keep a digest of each file, and compare:
 
 ```ruby
 require "digest"
@@ -72,7 +72,7 @@ A change to the kick leaves the digest of the hats alone.
 
 ## Compare without rendering
 
-Descriptions are values, so you can compare them with `==`. That's immediate, and it shows what somebody changed in the code:
+[Descriptions are values](../explanation/descriptions-and-takes.md), so you can compare them with `==`. That's immediate, and it shows what somebody changed in the code:
 
 ```ruby
 changed = desk.play(:hats, Foley::Hat.new(decay: 70.0, length: 0.06), at: 0.75, variation: 1)
@@ -85,4 +85,4 @@ It can't show that a new version of Foley renders the same description different
 
 ## When Foley changes a sound
 
-A new version can change how an instrument sounds. [The changelog](https://github.com/motive-rb/Foley/blob/trunk/CHANGELOG.md) says which, and how to keep the old sound where there's a way. `Gemfile.lock` keeps your project on one version until you run `bundle update foley`, so commit it, update on purpose, and listen to each sound whose test fails.
+A new version can change how an instrument sounds. [The changelog](../../CHANGELOG.md) says which, and how to keep the old sound where there's a way. `Gemfile.lock` keeps your project on one version until you run `bundle update foley`, so commit it, update on purpose, and listen to each sound whose test fails.
