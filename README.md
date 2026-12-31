@@ -7,10 +7,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 Sound effects, voices, and music, written in Ruby.
 
-[![Gem version](https://img.shields.io/gem/v/foley)](https://rubygems.org/gems/foley)
-[![Checks](https://github.com/motive-rb/Foley/actions/workflows/checks.yml/badge.svg?branch=trunk)](https://github.com/motive-rb/Foley/actions/workflows/checks.yml)
-[![Documentation](https://img.shields.io/badge/docs-foley.setdef.com-blue)](https://foley.setdef.com/docs/)
-[![License](https://img.shields.io/github/license/motive-rb/Foley)](LICENSE)
+[![Gem](https://img.shields.io/gem/v/foley?color=5B3FA8)](https://rubygems.org/gems/foley) [![Tests](https://img.shields.io/github/actions/workflow/status/motive-rb/Foley/checks.yml?branch=trunk&label=tests)](https://github.com/motive-rb/Foley/actions/workflows/checks.yml?query=branch%3Atrunk) [![Downloads](https://img.shields.io/gem/dt/foley?color=5B3FA8)](https://rubygems.org/gems/foley) [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-5B3FA8)](#license) [![Dependencies: 0](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Frubygems.org%2Fapi%2Fv1%2Fgems%2Ffoley.json&query=%24.dependencies.runtime.length&label=dependencies&color=5B3FA8)](#installation)  
+[![Ruby 4.0 or later](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmotive-rb%2FFoley%2Ftrunk%2Ffoley.gemspec&search=required_ruby_version%20%3D%20%22%3E%3D%20%28.*%29%22&replace=%241%2B&label=Ruby&color=CC342D&logo=ruby&logoColor=white)](#compatibility) [![Platforms: Linux, macOS, Windows](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-5B3FA8)](#compatibility) [![Docs](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Ffoley.setdef.com%2Fdocs%2Fllms.txt&search=v%5Cd%2B%5C.%5Cd%2B%5C.%5Cd%2B&label=docs&color=1d4ed8&logo=readthedocs&logoColor=white)](https://foley.setdef.com/docs/) [![For agents: llms.txt](https://img.shields.io/badge/for%20agents-llms.txt-6d28d9?logo=markdown&logoColor=white)](https://foley.setdef.com/docs/llms.txt)  
+[![Forum: Discussion](https://img.shields.io/badge/forum-discussion-5865F2.svg?logo=discourse)](https://forum.setdef.com/tags/c/motive/22/discussion) [![Forum: Bug Reports](https://img.shields.io/badge/forum-bug_reports-4954d5.svg?logo=discourse)](https://forum.setdef.com/tags/c/motive/22/bug) [![Forum: Announcements](https://img.shields.io/badge/forum-announcements-3b44ac.svg?logo=discourse)](https://forum.setdef.com/tags/c/motive/22/announcement) [![Certified Shovelware](https://justin.searls.co/img/shovelware.svg)](https://justin.searls.co/shovelware/)
 
 Foley is a Ruby gem for the sounds in your game, app, or video. You describe a laser, a bouncing ball, or a bass line in a few lines of Ruby, and Foley turns the description into a WAVE file. When a sound isn't right, change a number and run the program again. If you can write Ruby, you can start, even if you've never worked with sound.
 
@@ -204,7 +203,7 @@ The guides in this repository match its newest code. For the release that you ha
 
 ## Help and bug reports
 
-Ask questions on [the forum](https://forum.setdef.com/c/motive). Report a bug in [the issue tracker](https://github.com/motive-rb/Foley/issues), with your versions of Foley and Ruby, your operating system, and a short script that shows the problem. Report a security problem in private, as [the security policy](SECURITY.md) describes.
+Ask questions and report bugs on [the forum](https://forum.setdef.com/c/motive). For a bug, include your versions of Foley and Ruby, your operating system, and a short script that shows the problem. Report a security problem in private, as [the security policy](SECURITY.md) describes.
 
 ## Contributing
 
