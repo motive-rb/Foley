@@ -1,0 +1,81 @@
+<!--
+SPDX-FileCopyrightText: 2026 setdef
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
+# How to fix clicks, distortion, and silence
+
+Find what you hear, or the message that you see. Each has its usual causes, the most common first.
+
+## A click at the end of a sound
+
+The sound was cut off while it was still going.
+
+- **Its `length` is too short.** Something that dies away needs about 5 times its `ring` or its `fall` in seconds, or 5 divided by its `decay`.
+- **The desk ended,** or its `stop` came. Give the desk more `seconds`.
+- **You want it that short.** Record it, and fade the last moments:
+
+  ```ruby
+  require "foley"
+
+  take = Foley::Take.new(rate: 48_000, seed: 42)
+  string = Foley::Twang.new(pitch: 196.0, bright: 0.9, place: 0.2, ring: 1.5, length: 0.5)
+  short = Foley::Clip.record(string, take).faded(0.05, take)
+  ```
+
+## A click at the start of a sound
+
+The sound starts at full level. An `attack` of 0.002 seconds takes the click away and still sounds immediate. `Air` has no `attack`, so shape it with a level that rises from 0.
+
+A click before a sound that has a `landing` can be the start of the mix. What came before 0 was cut off, so the sound started in its middle. Play it later.
+
+## Crackle, or a harsh buzz
+
+The levels went past full scale, and a file can't hold more than that, so they were cut off flat. Look at the peak, which has to be below 0:
+
+```ruby
+kick = Foley::Kick.new(pitch: 48.0, sweep: 110.0, snap: 28.0, decay: 9.0, length: 0.35)
+desk = Foley::Desk.new(seconds: 0.5).play(:kick, kick, at: 0.0, gain: 3.0)
+Foley::Level.of(desk.record(take), rate: 48_000).peak.round(1) # => 9.4
+```
+
+- **Write the file with `peak: -1.0`,** which turns the whole mix down to fit.
+- **If one sound is harsh in a mix that fits,** it's louder than you think. A chord on a `Pad`, a `Horn` with many harmonics, and a layer of several sounds all add up. Turn its play down.
+- **If the file is fine and your player crackles,** you used `loudest`, which counts the samples alone. Use `peak`, which counts what a player makes of them too.
+
+## Silence
+
+- **You didn't keep the desk.** `play` and `strip` return another desk. Look at `desk.plays.size`, and write `desk = desk.play(…)`.
+- **You're on small speakers.** They can't play a kick at 48 hertz. Listen on headphones.
+- **The sound is outside the mix.** A play that lands after `seconds` isn't heard.
+- **The pitch is too high.** A `Horn` or a `Mouth` at half the sample rate or above is silent.
+- **Something multiplies by 0,** such as a `breath`, a `gain`, or a setting that moves and hasn't started to.
+
+## The wrong pitch or the wrong speed
+
+A clip was made at one sample rate and played at another. A recording of 48,000 samples a second, played at 44,100, is 9% longer and more than a semitone lower. Use the same `rate` for the `Take`, the `Wave`, and the `Level`.
+
+## A setting that does nothing
+
+- **The strip has another name.** `strip(:hat, …)` puts an empty strip on the desk when your plays are on `:hats`. Compare `desk.strips.keys` with what you typed.
+- **The names are of two kinds.** `"kick"` and `:kick` are two strips. Use Symbols.
+- **You're changing a `variation` of something exact.** A `Kick` or a `Bell` has nothing in it that varies.
+- **You're changing a room's `tail` on a desk.** It's only for `Room#apply`.
+
+## Two sounds that sound like one
+
+They have the same noise. Give each play another `variation`, and in a layer call `varied(1)` on one of the two.
+
+## Error messages
+
+Most of Foley's errors say what they need. These don't:
+
+| Message | Cause |
+| - | - |
+| `comparison of Float with -32767 failed` | A level isn't a number. A `Filter` or a `Resonance` has a `q` of 0, or an instrument of yours divides by 0. |
+| `element size differs (… should be …)` | The clips that you gave to `Wave` have different lengths. Mix them on a desk, which makes both sides equally long. |
+| `wrong number of arguments (given 0, expected 1)`, from `Clip#map` | You gave `Wave.new` or `Level.of` a clip. They take an Array, so write `[clip]`. |
+| `undefined method 'length'` | You asked a sound made of others for its `length`. Only instruments have one. |
+| `can't modify frozen` … | You tried to add to `desk.plays` or `desk.strips`. Use `desk.play` and `desk.strip`. |
+
+An error about `gain`, `pan`, or `pitch` that shows a `Proc` means that you gave a lambda. A setting that moves needs an object with an `at` method.
